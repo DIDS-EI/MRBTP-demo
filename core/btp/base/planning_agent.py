@@ -58,6 +58,11 @@ class PlanningAgent:
         self.goal_condition = PlanningCondition(goal)
         self.expanded_condition_dict = {goal: self.goal_condition}
 
+        # Every branch Sequence(guard, action) attached to this agent's tree,
+        # as (guard, action_name, target) in attachment order. Read by
+        # ``PrioritizedSwitchingScheduler``; the tree itself never consults it.
+        self.branches: List[tuple] = []
+
         self.verbose = verbose
         self.env = env
 
@@ -169,12 +174,20 @@ class PlanningAgent:
     def inside_expand(self, inside_condition, premise_condition_list):
         """Append premises as children of an already-expanded condition."""
         inside_condition.children += premise_condition_list
+        self._record_branches(inside_condition.condition_set, premise_condition_list)
 
     def outside_expand(self, condition, premise_condition_list):
         """Attach a new precondition node under the goal root."""
         planning_condition = PlanningCondition(condition)
         planning_condition.children += premise_condition_list
         self.goal_condition.children.append(planning_condition)
+        self._record_branches(condition, premise_condition_list)
+
+    def _record_branches(self, target, premise_condition_list) -> None:
+        target = frozenset(target)
+        for pc in premise_condition_list:
+            if pc.action:
+                self.branches.append((frozenset(pc.condition_set), pc.action, target))
 
     # ------------------------------------------------------------------ #
     # Conflict detection (used by environments that don't expose a

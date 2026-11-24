@@ -12,6 +12,9 @@ dist/
 venv/
 env/
 
+# --- local credentials ---
+/.env.tokenlink
+
 # --- demo run artifacts ---
 mrbtp_demo/output/
 output/
@@ -22,6 +25,12 @@ output/
 *.npz
 *.jsonl
 *.json
+*.csv
+*.log
+*.tmp
+
+# Exception: small dataset input required by examples/ai2thor_edge_scene/*.py
+!examples/ai2thor_edge_scene/data/ai2thor_breakfast.json
 
 # --- local-only example bundles (ignored wholesale for now) ---
 examples/paper_reproduction/
@@ -56,6 +65,7 @@ README_MUJOCO.md
 _probe_*.py
 _poc_*.py
 _t_exec_*.py
+.__probe__.txt
 
 # --- private docs (never committed) ---
 docs/cys/
@@ -65,6 +75,7 @@ examples/ablation_study/
 
 # --- editor / OS / local agent state ---
 .workbuddy/
+.codebuddy/
 .vscode/
 .idea/
 .DS_Store

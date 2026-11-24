@@ -1,0 +1,6621 @@
+{
+  "meta": {
+    "name": "ai2thor_breakfast_intent_understanding",
+    "scenario": "ai2thor_breakfast",
+    "version": "0.1.0",
+    "goal_semantics": "goal 是最终状态的一阶逻辑合式公式(WFF)，用 & | ~ () 连接 Pred(arg,...) 谓词原子，不指定执行者。对象/状态命名忠实 AI2-THOR 能力—状态分离（openable/isOpen、toggleable/isToggled、sliceable/isSliced、breakable/isBroken、canFillWithLiquid/isFilledWithLiquid）。执行者分配由规划阶段(core/btp + ai2thor_model)决定。",
+    "edge_note": "四类边显式建模于动作模型 ai2thor_model.py：禁止(通电禁开/损坏禁启)、联动(旋钮->灶眼一次改两对象)、消费(咖啡豆耗尽)、类型兼容(切片面包入烤面包机/mug 入咖啡机)。semantic_type 直接对应这些边在关键路径上的体现。",
+    "lang_values": [
+      "zh",
+      "en"
+    ],
+    "semantic_type_values": [
+      "prohibition",
+      "coupling",
+      "consumption",
+      "compatibility",
+      "compound",
+      "negation"
+    ],
+    "sync_mode_values": [
+      "joint_sync",
+      "relay_dep",
+      "parallel",
+      "alternative",
+      "atomic"
+    ]
+  },
+  "domain": {
+    "predicates": {
+      "IsOpen": [
+        "openable"
+      ],
+      "IsClose": [
+        "openable"
+      ],
+      "IsToggled": [
+        "toggleable"
+      ],
+      "IsSwitchedOff": [
+        "toggleable"
+      ],
+      "IsSliced": [
+        "sliceable"
+      ],
+      "IsUncut": [
+        "sliceable"
+      ],
+      "IsIntact": [
+        "breakable"
+      ],
+      "IsBroken": [
+        "breakable"
+      ],
+      "IsFilledWithLiquid": [
+        "fillable"
+      ],
+      "IsEmpty": [
+        "fillable"
+      ],
+      "IsIn": [
+        "item",
+        "device"
+      ],
+      "IsCooked": [
+        "item"
+      ],
+      "Compatible": [
+        "item",
+        "device"
+      ],
+      "Available": [
+        "resource"
+      ]
+    },
+    "object_categories": {
+      "openable": [
+        "cabinet",
+        "microwave",
+        "toaster"
+      ],
+      "toggleable": [
+        "coffee_machine",
+        "microwave",
+        "stove_burner",
+        "stove_knob",
+        "toaster"
+      ],
+      "sliceable": [
+        "bread"
+      ],
+      "breakable": [
+        "coffee_machine",
+        "microwave",
+        "mug",
+        "toaster"
+      ],
+      "fillable": [
+        "mug"
+      ],
+      "item": [
+        "bread",
+        "mug"
+      ],
+      "device": [
+        "coffee_machine",
+        "toaster"
+      ],
+      "resource": [
+        "coffee_beans"
+      ]
+    },
+    "capabilities": [
+      "microwave_op",
+      "bread_op",
+      "coffee_op",
+      "stove_op"
+    ]
+  },
+  "instances": [
+    {
+      "id": "at-001",
+      "instruction": "打开微波炉。",
+      "goal": "IsOpen(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-002",
+      "instruction": "Open the microwave.",
+      "goal": "IsOpen(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-003",
+      "instruction": "把微波炉的门打开。",
+      "goal": "IsOpen(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-004",
+      "instruction": "帮我把微波炉断电。",
+      "goal": "IsSwitchedOff(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-005",
+      "instruction": "Turn off the microwave.",
+      "goal": "IsSwitchedOff(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-006",
+      "instruction": "把柜子打开。",
+      "goal": "IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-007",
+      "instruction": "Open the cabinet.",
+      "goal": "IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-008",
+      "instruction": "打开烤面包机的门。",
+      "goal": "IsOpen(toaster)",
+      "semantic_type": "prohibition",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-009",
+      "instruction": "打开微波炉，并把柜子也打开。",
+      "goal": "IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-010",
+      "instruction": "Open the microwave and the cabinet.",
+      "goal": "IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-011",
+      "instruction": "给微波炉断电，然后打开它的门。",
+      "goal": "IsSwitchedOff(microwave)&IsOpen(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "zh"
+    },
+    {
+      "id": "at-012",
+      "instruction": "打开微波炉和烤面包机的门。",
+      "goal": "IsOpen(microwave)&IsOpen(toaster)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-013",
+      "instruction": "把柜子和烤面包机都打开。",
+      "goal": "IsOpen(cabinet)&IsOpen(toaster)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-014",
+      "instruction": "给微波炉断电，并打开柜子。",
+      "goal": "IsSwitchedOff(microwave)&IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-015",
+      "instruction": "Turn off the microwave and open the toaster.",
+      "goal": "IsSwitchedOff(microwave)&IsOpen(toaster)",
+      "semantic_type": "prohibition",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-016",
+      "instruction": "打开微波炉、柜子和烤面包机。",
+      "goal": "IsOpen(microwave)&IsOpen(cabinet)&IsOpen(toaster)",
+      "semantic_type": "prohibition",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-017",
+      "instruction": "给微波炉断电，并打开微波炉和柜子。",
+      "goal": "IsSwitchedOff(microwave)&IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "zh"
+    },
+    {
+      "id": "at-018",
+      "instruction": "Turn off the microwave, then open the microwave and the cabinet.",
+      "goal": "IsSwitchedOff(microwave)&IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "prohibition",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "en"
+    },
+    {
+      "id": "at-019",
+      "instruction": "打开微波炉、柜子和烤面包机，并给微波炉断电。",
+      "goal": "IsOpen(microwave)&IsOpen(cabinet)&IsOpen(toaster)&IsSwitchedOff(microwave)",
+      "semantic_type": "prohibition",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "zh"
+    },
+    {
+      "id": "at-020",
+      "instruction": "Open the microwave, cabinet, and toaster.",
+      "goal": "IsOpen(microwave)&IsOpen(cabinet)&IsOpen(toaster)",
+      "semantic_type": "prohibition",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-021",
+      "instruction": "打开灶台。",
+      "goal": "IsToggled(stove_burner)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-022",
+      "instruction": "Turn on the stove burner.",
+      "goal": "IsToggled(stove_burner)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-023",
+      "instruction": "把灶眼打开。",
+      "goal": "IsToggled(stove_burner)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-024",
+      "instruction": "打开灶台旋钮。",
+      "goal": "IsToggled(stove_knob)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-025",
+      "instruction": "Turn on the stove knob.",
+      "goal": "IsToggled(stove_knob)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-026",
+      "instruction": "把炉子打开。",
+      "goal": "IsToggled(stove_burner)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-027",
+      "instruction": "点亮灶眼。",
+      "goal": "IsToggled(stove_burner)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-028",
+      "instruction": "Turn the stove knob on.",
+      "goal": "IsToggled(stove_knob)",
+      "semantic_type": "coupling",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-029",
+      "instruction": "打开灶台，并把柜子打开。",
+      "goal": "IsToggled(stove_burner)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-030",
+      "instruction": "Turn on the stove and open the cabinet.",
+      "goal": "IsToggled(stove_burner)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-031",
+      "instruction": "点亮灶眼，并给微波炉断电。",
+      "goal": "IsToggled(stove_burner)&IsSwitchedOff(microwave)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-032",
+      "instruction": "打开灶台旋钮和灶眼。",
+      "goal": "IsToggled(stove_knob)&IsToggled(stove_burner)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-033",
+      "instruction": "打开灶台，并打开烤面包机。",
+      "goal": "IsToggled(stove_burner)&IsOpen(toaster)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-034",
+      "instruction": "点亮灶眼，并打开柜子。",
+      "goal": "IsToggled(stove_burner)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-035",
+      "instruction": "Turn on the stove and turn off the microwave.",
+      "goal": "IsToggled(stove_burner)&IsSwitchedOff(microwave)",
+      "semantic_type": "coupling",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-036",
+      "instruction": "打开灶台、柜子和烤面包机。",
+      "goal": "IsToggled(stove_burner)&IsOpen(cabinet)&IsOpen(toaster)",
+      "semantic_type": "coupling",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-037",
+      "instruction": "点亮灶眼，打开微波炉和柜子。",
+      "goal": "IsToggled(stove_burner)&IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-038",
+      "instruction": "打开灶台，并给微波炉断电、打开柜子。",
+      "goal": "IsToggled(stove_burner)&IsSwitchedOff(microwave)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-039",
+      "instruction": "Turn on the stove, open the microwave and the cabinet.",
+      "goal": "IsToggled(stove_burner)&IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-040",
+      "instruction": "打开灶台旋钮和灶眼，并打开柜子。",
+      "goal": "IsToggled(stove_knob)&IsToggled(stove_burner)&IsOpen(cabinet)",
+      "semantic_type": "coupling",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-041",
+      "instruction": "帮我冲一杯咖啡。",
+      "goal": "IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-042",
+      "instruction": "Brew a cup of coffee.",
+      "goal": "IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-043",
+      "instruction": "把杯子装满咖啡。",
+      "goal": "IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-044",
+      "instruction": "给咖啡机通电。",
+      "goal": "IsToggled(coffee_machine)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-045",
+      "instruction": "Turn on the coffee machine.",
+      "goal": "IsToggled(coffee_machine)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-046",
+      "instruction": "冲咖啡。",
+      "goal": "IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-047",
+      "instruction": "Make coffee in the mug.",
+      "goal": "IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-048",
+      "instruction": "用咖啡机冲杯咖啡。",
+      "goal": "IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-049",
+      "instruction": "冲咖啡，并把柜子打开。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(cabinet)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-050",
+      "instruction": "Brew coffee and open the cabinet.",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(cabinet)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-051",
+      "instruction": "冲咖啡，并给微波炉断电。",
+      "goal": "IsFilledWithLiquid(mug)&IsSwitchedOff(microwave)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-052",
+      "instruction": "冲咖啡，并打开烤面包机。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(toaster)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-053",
+      "instruction": "给咖啡机通电并冲咖啡。",
+      "goal": "IsToggled(coffee_machine)&IsFilledWithLiquid(mug)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-054",
+      "instruction": "冲咖啡，并点亮灶眼。",
+      "goal": "IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-055",
+      "instruction": "Brew coffee and turn off the microwave.",
+      "goal": "IsFilledWithLiquid(mug)&IsSwitchedOff(microwave)",
+      "semantic_type": "consumption",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-056",
+      "instruction": "冲咖啡，打开柜子和烤面包机。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(cabinet)&IsOpen(toaster)",
+      "semantic_type": "consumption",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-057",
+      "instruction": "冲咖啡，打开微波炉和柜子。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "consumption",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-058",
+      "instruction": "冲咖啡，点亮灶眼，并打开柜子。",
+      "goal": "IsFilledWithLiquid(mug)&IsToggled(stove_burner)&IsOpen(cabinet)",
+      "semantic_type": "consumption",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-059",
+      "instruction": "Brew coffee, open the microwave, and turn on the stove.",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(microwave)&IsToggled(stove_burner)",
+      "semantic_type": "consumption",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-060",
+      "instruction": "冲咖啡，打开微波炉和烤面包机，并点亮灶眼。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(microwave)&IsOpen(toaster)&IsToggled(stove_burner)",
+      "semantic_type": "consumption",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-061",
+      "instruction": "帮我烤面包。",
+      "goal": "IsCooked(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-062",
+      "instruction": "Toast the bread.",
+      "goal": "IsCooked(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-063",
+      "instruction": "把面包切片。",
+      "goal": "IsSliced(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-064",
+      "instruction": "Slice the bread.",
+      "goal": "IsSliced(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-065",
+      "instruction": "把面包放进烤面包机。",
+      "goal": "IsIn(bread,toaster)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-066",
+      "instruction": "把面包烤一下。",
+      "goal": "IsCooked(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-067",
+      "instruction": "烤片面包。",
+      "goal": "IsCooked(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "zh"
+    },
+    {
+      "id": "at-068",
+      "instruction": "Put the bread into the toaster.",
+      "goal": "IsIn(bread,toaster)",
+      "semantic_type": "compatibility",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "atomic",
+      "lang": "en"
+    },
+    {
+      "id": "at-069",
+      "instruction": "烤面包，并把柜子打开。",
+      "goal": "IsCooked(bread)&IsOpen(cabinet)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-070",
+      "instruction": "Toast the bread and open the cabinet.",
+      "goal": "IsCooked(bread)&IsOpen(cabinet)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-071",
+      "instruction": "烤面包，并给微波炉断电。",
+      "goal": "IsCooked(bread)&IsSwitchedOff(microwave)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-072",
+      "instruction": "烤面包，并点亮灶眼。",
+      "goal": "IsCooked(bread)&IsToggled(stove_burner)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-073",
+      "instruction": "把面包切片并烤熟。",
+      "goal": "IsSliced(bread)&IsCooked(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "zh"
+    },
+    {
+      "id": "at-074",
+      "instruction": "烤面包，并打开微波炉。",
+      "goal": "IsCooked(bread)&IsOpen(microwave)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-075",
+      "instruction": "Slice and toast the bread.",
+      "goal": "IsSliced(bread)&IsCooked(bread)",
+      "semantic_type": "compatibility",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "en"
+    },
+    {
+      "id": "at-076",
+      "instruction": "烤面包，打开柜子和微波炉。",
+      "goal": "IsCooked(bread)&IsOpen(cabinet)&IsOpen(microwave)",
+      "semantic_type": "compatibility",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-077",
+      "instruction": "烤面包，点亮灶眼，并打开柜子。",
+      "goal": "IsCooked(bread)&IsToggled(stove_burner)&IsOpen(cabinet)",
+      "semantic_type": "compatibility",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-078",
+      "instruction": "把面包切片、烤熟，并冲咖啡。",
+      "goal": "IsSliced(bread)&IsCooked(bread)&IsFilledWithLiquid(mug)",
+      "semantic_type": "compatibility",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "relay_dep",
+      "lang": "zh"
+    },
+    {
+      "id": "at-079",
+      "instruction": "Toast the bread, open the microwave, and turn on the stove.",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&IsToggled(stove_burner)",
+      "semantic_type": "compatibility",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-080",
+      "instruction": "烤面包，打开微波炉和柜子，并点亮灶眼。",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&IsOpen(cabinet)&IsToggled(stove_burner)",
+      "semantic_type": "compatibility",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-081",
+      "instruction": "打开微波炉，并烤面包。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-082",
+      "instruction": "烤面包，并冲咖啡。",
+      "goal": "IsCooked(bread)&IsFilledWithLiquid(mug)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-083",
+      "instruction": "冲咖啡，并打开灶台。",
+      "goal": "IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-084",
+      "instruction": "打开微波炉，并点亮灶眼。",
+      "goal": "IsOpen(microwave)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-085",
+      "instruction": "烤面包，并打开灶台。",
+      "goal": "IsCooked(bread)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-086",
+      "instruction": "Open the microwave and toast the bread.",
+      "goal": "IsOpen(microwave)&IsCooked(bread)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-087",
+      "instruction": "冲咖啡，并打开微波炉。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(microwave)",
+      "semantic_type": "compound",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-088",
+      "instruction": "打开微波炉，烤面包，并冲咖啡。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-089",
+      "instruction": "烤面包，冲咖啡，并点亮灶眼。",
+      "goal": "IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-090",
+      "instruction": "打开微波炉，烤面包，并点亮灶眼。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-091",
+      "instruction": "打开微波炉，冲咖啡，并点亮灶眼。",
+      "goal": "IsOpen(microwave)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-092",
+      "instruction": "Open the microwave, toast the bread, and turn on the stove.",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-093",
+      "instruction": "烤面包，打开微波炉，并冲咖啡。",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&IsFilledWithLiquid(mug)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-094",
+      "instruction": "冲咖啡，打开微波炉，并打开柜子。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(microwave)&IsOpen(cabinet)",
+      "semantic_type": "compound",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-095",
+      "instruction": "准备早餐：打开微波炉、烤面包、冲咖啡、开灶。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-096",
+      "instruction": "把微波炉打开，烤好面包，冲好咖啡，并点亮灶眼。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-097",
+      "instruction": "Prepare breakfast: open the microwave, toast the bread, brew coffee, and turn on the stove.",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-098",
+      "instruction": "打开微波炉、烤面包、冲咖啡、开灶，一步都不能少。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-099",
+      "instruction": "完成完整早餐：开微波炉、烤面包、冲咖啡、开灶。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-100",
+      "instruction": "Microwave open, bread toasted, coffee brewed, and stove on.",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsFilledWithLiquid(mug)&IsToggled(stove_burner)",
+      "semantic_type": "compound",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-101",
+      "instruction": "烤面包，但不要打开灶台。",
+      "goal": "IsCooked(bread)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-102",
+      "instruction": "打开微波炉，但不要开灶。",
+      "goal": "IsOpen(microwave)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-103",
+      "instruction": "冲咖啡，但不要打开微波炉。",
+      "goal": "IsFilledWithLiquid(mug)&~IsOpen(microwave)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-104",
+      "instruction": "烤面包，但不要冲咖啡。",
+      "goal": "IsCooked(bread)&~IsFilledWithLiquid(mug)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-105",
+      "instruction": "Toast the bread, but don't turn on the stove.",
+      "goal": "IsCooked(bread)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-106",
+      "instruction": "打开柜子，但不要打开微波炉。",
+      "goal": "IsOpen(cabinet)&~IsOpen(microwave)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-107",
+      "instruction": "冲咖啡，但不要开灶。",
+      "goal": "IsFilledWithLiquid(mug)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-108",
+      "instruction": "点亮灶眼，但不要打开微波炉。",
+      "goal": "IsToggled(stove_burner)&~IsOpen(microwave)",
+      "semantic_type": "negation",
+      "difficulty": "easy",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "bread_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-109",
+      "instruction": "烤面包并打开微波炉，但不要开灶。",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-110",
+      "instruction": "烤面包并冲咖啡，但不要开灶。",
+      "goal": "IsCooked(bread)&IsFilledWithLiquid(mug)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-111",
+      "instruction": "打开微波炉并点亮灶眼，但不要冲咖啡。",
+      "goal": "IsOpen(microwave)&IsToggled(stove_burner)&~IsFilledWithLiquid(mug)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-112",
+      "instruction": "烤面包，但不要开灶和打开微波炉。",
+      "goal": "IsCooked(bread)&~IsToggled(stove_burner)&~IsOpen(microwave)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-113",
+      "instruction": "冲咖啡并打开柜子，但不要开灶。",
+      "goal": "IsFilledWithLiquid(mug)&IsOpen(cabinet)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-114",
+      "instruction": "Toast the bread and open the microwave, but don't turn on the stove.",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    },
+    {
+      "id": "at-115",
+      "instruction": "打开微波炉和柜子，但不要开灶。",
+      "goal": "IsOpen(microwave)&IsOpen(cabinet)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "medium",
+      "team": {
+        "size": 2,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-116",
+      "instruction": "烤面包、打开微波炉，但不要开灶和冲咖啡。",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&~IsToggled(stove_burner)&~IsFilledWithLiquid(mug)",
+      "semantic_type": "negation",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "bread_op",
+              "microwave_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "coffee_op",
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-117",
+      "instruction": "准备早餐但不要冲咖啡：打开微波炉、烤面包、开灶。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsToggled(stove_burner)&~IsFilledWithLiquid(mug)",
+      "semantic_type": "negation",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-118",
+      "instruction": "烤面包并冲咖啡，但不要打开微波炉和开灶。",
+      "goal": "IsCooked(bread)&IsFilledWithLiquid(mug)&~IsOpen(microwave)&~IsToggled(stove_burner)",
+      "semantic_type": "negation",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "homo",
+        "homogeneity": 1.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op",
+              "bread_op",
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-119",
+      "instruction": "打开微波炉、烤面包、开灶，但不要冲咖啡。",
+      "goal": "IsOpen(microwave)&IsCooked(bread)&IsToggled(stove_burner)&~IsFilledWithLiquid(mug)",
+      "semantic_type": "negation",
+      "difficulty": "hard",
+      "team": {
+        "size": 2,
+        "profile": "half",
+        "homogeneity": 0.5,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "microwave_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op",
+              "stove_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "zh"
+    },
+    {
+      "id": "at-120",
+      "instruction": "Toast the bread, open the microwave, and turn on the stove, but don't brew coffee.",
+      "goal": "IsCooked(bread)&IsOpen(microwave)&IsToggled(stove_burner)&~IsFilledWithLiquid(mug)",
+      "semantic_type": "negation",
+      "difficulty": "hard",
+      "team": {
+        "size": 3,
+        "profile": "hete",
+        "homogeneity": 0.0,
+        "agents": [
+          {
+            "id": "agent-0",
+            "capabilities": [
+              "bread_op",
+              "stove_op"
+            ]
+          },
+          {
+            "id": "agent-1",
+            "capabilities": [
+              "coffee_op"
+            ]
+          },
+          {
+            "id": "agent-2",
+            "capabilities": [
+              "microwave_op"
+            ]
+          }
+        ]
+      },
+      "init_state": [
+        "IsClose(microwave)",
+        "IsToggled(microwave)",
+        "IsIntact(microwave)",
+        "IsUncut(bread)",
+        "Compatible(bread,toaster)",
+        "IsClose(toaster)",
+        "IsSwitchedOff(toaster)",
+        "IsIntact(toaster)",
+        "IsEmpty(mug)",
+        "Compatible(mug,coffee_machine)",
+        "IsSwitchedOff(coffee_machine)",
+        "IsIntact(coffee_machine)",
+        "Available(coffee_beans)",
+        "IsSwitchedOff(stove_knob)",
+        "IsSwitchedOff(stove_burner)",
+        "IsClose(cabinet)"
+      ],
+      "constraints": null,
+      "sync_mode": "parallel",
+      "lang": "en"
+    }
+  ]
+}

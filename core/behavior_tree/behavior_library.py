@@ -6,7 +6,7 @@ from core.behavior_tree.base_nodes import Action,Condition
 
 def get_classes_from_folder(folder_path):
     cls_dict = {}
-    for filename in os.listdir(folder_path):
+    for filename in sorted(os.listdir(folder_path)):
         if filename.endswith('.py'):
             # 构建模块的完整路径
             module_path = os.path.join(folder_path, filename)
@@ -67,7 +67,7 @@ class BehaviorLibrary(dict):
 
     def _merge_root(self, lib_path):
         """Merge a single library root's nodes into ``self`` (overlay-friendly)."""
-        folder_list = os.listdir(lib_path)
+        folder_list = sorted(os.listdir(lib_path))
 
         for folder_name in folder_list:
             path = os.path.join(lib_path, folder_name)

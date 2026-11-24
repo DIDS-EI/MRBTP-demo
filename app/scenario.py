@@ -128,6 +128,7 @@ class Scenario:
             minigrid_env,
             num_agent=self.num_agent,
             behavior_lib_path=resolve_behavior_lib_path(self.behavior_lib),
+            initial_seed=self.seed,
         )
 
         # ── 关键：在任何 reset 之前就决定 render_mode ──

@@ -42,8 +42,11 @@ from core.btp.multi_robot_optimal import (
     CostAwarePlanningAgent,
 )
 from core.btp.multi_robot import MRBTP, DMR  # ``DMR`` is alias of MRBTP
+from core.btp.scheduler import Branch, PrioritizedSwitchingScheduler
 
 __all__ = [
+    "Branch",
+    "PrioritizedSwitchingScheduler",
     "PlanningAgent",
     "PlanningCondition",
     "CABTP",

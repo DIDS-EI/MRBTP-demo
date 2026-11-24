@@ -15,6 +15,7 @@ Multi-robot behavior-tree planners used in the paper
 | Optimal MR-BTP        | `MAOBTP`         | `multi_robot_optimal.py`   | Cost-priority heap search; supports composite actions.  |
 | Composite-action BTP  | `CABTP`          | `composite_action.py`      | Single-agent planner that builds sub-tree macros.       |
 | Single-agent baseline | `PlanningAgent`  | `base/`                    | Generic back-chaining building blocks.                  |
+| Scheduler σ_ρ          | `PrioritizedSwitchingScheduler` | `scheduler.py` | Serialized execution that dispatches the valid branch of smallest rank; the setting of the soundness proof. |
 
 > The class used to be called `DMR` (*Decentralized Multi-Robot*).
 > `DMR` is now a **class-level alias of `MRBTP`** (`DMR is MRBTP` →
@@ -38,6 +39,9 @@ core/btp/
 ├── composite_action.py        CABTP   — Composite-Action BTP
 │                                        (single agent, fixed sequence;
 │                                         builds sub-tree macros)
+├── scheduler.py               PrioritizedSwitchingScheduler — sigma_rho:
+│                                        rank = first-expansion index of the
+│                                        branch target; symbolic executor
 └── multi_robot.py             MRBTP   — paper-aligned facade that wires
                                          MABTP / MAOBTP into a runnable
                                          per-agent BehaviorTree pipeline.
@@ -89,6 +93,17 @@ goal, action_lists ─►│ MRBTP.planning()                         │
             MRBTP.get_btml_and_bt_ls(behavior_lib, comp_btml_ls=…)
                                        │
                           per-agent BTML  ──►  per-agent BehaviorTree
+
+            MRBTP.build_scheduler()  ──►  PrioritizedSwitchingScheduler
+                                          .select(state) / .run_symbolic(s0)
+```
+
+Free-running execution (every robot ticks its own tree each step) is not
+covered by the soundness proof and can livelock; `tests/` contains a
+concrete instance. Run the regression suite with
+
+```bash
+.venv/bin/python -m unittest discover -s tests -t .
 ```
 
 ## Naming conventions

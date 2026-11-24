@@ -36,6 +36,7 @@ from typing import List, Optional
 from core.behavior_tree.behavior_tree import BehaviorTree
 from core.btp.multi_robot_basic import MABTP
 from core.btp.multi_robot_optimal import MAOBTP
+from core.btp.scheduler import PrioritizedSwitchingScheduler
 from core.utils.tools import print_colored
 
 
@@ -130,6 +131,10 @@ class MRBTP:
 
         self.record_expanded_num = self.planning_algorithm.record_expanded_num
         self.expanded_time = elapsed
+
+    def build_scheduler(self) -> PrioritizedSwitchingScheduler:
+        """The prioritized switching scheduler sigma_rho for the planned BTs."""
+        return PrioritizedSwitchingScheduler.from_planner(self.planning_algorithm)
 
     def get_btml_and_bt_ls(
         self,

@@ -46,6 +46,7 @@ class MiniGridToMAGridEnv(MiniGridMAGridEnv):
         minigrid_env: MiniGridEnv,
         num_agent: int = 1,
         behavior_lib_path: str | None = None,
+        initial_seed: int | None = None,
         **kwargs
     ):
         # Which behavior library (Condition/Action node folder) this env's
@@ -59,7 +60,10 @@ class MiniGridToMAGridEnv(MiniGridMAGridEnv):
         self.width = minigrid_env.width
         self.height = minigrid_env.height
 
-        minigrid_env.reset()
+        # Seed the wrapped MiniGrid world deterministically when requested.
+        # The wrapper's own reset() only mirrors ``minigrid_env.grid``; it does
+        # not regenerate the base world.
+        minigrid_env.reset(seed=initial_seed)
         self.minigrid_env = minigrid_env
 
         self.actions_lists = None

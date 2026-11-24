@@ -151,6 +151,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Disable the shared belief space (coordination ablation).",
     )
     p.set_defaults(share_belief=True)
+    p.add_argument(
+        "--execution-mode",
+        choices=["free_running", "sigma_rho"],
+        default="free_running",
+        help="Execution policy: 'free_running' ticks every agent BT every "
+             "step (legacy behavior); 'sigma_rho' serializes dispatch by the "
+             "prioritized switching scheduler.",
+    )
 
     # Part 3 — rendering / output.
     p.add_argument(
@@ -365,6 +373,7 @@ def main(argv=None) -> int:
         env,
         plan,
         share_belief=args.share_belief,
+        execution_mode=args.execution_mode,
         max_steps=args.max_steps,
         on_step=on_step,
         print_ticks=False,  # the visualizer already prints ticks
@@ -372,7 +381,8 @@ def main(argv=None) -> int:
 
     print_colored(
         f"\nResult: success={result.success}, steps={result.steps}, "
-        f"share_belief={result.share_belief}",
+        f"share_belief={result.share_belief}, mode={result.execution_mode}, "
+        f"termination={result.termination}",
         "green" if result.success else "red",
     )
 

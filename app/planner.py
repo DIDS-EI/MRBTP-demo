@@ -20,11 +20,12 @@ from __future__ import annotations
 import time
 from dataclasses import dataclass
 from pathlib import Path
-from typing import List, Optional
+from typing import Any, List, Optional
 
 from core.behavior_tree.behavior_tree import BehaviorTree
 from core.btp.multi_robot_basic import MABTP
 from core.btp.multi_robot_optimal import MAOBTP
+from core.btp.scheduler import PrioritizedSwitchingScheduler
 from core.utils.composite_action_tools import CompositeActionPlanner
 from core.utils.tools import print_colored
 
@@ -41,6 +42,9 @@ class PlanResult:
     start_state: frozenset               # the grounded initial state
     planning_time: float                 # wall-clock seconds spent searching
     expanded_num: int                    # search nodes expanded (a cost proxy)
+    planner: Any                         # finished MABTP / MAOBTP instance
+    scheduler: PrioritizedSwitchingScheduler  # sigma_rho over planner branches
+    planner_termination: str             # start_reached / max_time_limit / frontier_exhausted
 
 
 def plan_behavior_trees(
@@ -173,6 +177,9 @@ def plan_behavior_trees(
         start_state=start_state,
         planning_time=planning_time,
         expanded_num=getattr(planner, "record_expanded_num", 0),
+        planner=planner,
+        scheduler=PrioritizedSwitchingScheduler.from_planner(planner),
+        planner_termination=getattr(planner, "termination_reason", "unknown"),
     )
 
 

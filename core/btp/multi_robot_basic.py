@@ -15,9 +15,10 @@ condition is expanded by every agent in turn. Termination conditions:
 from __future__ import annotations
 
 import time
-from typing import List, Optional
+from typing import Dict, List, Optional, Tuple
 
 from core.btp.base.planning_agent import PlanningAgent
+from core.btp.rank_chain import check_planner
 from core.btp.structure_sharing import (
     build_groups, condition_is_shareable, make_template, replay,
 )
@@ -54,8 +55,14 @@ class MABTP:
         self.shared_expansion_hits: int = 0
 
         self.planned_agent_list: Optional[List[PlanningAgent]] = None
+        self.goal: Optional[frozenset] = None
+        # Condition -> index of its first expansion. This is the rank
+        # kappa(c) of every branch whose target is c, used by
+        # ``PrioritizedSwitchingScheduler``.
+        self.expansion_order: Dict[frozenset, int] = {}
         self.record_expanded_num: int = 0
         self.expanded_time: float = 0.0
+        self.termination_reason: Optional[str] = None
 
     # ------------------------------------------------------------------ #
     # Search
@@ -64,6 +71,7 @@ class MABTP:
     def planning(self, goal, action_lists) -> None:
         """Run the multi-robot back-chaining search to populate every agent's plan."""
         start_time = time.time()
+        self.termination_reason = None
 
         planning_agent_list = [
             PlanningAgent(action_list, goal, id=i, verbose=self.verbose, env=self.env)
@@ -71,6 +79,8 @@ class MABTP:
         ]
 
         goal = frozenset(goal)
+        self.goal = goal
+        self.expansion_order = {}
         explored_condition_list = [goal]
         # Keep only the first enqueue of each distinct condition. Every agent
         # still expands the condition and still attaches its own branch to its
@@ -94,6 +104,7 @@ class MABTP:
             self.record_expanded_num += 1
 
             condition = explored_condition_list.pop(0)
+            self.expansion_order.setdefault(condition, len(self.expansion_order))
             if self.verbose:
                 print_colored(f"C:{condition}", "green")
 
@@ -131,12 +142,18 @@ class MABTP:
                     collect(premise_condition_list)
 
             if self.start is not None and self.start >= condition:
+                self.termination_reason = "start_reached"
                 break
             if time.time() - start_time > self.max_time_limit:
                 self.expanded_time = time.time() - start_time
+                self.termination_reason = "max_time_limit"
                 break
 
+        if self.termination_reason is None:
+            self.termination_reason = "frontier_exhausted"
+
         self.planned_agent_list = planning_agent_list
+        check_planner(self)
 
     # ------------------------------------------------------------------ #
     # Behavior-tree extraction (uses each agent's own conversion methods)

@@ -11,12 +11,43 @@ sequence.  The resulting BTMLs are merged into the multi-robot plan by
 from __future__ import annotations
 
 import time
-from typing import Dict, List, Tuple
+from typing import Dict, List, Optional, Tuple
 
 from core.behavior_tree.btml.BTML import BTML
 from core.btp.composite_action import CABTP
 from core.envs.gridenv.minigrid.planning_action import PlanningAction
 from core.utils import parse_predicate_logic
+
+
+def strict_sequential_composition(sequence) -> Optional[dict]:
+    """Exact STRIPS summary of one deterministic action sequence.
+
+    The net effect of a sequence on a literal is determined by its *last*
+    effect; a precondition of step j is guaranteed only if no earlier step
+    deleted that literal without re-adding it. This is the strict sequential
+    composition used by the paper: unlike a union of per-action effects it
+    handles add -> delete -> add chains and rejects incoherent sequences.
+
+    Returns ``{pre, add, del_set, cost}`` or ``None`` if some precondition is
+    destroyed by an earlier delete and never restored before that step.
+    """
+    last_before = {}
+    pre: set = set()
+    for j, a in enumerate(sequence):
+        for lit in a.pre:
+            effect = last_before.get(lit)
+            if effect == "del":
+                return None
+            if effect is None:
+                pre.add(lit)
+        for lit in a.add:
+            last_before[lit] = "add"
+        for lit in a.del_set:
+            last_before[lit] = "del"
+
+    add = {lit for lit, effect in last_before.items() if effect == "add"} - pre
+    del_set = {lit for lit, effect in last_before.items() if effect == "del"}
+    return {"pre": pre, "add": add, "del_set": del_set, "cost": 0}
 
 
 class CompositeActionPlanner:
@@ -54,6 +85,10 @@ class CompositeActionPlanner:
 
         Returns ``([], [])`` if planning fails.
         """
+        composite_action_model = strict_sequential_composition(agent_comp_sequence)
+        if composite_action_model is None:
+            return [], []
+
         sub_goal = agent_comp_sequence[-1].add
         planner = CABTP(
             env=self.env,
@@ -63,28 +98,6 @@ class CompositeActionPlanner:
         )
         if planner.planning() is None:
             return [], []
-
-        # Collapse the whole sequence into one PlanningAction.
-        composite_action_model = {
-            "pre":     set(),
-            "add":     set(),
-            "del_set": set(),
-            "cost":    0,
-        }
-        sum_add: set = set()
-        for a in agent_comp_sequence:
-            composite_action_model["pre"]     |= a.pre - sum_add
-
-            composite_action_model["add"]     |= a.add
-            composite_action_model["add"]     -= a.del_set
-
-            composite_action_model["del_set"] |= a.del_set
-            composite_action_model["del_set"] -= a.add
-
-            sum_add |= a.add
-
-        composite_action_model["del_set"] -= composite_action_model["add"]
-        composite_action_model["add"]     -= composite_action_model["pre"]
 
         planning_action = PlanningAction(f"{comp_act_name}()", **composite_action_model)
 

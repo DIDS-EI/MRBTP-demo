@@ -21,6 +21,7 @@ from typing import List, Optional
 from core.btp.base.planning_agent import PlanningAgent
 from core.btp.base.planning_condition import PlanningCondition
 from core.btp.multi_robot_basic import MABTP
+from core.btp.rank_chain import check_planner
 from core.btp.structure_sharing import (
     build_groups, condition_is_shareable, make_template, replay_cost,
 )
@@ -136,6 +137,7 @@ class MAOBTP(MABTP):
                   classic mode keeps.
         """
         start_time = time.time()
+        self.termination_reason = None
 
         planning_agent_list = [
             CostAwarePlanningAgent(
@@ -154,6 +156,8 @@ class MAOBTP(MABTP):
         self.shared_expansion_hits = 0
 
         goal = frozenset(goal)
+        self.goal = goal
+        self.expansion_order = {}
         frontier: List[CondCostPair] = []
         heapq.heappush(frontier, CondCostPair(goal, 0))
 
@@ -184,6 +188,7 @@ class MAOBTP(MABTP):
             if best_cost is not None and condition_cost.cost > best_cost.get(
                     frozenset(condition), float("inf")):
                 continue  # stale entry superseded by a cheaper one
+            self.expansion_order.setdefault(frozenset(condition), len(self.expansion_order))
             self.record_expanded_num += 1
 
             if self.verbose:
@@ -249,9 +254,15 @@ class MAOBTP(MABTP):
                     print_colored(f"  (no agent could expand {condition})", "orange")
 
             if self.start is not None and self.start >= condition:
+                self.termination_reason = "start_reached"
                 break
             if time.time() - start_time > self.max_time_limit:
                 self.expanded_time = time.time() - start_time
+                self.termination_reason = "max_time_limit"
                 break
 
+        if self.termination_reason is None:
+            self.termination_reason = "frontier_exhausted"
+
         self.planned_agent_list = planning_agent_list
+        check_planner(self)
