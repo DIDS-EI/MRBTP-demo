@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mrbtp-demo · 机器人仿真器后端接入规范</title>
+<style>
+  :root{
+    --blue:#2563eb; --blue-d:#1d4ed8; --blue-l:#dbeafe;
+    --green:#059669; --green-l:#d1fae5;
+    --orange:#ea580c; --orange-l:#ffedd5;
+    --purple:#7c3aed; --purple-l:#ede9fe;
+    --red:#dc2626; --red-l:#fee2e2;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --bg:#ffffff; --soft:#f8fafc; --soft2:#f1f5f9;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--soft);line-height:1.7;font-size:16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+  .hero{background:linear-gradient(135deg,#065f46 0%,#059669 45%,#2563eb 100%);color:#fff;padding:60px 0 52px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 82% 18%,rgba(255,255,255,.12),transparent 42%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero .tag{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.5px;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;margin-bottom:18px}
+  .hero h1{font-size:36px;font-weight:800;letter-spacing:-.5px;margin-bottom:14px;line-height:1.25}
+  .hero p{font-size:17px;opacity:.92;max-width:720px}
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding:12px 24px}
+  nav a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:8px;transition:.15s;font-weight:500}
+  nav a:hover{background:var(--green-l);color:var(--green)}
+  section{padding:50px 0;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  .kicker{font-family:var(--mono);font-size:13px;color:var(--green);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+  h2{font-size:28px;font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+  h2 .num{color:var(--green);font-family:var(--mono);margin-right:10px}
+  h3{font-size:20px;font-weight:700;margin:30px 0 12px}
+  h4{font-size:16px;font-weight:700;margin:18px 0 8px}
+  p{margin-bottom:14px;color:#1e293b}
+  .lead{font-size:18px;color:#334155}
+  .tldr{background:linear-gradient(120deg,var(--green-l),#ecfdf5);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0 28px}
+  .tldr .lbl{font-family:var(--mono);font-size:12px;color:var(--green);font-weight:700;letter-spacing:.5px;display:block;margin-bottom:4px}
+  .tldr p{margin:0;font-size:15.5px;color:#064e3b}
+  .note{background:var(--orange-l);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px}
+  .note b{color:#9a3412}
+  .ok{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px}
+  .ok b{color:#065f46}
+  pre.code{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:22px 24px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.8;margin:18px 0;white-space:pre;tab-size:2}
+  pre.code .kw{color:#c084fc} pre.code .fn{color:#7dd3fc} pre.code .str{color:#86efac} pre.code .cm{color:#64748b} pre.code .num{color:#fca5a5} pre.code .todo{color:#fbbf24;font-weight:600}
+  code{font-family:var(--mono);font-size:.88em;background:var(--soft2);padding:2px 6px;border-radius:5px;color:#be123c;border:1px solid var(--line)}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft2);font-weight:700;font-size:13px;color:#334155}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:.85em}
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:18px 20px 18px 64px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:32px;height:32px;background:linear-gradient(135deg,var(--green),#047857);color:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--mono);font-size:15px}
+  .step h4{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;font-size:14.5px;color:#475569}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+  .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .box h4{margin-top:0}
+  .box.sym{border-top:3px solid var(--purple)}
+  .box.phy{border-top:3px solid var(--green)}
+  .foot{padding:36px 0 60px;color:var(--muted);font-size:13.5px}
+  .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">SIMULATOR BACKEND · 接入规范</span>
+    <h1>把一个机器人仿真器接成 mrbtp 的执行后端</h1>
+    <p>规划内核与执行器只依赖 <code>SimBackend</code> 协议。本规范说明：要实现哪 6 个契约点、symbolic↔physical 两个世界如何同步、以及如何用模板 5 步接入 PyBullet / Isaac Sim / Genesis / MuJoCo。</p>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#tldr">结论</a>
+  <a href="#contract">协议契约</a>
+  <a href="#bridge">两个世界的桥</a>
+  <a href="#steps">5 步接入</a>
+  <a href="#exec">执行模式分发</a>
+  <a href="#checklist">验收清单</a>
+</div></nav>
+
+<section id="tldr"><div class="wrap">
+  <div class="kicker">Summary</div>
+  <h2><span class="num">00</span>结论先行</h2>
+  <div class="tldr">
+    <span class="lbl">一句话</span>
+    <p>实现 <code>SimBackend</code> 协议的契约点 + 行为节点的 <code>simulator_update()</code>，在模块顶层 <code>register_backend("your_sim", factory)</code>，场景设 <code>backend="your_sim"</code> 即可被选中。规划器、executor、行为库一行都不用改。</p>
+  </div>
+  <div class="ok"><b>起点：</b><code>backends/simulator_template/__init__.py</code> 是可运行骨架，<code>isinstance(b, SimBackend)</code> 已通过。复制改名，填掉里面的 <code>TODO(simulator)</code> 就是你的后端。</div>
+</div></section>
+
+<section id="contract"><div class="wrap">
+  <div class="kicker">Contract</div>
+  <h2><span class="num">01</span>SimBackend 协议契约</h2>
+  <p>定义在 <code>core/interfaces.py</code>。规划器/执行器对「世界」的全部要求就这些：</p>
+  <table>
+    <tr><th>成员</th><th>类型</th><th>仿真器里该做什么</th></tr>
+    <tr><td><code>agents</code></td><td>属性 List</td><td>每个元素暴露 <code>id / position / front_pos / step()</code>（SimAgent）</td></tr>
+    <tr><td><code>reset(seed=)</code></td><td>方法</td><td>复位到初始关节角/物体位姿，返回首帧观测</td></tr>
+    <tr><td><code>get_initial_state()</code></td><td>方法 → set</td><td>从真值/感知读出<b>初始谓词集合</b>（规划器的 start）</td></tr>
+    <tr><td><code>create_action_model()</code></td><td>方法</td><td>为每个 agent 枚举行为库各 Action 的 <code>get_planning_action_list</code></td></tr>
+    <tr><td><code>get_room_index(pos)</code></td><td>方法 → int</td><td>连续坐标 → 房间号（空间谓词求值依赖）</td></tr>
+    <tr><td><code>width / height</code></td><td>属性 int</td><td>世界尺寸（连续场景离散化后的网格数）</td></tr>
+  </table>
+  <p>SimAgent 一侧（<code>agents</code> 里的元素）：</p>
+  <pre class="code"><span class="kw">class</span> <span class="fn">YourAgent</span>:
+    id: int
+    <span class="kw">@property</span>
+    <span class="kw">def</span> <span class="fn">position</span>(self):    <span class="cm"># 回读机器人 base/末端位姿（离散化到网格）</span>
+        <span class="todo"># TODO(simulator):</span> <span class="kw">return</span> self._sim.get_robot_base_xy(self.id)
+    <span class="kw">@property</span>
+    <span class="kw">def</span> <span class="fn">front_pos</span>(self):   <span class="cm"># 由 base 位姿+朝向推算正前方目标点</span>
+        ...
+    <span class="kw">def</span> <span class="fn">step</span>(self, action): <span class="cm"># 离散原语 -> 连续控制，step 仿真器一拍</span>
+        <span class="todo"># TODO(simulator):</span> nav/grasp motion -&gt; sim.step()</pre>
+</div></section>
+
+<section id="bridge"><div class="wrap">
+  <div class="kicker">Core Idea</div>
+  <h2><span class="num">02</span>两个世界的桥：symbolic ↔ physical</h2>
+  <p>这是接仿真器最关键的一点。规划器在<b>符号世界</b>（谓词）里思考，仿真器活在<b>物理世界</b>（位姿/接触）里。桥就是<b>谓词契约</b>——同一套谓词字符串，在两个后端里语义一致，只是来源不同：</p>
+  <div class="grid2">
+    <div class="box sym">
+      <h4>符号世界（规划器视角）</h4>
+      <p style="font-size:14px;color:#475569"><code>IsInRoom(ball-0,room-1)</code><br><code>IsNear(agent-0,ball-0)</code><br><code>IsClean(ball-1)</code><br><code>IsSecured(room-1)</code></p>
+      <p style="font-size:13px;color:#64748b;margin-top:8px">规划器只认这些 frozenset，不关心它们怎么来的。</p>
+    </div>
+    <div class="box phy">
+      <h4>物理世界（仿真器维护）</h4>
+      <p style="font-size:14px;color:#475569">几何可推导 → 从位姿算（坐标在房间包围盒内 = IsInRoom）<br>不可几何推导 → 从感知/真值读，写进 <code>domain_state</code>（擦干净了 = IsClean）</p>
+    </div>
+  </div>
+  <div class="note"><b>两类谓词，两种来源：</b><br>① <b>几何谓词</b>（IsInRoom/IsNear）：仿真器从机器人/物体位姿直接计算。<br>② <b>域流体谓词</b>（IsClean/IsSecured）：仿真器从真实传感器/任务真值读出，维护进同一个 <code>domain_state</code> 契约——和 MiniGrid 后端里 <code>set_fluent</code> 的语义逐字对齐。</div>
+  <p>正因为两个后端遵守同一谓词契约，<b>同一份行为树计划既能在 MiniGrid 上抽象跑通，也能在仿真器上物理执行</b>，无需重新规划。</p>
+</div></section>
+
+<section id="steps"><div class="wrap">
+  <div class="kicker">How-To</div>
+  <h2><span class="num">03</span>5 步接入一个真实仿真器</h2>
+  <div class="steps">
+    <div class="step"><h4>复制模板改名</h4><p><code>cp -r backends/simulator_template backends/pybullet</code>（或 isaac / genesis）。把类名 <code>SimulatorTemplateBackend</code> 改成你的名字。</p></div>
+    <div class="step"><h4>在 __init__ 连接仿真器</h4><p>填 <code>__init__</code> 的 <code>TODO</code>：启动仿真器、加载场景 USD/URDF、按 scenario 放置物体与机器人，记录 <code>width/height</code>（连续空间的离散化网格数）。</p></div>
+    <div class="step"><h4>实现 6 个契约点</h4><p><code>reset / get_initial_state / create_action_model / get_room_index</code> + agent 的 <code>position / step</code>。<code>create_action_model</code> 可直接复用 MiniGrid 后端那套「枚举行为库动作模型」的逻辑——它本就是后端无关的。</p></div>
+    <div class="step"><h4>实现节点的 simulator_update()</h4><p>行为库里每个 Action，除已有的 <code>computing_update()</code>（抽象模拟）外，再实现 <code>simulator_update()</code>：下发关节/末端指令、回读传感器、按结果返回 RUNNING/SUCCESS。见下一节。</p></div>
+    <div class="step"><h4>注册并启用</h4><p>模块顶层 <code>register_backend("pybullet", make_pybullet_backend)</code>；确保该模块被 import（如在 <code>backends/__init__.py</code> 里）。场景设 <code>backend="pybullet"</code>，或 CLI <code>--backend pybullet</code>（如已暴露）。</p></div>
+  </div>
+  <pre class="code"><span class="cm"># backends/pybullet/__init__.py 顶部</span>
+<span class="kw">from</span> core.interfaces <span class="kw">import</span> register_backend
+
+<span class="kw">def</span> <span class="fn">make_pybullet_backend</span>(scene, *, render=<span class="kw">False</span>, **kwargs):
+    <span class="kw">return</span> PybulletBackend(scene, render=render, **kwargs)
+
+register_backend(<span class="str">"pybullet"</span>, make_pybullet_backend)   <span class="cm"># 一次登记，全局可选</span></pre>
+</div></section>
+
+<section id="exec"><div class="wrap">
+  <div class="kicker">Execution</div>
+  <h2><span class="num">04</span>执行模式分发：模拟 vs 仿真器</h2>
+  <p>原作者已在 <code>core/behavior_tree/base_nodes/Action.py</code> 埋好接缝：节点 <code>update()</code> 按 <code>simulation_mode</code> 分发到两个钩子。这正是「可选模拟执行，可选仿真平台渲染」的落点：</p>
+  <pre class="code"><span class="cm"># 行为节点的 update() 已按模式分发（伪代码）</span>
+<span class="kw">def</span> <span class="fn">update</span>(self):
+    <span class="kw">if</span> self.simulation_mode == SimulationMode.computing:
+        <span class="kw">return</span> self.<span class="fn">computing_update</span>()    <span class="cm"># 抽象模拟：直接改 domain_state / 栅格</span>
+    <span class="kw">elif</span> self.simulation_mode == SimulationMode.simulator:
+        <span class="kw">return</span> self.<span class="fn">simulator_update</span>()    <span class="todo"># TODO: 仿真器物理执行</span></pre>
+  <table>
+    <tr><th>模式</th><th>动作怎么落地</th><th>谓词怎么更新</th></tr>
+    <tr><td><code>computing</code>（现状）</td><td>抽象：到位即视为完成</td><td>直接 <code>set_fluent()</code> / 改栅格</td></tr>
+    <tr><td><code>simulator</code>（你要填）</td><td>下发真实 motion，仿真器 step</td><td>从传感器回读，维护同一 <code>domain_state</code> 契约</td></tr>
+  </table>
+  <div class="ok"><b>渲染正交：</b>仿真器后端是否开窗渲染，由 <code>Renderer</code> 协议单独决定（<code>--renderer</code>），与执行后端解耦。你可以「仿真器执行 + 不渲染」做批量评测，也可以「仿真器执行 + 渲染」做可视化。</div>
+</div></section>
+
+<section id="checklist"><div class="wrap">
+  <div class="kicker">Acceptance</div>
+  <h2><span class="num">05</span>验收清单</h2>
+  <table>
+    <tr><th>检查项</th><th>怎么验</th></tr>
+    <tr><td>协议形状满足</td><td><code>isinstance(backend, SimBackend)</code> 为 True</td></tr>
+    <tr><td>已注册可选中</td><td><code>your_sim in available_backends()</code></td></tr>
+    <tr><td>初始谓词正确</td><td><code>get_initial_state()</code> 的集合与场景真值一致</td></tr>
+    <tr><td>动作模型可枚举</td><td><code>create_action_model()</code> 对每个 agent 返回非空 PlanningAction 列表</td></tr>
+    <tr><td>计划可执行</td><td>同一份计划在 minigrid 与 your_sim 下都能推进到 SUCCESS</td></tr>
+    <tr><td>谓词契约一致</td><td>同名谓词在两后端语义相同（IsClean 在两边都表示「已清洁」）</td></tr>
+  </table>
+  <div class="note"><b>建议：</b>先用 <code>get_room_index</code> 返回固定值、<code>step</code> 走简化导航把流水线跑通（验证协议接通），再逐步把 <code>TODO(simulator)</code> 换成真实物理，分阶段验收，避免一次性引入太多不确定性。</div>
+  <p style="margin-top:18px">回到重构总览 → <a href="REFACTOR_GUIDE.html">REFACTOR_GUIDE.html</a></p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <span>mrbtp-demo · 机器人仿真器后端接入规范</span>
+  <span>SimBackend 协议　|　symbolic↔physical 桥　|　规划/执行零改动</span>
+</div></footer>
+
+</body>
+</html>

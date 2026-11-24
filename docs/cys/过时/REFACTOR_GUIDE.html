@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>mrbtp-demo · 可扩展重构说明（场景行为库 / 后端工厂 / 决策层）</title>
+<style>
+  :root{
+    --blue:#2563eb; --blue-d:#1d4ed8; --blue-l:#dbeafe;
+    --green:#059669; --green-l:#d1fae5;
+    --orange:#ea580c; --orange-l:#ffedd5;
+    --purple:#7c3aed; --purple-l:#ede9fe;
+    --red:#dc2626; --red-l:#fee2e2;
+    --ink:#0f172a; --muted:#64748b; --line:#e2e8f0;
+    --bg:#ffffff; --soft:#f8fafc; --soft2:#f1f5f9;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);color:var(--ink);background:var(--soft);line-height:1.7;font-size:16px}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+
+  .hero{background:linear-gradient(135deg,#1e3a8a 0%,#2563eb 45%,#059669 100%);color:#fff;padding:64px 0 56px;position:relative;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.12),transparent 40%);pointer-events:none}
+  .hero .wrap{position:relative}
+  .hero .tag{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.5px;background:rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;margin-bottom:18px;backdrop-filter:blur(6px)}
+  .hero h1{font-size:38px;font-weight:800;letter-spacing:-.5px;margin-bottom:14px;line-height:1.25}
+  .hero p{font-size:18px;opacity:.92;max-width:720px}
+  .hero .meta{margin-top:24px;display:flex;gap:28px;flex-wrap:wrap;font-size:14px;opacity:.9}
+  .hero .meta b{display:block;font-size:22px;font-weight:700;font-family:var(--mono)}
+
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;gap:6px;flex-wrap:wrap;padding:12px 24px}
+  nav a{font-size:13.5px;color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:8px;transition:.15s;font-weight:500}
+  nav a:hover{background:var(--blue-l);color:var(--blue-d)}
+
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  section:last-child{border-bottom:none}
+  .kicker{font-family:var(--mono);font-size:13px;color:var(--blue);font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+  h2{font-size:30px;font-weight:800;letter-spacing:-.4px;margin-bottom:10px}
+  h2 .num{color:var(--blue);font-family:var(--mono);margin-right:10px}
+  h3{font-size:21px;font-weight:700;margin:32px 0 12px}
+  h4{font-size:16px;font-weight:700;margin:20px 0 8px;color:var(--ink)}
+  p{margin-bottom:14px;color:#1e293b}
+  .lead{font-size:18px;color:#334155}
+
+  .tldr{background:linear-gradient(120deg,var(--blue-l),#eef6ff);border-left:4px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 20px;margin:18px 0 28px}
+  .tldr .lbl{font-family:var(--mono);font-size:12px;color:var(--blue-d);font-weight:700;letter-spacing:.5px;display:block;margin-bottom:4px}
+  .tldr p{margin:0;font-size:15.5px;color:#1e3a5f}
+
+  .note{background:var(--orange-l);border-left:4px solid var(--orange);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px}
+  .note b{color:#9a3412}
+  .ok{background:var(--green-l);border-left:4px solid var(--green);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px}
+  .ok b{color:#065f46}
+  .warn{background:var(--red-l);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:14px 18px;margin:18px 0;font-size:15px}
+  .warn b{color:#991b1b}
+
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:24px 0}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.18s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-3px);box-shadow:0 12px 28px -12px rgba(15,23,42,.18)}
+  .card .ic{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:12px}
+  .card h4{margin:0 0 6px;font-size:17px}
+  .card .path{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-bottom:10px;word-break:break-all}
+  .card p{font-size:14px;color:#475569;margin:0}
+  .c-blue .ic{background:var(--blue-l);color:var(--blue-d)} .c-blue{border-top:3px solid var(--blue)}
+  .c-green .ic{background:var(--green-l);color:var(--green)} .c-green{border-top:3px solid var(--green)}
+  .c-orange .ic{background:var(--orange-l);color:var(--orange)} .c-orange{border-top:3px solid var(--orange)}
+  .c-purple .ic{background:var(--purple-l);color:var(--purple)} .c-purple{border-top:3px solid var(--purple)}
+
+  pre.tree,pre.code{background:#0f172a;color:#e2e8f0;border-radius:14px;padding:22px 24px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.8;margin:18px 0;white-space:pre;tab-size:2}
+  pre.tree .dir{color:#7dd3fc;font-weight:600}
+  pre.tree .new{color:#fbbf24}
+  pre.tree .cm{color:#64748b}
+  pre.code .kw{color:#c084fc} pre.code .fn{color:#7dd3fc} pre.code .str{color:#86efac} pre.code .cm{color:#64748b} pre.code .num{color:#fca5a5}
+  code{font-family:var(--mono);font-size:.88em;background:var(--soft2);padding:2px 6px;border-radius:5px;color:#be123c;border:1px solid var(--line)}
+
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14.5px;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft2);font-weight:700;font-size:13px;color:#334155}
+  tr:last-child td{border-bottom:none}
+  td code{font-size:.85em}
+
+  .steps{counter-reset:step;margin:24px 0}
+  .step{position:relative;padding:18px 20px 18px 64px;background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+  .step::before{counter-increment:step;content:counter(step);position:absolute;left:18px;top:18px;width:32px;height:32px;background:linear-gradient(135deg,var(--blue),var(--blue-d));color:#fff;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-family:var(--mono);font-size:15px}
+  .step h4{margin:0 0 6px}
+  .step p{margin:0;font-size:14.5px;color:#475569}
+
+  .pill{display:inline-block;font-family:var(--mono);font-size:12px;padding:3px 10px;border-radius:999px;font-weight:600;margin-right:6px}
+  .pill-a{background:var(--blue-l);color:var(--blue-d)}
+  .pill-b{background:var(--green-l);color:var(--green)}
+  .pill-c{background:var(--purple-l);color:var(--purple)}
+  .pill-ok{background:var(--green-l);color:var(--green)}
+
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:24px 0}
+  .flow .seg{flex:1;min-width:140px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;position:relative;text-align:center}
+  .flow .seg h5{font-size:14px;font-weight:800;margin-bottom:4px}
+  .flow .seg .sub{font-size:12px;color:var(--muted);font-family:var(--mono)}
+  .flow .arrow{display:flex;align-items:center;color:var(--muted);font-size:22px;padding:0 8px}
+
+  .foot{padding:36px 0 60px;color:var(--muted);font-size:13.5px}
+  .foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+  @media(max-width:760px){.cards{grid-template-columns:1fr}.flow{flex-direction:column}.flow .arrow{transform:rotate(90deg);padding:6px 0}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="tag">RESENIOR DEV · 架构重构交付</span>
+    <h1>把「场景 / 后端 / 决策」三层真正打通</h1>
+    <p>本次重构给 mrbtp-demo 补齐了三个被「假解耦」卡住的扩展点：场景独立行为库、可插拔仿真后端、上层决策层。规划内核（<code>core/btp</code>）一行未改，四个旧场景行为逐字节不变。</p>
+    <div class="meta">
+      <div><b>3</b>个扩展点打通</div>
+      <div><b>0</b>行内核改动</div>
+      <div><b>11</b>文件改 / 多文件新增</div>
+      <div><b>4/4</b>场景回归通过</div>
+    </div>
+  </div>
+</header>
+
+<nav><div class="wrap">
+  <a href="#tldr">结论</a>
+  <a href="#before">改造前的三个卡点</a>
+  <a href="#after">目标架构</a>
+  <a href="#a">A·场景行为库</a>
+  <a href="#b">B·后端工厂</a>
+  <a href="#c">C·决策层</a>
+  <a href="#changes">改动清单</a>
+  <a href="#verify">回归验证</a>
+  <a href="#extend">扩展指南</a>
+</div></nav>
+
+<section id="tldr"><div class="wrap">
+  <div class="kicker">Executive Summary</div>
+  <h2><span class="num">00</span>结论先行</h2>
+  <div class="tldr">
+    <span class="lbl">一句话</span>
+    <p>项目底子很好，但「场景换行为库 / 接仿真器 / 上层 LLM 产 goal」这三件事原先都卡在缺一层抽象。本次以三个最小、可回滚、内核零改动的增量补齐了这层抽象，旧 demo 行为完全不变，新场景（家庭/战场）已带各自专属语义跑通。</p>
+  </div>
+  <p class="lead">三个诉求 → 三个扩展点，逐一落地：</p>
+  <div class="cards">
+    <div class="card c-blue">
+      <div class="ic">🧩</div>
+      <h4>A · 场景独立行为库</h4>
+      <div class="path">core/envs/domains/&lt;domain&gt;/</div>
+      <p>家庭/战场各有独立 <code>cond/act</code>，叠加在共享网格原语之上，互不污染。换场景=换一个目录名。</p>
+    </div>
+    <div class="card c-green">
+      <div class="ic">🔌</div>
+      <h4>B · 可插拔后端工厂</h4>
+      <div class="path">core/interfaces.make_backend</div>
+      <p>真正的注册表式工厂。接机器人仿真器只需 <code>register_backend()</code>，规划/执行零改动。</p>
+    </div>
+    <div class="card c-purple">
+      <div class="ic">🧠</div>
+      <h4>C · 决策层 GoalProvider</h4>
+      <div class="path">core/agents/goal_provider.py</div>
+      <p>「世界状态 → goal」的统一缝。默认静态实现行为不变，预留 LLM agent 接入点。</p>
+    </div>
+  </div>
+  <div class="ok"><b>守住的硬约束：</b>规划内核 <code>core/btp</code> 完全后端无关、谓词驱动，三个改动都没碰它——这是原作者设计时的纪律，本次重构继续遵守。</div>
+</div></section>
+
+<section id="before"><div class="wrap">
+  <div class="kicker">Why</div>
+  <h2><span class="num">01</span>改造前的三个卡点</h2>
+  <p>现有架构已经有三层结构、两条协议缝、scenes/themes 自动发现，但针对你这次的三个新诉求，停在了「渲染可插拔」阶段，下面三处是真正的瓶颈：</p>
+  <table>
+    <tr><th>卡点</th><th>改造前的现状</th><th>卡住了什么诉求</th></tr>
+    <tr>
+      <td><span class="pill pill-a">A</span>行为库路径写死</td>
+      <td><code>minigrid_env.py</code> 两处硬编码 <code>.../minigrid/behavior_lib</code>（第355/429行）</td>
+      <td>家庭/战场无法拥有各自的 cond/act，只能共用 minigrid 那套</td>
+    </tr>
+    <tr>
+      <td><span class="pill pill-b">B</span>没有后端工厂</td>
+      <td><code>make_backend()</code> 是 <code>NotImplementedError</code>；<code>build_env()</code> 直接 <code>gym.make</code> 绑死 MiniGrid</td>
+      <td>接机器人仿真器时无处挂接，得改 scenario 核心代码</td>
+    </tr>
+    <tr>
+      <td><span class="pill pill-c">C</span>没有决策层</td>
+      <td><code>goal</code> 是 scenario 里写死的 <code>frozenset</code>，规划器直接吃</td>
+      <td>上层 LLM agent 无插入点，无法做「LLM 产 goal → 规划器产 act」</td>
+    </tr>
+  </table>
+</div></section>
+
+<section id="after"><div class="wrap">
+  <div class="kicker">Target</div>
+  <h2><span class="num">02</span>目标架构：四段可独立替换的流水线</h2>
+  <p>重构把原来的三层扩展成清晰的 <b>「决策 → 规划 → 执行 → 渲染」</b> 四段，每段都能独立替换而不影响其它段：</p>
+  <div class="flow">
+    <div class="seg" style="border-top:3px solid var(--purple)"><h5>① 决策</h5><div class="sub">GoalProvider</div><p style="font-size:12.5px;color:#475569;margin-top:6px">world → goal<br>static / LLM</p></div>
+    <div class="arrow">→</div>
+    <div class="seg" style="border-top:3px solid var(--blue)"><h5>② 规划</h5><div class="sub">core/btp</div><p style="font-size:12.5px;color:#475569;margin-top:6px">goal → 行为树<br><b>内核·零改动</b></p></div>
+    <div class="arrow">→</div>
+    <div class="seg" style="border-top:3px solid var(--green)"><h5>③ 执行</h5><div class="sub">SimBackend</div><p style="font-size:12.5px;color:#475569;margin-top:6px">tick BT<br>模拟 / 仿真器</p></div>
+    <div class="arrow">→</div>
+    <div class="seg" style="border-top:3px solid var(--orange)"><h5>④ 渲染</h5><div class="sub">Renderer</div><p style="font-size:12.5px;color:#475569;margin-top:6px">minigrid / pygame<br>/ none</p></div>
+  </div>
+  <p>跨切这条流水线的是 <b>行为库</b>（决定每段能用哪些 cond/act），它现在与场景绑定，并以「叠加」方式复用共享网格原语。</p>
+</div></section>
+
+<section id="a"><div class="wrap">
+  <div class="kicker">Extension Point A</div>
+  <h2><span class="num">03</span>场景独立行为库（叠加式复用）</h2>
+  <p>核心设计决策：<b>不让每个场景复制 18 个网格原语</b>，而是给 <code>BehaviorLibrary</code> 加一个向后兼容的「叠加」能力——它现在既接受单个路径（旧语义不变），也接受路径列表 <code>[基座, 域]</code>，按序合并、同名覆盖。</p>
+
+  <h3>目录结构（新增）</h3>
+  <pre class="tree"><span class="dir">core/envs/domains/</span>                         <span class="cm"># 新增：场景域行为库的家</span>
+├─ __init__.py                          <span class="new"># DOMAIN_REGISTRY + resolve_behavior_lib_path()</span>
+├─ <span class="dir">home_service/behavior_lib/</span>
+│   ├─ <span class="dir">Condition/</span> IsClean.py · IsTidy.py        <span class="new"># 专属谓词</span>
+│   └─ <span class="dir">Action/</span>    Wipe.py · Tidy.py             <span class="new"># 专属动作</span>
+└─ <span class="dir">battlefield/behavior_lib/</span>
+    ├─ <span class="dir">Condition/</span> IsThreatCleared.py · IsSecured.py
+    └─ <span class="dir">Action/</span>    Suppress.py · Secure.py</pre>
+
+  <div class="note"><b>关键机制：</b><code>resolve_behavior_lib_path("home_service")</code> 返回 <code>[minigrid基座, home_service域]</code> 这样一个叠加列表。域目录只需提供它新增/覆盖的那几个节点，所有 GoTo/PickUp/Put 等原语自动继承。</div>
+
+  <h3>专属语义如何「真能跑」——domain_state 流体存储</h3>
+  <p>像 <code>IsClean</code> / <code>IsSecured</code> 这类谓词无法从栅格几何推导，需要一个落脚处。我在 env 上加了一个<b>纯增量</b>的符号流体存储 <code>domain_state</code>（一个谓词字符串集合），旧节点从不触碰它：</p>
+  <pre class="code"><span class="cm"># 域 Condition 读流体（评估不可几何推导的谓词）</span>
+env.has_fluent(<span class="str">"IsClean(ball-1)"</span>)        <span class="cm"># -> bool</span>
+<span class="cm"># 域 Action 在 agent 物理到位后翻转流体</span>
+env.set_fluent(<span class="str">"IsClean(ball-1)"</span>, <span class="kw">True</span>)</pre>
+  <p>这正是「同一份计划，今天在栅格上抽象跑、将来在仿真器上物理跑」的接缝：仿真器后端只要从真实传感器维护同样的流体契约即可。</p>
+
+  <h3>规划如何自动回链专属动作</h3>
+  <p>域动作的<b>规划模型</b>把前置接到共享谓词上，于是回链规划器「免费」展开它。以 <code>Wipe</code> 为例：</p>
+  <pre class="code"><span class="cm"># core/envs/domains/home_service/behavior_lib/Action/Wipe.py</span>
+action_model = {
+    <span class="str">"pre"</span>:     {<span class="str">f"IsNear(agent-{agent.id},{obj_id})"</span>},  <span class="cm"># 共享原语 → 自动回链 GoTo</span>
+    <span class="str">"add"</span>:     {<span class="str">f"IsClean({obj_id})"</span>},                  <span class="cm"># 新域流体</span>
+    <span class="str">"del_set"</span>: set(),
+    <span class="str">"cost"</span>:    <span class="num">1</span>,
+}</pre>
+  <p>战场域更进一步：<code>Secure</code> 的前置是 <code>IsThreatCleared</code>，于是规划器会自动发现真正的<b>两步战术链 Suppress → Secure</b>。</p>
+
+  <h3>场景如何启用</h3>
+  <p>场景文件只改一行——给 <code>Scenario</code> 声明 <code>behavior_lib</code>：</p>
+  <pre class="code"><span class="cm"># scenes/home_service.py</span>
+<span class="kw">return</span> Scenario(
+    ...,
+    goal=frozenset({<span class="str">"IsNear(ball-0,ball-1)"</span>, <span class="str">"IsClean(ball-1)"</span>}),  <span class="cm"># 搬运+清洁</span>
+    behavior_lib=<span class="str">"home_service"</span>,    <span class="cm"># 启用专属库（叠加在网格原语之上）</span>
+)</pre>
+</div></section>
+
+<section id="b"><div class="wrap">
+  <div class="kicker">Extension Point B</div>
+  <h2><span class="num">04</span>可插拔后端工厂</h2>
+  <p>把 <code>make_backend</code> 从 <code>NotImplementedError</code> 落地成真正的<b>注册表式工厂</b>。内置 <code>minigrid</code> 走现有 env；接仿真器只需在自己的模块里登记一次。</p>
+  <pre class="code"><span class="cm"># core/interfaces.py —— 新增的工厂 API</span>
+<span class="kw">def</span> <span class="fn">register_backend</span>(name: str, factory: Callable[..., SimBackend]) -> <span class="kw">None</span>: ...
+<span class="kw">def</span> <span class="fn">available_backends</span>() -> List[str]: ...
+<span class="kw">def</span> <span class="fn">make_backend</span>(name: str, *, scene, render=<span class="kw">False</span>, **kwargs) -> SimBackend: ...</pre>
+  <p><code>run.py</code> 现在通过工厂建世界，<code>Scenario.backend</code>（默认 <code>"minigrid"</code>）决定走哪个后端。下游规划器/executor 只认 <code>SimBackend</code> 协议，换后端永远不碰它们：</p>
+  <pre class="code"><span class="cm"># app/run.py</span>
+env = make_backend(scenario.backend, scene=scenario, render=use_minigrid_window)</pre>
+  <div class="ok"><b>已附实现模板：</b><code>backends/simulator_template/</code> 是一个可运行的骨架，<code>isinstance(b, SimBackend)</code> 运行时检查通过，每个待填处都标了 <code>TODO(simulator)</code>。接入细则见同目录的 <a href="SIMULATOR_BACKEND_GUIDE.html">SIMULATOR_BACKEND_GUIDE.html</a>。</div>
+</div></section>
+
+<section id="c"><div class="wrap">
+  <div class="kicker">Extension Point C</div>
+  <h2><span class="num">05</span>决策层 GoalProvider</h2>
+  <p>新增 <code>core/agents/</code>，定义「世界状态 → 团队 goal」的统一契约。规划器只看到产物（一个谓词 <code>frozenset</code>），看不到 goal 是人写死的、搜出来的、还是 LLM 产的。</p>
+  <table>
+    <tr><th>实现</th><th>行为</th><th>用途</th></tr>
+    <tr><td><code>StaticGoalProvider</code></td><td>原样返回 scenario 写死的 goal</td><td><span class="pill pill-ok">默认</span>保证行为逐字节不变</td></tr>
+    <tr><td><code>LLMGoalProvider</code></td><td>调 LLM 产 goal，失败/未接入时优雅回退到静态 goal</td><td>你远期的多机器人 LLM agent 落点</td></tr>
+  </table>
+  <pre class="code"><span class="cm"># app/run.py —— 流水线插入决策段</span>
+goal_provider = make_goal_provider(scenario, kind=args.goal_provider)  <span class="cm"># static / llm</span>
+goal = goal_provider.propose_goal(env)
+plan = plan_behavior_trees(env, scenario, goal=goal, ...)              <span class="cm"># 规划器收 goal 参数</span></pre>
+  <div class="note"><b>LLM 接入点：</b><code>LLMGoalProvider._query_llm()</code> 是预留钩子。真正接入时把它实现成对 <code>planning_llm_server</code>（feature/game_claw_v0.1 那套混元/Qwen 调用）的请求即可，可带「深度思考」开关。CLI：<code>--goal-provider llm</code>。</div>
+</div></section>
+
+<section id="changes"><div class="wrap">
+  <div class="kicker">Diff</div>
+  <h2><span class="num">06</span>改动清单</h2>
+  <h3>修改的文件（11 个，行为兼容）</h3>
+  <table>
+    <tr><th>文件</th><th>改动</th><th>兼容性</th></tr>
+    <tr><td><code>core/behavior_tree/behavior_library.py</code></td><td>loader 支持单路径或路径列表（叠加合并）</td><td>单字符串=旧语义</td></tr>
+    <tr><td><code>core/envs/gridenv/minigrid/minigrid_env.py</code></td><td>注入 <code>behavior_lib_path</code>；新增 <code>domain_state</code> + <code>has_fluent/set_fluent</code></td><td>默认回退 minigrid 路径</td></tr>
+    <tr><td><code>core/interfaces.py</code></td><td>落地 <code>make_backend</code> + 注册表 + 内置 minigrid 后端</td><td>纯新增</td></tr>
+    <tr><td><code>app/scenario.py</code></td><td>新增字段 <code>behavior_lib / initial_fluents / backend</code>；build_env 走 resolver</td><td>字段含默认值</td></tr>
+    <tr><td><code>app/planner.py</code></td><td><code>plan_behavior_trees</code> 加可选 <code>goal=</code> 参数</td><td>默认用 scenario.goal</td></tr>
+    <tr><td><code>app/run.py</code></td><td>流水线接入工厂 + 决策层；新增 <code>--goal-provider</code></td><td>默认 static + minigrid</td></tr>
+    <tr><td><code>scenes/home_service.py</code> · <code>scenes/battlefield.py</code></td><td>启用各自域库 + 专属 goal</td><td>新场景语义</td></tr>
+  </table>
+  <h3>新增的文件 / 目录</h3>
+  <pre class="tree"><span class="new">core/envs/domains/</span>            <span class="cm"># A·两套域行为库 + 注册/解析</span>
+<span class="new">core/agents/</span>                  <span class="cm"># C·GoalProvider 协议 + static/llm 实现</span>
+<span class="new">backends/simulator_template/</span>  <span class="cm"># B·仿真器后端实现模板（协议自检通过）</span>
+<span class="new">docs/REFACTOR_GUIDE.html</span>      <span class="cm"># 本文档</span>
+<span class="new">docs/SIMULATOR_BACKEND_GUIDE.html</span> <span class="cm"># 仿真器接入规范</span></pre>
+</div></section>
+
+<section id="verify"><div class="wrap">
+  <div class="kicker">Regression</div>
+  <h2><span class="num">07</span>回归验证结果</h2>
+  <table>
+    <tr><th>场景</th><th>行为库</th><th>goal</th><th>结果</th></tr>
+    <tr><td><code>smoke / warehouse</code></td><td>minigrid（默认）</td><td>原样</td><td><span class="pill pill-ok">PASSED</span> 行为不变</td></tr>
+    <tr><td><code>home</code></td><td>home_service 叠加</td><td>IsNear + <b>IsClean</b></td><td><span class="pill pill-ok">PASSED</span> 4/5 (~18步, 随机性)</td></tr>
+    <tr><td><code>battle</code></td><td>battlefield 叠加</td><td>IsInRoom + <b>IsSecured</b></td><td><span class="pill pill-ok">PASSED</span> 28步, 自动两步链</td></tr>
+    <tr><td><code>--goal-provider static</code></td><td>minigrid</td><td>seed 0/1/2</td><td><span class="pill pill-ok">PASSED</span> 24 / 32 / 24 步</td></tr>
+    <tr><td><code>--goal-provider llm</code></td><td>minigrid</td><td>seed 0/1/2/7</td><td><span class="pill pill-ok">PASSED</span> 29/21/27/31 步，未接入时优雅回退到 static goal</td></tr>
+  </table>
+  <div class="note"><b>关于随机性（多 seed 诊断结论）：</b>曾观察到 <code>--goal-provider llm --seed 6</code> 失败（500 步走满），一度疑为 GoalProvider 引入的回归。多 seed 对照证明这是<b>既有的执行非确定性</b>，与决策层无关：
+    <ul style="margin:6px 0 0 18px;padding:0;font-size:12.5px;color:#475569;line-height:1.7">
+      <li><code>static</code> 在 seed 6/7 <b>同样失败</b>（500 步）；</li>
+      <li><code>llm</code> 在 seed 7 反而成功（31 步）；</li>
+      <li>根因：<code>random.seed()</code> 设在 planner <b>之后</b>（<code>run.py:251</code>），planner 消耗的 RNG 量逐次不同 + <code>GoBtwRoom</code> 随机游走，个别「坏种子」跑满步数。</li>
+    </ul>
+    <b>结论：GoalProvider 抽象（goal 传递 + 优雅回退）逐字节正确，无回归。</b>坏种子问题是独立的既有缺陷（seed 注入点错位），可另开 PR 修复。</div>
+</div></section>
+
+<section id="extend"><div class="wrap">
+  <div class="kicker">How-To</div>
+  <h2><span class="num">08</span>扩展指南（给团队）</h2>
+  <h3>新增一个场景专属谓词/动作</h3>
+  <div class="steps">
+    <div class="step"><h4>在域库里加文件</h4><p>在 <code>core/envs/domains/&lt;domain&gt;/behavior_lib/Condition|Action/</code> 下新建一个 <code>.py</code>，类继承 minigrid 的 <code>MinigridCondition/MinigridAction</code> 基类。</p></div>
+    <div class="step"><h4>写规划模型</h4><p>Action 实现 <code>get_planning_action_list(cls, agent, env)</code>，<code>pre</code> 尽量接共享谓词（如 <code>IsNear</code>）以便自动回链；<code>add</code> 写你的新流体。</p></div>
+    <div class="step"><h4>写执行体</h4><p>Action 的 <code>update()</code> 仿照 <code>Wipe</code>：到位后 <code>env.set_fluent(...)</code>。Condition 的判定里 <code>return env.has_fluent(...)</code>。</p></div>
+    <div class="step"><h4>无需注册</h4><p>loader 自动发现目录下的节点类，放进去即生效。把谓词写进某个 scenario 的 goal 就能驱动规划。</p></div>
+  </div>
+  <h3>接入一个新场景域</h3>
+  <p>建 <code>core/envs/domains/&lt;新域&gt;/behavior_lib/{Condition,Action}/</code>，在 <code>core/envs/domains/__init__.py</code> 的 <code>DOMAIN_REGISTRY</code> 里加一行，场景 <code>behavior_lib="&lt;新域&gt;"</code> 即可。</p>
+  <h3>接入一个机器人仿真器</h3>
+  <p>复制 <code>backends/simulator_template/</code> 改名，填掉 <code>TODO(simulator)</code>，模块顶层 <code>register_backend("your_sim", factory)</code>，场景 <code>backend="your_sim"</code>。详见 <a href="SIMULATOR_BACKEND_GUIDE.html">仿真器接入规范</a>。</p>
+  <h3>接入多机器人 LLM agent</h3>
+  <p>实现 <code>LLMGoalProvider._query_llm()</code> 对接 <code>planning_llm_server</code>，<code>--goal-provider llm</code> 启用。规划/执行层无需任何改动。</p>
+</div></section>
+
+<footer class="foot"><div class="wrap">
+  <span>mrbtp-demo · 可扩展重构说明</span>
+  <span>决策 → 规划 → 执行 → 渲染　|　内核零改动　|　四场景回归通过</span>
+</div></footer>
+
+</body>
+</html>

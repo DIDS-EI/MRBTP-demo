@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRBTP → TPAMI 扩刊转投方案书</title>
+<style>
+  :root{
+    --bg:#ffffff; --ink:#1a1a1a; --sub:#555; --line:#e6e6e6;
+    --blue:#3b6fd4; --green:#2f9e6f; --orange:#e8862e; --red:#d23b3b;
+    --soft:#f7f9fc; --soft2:#f2f6f1; --soft3:#fdf6ee;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.75;font-size:16px;
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:56px 28px 100px;}
+  header.hero{text-align:center;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:40px;}
+  .badge{display:inline-block;background:var(--soft);color:var(--blue);border:1px solid #d6e2f7;
+    border-radius:999px;padding:5px 16px;font-size:13px;font-weight:600;margin-bottom:18px;letter-spacing:.3px;}
+  h1{font-size:30px;line-height:1.3;margin:6px 0 14px;font-weight:780;letter-spacing:-.2px;}
+  .subtitle{color:var(--sub);font-size:15.5px;max-width:640px;margin:0 auto;}
+  .meta{margin-top:18px;font-size:13px;color:#888;}
+  h2{font-size:23px;margin:54px 0 18px;padding-left:14px;border-left:4px solid var(--blue);font-weight:760;}
+  h3{font-size:18.5px;margin:30px 0 10px;font-weight:700;color:#222;}
+  h4{font-size:15.5px;margin:18px 0 6px;font-weight:700;color:#333;}
+  p{margin:10px 0;color:#2a2a2a;}
+  .lead{background:var(--soft);border:1px solid #e3ebf7;border-radius:12px;padding:20px 24px;margin:22px 0;}
+  .lead strong{color:var(--blue);}
+  ul,ol{margin:10px 0;padding-left:24px;}
+  li{margin:7px 0;}
+  code{font-family:var(--mono);background:#f3f3f5;padding:1.5px 6px;border-radius:5px;font-size:13.5px;color:#c0392b;}
+  .pill{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2.5px 9px;margin-right:6px;vertical-align:middle;}
+  .pill-ready{background:#e7f5ee;color:var(--green);border:1px solid #bfe6d2;}
+  .pill-mid{background:#fdf2e3;color:var(--orange);border:1px solid #f3d9b3;}
+  .pill-hard{background:#fbe7e7;color:var(--red);border:1px solid #f0c2c2;}
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px;}
+  th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;}
+  th{background:var(--soft);font-weight:700;color:#333;}
+  td.center,th.center{text-align:center;}
+  .card{border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:22px 0;background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.03);}
+  .card.blue{border-top:3px solid var(--blue);}
+  .card.green{border-top:3px solid var(--green);}
+  .card.orange{border-top:3px solid var(--orange);}
+  .idea-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px;}
+  .idea-num{font-size:13px;font-weight:800;color:#fff;background:var(--blue);border-radius:8px;
+    min-width:30px;height:26px;display:inline-flex;align-items:center;justify-content:center;padding:0 8px;}
+  .idea-title{font-size:18px;font-weight:760;}
+  .kv{display:grid;grid-template-columns:96px 1fr;gap:6px 14px;margin:14px 0;font-size:14px;}
+  .kv .k{color:#888;font-weight:600;}
+  .fig{margin:26px 0;text-align:center;}
+  .fig svg{max-width:100%;height:auto;}
+  .cap{font-size:13px;color:#888;margin-top:8px;}
+  .note{background:var(--soft3);border-left:3px solid var(--orange);padding:12px 18px;border-radius:0 8px 8px 0;margin:16px 0;font-size:14.5px;}
+  .quote{background:#fafafa;border-left:3px solid #ccc;padding:10px 18px;color:#666;font-style:italic;margin:14px 0;font-size:14px;}
+  .tag{font-size:12px;color:#999;}
+  hr{border:none;border-top:1px dashed var(--line);margin:40px 0;}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:640px){.two{grid-template-columns:1fr;}.kv{grid-template-columns:80px 1fr;}}
+  .footer{text-align:center;color:#aaa;font-size:13px;margin-top:60px;padding-top:24px;border-top:1px solid var(--line);}
+  .ref{font-size:13.5px;color:#444;margin:6px 0;padding-left:24px;text-indent:-24px;}
+  .ref b{color:#222;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="badge">期刊扩刊转投 · 学术方案书</div>
+  <h1>从 AAAI 2025 Oral 到 IEEE TPAMI<br>MRBTP 扩刊转投的可行性方案</h1>
+  <p class="subtitle">把会议版的「三条 Future Work / 三条 Limitation」逐条升级为带定理与系统级实证的期刊新贡献，在不推翻原有框架的前提下，实现 ≥40% 的实质性内容扩充与创新跃升。</p>
+  <div class="meta">基于 <code>MRBTP.pdf</code> 全文 + <code>mrbtp-demo/core</code> 代码实现 + 2024–2025 前沿文献调研</div>
+</header>
+
+<!-- ============ 结论先行 ============ -->
+<h2>一、结论先行（TL;DR）</h2>
+<div class="lead">
+  <p style="margin-top:0"><strong>核心判断：MRBTP 具备扩刊 TPAMI 的硬底子，但会议版"够新够稳"对 TPAMI 仍偏轻——必须补齐"最优性理论 + 并行调度 + 真机/大规模系统验证"三块短板。</strong></p>
+  <p>好消息是：这三块短板恰好就是论文 Appendix B 亲手写下的三条 Future Work，而且其中<strong>"最优性"在你的代码里已经有 <code>MAOBTP</code>（cost-priority 堆搜索）半成品</strong>——这意味着最难的那块"从 0 到 1"已经走完了一半。</p>
+  <p>我的建议是采用 <strong>"局限→贡献"的转化式扩刊策略</strong>：不重起炉灶，而是把每条局限做成一个带定理证明的独立 section，配套大规模 + 真机实验。这是顶刊扩刊命中率最高、工作量最可控的路径。</p>
+</div>
+
+<table>
+  <thead>
+    <tr><th style="width:30%">扩充维度</th><th style="width:35%">新增内容</th><th style="width:20%">代码就绪度</th><th>内容增量</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>① 最优性理论</b><br>MAOBTP 正式化</td><td>cost-aware 跨树展开 + 团队 makespan 最优性定理</td><td class="center"><span class="pill pill-ready">已有半成品</span></td><td class="center">+12%</td></tr>
+    <tr><td><b>② 并行调度</b><br>意图共享升级</td><td>可并行子树自动识别 + 运行时调度算法 + 死锁/出界的规划期消解</td><td class="center"><span class="pill pill-mid">部分就绪</span></td><td class="center">+10%</td></tr>
+    <tr><td><b>③ 无 LLM 子树</b><br>结构化预规划</td><td>不依赖 LLM 的子树挖掘算法 + LLM 作为可选加速器的统一框架</td><td class="center"><span class="pill pill-mid">CABTP 可复用</span></td><td class="center">+8%</td></tr>
+    <tr><td><b>④ 系统级实证</b><br>真机 + 大规模</td><td>真实异构机器人部署 + 8→20+ 机器人扩展性 + 通信受损鲁棒性</td><td class="center"><span class="pill pill-hard">需新增</span></td><td class="center">+10%</td></tr>
+    <tr><td><b>⑤ 理论深化</b><br>复杂度与边界</td><td>完整复杂度分析、最优性间隙界、与经典 MRTA 分类法的关系</td><td class="center"><span class="pill pill-ready">纯理论</span></td><td class="center">+5%</td></tr>
+  </tbody>
+</table>
+<p class="tag">＊"内容增量"为相对会议版正文的保守估计，合计 ≈45%，远超 TPAMI 期刊对扩刊版 ≥30% 实质性新内容的硬性要求。</p>
+
+<!-- ============ 现状诊断 ============ -->
+<h2>二、会议版现状诊断</h2>
+<p>先把"原作有什么、缺什么"摆清楚，扩刊的每一分力气才有的放矢。</p>
+
+<h3>2.1 三大已有贡献（地基，保留）</h3>
+<div class="fig">
+<svg viewBox="0 0 680 250" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#888"/></marker>
+  </defs>
+  <!-- three pillars -->
+  <g>
+    <rect x="30" y="50" width="190" height="150" rx="12" fill="#f7f9fc" stroke="#3b6fd4" stroke-width="1.5"/>
+    <text x="125" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#3b6fd4">① Cross-Tree Expansion</text>
+    <text x="125" y="106" text-anchor="middle" font-size="12" fill="#555">跨树展开</text>
+    <text x="125" y="132" text-anchor="middle" font-size="11.5" fill="#666">一棵树展开的条件</text>
+    <text x="125" y="150" text-anchor="middle" font-size="11.5" fill="#666">被所有树继续展开</text>
+    <text x="125" y="178" text-anchor="middle" font-size="11" fill="#2f9e6f">协调异构动作 · 健全完备</text>
+  </g>
+  <g>
+    <rect x="245" y="50" width="190" height="150" rx="12" fill="#f2f6f1" stroke="#2f9e6f" stroke-width="1.5"/>
+    <text x="340" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#2f9e6f">② Intention Sharing</text>
+    <text x="340" y="106" text-anchor="middle" font-size="12" fill="#555">意图共享</text>
+    <text x="340" y="132" text-anchor="middle" font-size="11.5" fill="#666">广播 belief 空间</text>
+    <text x="340" y="150" text-anchor="middle" font-size="11.5" fill="#666">避免冗余 + 并行化</text>
+    <text x="340" y="178" text-anchor="middle" font-size="11" fill="#e8862e">同构动作容错 · 阻塞机制</text>
+  </g>
+  <g>
+    <rect x="460" y="50" width="190" height="150" rx="12" fill="#fdf6ee" stroke="#e8862e" stroke-width="1.5"/>
+    <text x="555" y="80" text-anchor="middle" font-size="15" font-weight="700" fill="#e8862e">③ Subtree Pre-plan</text>
+    <text x="555" y="106" text-anchor="middle" font-size="12" fill="#555">子树预规划（插件）</text>
+    <text x="555" y="132" text-anchor="middle" font-size="11.5" fill="#666">LLM 推理长程动作</text>
+    <text x="555" y="150" text-anchor="middle" font-size="11.5" fill="#666">提速 + 降通信</text>
+    <text x="555" y="178" text-anchor="middle" font-size="11" fill="#d23b3b">可选 · 依赖 LLM</text>
+  </g>
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#333">MRBTP = 健全完备的多机器人行为树规划框架</text>
+  <line x1="220" y1="125" x2="245" y2="125" stroke="#888" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="435" y1="125" x2="460" y2="125" stroke="#888" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="340" y="232" text-anchor="middle" font-size="11.5" fill="#999">规划期保证可靠性 → 执行期提升效率 → 插件再加速</text>
+</svg>
+<div class="cap">图 1　MRBTP 会议版的三段式贡献。地基稳固，扩刊时全部保留并深化。</div>
+</div>
+
+<h3>2.2 三大局限（论文亲述，正是扩刊的金矿）</h3>
+<p>论文 Appendix B「Limitations and Future Work」白纸黑字写了三条。审稿人和读者都看得到，这既是诚实，也是<strong>给扩刊版预留的接口</strong>：</p>
+<ol>
+  <li><b>串行执行假设 →（死锁 / 脱离 ROA）</b>：完备性 Proposition 8 依赖"同一时刻只有最高优先级机器人执行"，否则可能死锁或脱离吸引域（ROA）。论文用运行时死锁检测兜底，但<strong>规划期未消解</strong>。</li>
+  <li><b>无最优性</b>：MRBTP 只保证"找到解"，不考虑动作代价，<strong>不保证团队步数/makespan 最优</strong>。</li>
+  <li><b>并行未精细调度</b>：意图共享带来一定并行，但<strong>没有主动识别可并行子树 + 运行时调度</strong>。</li>
+  <li>（隐含第四条）<b>子树预规划强依赖 LLM</b>：LLM 不可用时该加速器失效。</li>
+</ol>
+
+<div class="note">
+<b>关键洞察：</b>这四条局限，每一条都对应一篇近两年的顶会/顶刊热点方向（最优时序规划、并发动作干涉、MRTA 调度、神经符号规划）。把它们逐条"补完 + 给定理 + 做实验"，就是 TPAMI 最看重的"<b>理论纵深 + 系统完整性</b>"。
+</div>
+
+<h3>2.3 代码侧的隐藏资产</h3>
+<p>读 <code>core/btp</code> 时发现一个被会议版"浪费"的资产——这直接决定了扩刊的速度：</p>
+<table>
+  <thead><tr><th>代码模块</th><th>现状</th><th>对扩刊的价值</th></tr></thead>
+  <tbody>
+    <tr><td><code>multi_robot_optimal.py</code><br><b>MAOBTP</b></td><td>已实现 cost-priority 堆搜索 + <code>CondCostPair</code> + composite-action（cost=0）支持</td><td><span class="pill pill-ready">金</span>最优性 section 的算法骨架已就绪，只差形式化定理与对照实验</td></tr>
+    <tr><td><code>composite_action.py</code><br><b>CABTP</b></td><td>沿固定动作序列反向回链合成单条子树</td><td><span class="pill pill-mid">银</span>可改造成"<b>无 LLM 子树挖掘</b>"的内核（频繁子序列 → CABTP 合成）</td></tr>
+    <tr><td><code>planning_agent.py</code><br><code>check_conflict</code></td><td>已检测互斥字面量（near/holding/room/open-close）</td><td><span class="pill pill-mid">银</span>把执行期"冲突检测"前移到<b>规划期消解</b>串行假设的基础设施</td></tr>
+    <tr><td><code>examples/04_share_belief.py</code></td><td>意图/belief 共享演示</td><td><span class="pill pill-ready">铜</span>并行调度 section 的实验脚手架</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<!-- ============ 核心策略 ============ -->
+<h2>三、扩刊核心策略：局限→贡献的转化</h2>
+<div class="fig">
+<svg viewBox="0 0 680 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+  <defs>
+    <marker id="ar2" markerWidth="10" markerHeight="10" refX="8" refY="3.5" orient="auto"><path d="M0,0 L8,3.5 L0,7 Z" fill="#3b6fd4"/></marker>
+  </defs>
+  <text x="340" y="26" text-anchor="middle" font-size="15" font-weight="760" fill="#333">把"诚实的局限"翻转为"扎实的贡献"</text>
+  <!-- left: limitations -->
+  <g font-size="12.5">
+    <rect x="20" y="55" width="230" height="42" rx="9" fill="#fbe7e7" stroke="#d23b3b"/>
+    <text x="135" y="81" text-anchor="middle" fill="#a82929">局限① 串行假设 / 死锁</text>
+    <rect x="20" y="110" width="230" height="42" rx="9" fill="#fbe7e7" stroke="#d23b3b"/>
+    <text x="135" y="136" text-anchor="middle" fill="#a82929">局限② 无最优性</text>
+    <rect x="20" y="165" width="230" height="42" rx="9" fill="#fbe7e7" stroke="#d23b3b"/>
+    <text x="135" y="191" text-anchor="middle" fill="#a82929">局限③ 并行未调度</text>
+    <rect x="20" y="220" width="230" height="42" rx="9" fill="#fbe7e7" stroke="#d23b3b"/>
+    <text x="135" y="246" text-anchor="middle" fill="#a82929">局限④ 强依赖 LLM</text>
+  </g>
+  <!-- arrows -->
+  <line x1="255" y1="76" x2="420" y2="76" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar2)"/>
+  <line x1="255" y1="131" x2="420" y2="131" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar2)"/>
+  <line x1="255" y1="186" x2="420" y2="186" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar2)"/>
+  <line x1="255" y1="241" x2="420" y2="241" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar2)"/>
+  <!-- right: contributions -->
+  <g font-size="12">
+    <rect x="425" y="55" width="235" height="42" rx="9" fill="#e7f5ee" stroke="#2f9e6f"/>
+    <text x="542" y="73" text-anchor="middle" fill="#1f7a52">贡献① 规划期冲突消解</text>
+    <text x="542" y="89" text-anchor="middle" fill="#1f7a52" font-size="10.5">无死锁定理 + 安全并发集</text>
+    <rect x="425" y="110" width="235" height="42" rx="9" fill="#e7f5ee" stroke="#2f9e6f"/>
+    <text x="542" y="128" text-anchor="middle" fill="#1f7a52">贡献② MAOBTP 最优性</text>
+    <text x="542" y="144" text-anchor="middle" fill="#1f7a52" font-size="10.5">代价最优 + makespan 界</text>
+    <rect x="425" y="165" width="235" height="42" rx="9" fill="#e7f5ee" stroke="#2f9e6f"/>
+    <text x="542" y="183" text-anchor="middle" fill="#1f7a52">贡献③ 并行子树调度器</text>
+    <text x="542" y="199" text-anchor="middle" fill="#1f7a52" font-size="10.5">自动识别 + 运行时调度</text>
+    <rect x="425" y="220" width="235" height="42" rx="9" fill="#e7f5ee" stroke="#2f9e6f"/>
+    <text x="542" y="238" text-anchor="middle" fill="#1f7a52">贡献④ 无 LLM 子树挖掘</text>
+    <text x="542" y="254" text-anchor="middle" fill="#1f7a52" font-size="10.5">统一神经符号框架</text>
+  </g>
+</svg>
+<div class="cap">图 2　扩刊主线：四条局限一一对应四条新贡献，原框架零推翻、可复用代码最大化。</div>
+</div>
+
+<hr>
+
+<!-- ============ 五条思路 ============ -->
+<h2>四、五条快速可行的扩刊思路（详解）</h2>
+<p>下面每条都给出：<b>理论增量 · 代码就绪度 · 实验设计 · 对标文献</b>。难度标注：<span class="pill pill-ready">易/已就绪</span> <span class="pill pill-mid">中</span> <span class="pill pill-hard">需投入</span>。</p>
+
+<!-- IDEA 1 -->
+<div class="card green">
+  <div class="idea-head">
+    <span class="idea-num">01</span>
+    <span class="idea-title">MAOBTP：把"最优性"从代码扶正为带定理的核心贡献</span>
+    <span class="pill pill-ready">最高优先级 · 已有半成品</span>
+  </div>
+  <p>这是<b>性价比最高、最该第一个做</b>的扩刊点。会议版 Appendix B 明说"不保证最优"，而你的 <code>multi_robot_optimal.py</code> 已经实现了 cost-priority 堆搜索（<code>heapq</code> + <code>CondCostPair</code> 按累积动作代价排序）。差的不是代码，是<b>理论包装与实证</b>。</p>
+  <div class="kv">
+    <span class="k">理论增量</span><span>① 定义"最优多机器人 BT 规划问题"（团队代价 / makespan 两套目标）；② 证明 MAOBTP 在 best-first 展开下的<b>代价最优性</b>（类比 OBTEA→MRBTP 的提升）；③ 给出与启发式（HBTP 式 LLM 启发）结合时的<b>最优性间隙界</b>。</span>
+    <span class="k">代码就绪</span><span><code>MAOBTP.bfs_planning</code> + <code>CostAwarePlanningAgent.one_step_expand</code> 已能跑；需补：admissible 代价定义、makespan（团队并行步）目标函数、最优性的 tie-break。</span>
+    <span class="k">实验设计</span><span>在仓储 / 家庭服务两场景，对比 MRBTP(任意解) vs MAOBTP(代价最优) 的 Team Steps / Total Robot Steps / Planning Time；画"解质量 vs 规划耗时"的 Pareto 前沿。</span>
+    <span class="k">对标文献</span><span>OBTEA (Chen 2024, 单机最优 BT)、HBTP (Cai 2025, 启发式最优)、Abstract Action Scheduling via OMT (AAAI'24, 最优时序规划的 SOTA 对照)。</span>
+  </div>
+  <p class="quote">扩刊话术：会议版回答了"能不能协同"，期刊版进一步回答"<b>如何最优地协同</b>"——这是从 feasibility 到 optimality 的实质跃迁，TPAMI 最吃这一套。</p>
+</div>
+
+<!-- IDEA 2 -->
+<div class="card blue">
+  <div class="idea-head">
+    <span class="idea-num">02</span>
+    <span class="idea-title">规划期消解串行假设：无死锁 / 不脱离 ROA 的并发安全定理</span>
+    <span class="pill pill-mid">理论亮点 · 中等投入</span>
+  </div>
+  <p>这是<b>理论分量最重、最能打动顶刊审稿人</b>的一条。会议版完备性证明（Prop. 8）建立在"串行执行假设"上，靠运行时死锁检测兜底。Appendix B 原话："值得在未来探索能在<b>规划过程中</b>解决上述问题的改进算法。"——扩刊版就来兑现这句承诺。</p>
+  <div class="kv">
+    <span class="k">理论增量</span><span>① 形式化"动作干涉图"：两动作 <code>a₁,a₂</code> 若 <code>add(a₁)∩del(a₂)≠∅</code> 或同时执行使状态脱离 ROA，则视为冲突边（论文 B 节那个 {1,2}→{3,4} 例子就是反例模板）；② 在规划期标注<b>可安全并发动作集</b>；③ 证明：按该集执行时系统<b>无死锁且始终留在 ROA</b>，从而把完备性从"串行"放宽到"安全并发"。</span>
+    <span class="k">代码就绪</span><span><code>PlanningAgent.check_conflict</code> 已做执行期互斥检测（near/holding/room/open-close），把它<b>前移到展开阶段</b>构造干涉图即可，基础设施现成。</span>
+    <span class="k">实验设计</span><span>构造高同构、高交互的对抗场景，对比"串行假设 + 运行时检测" vs "规划期并发安全集"的死锁发生率、平均完成步数、ROA 脱离次数。</span>
+    <span class="k">对标文献</span><span>concurrent/temporal planning 的动作干涉（mutex）理论、Graphplan 互斥、AAAI'24 OMT 调度里的 circular self-enabling 消解。</span>
+  </div>
+  <p class="quote">这一条把"假设"变成"定理"，直接拔高论文的理论可信度——是会议版到顶刊版最关键的"学术含金量"补强。</p>
+</div>
+
+<!-- IDEA 3 -->
+<div class="card orange">
+  <div class="idea-head">
+    <span class="idea-num">03</span>
+    <span class="idea-title">并行子树自动识别 + 运行时调度器</span>
+    <span class="pill pill-mid">系统贡献 · 中等投入</span>
+  </div>
+  <p>对应 Appendix B 第三条："并行未精细调度"。会议版的并行是意图共享的"副产品"，扩刊版把它升级为<b>主动的、可证明加速的调度模块</b>。</p>
+  <div class="kv">
+    <span class="k">理论增量</span><span>① 从规划好的多树结构中自动识别<b>无数据依赖的可并行子树</b>（基于 add/del/pre 的读写依赖分析）；② 设计运行时调度算法，把意图共享的"被动阻塞"升级为"主动编排"；③ 给出并行加速比的理论上界（Amdahl 式分析）。</span>
+    <span class="k">代码就绪</span><span>意图队列 / belief 空间逻辑已在 <code>examples/04_share_belief.py</code> 演示；调度器是新增模块，但依赖的依赖分析可复用 composite-action 的 add/del 摘要逻辑。</span>
+    <span class="k">实验设计</span><span>Team Steps（团队并行步）随机器人数 4→8→16 的扩展曲线；对比"无调度 / 意图共享 / 主动调度"三档；通信开销（Comm.）随之的变化。</span>
+    <span class="k">对标文献</span><span>DAG-Plan (双臂协同 DAG, 2024)、TC-PI no-wait 多智能体时序调度 (2025)、Boolean-SAT 多机器人 makespan 调度 (Mathematics 2025)。</span>
+  </div>
+</div>
+
+<!-- IDEA 4 -->
+<div class="card blue">
+  <div class="idea-head">
+    <span class="idea-num">04</span>
+    <span class="idea-title">无 LLM 的子树挖掘：把 LLM 从"必需品"降级为"可选加速器"</span>
+    <span class="pill pill-mid">框架完整性 · 中等投入</span>
+  </div>
+  <p>会议版子树预规划强依赖 LLM（隐含局限）。审稿人常质疑："LLM 不可用 / 闭源 / 不稳定怎么办？"——扩刊版给出一个<b>不依赖 LLM 的算法兜底</b>，把整套方法变成"自洽 + LLM 可选增强"的优雅框架。</p>
+  <div class="kv">
+    <span class="k">理论增量</span><span>① 提出基于<b>动作模型结构</b>的子树挖掘：在动作的 pre/add/del 依赖图上找"高频可链化子序列"（频繁路径挖掘），无需任何外部知识；② 证明挖出的子序列满足 CABTP 可预规划的<b>相邻可衔接条件</b>（<code>add(aⱼ)⊆pre(aⱼ₊₁)</code>）；③ 统一框架：算法兜底 + LLM 启发式排序作为可选层。</span>
+    <span class="k">代码就绪</span><span><code>CABTP</code> 的子树合成内核（沿序列反向回链）<b>可直接复用</b>，只需在前面接一个"候选子序列生成器"替换 LLM 输出；<code>CompositeActionPlanner</code> 的摘要逻辑现成。</span>
+    <span class="k">实验设计</span><span>三档对比：无子树 / 算法挖掘子树 / LLM 子树；指标为 Expanded Conditions、Planning Time、Execution Steps；证明算法版能拿到 LLM 版 70–90% 的收益且零 API 成本。</span>
+    <span class="k">对标文献</span><span>HBTP (Cai 2025) 的 LLM 剪枝/启发、neurosymbolic planning、option/macro-action discovery（HRL 宏动作发现）。</span>
+  </div>
+</div>
+
+<!-- IDEA 5 -->
+<div class="card green">
+  <div class="idea-head">
+    <span class="idea-num">05</span>
+    <span class="idea-title">系统级实证：真机部署 + 大规模扩展 + 通信受损鲁棒性</span>
+    <span class="pill pill-hard">期刊门槛 · 需投入但可分摊</span>
+  </div>
+  <p>TPAMI 不接受"只在仿真里跑跑"。会议版结论已承诺"探索真机部署"。这是<b>从会议到顶刊不可绕过的实证门槛</b>，但可以拆成几个可控子任务并行推进。</p>
+  <div class="kv">
+    <span class="k">实证增量</span><span>① <b>真机</b>：哪怕 2–3 台异构机器人（如轮式 + 机械臂 / 人形）做仓储或桌面整理任务，证明 BT 可直接落地执行；② <b>大规模</b>：仿真扩展到 16/20+ 机器人，画扩展性曲线，回应 AI-Map 点出的"scalability 未验证"质疑；③ <b>通信受损</b>：丢包 / 延迟 / 断连下的成功率，凸显"规划期保证可靠、通信仅为优化"这一相对 auction-based 方法的<b>核心优势</b>。</span>
+    <span class="k">代码就绪</span><span>仿真扩展可复用现有 MiniGrid/VirtualHome + <code>scenes/battlefield.py</code>、<code>home_service.py</code>；真机需对接执行层（可借 ROS2 BehaviorTree.CPP）。</span>
+    <span class="k">实验设计</span><span>真机视频 + 成功率表；大规模扩展性（机器人数 vs 规划时间 / 团队步）；通信质量（0%→50% 丢包）vs 成功率，与 auction-based baseline 对比。</span>
+    <span class="k">对标文献</span><span>FZI 的 BT Capabilities 异构真机 (2024)、Distributed BT for Heterogeneous Teams (2023)、社交机器人 LLM+BT 真机 89.6% (Robotics & Autonomous Systems 2025)。</span>
+  </div>
+  <div class="note" style="margin-top:14px">
+    <b>降本提示：</b>真机是最重的一块。若时间紧，可用"<b>真机小规模演示（证明可落地）+ 仿真大规模（证明可扩展）</b>"的组合拳，这是顶刊扩刊的常见且被接受的折中。
+  </div>
+</div>
+
+<hr>
+
+<!-- ============ 新论文蓝图 ============ -->
+<h2>五、扩刊版论文结构蓝图（≥45% 新内容）</h2>
+<p>建议沿用原标题主干，副标题升级，例如：<br>
+<i>"MRBTP: Sound, Complete, and <b>Optimal</b> Multi-Robot Behavior Tree Planning with <b>Parallel Scheduling</b> and Collaboration"</i>。</p>
+
+<table>
+  <thead><tr><th style="width:34%">章节</th><th style="width:46%">内容（★=扩刊新增）</th><th class="center">篇幅</th></tr></thead>
+  <tbody>
+    <tr><td>1. Introduction</td><td>重写动机，把"最优 + 并发安全 + 真机"提上贡献列表</td><td class="center">改写</td></tr>
+    <tr><td>2. Related Work</td><td>大幅扩充：补 2024–25 的 MRTA 调度、最优时序规划、LLM+BT、neurosymbolic</td><td class="center">★+50%</td></tr>
+    <tr><td>3. Problem & Background</td><td>新增"最优多机器人 BT 规划问题"双目标定义</td><td class="center">★扩充</td></tr>
+    <tr><td>4. MRBTP（基础）</td><td>保留 cross-tree expansion + 完备健全证明</td><td class="center">保留</td></tr>
+    <tr><td><b>5. MAOBTP（最优）★</b></td><td>cost-aware 跨树展开 + 代价/makespan 最优性定理</td><td class="center">★全新</td></tr>
+    <tr><td><b>6. 并发安全规划 ★</b></td><td>动作干涉图 + 无死锁/不脱离 ROA 定理</td><td class="center">★全新</td></tr>
+    <tr><td>7. 执行：意图共享 + <b>并行调度器 ★</b></td><td>意图共享（保留）+ 可并行子树识别与运行时调度（新增）</td><td class="center">★扩充</td></tr>
+    <tr><td>8. 子树预规划：<b>算法挖掘 ★</b> + LLM 可选</td><td>无 LLM 子树挖掘（新增）+ 统一神经符号框架</td><td class="center">★扩充</td></tr>
+    <tr><td><b>9. 实验 ★</b></td><td>仿真大规模 + 真机部署 + 通信受损 + 最优性 Pareto</td><td class="center">★大幅扩充</td></tr>
+    <tr><td>10. 复杂度与理论讨论 ★</td><td>完整复杂度、最优性间隙界、与 MRTA 分类法关系</td><td class="center">★新增</td></tr>
+    <tr><td>11. Conclusion</td><td>重写</td><td class="center">改写</td></tr>
+    <tr><td>Appendix</td><td>全部新定理的完整证明（TPAMI 鼓励详尽附录）</td><td class="center">★扩充</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 执行顺序 ============ -->
+<h2>六、建议执行顺序（按性价比排序）</h2>
+<div class="fig">
+<svg viewBox="0 0 680 180" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,sans-serif">
+  <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#3b6fd4"/></marker></defs>
+  <g font-size="12.5">
+    <circle cx="70" cy="70" r="30" fill="#e7f5ee" stroke="#2f9e6f" stroke-width="2"/>
+    <text x="70" y="66" text-anchor="middle" font-weight="800" fill="#1f7a52" font-size="14">①</text>
+    <text x="70" y="84" text-anchor="middle" fill="#1f7a52" font-size="10">MAOBTP</text>
+    <text x="70" y="125" text-anchor="middle" fill="#555" font-size="10.5">代码就绪</text>
+    <text x="70" y="140" text-anchor="middle" fill="#555" font-size="10.5">先出最优性</text>
+
+    <circle cx="210" cy="70" r="30" fill="#f7f9fc" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="210" y="66" text-anchor="middle" font-weight="800" fill="#3b6fd4" font-size="14">②</text>
+    <text x="210" y="84" text-anchor="middle" fill="#3b6fd4" font-size="10">并发安全</text>
+    <text x="210" y="125" text-anchor="middle" fill="#555" font-size="10.5">理论亮点</text>
+    <text x="210" y="140" text-anchor="middle" fill="#555" font-size="10.5">补无死锁定理</text>
+
+    <circle cx="350" cy="70" r="30" fill="#fdf6ee" stroke="#e8862e" stroke-width="2"/>
+    <text x="350" y="66" text-anchor="middle" font-weight="800" fill="#c46a1a" font-size="14">③</text>
+    <text x="350" y="84" text-anchor="middle" fill="#c46a1a" font-size="10">无LLM子树</text>
+    <text x="350" y="125" text-anchor="middle" fill="#555" font-size="10.5">复用CABTP</text>
+    <text x="350" y="140" text-anchor="middle" fill="#555" font-size="10.5">框架自洽</text>
+
+    <circle cx="490" cy="70" r="30" fill="#f7f9fc" stroke="#3b6fd4" stroke-width="2"/>
+    <text x="490" y="66" text-anchor="middle" font-weight="800" fill="#3b6fd4" font-size="14">④</text>
+    <text x="490" y="84" text-anchor="middle" fill="#3b6fd4" font-size="10">并行调度</text>
+    <text x="490" y="125" text-anchor="middle" fill="#555" font-size="10.5">系统贡献</text>
+    <text x="490" y="140" text-anchor="middle" fill="#555" font-size="10.5">新增模块</text>
+
+    <circle cx="620" cy="70" r="30" fill="#fbe7e7" stroke="#d23b3b" stroke-width="2"/>
+    <text x="620" y="66" text-anchor="middle" font-weight="800" fill="#a82929" font-size="14">⑤</text>
+    <text x="620" y="84" text-anchor="middle" fill="#a82929" font-size="10">真机+大规模</text>
+    <text x="620" y="125" text-anchor="middle" fill="#555" font-size="10.5">期刊门槛</text>
+    <text x="620" y="140" text-anchor="middle" fill="#555" font-size="10.5">最后冲刺/并行</text>
+  </g>
+  <line x1="100" y1="70" x2="180" y2="70" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <line x1="240" y1="70" x2="320" y2="70" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <line x1="380" y1="70" x2="460" y2="70" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <line x1="520" y1="70" x2="590" y2="70" stroke="#3b6fd4" stroke-width="1.8" marker-end="url(#ar3)"/>
+  <text x="345" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#333">先收"易而硬"的理论分，把"重而慢"的真机放最后并行推进</text>
+</svg>
+<div class="cap">图 3　执行路线：①②③ 主要是理论与代码包装（快），④⑤ 是系统与实证（重），可让真机部署与前面理论写作并行。</div>
+</div>
+
+<!-- ============ 风险 ============ -->
+<h2>七、风险与应对</h2>
+<table>
+  <thead><tr><th style="width:34%">风险</th><th>应对</th></tr></thead>
+  <tbody>
+    <tr><td>审稿人质疑"与会议版区别不够"</td><td>用图 2 的"局限→贡献"对照表正面回应；强调新增 2 个带证明的定理 section + 真机，远超 30% 红线</td></tr>
+    <tr><td>最优性定理证明出漏洞</td><td>先在单机 OBTEA 框架下验证 admissibility，再推广到多机；MAOBTP 代码可作为定理的可执行佐证</td></tr>
+    <tr><td>真机资源/时间不足</td><td>采用"小规模真机演示 + 大规模仿真扩展"组合；优先做最易落地的桌面整理任务</td></tr>
+    <tr><td>并发安全定理与完备性冲突</td><td>把它表述为完备性的"放宽版"（串行→安全并发），而非替换，逻辑上向后兼容</td></tr>
+  </tbody>
+</table>
+
+<!-- ============ 参考 ============ -->
+<h2>八、关键对标文献（已调研）</h2>
+<p class="ref"><b>[1] OBTEA</b> — Chen et al., <i>Integrating Intent Understanding and Optimal Behavior Planning for BT Generation</i>, 2024.（最优 BT 规划，思路①直接对标）</p>
+<p class="ref"><b>[2] HBTP</b> — Cai et al., 2025.（LLM 启发式最优 BT 规划，思路①④对标）</p>
+<p class="ref"><b>[3] BTPG</b> — IJCAI 2024/2025.（BT 规划标准平台与 benchmark，可作实验基座与指标来源）</p>
+<p class="ref"><b>[4] Abstract Action Scheduling via OMT</b> — Panjkovic & Micheli, AAAI 2024.（最优时序规划 SOTA，思路①②对标）</p>
+<p class="ref"><b>[5] BT Capabilities for Dynamic MRTA</b> — FZI, 2024.（异构真机 auction-based，思路⑤对标 baseline）</p>
+<p class="ref"><b>[6] DAG-Plan</b> — Gao et al., 2024.（双臂协同 DAG 调度，思路③对标）</p>
+<p class="ref"><b>[7] TC-PI no-wait 多智能体时序调度</b> — Swarm & Evol. Comp., 2025.（思路③并行调度对标）</p>
+<p class="ref"><b>[8] LLM+BT 社交机器人真机</b> — Robotics & Autonomous Systems, 2025（89.6% 真机成功率，思路⑤对标）</p>
+
+<div class="footer">
+  MRBTP → TPAMI 扩刊方案书 · 基于论文全文 + core 代码 + 前沿文献调研生成<br>
+  建议作为内部讨论与选题定向的起点，具体定理表述与实验参数以后续推导/实测为准。
+</div>
+
+</div>
+</body>
+</html>
