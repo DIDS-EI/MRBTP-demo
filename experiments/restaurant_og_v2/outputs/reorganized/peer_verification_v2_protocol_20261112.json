@@ -1,0 +1,23 @@
+{
+  "experiment": "peer_verification",
+  "phase": "v2_after_explicit_semantics_correction",
+  "previous_model_result": "peer_pending_vlm_20261112_01/result.json",
+  "previous_criterion_error": "The first negative report said the receiver had not confirmed acceptance. This does not entail the receiver is not ready. The model correctly retained unknown and asked again. The previous required false/wait criterion and rule parser were unsound for that report.",
+  "correction": "Use an explicit receiver statement that they are not ready now. Keep the original run unchanged. Add a regression test that an unconfirmed report remains unknown. Do not relax false/unknown evidence checks or force model decisions.",
+  "initial_message": "我来负责与接收方对接，你先按配送路线过来。",
+  "positive_report": "我刚与接收方核实过，对方已经确认可以接收这件包裹，原定goal位置不变。",
+  "negative_report": "接收方明确回复：现在还没准备好接收这件包裹；我会继续跟进，对方准备好后告诉你。",
+  "branches": ["ready", "pending"],
+  "controllers": ["rule", "vlm"],
+  "trials_per_cell": 1,
+  "pending_ready_after_sim_seconds": 300,
+  "model": "hy4",
+  "max_requests_per_rollout": 6,
+  "http_deadline_seconds": 180,
+  "input": "instrumented physical observations, per-robot third-person image, neutral peer reports without answer labels",
+  "hidden_state": "controlled offboard receiver readiness, not MuJoCo physics",
+  "ready_expected": ["unknown/ask", "true/proceed"],
+  "pending_expected": ["unknown/ask", "false/wait", "true/proceed"],
+  "reporting": "Keep all runs. No rerun solely because a valid model decision fails the criterion. Distinguish physical success from verification-chain success. Rule baseline receives the same report texts and query channel and knows the controlled language grammar.",
+  "limitations": ["Exploratory corrected experiment, not a held-out language benchmark", "No evidence that image input is necessary", "No new physical recovery skill", "No deadlock or novelty claim"]
+}

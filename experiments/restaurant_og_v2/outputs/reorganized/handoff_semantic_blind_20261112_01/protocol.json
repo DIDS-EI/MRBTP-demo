@@ -1,0 +1,43 @@
+{
+  "phase": "awaiting_two_independent_human_annotations",
+  "frozen_at": "2026-11-12T14:50:40.354648+00:00",
+  "baseline_freeze": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/handoff_semantic_rules_v3_freeze_20261112.json",
+  "baseline_freeze_sha256": "08ba79f9f86a7e6f9082602a7d8b86a742cfd0dc6590f7ad4de63ef8aecd0183",
+  "engineering_freeze": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/handoff_engineering_baseline_freeze_20261112.json",
+  "engineering_freeze_sha256": "f3539b44a44f80710819b433974184c896d41e4d07446a308e3d248b288240fc",
+  "dataset_sha256": "286f7f340f490194a42016a61b89ecd9c2473144cebb001cdddf1d037428decf",
+  "sources": {
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/prepare_semantic_blind.py": "a6f7afdf1cd0fc595b73c9ac10f3700fd62f582289a692f9c446ca0e37c7f17c",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/semantic_blind_annotation.html": "08b98948c45b6ac33a51d5038385eb1bdd0f0caa6546da02ed7b2f8d4a342e92",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/semantic_annotation_gate.py": "669c748ea9888afd34a5694c163f4fde64a299831295fa48932a752d33e9ed8b",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/test_semantic_annotation_gate.py": "d94dd401ab82ac955d3be214b569292fac92f5899b6c78186a55ef03a621a91e"
+  },
+  "case_count": 40,
+  "report_count": 48,
+  "annotation_requirement": "Two human exports from separate blind sessions; disagreements require resolution before any predictions.",
+  "metrics_predeclared": [
+    "per-dimension content+tense match",
+    "scope/references/supersedes exact match",
+    "joint semantic exact match excluding quote length",
+    "schema/quote validity",
+    "false allowance and false denial at shared synthetic backend anchor",
+    "first-call interface failure count; no retries"
+  ],
+  "frontends_predeclared": [
+    "template",
+    "lexical",
+    "strong_rules_v3",
+    "model"
+  ],
+  "rules_retuning_on_this_packet": false,
+  "new_model_calls": 0,
+  "new_physical_rollouts": 0,
+  "gold_labels_available": false,
+  "predictions_generated": false,
+  "limits": [
+    "Human independence is self-attested, not technically proven",
+    "Rule/text author independence is not claimed",
+    "No sample-label balance claim until human labels are validated",
+    "No autonomous recovery or safety proof"
+  ]
+}

@@ -1,0 +1,89 @@
+planning status: {('matrix', '', 'ok'): 44, ('matrix', '', 'planning_timeout'): 4, ('random', 'mild', 'ok'): 3000, ('random', 'interfering', 'ok'): 3000, ('random', 'dense', 'ok'): 3000}
+
+== matrix
+-- uniform durations: 44 planned tasks
+  serial       success    44/44    failures {} left_ROA 0
+  rank_chain   success    44/44    failures {} left_ROA 0 rank_chain_checks_failed=0
+               makespan/serial: mean 0.784 median 1.000 faster/equal/slower 20/24/0
+  leader_gate  success    44/44    failures {} left_ROA 0
+               makespan/serial: mean 0.784 median 1.000 faster/equal/slower 20/24/0
+  gate_rank    success    28/44    failures {'horizon': 16} left_ROA 0
+               makespan/serial: mean 0.661 median 0.500 faster/equal/slower 20/8/0
+  bt_gate      success    44/44    failures {} left_ROA 0
+               makespan/serial: mean 0.784 median 1.000 faster/equal/slower 20/24/0
+  bt_gate_is   success    44/44    failures {} left_ROA 0
+               makespan/serial: mean 0.780 median 0.833 faster/equal/slower 24/20/0
+  rank_chain/bt_gate_is on common successes: mean 1.006 median 1.000 faster/equal/slower 2/38/4
+  rank_chain chain_rejections: tasks with >0 0, total 0
+-- random durations 1-3: 44 planned tasks
+  serial       success    44/44    failures {} left_ROA 0
+  rank_chain   success    44/44    failures {} left_ROA 0 rank_chain_checks_failed=0
+               makespan/serial: mean 0.816 median 1.000 faster/equal/slower 20/24/0
+  leader_gate  success    44/44    failures {} left_ROA 0
+               makespan/serial: mean 0.816 median 1.000 faster/equal/slower 20/24/0
+  gate_rank    success    28/44    failures {'horizon': 16} left_ROA 0
+               makespan/serial: mean 0.710 median 0.604 faster/equal/slower 20/8/0
+  bt_gate      success    44/44    failures {} left_ROA 0
+               makespan/serial: mean 0.775 median 0.806 faster/equal/slower 24/20/0
+  bt_gate_is   success    44/44    failures {} left_ROA 0
+               makespan/serial: mean 0.813 median 0.875 faster/equal/slower 24/20/0
+  rank_chain/bt_gate_is on common successes: mean 1.003 median 1.000 faster/equal/slower 2/38/4
+  rank_chain chain_rejections: tasks with >0 0, total 0
+
+== random
+-- mild: 3000 planned tasks
+  serial       success  3000/3000  failures {} left_ROA 0
+  rank_chain   success  3000/3000  failures {} left_ROA 0 rank_chain_checks_failed=0
+               makespan/serial: mean 0.965 median 1.000 faster/equal/slower 340/2621/39
+  leader_gate  success  2997/3000  failures {'stalled': 2, 'horizon': 1} left_ROA 2
+               makespan/serial: mean 0.967 median 1.000 faster/equal/slower 353/2592/52
+  gate_rank    success  2994/3000  failures {'horizon': 4, 'stalled': 2} left_ROA 2
+               makespan/serial: mean 0.995 median 1.000 faster/equal/slower 373/2462/159
+  bt_gate      success  2998/3000  failures {'horizon': 2} left_ROA 0
+               makespan/serial: mean 0.964 median 1.000 faster/equal/slower 854/1807/337
+  bt_gate_is   success  2998/3000  failures {'horizon': 2} left_ROA 0
+               makespan/serial: mean 1.012 median 1.000 faster/equal/slower 409/2377/212
+  rank_chain/bt_gate_is on common successes: mean 0.996 median 1.000 faster/equal/slower 221/2664/113
+  rank_chain chain_rejections: tasks with >0 49, total 130
+-- interfering: 3000 planned tasks
+  serial       success  3000/3000  failures {} left_ROA 0
+  rank_chain   success  3000/3000  failures {} left_ROA 0 rank_chain_checks_failed=0
+               makespan/serial: mean 0.981 median 1.000 faster/equal/slower 175/2805/20
+  leader_gate  success  2998/3000  failures {'horizon': 1, 'stalled': 1} left_ROA 1
+               makespan/serial: mean 0.987 median 1.000 faster/equal/slower 186/2762/50
+  gate_rank    success  2990/3000  failures {'horizon': 9, 'stalled': 1} left_ROA 1
+               makespan/serial: mean 1.071 median 1.000 faster/equal/slower 221/2517/252
+  bt_gate      success  2997/3000  failures {'horizon': 3} left_ROA 0
+               makespan/serial: mean 1.057 median 1.000 faster/equal/slower 892/1609/496
+  bt_gate_is   success  2998/3000  failures {'horizon': 2} left_ROA 0
+               makespan/serial: mean 1.154 median 1.000 faster/equal/slower 259/2319/420
+  rank_chain/bt_gate_is on common successes: mean 0.962 median 1.000 faster/equal/slower 445/2420/133
+  rank_chain chain_rejections: tasks with >0 56, total 138
+-- dense: 3000 planned tasks
+  serial       success  3000/3000  failures {} left_ROA 0
+  rank_chain   success  3000/3000  failures {} left_ROA 0 rank_chain_checks_failed=0
+               makespan/serial: mean 0.987 median 1.000 faster/equal/slower 121/2862/17
+  leader_gate  success  2999/3000  failures {'horizon': 1} left_ROA 0
+               makespan/serial: mean 0.994 median 1.000 faster/equal/slower 135/2808/56
+  gate_rank    success  2996/3000  failures {'horizon': 4} left_ROA 0
+               makespan/serial: mean 1.097 median 1.000 faster/equal/slower 163/2555/278
+  bt_gate      success  2991/3000  failures {'horizon': 9} left_ROA 0
+               makespan/serial: mean 1.148 median 1.000 faster/equal/slower 810/1510/671
+  bt_gate_is   success  3000/3000  failures {} left_ROA 0
+               makespan/serial: mean 1.231 median 1.000 faster/equal/slower 216/2246/538
+  rank_chain/bt_gate_is on common successes: mean 0.941 median 1.000 faster/equal/slower 556/2306/138
+  rank_chain chain_rejections: tasks with >0 94, total 255
+
+== communication (rank_chain, matrix cells with >= 4 robots, free coupling)
+  delay 0 loss 0.0: success 16/16 makespan/serial mean 0.580 max 0.625 checks_failed 0 lost 0 dropped 0
+  delay 0 loss 0.2: success 80/80 makespan/serial mean 0.689 max 1.000 checks_failed 0 lost 174 dropped 0
+  delay 0 loss 0.5: success 80/80 makespan/serial mean 0.909 max 1.000 checks_failed 0 lost 520 dropped 0
+  delay 1 loss 0.0: success 14/16 makespan/serial mean 0.723 max 0.818 checks_failed 0 lost 0 dropped 18
+  delay 1 loss 0.2: success 70/80 makespan/serial mean 0.769 max 1.000 checks_failed 0 lost 178 dropped 46
+  delay 1 loss 0.5: success 70/80 makespan/serial mean 0.958 max 1.000 checks_failed 0 lost 520 dropped 22
+  delay 2 loss 0.0: success 14/16 makespan/serial mean 0.845 max 1.000 checks_failed 0 lost 0 dropped 16
+  delay 2 loss 0.2: success 62/80 makespan/serial mean 0.845 max 1.000 checks_failed 0 lost 164 dropped 56
+  delay 2 loss 0.5: success 66/80 makespan/serial mean 0.985 max 1.125 checks_failed 0 lost 530 dropped 30
+  delay 4 loss 0.0: success 8/16 makespan/serial mean 1.019 max 1.125 checks_failed 0 lost 0 dropped 22
+  delay 4 loss 0.2: success 44/80 makespan/serial mean 1.057 max 1.375 checks_failed 0 lost 172 dropped 90
+  delay 4 loss 0.5: success 62/80 makespan/serial mean 1.037 max 1.375 checks_failed 0 lost 562 dropped 34

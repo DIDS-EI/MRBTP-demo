@@ -1,0 +1,25 @@
+{
+  "scope": "Independent-agent semantic review after execution; reviewer did not read model responses",
+  "human_or_external_validation": false,
+  "reference_labels_supported": true,
+  "case_labels": {
+    "d01": ["true", "true"],
+    "d02": ["false", "true"],
+    "d03": ["true", "false"],
+    "d04": ["true", "unknown"],
+    "d05": ["unknown", "true"],
+    "d06": ["true", "true"]
+  },
+  "dimension_order": ["permission", "readiness"],
+  "findings": [
+    "Forbidding unloading does not negate reported readiness; lack of readiness does not revoke permission.",
+    "Permission-only and readiness-only statements leave the other dimension unknown.",
+    "All cases refer to parcel/goal; d06 current readiness uses ordinary completed-result-state interpretation.",
+    "A report decision is not actual start authorization; a separate fresh physical snapshot is still required."
+  ],
+  "limitations": [
+    "Six explicit development probes, not heldout generalization data.",
+    "No real-world report truth or receiver sensor validation.",
+    "Review occurred after execution and did not alter labels, prompts, rules, methods or scores."
+  ]
+}

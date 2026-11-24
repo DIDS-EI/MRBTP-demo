@@ -1,0 +1,163 @@
+{
+  "task": "panda_chain",
+  "title": "三 Panda 多工位接力",
+  "seed": 0,
+  "success": true,
+  "failure_reason": null,
+  "sim_time": 92.35999999996615,
+  "initial_settle_seconds": 0.6,
+  "wall_seconds": 16.318493416998535,
+  "robot_count": 3,
+  "planner": "core.btp.MRBTP / MABTP",
+  "bt_ticks": {
+    "arm0": 4588,
+    "arm1": 4588,
+    "arm2": 4588
+  },
+  "initial": [
+    "At(parcel,source)",
+    "Capable(arm0,source,handoff0)",
+    "Capable(arm1,handoff0,handoff1)",
+    "Capable(arm2,handoff1,goal)",
+    "Clear(goal)",
+    "Clear(handoff0)",
+    "Clear(handoff1)",
+    "Free(arm0)",
+    "Free(arm1)",
+    "Free(arm2)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Free(arm0)",
+    "Free(arm1)",
+    "Free(arm2)"
+  ],
+  "final": [
+    "At(parcel,goal)",
+    "Capable(arm0,source,handoff0)",
+    "Capable(arm1,handoff0,handoff1)",
+    "Capable(arm2,handoff1,goal)",
+    "Clear(handoff0)",
+    "Clear(handoff1)",
+    "Clear(source)",
+    "Free(arm0)",
+    "Free(arm1)",
+    "Free(arm2)"
+  ],
+  "metrics": {
+    "mode": "strict_actuator_contact",
+    "mujoco_version": "3.10.0",
+    "robot_gravcomp": 1.0,
+    "object_gravcomp": 0.0,
+    "object_welds": 0,
+    "execution_qpos_writes": 0,
+    "execution_qvel_writes": 0,
+    "substeps": 46180,
+    "transfers_started": 3,
+    "transfers_succeeded": 3,
+    "max_penetration": 6.847476896845435e-05,
+    "max_forbidden_penetration": 0.0,
+    "collision_counts": {},
+    "objects": {
+      "parcel": {
+        "max_speed": 0.1597702903384588,
+        "max_angular_speed": 0.4766315618050201,
+        "max_step_displacement": 0.0003195405806769177,
+        "path_length": 2.9572229261735137,
+        "max_lift": 0.15976817236895302,
+        "min_obstacle_clearance": null
+      }
+    },
+    "transfers": [
+      {
+        "robot": "arm0",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff0",
+        "started": 0.6000000000000004,
+        "dual_contact_substeps": 6584,
+        "max_dual_normal_force": [
+          1.4992995721048774,
+          2.53588207981701
+        ],
+        "max_lift": 0.1597729662477484,
+        "max_grasp_slip": 0.0008357309724374296,
+        "released_support_substeps": 3113,
+        "finished": 27.199999999995804,
+        "final_position": [
+          -0.4999547064536446,
+          -1.4430800950072638e-05,
+          0.7429952061212042
+        ]
+      },
+      {
+        "robot": "arm1",
+        "object": "parcel",
+        "src": "handoff0",
+        "dst": "handoff1",
+        "started": 27.219999999995792,
+        "dual_contact_substeps": 9502,
+        "max_dual_normal_force": [
+          1.4062165815005652,
+          2.523025963498068
+        ],
+        "max_lift": 0.15971005335925992,
+        "max_grasp_slip": 0.0012109517785295885,
+        "released_support_substeps": 3099,
+        "finished": 62.46000000003037,
+        "final_position": [
+          0.500044754931413,
+          -5.3379721641898546e-05,
+          0.7429952061212042
+        ]
+      },
+      {
+        "robot": "arm2",
+        "object": "parcel",
+        "src": "handoff1",
+        "dst": "goal",
+        "started": 62.480000000030394,
+        "dual_contact_substeps": 6614,
+        "max_dual_normal_force": [
+          2.0108038323017348,
+          2.02929302366881
+        ],
+        "max_lift": 0.1597081106336462,
+        "max_grasp_slip": 0.0009205037506567136,
+        "released_support_substeps": 2847,
+        "finished": 91.35999999996848,
+        "final_position": [
+          1.0000006377227544,
+          7.62044120738461e-05,
+          0.7429952061212042
+        ]
+      }
+    ]
+  },
+  "qpos_numpy_readonly_during_execution": true,
+  "qvel_numpy_readonly_during_execution": true,
+  "limitations": [
+    "Fixed Panda arms only; old Fetch/Go2/Spot/drone tasks remain legacy kinematic demos",
+    "Explicit route capabilities; shared workcell mutual exclusion (no parallel arm motion)",
+    "Transfer is a durative pick-place-home primitive with an internal control FSM",
+    "No completeness claim for continuous control or failures outside the finite action model",
+    "Rigid-body contact model; robot gravity compensation enabled, not on objects"
+  ],
+  "code_sha256": {
+    "backends/mujoco/backend.py": "b4afd82ca9c468a557bca8d5720400b512f853dfbbf1093e6ac0cbf9c649d6b1",
+    "backends/mujoco/controller.py": "da28129c4f558bd45eeedcb3c526462331ed5bac7168dc09e0bd22d4e8d5007e",
+    "backends/mujoco/renderer.py": "cd6f2e01260971cbae78f28463ec248ebed1cf01709942d598089dd04c6f3b44",
+    "backends/mujoco/scene_builder.py": "e30d71867ad0cf83bb20b55f04ea2f48e4e9dfe23fa8ea41cfe767c473cd62f5",
+    "backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+    "backends/mujoco/physics.py": "9aca6e8f08515b9f796b18ee90f5dfe0c620bf10c5f169af07bd65aff2d4836b",
+    "backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+    "core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+    "core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+    "core/envs/mujoco/behavior_lib/Action/Transfer.py": "52049102c86b66ac805c322ad6f3dd234846b8aef7eb8248e4695340a886c899",
+    "core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+    "core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+    "core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+    "core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e"
+  },
+  "video": null
+}

@@ -1,0 +1,174 @@
+{
+  "label": "PHYSICS PASS",
+  "stable_support_last_1s": true,
+  "success": true,
+  "scene_kind": "rs_garden inspired, simplified collision-furniture; NOT complete rs_garden",
+  "roof": false,
+  "model": {
+    "bodies": 73,
+    "geoms": 180,
+    "meshes": 96,
+    "actuators": 44,
+    "timestep": 0.002
+  },
+  "initial": {
+    "base_link": [
+      -1.15,
+      -0.85,
+      0.0
+    ],
+    "spot_body": [
+      1.56,
+      -0.98,
+      0.46
+    ],
+    "spot_delivery_box": [
+      1.49,
+      -0.98,
+      0.621
+    ],
+    "left_object": [
+      0.25,
+      0.37,
+      0.747
+    ],
+    "right_object": [
+      0.25,
+      -0.37,
+      0.747
+    ]
+  },
+  "target": {
+    "r1_dock": [
+      0.0,
+      0.0
+    ],
+    "r1_final": [
+      0.1,
+      0.0
+    ],
+    "spot_base": [
+      1.56,
+      0.12
+    ],
+    "r1_box_x": 0.16,
+    "spot_box": "carried on physical tray near spot goal"
+  },
+  "simulated_seconds": 155.000000000012,
+  "bt_status": {
+    "r1": "SUCCESS",
+    "spot": "SUCCESS"
+  },
+  "bt_index": {
+    "r1": 3,
+    "spot": 2
+  },
+  "spot_actual_steps": 56,
+  "r1_plan_cells": 12,
+  "spot_plan_cells": 9,
+  "initial_separation_m": 2.713116289435453,
+  "max_wall_furniture_penetration_m": 0.0,
+  "wall_furniture_contact_sample_counts": {
+    "r1": 0,
+    "spot": 0
+  },
+  "r1_two_pad_samples": {
+    "left": 200,
+    "right": 200
+  },
+  "r1_lift_contact_samples": {
+    "left": 92,
+    "right": 95
+  },
+  "r1_ik_errors": {
+    "left": {
+      "approach": 0.00025,
+      "descend": 0.0001,
+      "lift": 0.0001,
+      "carry": 1e-05,
+      "lower": 8e-05,
+      "retreat": 5e-05
+    },
+    "right": {
+      "approach": 0.00025,
+      "descend": 0.0001,
+      "lift": 0.0001,
+      "carry": 1e-05,
+      "lower": 7e-05,
+      "retreat": 5e-05
+    }
+  },
+  "final": {
+    "time": 154.952,
+    "r1": [
+      0.09999999999999853,
+      -6.661338147750939e-16,
+      0.0
+    ],
+    "spot": [
+      1.5782263918674395,
+      0.018072850692605953,
+      0.4309860071220861
+    ],
+    "box": [
+      1.457626249059148,
+      -0.0024689942686255528,
+      0.5878228936484968
+    ],
+    "left": [
+      0.09404125894835628,
+      0.36592464187762813,
+      0.735246065091267
+    ],
+    "right": [
+      0.15324623981322977,
+      -0.3294245724369458,
+      0.7442460650912671
+    ],
+    "spot_feet_steps": 56,
+    "contact": {
+      "wall_furniture_max_penetration": 0.0,
+      "r1_wall_furniture_contacts": 0,
+      "spot_wall_furniture_contacts": 0,
+      "box_tray_contacts": 5,
+      "shelf_support": {
+        "left": true,
+        "right": true
+      },
+      "arm_pad_contacts": {
+        "left": [
+          false,
+          false
+        ],
+        "right": [
+          false,
+          false
+        ]
+      }
+    },
+    "bt": {
+      "r1": "SUCCESS",
+      "spot": "SUCCESS"
+    },
+    "resource_owners": {}
+  },
+  "events": [
+    {
+      "t": 10.38,
+      "event": "r1_navigation_arrived"
+    },
+    {
+      "t": 10.4,
+      "event": "r1_grasp_start"
+    },
+    {
+      "t": 125.58,
+      "event": "spot_inspect_and_deliver_arrived"
+    }
+  ],
+  "limitations": [
+    "Spot 箱体为初始自由体托盘载荷，尚未实现 Spot 主动从玄关抓取/交接台卸货",
+    "R1 平面 base_x/y/rz 是物理位置伺服，不是轮式动力学",
+    "R1 双臂操作是否成功仅以 pad 接触、举升和最终物体位置核验"
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "label": "PHYSICS PASS",
+  "stable_support_last_1s": true,
+  "success": true,
+  "scene_kind": "complete original rs_garden layout, uniformly scaled, with roof and ceilings removed; collision proxies approximate mesh footprints",
+  "roof": false,
+  "model": {
+    "bodies": 244,
+    "geoms": 574,
+    "meshes": 353,
+    "actuators": 44,
+    "timestep": 0.002
+  },
+  "initial": {
+    "base_link": [
+      -2.1,
+      -4.55,
+      0.0
+    ],
+    "spot_body": [
+      -3.0,
+      -10.8,
+      0.46
+    ],
+    "spot_delivery_box": [
+      -3.07,
+      -10.8,
+      0.621
+    ],
+    "left_object": [
+      -1.85,
+      -9.33,
+      0.747
+    ],
+    "right_object": [
+      -1.85,
+      -10.07,
+      0.747
+    ]
+  },
+  "target": {
+    "r1_dock": [
+      -2.1,
+      -9.7
+    ],
+    "r1_final": [
+      -2.0,
+      -9.7
+    ],
+    "spot_base": [
+      -3.0,
+      -10.2
+    ],
+    "r1_box_x": -1.9400000000000002,
+    "spot_box": "freely resting on physical tray at rendezvous"
+  },
+  "behavior_trees": {
+    "r1": [
+      "r1_navigation",
+      "wait_for_spot_loaded_arrival",
+      "r1_left_arm_contact",
+      "r1_handled_items_released_on_real_shelves"
+    ],
+    "spot": [
+      "spot_inspect_and_deliver",
+      "physical_delivery_and_r1_meal_prepared"
+    ]
+  },
+  "causal_delivery_gate": true,
+  "static_plans": {
+    "r1": {
+      "waypoints": 38,
+      "length_m": 5.1499999999999995,
+      "radius_m": 0.36,
+      "resolution_m": 0.08,
+      "blocked_cells": 38230,
+      "total_cells": 82600,
+      "segments_free": true
+    },
+    "spot": {
+      "waypoints": 6,
+      "length_m": 0.6000000000000014,
+      "radius_m": 0.44,
+      "resolution_m": 0.08,
+      "blocked_cells": 42280,
+      "total_cells": 82600,
+      "segments_free": true
+    }
+  },
+  "sample_period_s": 0.05,
+  "simulated_seconds": 110.24199999992447,
+  "bt_status": {
+    "r1": "SUCCESS",
+    "spot": "SUCCESS"
+  },
+  "bt_index": {
+    "r1": 4,
+    "spot": 2
+  },
+  "spot_actual_steps": 40,
+  "r1_plan_cells": 38,
+  "spot_plan_cells": 6,
+  "initial_separation_m": 6.314467515159138,
+  "max_wall_furniture_penetration_m": 0.0,
+  "wall_furniture_contact_sample_counts": {
+    "r1": 0,
+    "spot": 0
+  },
+  "r1_two_pad_samples": {
+    "left": 200
+  },
+  "r1_lift_contact_samples": {
+    "left": 94
+  },
+  "r1_ik_errors": {
+    "left": {
+      "approach": 0.00025,
+      "descend": 0.0001,
+      "lift": 0.0001,
+      "carry": 1e-05,
+      "lower": 8e-05,
+      "retreat": 5e-05
+    }
+  },
+  "final": {
+    "time": 110.242,
+    "bt_node": {
+      "r1": "r1_handled_items_released_on_real_shelves",
+      "spot": "physical_delivery_and_r1_meal_prepared"
+    },
+    "bt_index": {
+      "r1": 4,
+      "spot": 2
+    },
+    "r1": [
+      -2.0002425409453863,
+      -9.69999906462215,
+      0.0
+    ],
+    "spot": [
+      -2.989000617855281,
+      -10.170975311997267,
+      0.45001089705742525
+    ],
+    "box": [
+      -3.1091513631102012,
+      -10.187300806277031,
+      0.6073140196965142
+    ],
+    "left": [
+      -1.9556398662897359,
+      -9.330114081899799,
+      0.7442460650912669
+    ],
+    "right": [
+      -1.85,
+      -10.07,
+      0.744246065091267
+    ],
+    "spot_feet_steps": 40,
+    "contact": {
+      "wall_furniture_max_penetration": 0.0,
+      "r1_wall_furniture_contacts": 0,
+      "spot_wall_furniture_contacts": 0,
+      "box_tray_contacts": 5,
+      "shelf_support": {
+        "left": true,
+        "right": true
+      },
+      "arm_pad_contacts": {
+        "left": [
+          false,
+          false
+        ],
+        "right": [
+          false,
+          false
+        ]
+      }
+    },
+    "bt": {
+      "r1": "SUCCESS",
+      "spot": "SUCCESS"
+    },
+    "resource_owners": {}
+  },
+  "events": [
+    {
+      "t": 37.72,
+      "event": "r1_navigation_arrived"
+    },
+    {
+      "t": 88.16,
+      "event": "spot_inspect_and_deliver_arrived"
+    },
+    {
+      "t": 88.18,
+      "event": "wait_for_spot_loaded_arrival_satisfied"
+    },
+    {
+      "t": 88.2,
+      "event": "r1_grasp_start"
+    },
+    {
+      "t": 110.24,
+      "event": "r1_handled_items_released_on_real_shelves_satisfied"
+    },
+    {
+      "t": 110.24,
+      "event": "physical_delivery_and_r1_meal_prepared_satisfied"
+    }
+  ],
+  "limitations": [
+    "Spot 箱体为初始自由体托盘载荷，尚未实现 Spot 主动从玄关抓取/交接台卸货",
+    "R1 平面 base_x/y/rz 是物理位置伺服，不是轮式动力学",
+    "R1 双臂操作是否成功仅以 pad 接触、举升和最终物体位置核验"
+  ]
+}

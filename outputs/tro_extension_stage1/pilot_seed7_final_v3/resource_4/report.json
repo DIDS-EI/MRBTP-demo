@@ -1,0 +1,1818 @@
+{
+  "episode": {
+    "case": {
+      "name": "resource_4",
+      "actions": [
+        {
+          "name": "Step(r0,Setup)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(seed)"
+          ],
+          "add": [
+            "P(free)",
+            "P(ready)"
+          ],
+          "delete": [
+            "P(seed)"
+          ]
+        },
+        {
+          "name": "Step(r0,Acquire)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(held0)"
+          ],
+          "delete": [
+            "P(free)"
+          ]
+        },
+        {
+          "name": "Step(r0,Finish)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(held0)"
+          ],
+          "add": [
+            "P(done0)",
+            "P(free)"
+          ],
+          "delete": [
+            "P(held0)"
+          ]
+        },
+        {
+          "name": "Step(r1,Acquire)",
+          "robot": 1,
+          "pre": [
+            "P(available1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(held1)"
+          ],
+          "delete": [
+            "P(free)"
+          ]
+        },
+        {
+          "name": "Step(r1,Finish)",
+          "robot": 1,
+          "pre": [
+            "P(available1)",
+            "P(held1)"
+          ],
+          "add": [
+            "P(done1)",
+            "P(free)"
+          ],
+          "delete": [
+            "P(held1)"
+          ]
+        },
+        {
+          "name": "Step(r2,Acquire)",
+          "robot": 2,
+          "pre": [
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(held2)"
+          ],
+          "delete": [
+            "P(free)"
+          ]
+        },
+        {
+          "name": "Step(r2,Finish)",
+          "robot": 2,
+          "pre": [
+            "P(available2)",
+            "P(held2)"
+          ],
+          "add": [
+            "P(done2)",
+            "P(free)"
+          ],
+          "delete": [
+            "P(held2)"
+          ]
+        },
+        {
+          "name": "Step(r3,Acquire)",
+          "robot": 3,
+          "pre": [
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(held3)"
+          ],
+          "delete": [
+            "P(free)"
+          ]
+        },
+        {
+          "name": "Step(r3,Finish)",
+          "robot": 3,
+          "pre": [
+            "P(available3)",
+            "P(held3)"
+          ],
+          "add": [
+            "P(done3)",
+            "P(free)"
+          ],
+          "delete": [
+            "P(held3)"
+          ]
+        }
+      ],
+      "start": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(seed)"
+      ],
+      "goal": [
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)"
+      ],
+      "witness": [
+        "Step(r0,Setup)",
+        "Step(r0,Acquire)",
+        "Step(r0,Finish)",
+        "Step(r1,Acquire)",
+        "Step(r1,Finish)",
+        "Step(r2,Acquire)",
+        "Step(r2,Finish)",
+        "Step(r3,Acquire)",
+        "Step(r3,Finish)"
+      ],
+      "focus": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "source": "TRO baseline pilot, explicit symbolic model; not original paper benchmark"
+    },
+    "family": "resource",
+    "disturbance": null
+  },
+  "independent_bfs_witness": [
+    "Step(r0,Setup)",
+    "Step(r0,Acquire)",
+    "Step(r0,Finish)",
+    "Step(r1,Acquire)",
+    "Step(r1,Finish)",
+    "Step(r2,Acquire)",
+    "Step(r2,Finish)",
+    "Step(r3,Acquire)",
+    "Step(r3,Finish)"
+  ],
+  "external_initial": {
+    "status": "solved",
+    "plan": [
+      "Step(r0,Setup)",
+      "Step(r0,Acquire)",
+      "Step(r0,Finish)",
+      "Step(r1,Acquire)",
+      "Step(r1,Finish)",
+      "Step(r2,Acquire)",
+      "Step(r2,Finish)",
+      "Step(r3,Acquire)",
+      "Step(r3,Finish)"
+    ],
+    "seconds": 0.1322622920270078,
+    "returncode": 0,
+    "expanded": 10,
+    "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_extension_stage1/pilot_seed7_final_v3/resource_4/initial_fd"
+  },
+  "results": {
+    "mrbtp_core_real_state": {
+      "method": "mrbtp_core_real_state",
+      "status": "goal",
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              "root/58/2/0/1/0/1/1",
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              "root/58/2/0/1/0/1/1",
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              "root/58/2/0/1/1",
+              "Step(r0,Acquire)"
+            ],
+            "1": [
+              "root/49/1/0/1/1",
+              "Step(r1,Acquire)"
+            ],
+            "2": [
+              "root/49/1/0/1/1",
+              "Step(r2,Acquire)"
+            ],
+            "3": [
+              "root/49/1/0/1/1",
+              "Step(r3,Acquire)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              "root/58/2/0/1/1",
+              "Step(r0,Acquire)"
+            ]
+          },
+          "reasons": [
+            {
+              "robot": 1,
+              "action": "Step(r1,Acquire)",
+              "reason": "predicted_selection_changed"
+            },
+            {
+              "robot": 2,
+              "action": "Step(r2,Acquire)",
+              "reason": "predicted_selection_changed"
+            },
+            {
+              "robot": 3,
+              "action": "Step(r3,Acquire)",
+              "reason": "predicted_selection_changed"
+            }
+          ],
+          "started": [
+            "Step(r0,Acquire)"
+          ],
+          "committed": [
+            "Step(r0,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(held0)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 2,
+          "finish_tick": 3,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(held0)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              "root/58/2/1",
+              "Step(r0,Finish)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              "root/58/2/1",
+              "Step(r0,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Finish)"
+          ],
+          "committed": [
+            "Step(r0,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 3,
+          "finish_tick": 4,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              "root/35/1/0/1/1",
+              "Step(r1,Acquire)"
+            ],
+            "2": [
+              "root/35/1/0/1/1",
+              "Step(r2,Acquire)"
+            ],
+            "3": [
+              "root/35/1/0/1/1",
+              "Step(r3,Acquire)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              "root/35/1/0/1/1",
+              "Step(r1,Acquire)"
+            ]
+          },
+          "reasons": [
+            {
+              "robot": 2,
+              "action": "Step(r2,Acquire)",
+              "reason": "predicted_selection_changed"
+            },
+            {
+              "robot": 3,
+              "action": "Step(r3,Acquire)",
+              "reason": "predicted_selection_changed"
+            }
+          ],
+          "started": [
+            "Step(r1,Acquire)"
+          ],
+          "committed": [
+            "Step(r1,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(held1)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 4,
+          "finish_tick": 5,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(held1)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              "root/35/1/1",
+              "Step(r1,Finish)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              "root/35/1/1",
+              "Step(r1,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Finish)"
+          ],
+          "committed": [
+            "Step(r1,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 5,
+          "finish_tick": 6,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              "root/10/1/0/1/1",
+              "Step(r2,Acquire)"
+            ],
+            "3": [
+              "root/10/1/0/1/1",
+              "Step(r3,Acquire)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              "root/10/1/0/1/1",
+              "Step(r2,Acquire)"
+            ]
+          },
+          "reasons": [
+            {
+              "robot": 3,
+              "action": "Step(r3,Acquire)",
+              "reason": "predicted_selection_changed"
+            }
+          ],
+          "started": [
+            "Step(r2,Acquire)"
+          ],
+          "committed": [
+            "Step(r2,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(held2)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 6,
+          "finish_tick": 7,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(held2)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              "root/10/1/1",
+              "Step(r2,Finish)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              "root/10/1/1",
+              "Step(r2,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Finish)"
+          ],
+          "committed": [
+            "Step(r2,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 7,
+          "finish_tick": 8,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "3": [
+              "root/1/0/1/1",
+              "Step(r3,Acquire)"
+            ]
+          },
+          "admitted": {
+            "3": [
+              "root/1/0/1/1",
+              "Step(r3,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r3,Acquire)"
+          ],
+          "committed": [
+            "Step(r3,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(held3)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 8,
+          "finish_tick": 9,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(held3)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "3": [
+              "root/1/1",
+              "Step(r3,Finish)"
+            ]
+          },
+          "admitted": {
+            "3": [
+              "root/1/1",
+              "Step(r3,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r3,Finish)"
+          ],
+          "committed": [
+            "Step(r3,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "settings": {
+            "planner": "core.btp.multi_robot_basic.MABTP",
+            "queue_dedup": true,
+            "structure_sharing": false,
+            "action_cost": 1,
+            "intention_sharing": false
+          },
+          "trees": [
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3) & P(free)\n    [-] Sequence\n        --> P(available0) & P(done0) & P(done1) & P(done2) & P(done3) & P(seed)\n        --> Step(r0,Setup)\n    [-] Sequence\n        [o] Fallback\n            --> P(available0) & P(done1) & P(done2) & P(done3) & P(held0)\n            [-] Sequence\n                [o] Fallback\n                    --> P(available0) & P(done1) & P(done2) & P(done3) & P(free) & P(ready)\n                    [-] Sequence\n                        --> P(available0) & P(done1) & P(done2) & P(done3) & P(seed)\n                        --> Step(r0,Setup)\n                --> Step(r0,Acquire)\n        --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(held1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(held1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(held1) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(held2)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(held2) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(done0) & P(done2) & P(done3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(done2) & P(done3) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(held2)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held1) & P(held2) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held1) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(done0) & P(done1) & P(done3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(done1) & P(done3) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held2) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available3) & P(done0) & P(done1) & P(done2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available3) & P(done1) & P(done2) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(held2) & P(ready)\n            --> Step(r0,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held2) & P(seed)\n                    --> Step(r0,Setup)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held2) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(held3) & P(ready)\n            --> Step(r0,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held3) & P(seed)\n                    --> Step(r0,Setup)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held1) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(held2) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held1) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(held1) & P(ready)\n            --> Step(r0,Acquire)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held3) & P(ready)\n            --> Step(r0,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held3) & P(seed)\n                    --> Step(r0,Setup)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held2) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(held1) & P(ready)\n            --> Step(r0,Acquire)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held2) & P(ready)\n            --> Step(r0,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(done3) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held2) & P(held3) & P(ready)\n            --> Step(r0,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(held3) & P(seed)\n                    --> Step(r0,Setup)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held2) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available3) & P(done2) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(held3) & P(ready)\n            --> Step(r0,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held3) & P(seed)\n                    --> Step(r0,Setup)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(held2) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(held2) & P(ready)\n            --> Step(r0,Acquire)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(available3) & P(done1) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held3) & P(ready)\n            --> Step(r0,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held3) & P(seed)\n                    --> Step(r0,Setup)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held3) & P(ready)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held2) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held2) & P(ready)\n            --> Step(r0,Acquire)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(ready)\n            --> Step(r0,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(ready)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(ready)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed)\n                            --> Step(r0,Setup)\n                    --> Step(r0,Acquire)\n            --> Step(r0,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held3) & P(seed)\n            --> Step(r0,Setup)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(seed)\n            --> Step(r0,Setup)\n",
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3) & P(free)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(done0) & P(done2) & P(done3) & P(held1)\n            [-] Sequence\n                --> P(available1) & P(done0) & P(done2) & P(done3) & P(free) & P(ready)\n                --> Step(r1,Acquire)\n        --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(held0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(held1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(held0) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(held2)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(held2) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(held3)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(held2)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(held2) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held2) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done1) & P(done3) & P(free) & P(held2) & P(ready)\n            --> Step(r1,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held2) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done1) & P(done2) & P(free) & P(held3) & P(ready)\n            --> Step(r1,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held2) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done0) & P(done1) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done1) & P(done3) & P(free) & P(held0) & P(ready)\n            --> Step(r1,Acquire)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held3) & P(ready)\n            --> Step(r1,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held2) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held2) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done0) & P(done1) & P(done2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done1) & P(done2) & P(free) & P(held0) & P(ready)\n            --> Step(r1,Acquire)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held2) & P(ready)\n            --> Step(r1,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done1) & P(free) & P(held2) & P(held3) & P(ready)\n            --> Step(r1,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held2) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(held3) & P(ready)\n            --> Step(r1,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(held2) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held2) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(held2) & P(ready)\n            --> Step(r1,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held3) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done1) & P(free) & P(held3) & P(ready)\n            --> Step(r1,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held3) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held2) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held2) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done1) & P(free) & P(held2) & P(ready)\n            --> Step(r1,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held3) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(ready)\n            --> Step(r1,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held3) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(ready)\n                    --> Step(r1,Acquire)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(seed)\n            --> Step(r1,Finish)\n",
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3) & P(free)\n    [-] Sequence\n        [o] Fallback\n            --> P(available2) & P(done0) & P(done1) & P(done3) & P(held2)\n            [-] Sequence\n                --> P(available2) & P(done0) & P(done1) & P(done3) & P(free) & P(ready)\n                --> Step(r2,Acquire)\n        --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(held0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(held2)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(held0) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(held1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(held2)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(held1) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(held1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(held2)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(held1) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(done0) & P(done3) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done2) & P(done3) & P(free) & P(held1) & P(ready)\n            --> Step(r2,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held1) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(done2) & P(free) & P(held3) & P(ready)\n            --> Step(r2,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(held3)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held1) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done0) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done2) & P(done3) & P(free) & P(held0) & P(ready)\n            --> Step(r2,Acquire)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(done2) & P(free) & P(held3) & P(ready)\n            --> Step(r2,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done0) & P(done1) & P(done2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(done2) & P(free) & P(held0) & P(ready)\n            --> Step(r2,Acquire)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(done2) & P(free) & P(held1) & P(ready)\n            --> Step(r2,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done2) & P(free) & P(held1) & P(held3) & P(ready)\n            --> Step(r2,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done2) & P(free) & P(held0) & P(held3) & P(ready)\n            --> Step(r2,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held1) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done2) & P(free) & P(held0) & P(held1) & P(ready)\n            --> Step(r2,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(held3) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done2) & P(free) & P(held3) & P(ready)\n            --> Step(r2,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held3) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done2) & P(free) & P(held1) & P(ready)\n            --> Step(r2,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(held3) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done2) & P(free) & P(held0) & P(ready)\n            --> Step(r2,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(held3) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(ready)\n                    --> Step(r2,Acquire)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(seed)\n            --> Step(r2,Finish)\n",
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3) & P(free)\n    [-] Sequence\n        [o] Fallback\n            --> P(available3) & P(done0) & P(done1) & P(done2) & P(held3)\n            [-] Sequence\n                --> P(available3) & P(done0) & P(done1) & P(done2) & P(free) & P(ready)\n                --> Step(r3,Acquire)\n        --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(held0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available3) & P(done1) & P(done2) & P(held0) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(held0) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(held1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(done0) & P(done2) & P(held1) & P(held3)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(held1) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(done0) & P(done1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available3) & P(done1) & P(done2) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(held1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held1) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(held1) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(done0) & P(done2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(done0) & P(done2) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(done0) & P(done1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(done0) & P(done1) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available3) & P(done1) & P(done2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(done3) & P(free) & P(held1) & P(ready)\n            --> Step(r3,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held1) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(done3) & P(free) & P(held2) & P(ready)\n            --> Step(r3,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(held0) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(held2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held2) & P(held3)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held1) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(held0) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done0) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(done3) & P(free) & P(held0) & P(ready)\n            --> Step(r3,Acquire)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(done3) & P(free) & P(held2) & P(ready)\n            --> Step(r3,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(held1) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done0) & P(done1) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(done3) & P(free) & P(held0) & P(ready)\n            --> Step(r3,Acquire)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(done3) & P(free) & P(held1) & P(ready)\n            --> Step(r3,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held1) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done3) & P(free) & P(held1) & P(held2) & P(ready)\n            --> Step(r3,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held0) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done3) & P(free) & P(held0) & P(held2) & P(ready)\n            --> Step(r3,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(held1) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held0) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done3) & P(free) & P(held0) & P(held1) & P(ready)\n            --> Step(r3,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(done0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(done0) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held1) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done3) & P(free) & P(held2) & P(ready)\n            --> Step(r3,Acquire)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held2) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held1) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held1) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done3) & P(free) & P(held1) & P(ready)\n            --> Step(r3,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(held0) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(held0) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held1) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done3) & P(free) & P(held0) & P(ready)\n            --> Step(r3,Acquire)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held2) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held2) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(free) & P(ready)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(held3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(free) & P(ready)\n                    --> Step(r3,Acquire)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held1) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held1) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(held0) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held0) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(seed)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(held3) & P(seed)\n            --> Step(r3,Finish)\n"
+          ],
+          "expanded": 245,
+          "node_count": 1713,
+          "note": "no intention sharing; fresh memoryless queries; normalized executor, not original runtime"
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 9,
+      "actions": 9,
+      "peak_batch": 1,
+      "recovery": {
+        "event_tick": null,
+        "first_completion_tick": null,
+        "goal_tick": null
+      },
+      "costs": {
+        "initial_planning_seconds": 0.006472041015513241,
+        "initial_construction_seconds": 0.02917745802551508,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    },
+    "fd_native_dag": {
+      "method": "fd_native_dag",
+      "status": "goal",
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              1,
+              "Step(r0,Acquire)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              1,
+              "Step(r0,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Acquire)"
+          ],
+          "committed": [
+            "Step(r0,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(held0)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 2,
+          "finish_tick": 3,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(held0)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              2,
+              "Step(r0,Finish)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              2,
+              "Step(r0,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Finish)"
+          ],
+          "committed": [
+            "Step(r0,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 3,
+          "finish_tick": 4,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              3,
+              "Step(r1,Acquire)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              3,
+              "Step(r1,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Acquire)"
+          ],
+          "committed": [
+            "Step(r1,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(held1)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 4,
+          "finish_tick": 5,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(held1)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              4,
+              "Step(r1,Finish)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              4,
+              "Step(r1,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Finish)"
+          ],
+          "committed": [
+            "Step(r1,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 5,
+          "finish_tick": 6,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              5,
+              "Step(r2,Acquire)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              5,
+              "Step(r2,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Acquire)"
+          ],
+          "committed": [
+            "Step(r2,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(held2)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 6,
+          "finish_tick": 7,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(held2)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              6,
+              "Step(r2,Finish)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              6,
+              "Step(r2,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Finish)"
+          ],
+          "committed": [
+            "Step(r2,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 7,
+          "finish_tick": 8,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "3": [
+              7,
+              "Step(r3,Acquire)"
+            ]
+          },
+          "admitted": {
+            "3": [
+              7,
+              "Step(r3,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r3,Acquire)"
+          ],
+          "committed": [
+            "Step(r3,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(held3)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 8,
+          "finish_tick": 9,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(held3)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "3": [
+              8,
+              "Step(r3,Finish)"
+            ]
+          },
+          "admitted": {
+            "3": [
+              8,
+              "Step(r3,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r3,Finish)"
+          ],
+          "committed": [
+            "Step(r3,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "plan": [
+            "Step(r0,Setup)",
+            "Step(r0,Acquire)",
+            "Step(r0,Finish)",
+            "Step(r1,Acquire)",
+            "Step(r1,Finish)",
+            "Step(r2,Acquire)",
+            "Step(r2,Finish)",
+            "Step(r3,Acquire)",
+            "Step(r3,Finish)"
+          ],
+          "predecessors": [
+            [],
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              3,
+              5,
+              7
+            ]
+          ],
+          "bt": {},
+          "node_count": 0
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 9,
+      "actions": 9,
+      "peak_batch": 1,
+      "recovery": {
+        "event_tick": null,
+        "first_completion_tick": null,
+        "goal_tick": null
+      },
+      "costs": {
+        "initial_planning_seconds": 0.1322622920270078,
+        "initial_construction_seconds": 3.241701051592827e-05,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    },
+    "fd_plan_bt": {
+      "method": "fd_plan_bt",
+      "status": "goal",
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              1,
+              "Step(r0,Acquire)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              1,
+              "Step(r0,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Acquire)"
+          ],
+          "committed": [
+            "Step(r0,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(held0)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 2,
+          "finish_tick": 3,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(held0)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              2,
+              "Step(r0,Finish)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              2,
+              "Step(r0,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Finish)"
+          ],
+          "committed": [
+            "Step(r0,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 3,
+          "finish_tick": 4,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              3,
+              "Step(r1,Acquire)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              3,
+              "Step(r1,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Acquire)"
+          ],
+          "committed": [
+            "Step(r1,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(held1)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 4,
+          "finish_tick": 5,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(held1)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              4,
+              "Step(r1,Finish)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              4,
+              "Step(r1,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Finish)"
+          ],
+          "committed": [
+            "Step(r1,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 5,
+          "finish_tick": 6,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              5,
+              "Step(r2,Acquire)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              5,
+              "Step(r2,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Acquire)"
+          ],
+          "committed": [
+            "Step(r2,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(held2)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 6,
+          "finish_tick": 7,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(held2)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              6,
+              "Step(r2,Finish)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              6,
+              "Step(r2,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Finish)"
+          ],
+          "committed": [
+            "Step(r2,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 7,
+          "finish_tick": 8,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "3": [
+              7,
+              "Step(r3,Acquire)"
+            ]
+          },
+          "admitted": {
+            "3": [
+              7,
+              "Step(r3,Acquire)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r3,Acquire)"
+          ],
+          "committed": [
+            "Step(r3,Acquire)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(held3)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 8,
+          "finish_tick": 9,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(held3)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "3": [
+              8,
+              "Step(r3,Finish)"
+            ]
+          },
+          "admitted": {
+            "3": [
+              8,
+              "Step(r3,Finish)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r3,Finish)"
+          ],
+          "committed": [
+            "Step(r3,Finish)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "plan": [
+            "Step(r0,Setup)",
+            "Step(r0,Acquire)",
+            "Step(r0,Finish)",
+            "Step(r1,Acquire)",
+            "Step(r1,Finish)",
+            "Step(r2,Acquire)",
+            "Step(r2,Finish)",
+            "Step(r3,Acquire)",
+            "Step(r3,Finish)"
+          ],
+          "predecessors": [
+            [],
+            [
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              1,
+              2
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            [
+              1,
+              3,
+              5
+            ],
+            [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            [
+              1,
+              3,
+              5,
+              7
+            ]
+          ],
+          "bt": {
+            "0": "{-} robot0\n    --> 0:Step(r0,Setup)\n    --> 1:Step(r0,Acquire)\n    --> 2:Step(r0,Finish)\n",
+            "1": "{-} robot1\n    --> 3:Step(r1,Acquire)\n    --> 4:Step(r1,Finish)\n",
+            "2": "{-} robot2\n    --> 5:Step(r2,Acquire)\n    --> 6:Step(r2,Finish)\n",
+            "3": "{-} robot3\n    --> 7:Step(r3,Acquire)\n    --> 8:Step(r3,Finish)\n"
+          },
+          "node_count": 13
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 9,
+      "actions": 9,
+      "peak_batch": 1,
+      "recovery": {
+        "event_tick": null,
+        "first_completion_tick": null,
+        "goal_tick": null
+      },
+      "costs": {
+        "initial_planning_seconds": 0.1322622920270078,
+        "initial_construction_seconds": 7.787504000589252e-05,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    }
+  },
+  "native_bt_observable_equal": true
+}

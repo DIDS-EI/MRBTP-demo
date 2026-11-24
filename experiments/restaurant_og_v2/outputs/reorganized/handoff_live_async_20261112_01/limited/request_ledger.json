@@ -1,0 +1,118 @@
+[
+  {
+    "phase": "limited_fresh",
+    "request": {
+      "context": {
+        "request_id": "live-limited_fresh",
+        "robot": "fetch1",
+        "time": 81.65007029101253,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "live-limited_fresh-m1",
+            "time": 81.65007029101253,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 81.65011583291925,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "live-limited_fresh",
+          "robot": "fetch1",
+          "time": 81.65007029101253,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "live-limited_fresh-m1",
+              "time": 81.65007029101253,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 81.65011583291925,
+        "submitted_sim_time": 163.30000000005163
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "live-limited_fresh",
+          "claims": [
+            {
+              "message_id": "live-limited_fresh-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "parcel 在 goal 当前允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备当前已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 25.89763458399102,
+          "usage": {
+            "prompt_tokens": 469,
+            "completion_tokens": 1834,
+            "total_tokens": 2303
+          },
+          "semantic_input": {
+            "request_id": "live-limited_fresh",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "live-limited_fresh-m1",
+                "speaker": "go2",
+                "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 107.54807416594122,
+        "observed_at": 107.55113862501457,
+        "observed_sim_time": 215.10000000029896,
+        "submitted_at": 81.65011583291925,
+        "submitted_sim_time": 163.30000000005163
+      }
+    ]
+  }
+]

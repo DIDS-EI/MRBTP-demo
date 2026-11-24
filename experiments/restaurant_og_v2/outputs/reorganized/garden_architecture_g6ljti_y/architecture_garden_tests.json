@@ -1,0 +1,101 @@
+{
+  "success": true,
+  "new_native_fullrun_validated": false,
+  "old_fullpass_used_as_new_success": false,
+  "physics_period": 0.002,
+  "legacy_observation_period": 0.05,
+  "new_observation_period": 0.002,
+  "trajectory_record_period": 0.05,
+  "comparison_steps": 300,
+  "tests": [
+    {
+      "name": "__main__.GardenArchitectureTests.test_01_native_two_seconds_is_incomplete",
+      "passed": true
+    },
+    {
+      "name": "__main__.GardenArchitectureTests.test_02_recorded_frame_paired_controls_exact_300",
+      "passed": true
+    },
+    {
+      "name": "__main__.GardenArchitectureTests.test_03_free_rollout_300_observation_period_difference",
+      "passed": true
+    },
+    {
+      "name": "__main__.GardenArchitectureTests.test_04_command_shadow_and_tick_clock_owner",
+      "passed": true
+    },
+    {
+      "name": "__main__.GardenArchitectureTests.test_05_calibration_and_copied_behavior",
+      "passed": true
+    },
+    {
+      "name": "__main__.GardenArchitectureTests.test_06_scene_api_when_available",
+      "passed": true
+    }
+  ],
+  "limitations": [
+    "历史0.05秒录制帧无控制器缓存；对照从同帧重新初始化两侧控制器。",
+    "paired-state 对照验证控制计算；自由运行差异单列，不冒充逐步旧轨迹复现。",
+    "2秒原生限时未完成必须保存 success=false；历史全程 PASS 单独保留。"
+  ],
+  "output": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/garden_architecture_g6ljti_y",
+  "native_short_run": {
+    "success": false,
+    "label": "NATIVE INCOMPLETE",
+    "physics_steps": 1000,
+    "simulated_seconds": 2.0000000000000013,
+    "stats": {
+      "spot_hold_samples": 0,
+      "r1_hold_samples": 0,
+      "door_supported_samples": 0,
+      "living_supported_samples": 0,
+      "max_static_penetration_m": 0.0,
+      "state_guard_steps": 1000,
+      "execution_state_write_count": 0,
+      "solver_warnings": 0
+    },
+    "scene_provider": "compiled_snapshot_fallback",
+    "initializer_source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/scenes/garden/__init__.py",
+    "calibration_source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/tasks/garden_delivery/runner.py"
+  },
+  "paired_controls": {
+    "frame_index": 0,
+    "recorded_time": 0.05,
+    "steps": 300,
+    "control_max_abs_difference": {
+      "spot": 0.0,
+      "r1": 0.0
+    },
+    "exact": true,
+    "main_guard_steps": 300,
+    "full_dynamics_contact_copy": true,
+    "cache_reinitialized_from_recorded_frame": true,
+    "compared_callable": "legacy Relay.tick: Spot.update(dt)+R1.update()",
+    "new_callable": "ControlWorld.compute: SpotController+R1ProController"
+  },
+  "free_rollout": {
+    "steps": 300,
+    "duration": 0.6,
+    "start_time": 0.05,
+    "end_time": 0.6500000000000005,
+    "qpos_rms_all_coordinates": 1.513620021681427e-05,
+    "qpos_max_abs": 0.00022803358184549094,
+    "control_rms": 2.7296740874203767e-05,
+    "control_max_abs": 0.0002601896599820769,
+    "legacy_forward_period": 0.05,
+    "new_forward_period": 0.002,
+    "explanation": "计算实现相同；旧tick每25步forward，新world每步forward改变下一步观测时刻。"
+  },
+  "copied_behavior_definitions_ast_equivalent": 9,
+  "mechanical_offset_exact": true,
+  "calibration_provider": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/tasks/garden_delivery/runner.py",
+  "scene_api": {
+    "provider": "compiled_snapshot_fallback",
+    "pending": "ArmedGardenScene；目前已存在 GardenScene，runner 不调用旧 builder"
+  },
+  "frozen_files_checked": 107,
+  "frozen_files_unchanged": true,
+  "active_runner_sha256": "93dabd3387b07e24cab4181d2e0e6f8e2325320187c617f3bf64977f0b702ead",
+  "test_count": 6,
+  "failure_count": 0
+}

@@ -1,0 +1,54 @@
+{
+  "task": "og_fetch_x2",
+  "validation": "STATIC_COMPILE_AND_DESIGN_ONLY",
+  "physics_steps": 0,
+  "rollout_success": null,
+  "robots": 3,
+  "tree_blueprints": 3,
+  "og_instances": 13,
+  "geoms": 156,
+  "actuators": 30,
+  "start_to_work_distance_m": {
+    "fetch0": 1.8199999999999998,
+    "drone": 1.4534441853748634,
+    "fetch1": 1.8199999999999998
+  },
+  "initial_penetrations_gt_2mm": [],
+  "symbolic_design_check": {
+    "mode": "offline symbolic design consistency only, no BT execution or physical success",
+    "all_actions_reachable": true,
+    "goal_reachable": true,
+    "rounds": [
+      [
+        "FlyEmpty(drone,pickup)",
+        "NavigateDock(fetch1,unload_bay)"
+      ],
+      [
+        "NavigateDock(fetch0,load_bay)"
+      ],
+      [
+        "Load(fetch0,parcel,drone)"
+      ],
+      [
+        "ClearBay(fetch0)"
+      ],
+      [
+        "Retreat(fetch0)",
+        "FlyLoaded(drone,parcel,delivery)"
+      ],
+      [
+        "Unload(fetch1,parcel,drone,goal)"
+      ],
+      [
+        "ClearBay(fetch1)"
+      ],
+      [
+        "FlyEmpty(drone,retreat)",
+        "Retreat(fetch1)"
+      ]
+    ],
+    "missing_goal": []
+  },
+  "fetch_base": "planar 3DOF servo prototype, mobile controller unimplemented, not differential wheels",
+  "asset_files_exist": true
+}

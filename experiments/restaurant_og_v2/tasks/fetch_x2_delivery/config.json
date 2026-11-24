@@ -1,0 +1,41 @@
+{
+  "name": "fetch_x2_delivery",
+  "legacy_id": "og_fetch_x2",
+  "scene": "restaurant_brunch",
+  "backend": "native robots + ControlWorld",
+  "default_seconds": null,
+  "run_limitation": "New runtime uses unified robots and single ControlWorld. Scene assembly temporarily reads the frozen builder; historical media is immutable.",
+  "backend_sources": [
+    "tasks/restaurant_runner.py",
+    "sim/restaurant_world.py",
+    "sim/base_world.py"
+  ],
+  "media": {
+    "source": "outputs/og_fetch_x2/video.mp4",
+    "manifest": "outputs/og_fetch_x2/video_metadata.json",
+    "result": "outputs/og_fetch_x2/result.json",
+    "scene": "outputs/og_fetch_x2/scene.xml",
+    "trajectory": "outputs/og_fetch_x2/trajectory.npz",
+    "trace": "outputs/og_fetch_x2/bt_trace.json",
+    "sha256": {
+      "source": "6f5c3fdc94e91d5a83b213bc8f9a0445a840351560c4b9023278229be7782293",
+      "manifest": "ec1be0c7c8fad69a677ecaaed1fbd965ed13ec06a1a85c6781c239943b483ce8",
+      "result": "7024118ca56de4e072e3a4abd9e3108b4ad47f42787d4d2984777a009309c00e",
+      "scene": "3cc587134e00a548008aafd4fb31cd60907be8920d65ba9e7e7f59186c9c77a8",
+      "trajectory": "4ecc7080e68f3a7ef23b6ab34407d94706c12c016bf2f83220302901ae867fdf",
+      "trace": "de73384078b1a00dd9808d8a68ab2c19526ec620b9058417c045adb2456a07e6"
+    }
+  },
+  "render": {
+    "fps": 12,
+    "speed": 1
+  },
+  "cargo_bodies": [
+    "object_parcel"
+  ],
+  "focus_bodies": [
+    "fetch0_base_link",
+    "fetch1_base_link",
+    "drone_x2"
+  ]
+}

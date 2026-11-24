@@ -1,0 +1,1237 @@
+{
+  "input_sha256": "4ecde99f749af13e0b18fbdca3e5adec4e8e9545437c933b9bf9776b1ee01b50",
+  "robots": 4,
+  "cells": [
+    "n4_l3_w2_k2_token_d1_none",
+    "n4_l3_w2_k2_token_d1_single",
+    "n4_l3_w2_k2_token_d3_none",
+    "n4_l3_w2_k2_token_d3_single"
+  ],
+  "attempts": [
+    {
+      "limit_seconds": 15.0,
+      "status": "timeout_unknown",
+      "artifact_seconds": 15.001460624975152,
+      "call_seconds_including_cleanup": 15.006502290954813,
+      "post_artifact_cleanup_seconds": 0.0050416659796610475,
+      "detail": {
+        "hard_watchdog": true
+      }
+    },
+    {
+      "limit_seconds": 30.0,
+      "status": "generated_not_solvability_proof",
+      "artifact_seconds": 21.0094966670149,
+      "call_seconds_including_cleanup": 21.009761666995473,
+      "post_artifact_cleanup_seconds": 0.0002649999805726111,
+      "detail": {
+        "search_seconds": 18.296094540972263,
+        "btml_seconds": 0.7467217079829425,
+        "expanded": 14751
+      }
+    }
+  ],
+  "results": [
+    {
+      "name": "n4_l3_w2_k2_token_d1_none",
+      "results": {
+        "mrbtp_no_is": {
+          "method": "mrbtp_no_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 12,
+          "stopped_tick": 12,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 6.949292582983617,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 12,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 6.949292582983617,
+            "execution_seconds": 16.224277539993636,
+            "charged_compute_seconds": 44.183066789992154
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 23.339796165993903,
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        },
+        "mrbtp_atomic_is": {
+          "method": "mrbtp_atomic_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 12,
+          "stopped_tick": 12,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 24,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 7.326795708970167,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 12,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 7.326795708970167,
+            "execution_seconds": 14.559933333890513,
+            "charged_compute_seconds": 42.89622570987558
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 22.046810291009024,
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        }
+      },
+      "original_fd_reference": {
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 12,
+          "stopped_tick": 12,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 9.945902274921536e-05,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 12,
+            "planning_seconds": 0.24492987501434982,
+            "construction_seconds": 9.945902274921536e-05,
+            "execution_seconds": 0.0001992489560507238,
+            "charged_compute_seconds": 0.24522858299314976
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 12,
+          "stopped_tick": 12,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 0.00026187498588114977,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 12,
+            "planning_seconds": 0.24492987501434982,
+            "construction_seconds": 0.00026187498588114977,
+            "execution_seconds": 0.0006531249382533133,
+            "charged_compute_seconds": 0.24584487493848428
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        }
+      }
+    },
+    {
+      "name": "n4_l3_w2_k2_token_d1_single",
+      "results": {
+        "mrbtp_no_is": {
+          "method": "mrbtp_no_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 13,
+          "stopped_tick": 13,
+          "first_post_fault_finish": 2,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 7.575217459001578,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 13,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 7.575217459001578,
+            "execution_seconds": 13.610963377926964,
+            "charged_compute_seconds": 42.19567750394344
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 21.346219625032973,
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        },
+        "mrbtp_atomic_is": {
+          "method": "mrbtp_atomic_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 13,
+          "stopped_tick": 13,
+          "first_post_fault_finish": 2,
+          "replans": 0,
+          "communication": 26,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 6.783956750005018,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 13,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 6.783956750005018,
+            "execution_seconds": 13.229289084963966,
+            "charged_compute_seconds": 41.022742501983885
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 20.182473624998238,
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        }
+      },
+      "original_fd_reference": {
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 13,
+          "stopped_tick": 13,
+          "first_post_fault_finish": 2,
+          "replans": 1,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 4.650000482797623e-05,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            },
+            {
+              "generation": 1,
+              "planning_seconds": 0.1818649169872515,
+              "construction_seconds": 8.091697236523032e-05,
+              "artifact": {
+                "expanded": 58,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307664,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0069_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 13,
+            "planning_seconds": 0.4267947920016013,
+            "construction_seconds": 0.00012741697719320655,
+            "execution_seconds": 0.00015841604908928275,
+            "charged_compute_seconds": 0.4270806250278838
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 13,
+          "stopped_tick": 13,
+          "first_post_fault_finish": 2,
+          "replans": 1,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 0.00013941701035946608,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            },
+            {
+              "generation": 1,
+              "planning_seconds": 0.1818649169872515,
+              "construction_seconds": 9.454099927097559e-05,
+              "artifact": {
+                "expanded": 58,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307664,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0069_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 13,
+            "planning_seconds": 0.4267947920016013,
+            "construction_seconds": 0.00023395800963044167,
+            "execution_seconds": 0.0003781260456889868,
+            "charged_compute_seconds": 0.42740687605692074
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "n4_l3_w2_k2_token_d3_none",
+      "results": {
+        "mrbtp_no_is": {
+          "method": "mrbtp_no_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 36,
+          "stopped_tick": 36,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 9.069566416961607,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 36,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 9.069566416961607,
+            "execution_seconds": 43.81206821202068,
+            "charged_compute_seconds": 73.89113129599718
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 53.06787974998588,
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        },
+        "mrbtp_atomic_is": {
+          "method": "mrbtp_atomic_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 36,
+          "stopped_tick": 36,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 24,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 9.19283983396599,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 36,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 9.19283983396599,
+            "execution_seconds": 39.35501541476697,
+            "charged_compute_seconds": 69.55735191574786
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 48.725567291956395,
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        }
+      },
+      "original_fd_reference": {
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 36,
+          "stopped_tick": 36,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 4.695798270404339e-05,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 36,
+            "planning_seconds": 0.24492987501434982,
+            "construction_seconds": 4.695798270404339e-05,
+            "execution_seconds": 0.00012653885642066598,
+            "charged_compute_seconds": 0.24510337185347453
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": false,
+          "disabled": [],
+          "finish_tick": 36,
+          "stopped_tick": 36,
+          "first_post_fault_finish": null,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 0.00010862504132091999,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 12,
+            "completed": 12,
+            "cancelled": 0,
+            "logical_makespan": 36,
+            "planning_seconds": 0.24492987501434982,
+            "construction_seconds": 0.00010862504132091999,
+            "execution_seconds": 0.0008977092802524567,
+            "charged_compute_seconds": 0.2459362093359232
+          },
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": null
+          }
+        }
+      }
+    },
+    {
+      "name": "n4_l3_w2_k2_token_d3_single",
+      "results": {
+        "mrbtp_no_is": {
+          "method": "mrbtp_no_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 37,
+          "stopped_tick": 37,
+          "first_post_fault_finish": 4,
+          "replans": 0,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 6.471174000005703,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 37,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 6.471174000005703,
+            "execution_seconds": 33.91143308294704,
+            "charged_compute_seconds": 61.392103749967646
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 40.55567841703305,
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        },
+        "mrbtp_atomic_is": {
+          "method": "mrbtp_atomic_is",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 120
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 37,
+          "stopped_tick": 37,
+          "first_post_fault_finish": 4,
+          "replans": 0,
+          "communication": 26,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 21.0094966670149,
+              "construction_seconds": 6.505482791981194,
+              "artifact": {
+                "search_seconds": 18.296094540972263,
+                "btml_seconds": 0.7467217079829425,
+                "expanded": 14751
+              },
+              "status": "generated_not_solvability_proof"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 37,
+            "planning_seconds": 21.0094966670149,
+            "construction_seconds": 6.505482791981194,
+            "execution_seconds": 29.39586591999978,
+            "charged_compute_seconds": 56.91084537899587
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "execution_followup_call_seconds": 36.090837125026155,
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        }
+      },
+      "original_fd_reference": {
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 37,
+          "stopped_tick": 37,
+          "first_post_fault_finish": 4,
+          "replans": 1,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 4.054198507219553e-05,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            },
+            {
+              "generation": 1,
+              "planning_seconds": 0.1818649169872515,
+              "construction_seconds": 3.120797919109464e-05,
+              "artifact": {
+                "expanded": 58,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307664,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0069_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 37,
+            "planning_seconds": 0.4267947920016013,
+            "construction_seconds": 7.174996426329017e-05,
+            "execution_seconds": 0.00012116512516513467,
+            "charged_compute_seconds": 0.42698770709102973
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "terminal": "goal",
+          "success": true,
+          "budgets": {
+            "horizon": 120,
+            "max_replans": 2,
+            "compute_budget": 30.0
+          },
+          "active": [],
+          "fault_exposed": true,
+          "disabled": [
+            0
+          ],
+          "finish_tick": 37,
+          "stopped_tick": 37,
+          "first_post_fault_finish": 4,
+          "replans": 1,
+          "communication": 0,
+          "costs": [
+            {
+              "generation": 0,
+              "planning_seconds": 0.24492987501434982,
+              "construction_seconds": 0.00010258296970278025,
+              "artifact": {
+                "expanded": 77,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307776,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0068_fd"
+              },
+              "status": "solved"
+            },
+            {
+              "generation": 1,
+              "planning_seconds": 0.1818649169872515,
+              "construction_seconds": 0.00013958301860839128,
+              "artifact": {
+                "expanded": 58,
+                "returncode": 0,
+                "search_reported_peak_kb": 435307664,
+                "deadline_scope": "export+driver+translation+search+parse+validate",
+                "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0069_fd"
+              },
+              "status": "solved"
+            }
+          ],
+          "metrics": {
+            "started": 13,
+            "completed": 12,
+            "cancelled": 1,
+            "logical_makespan": 37,
+            "planning_seconds": 0.4267947920016013,
+            "construction_seconds": 0.00024216598831117153,
+            "execution_seconds": 0.0006521680043078959,
+            "charged_compute_seconds": 0.4276891259942204
+          },
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c0s2)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(c1s2)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "replay": {
+            "verified": true,
+            "fault_oracle": {
+              "status": "solvable",
+              "witness": [
+                "Step(r1,C0S0)",
+                "Step(r1,Release0_0)",
+                "Step(r1,C0S1)",
+                "Step(r1,Release0_1)",
+                "Step(r2,C0S2)",
+                "Step(r2,Release0_2)",
+                "Step(r3,C1S0)",
+                "Step(r3,Release1_0)",
+                "Step(r1,C1S1)",
+                "Step(r1,Release1_1)",
+                "Step(r1,C1S2)",
+                "Step(r1,Release1_2)"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ],
+  "deferred_recovery_requests": []
+}

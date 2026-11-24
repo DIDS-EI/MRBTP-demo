@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "primary_run": "run_v2",
+  "earlier_run": "run_v1 retains the initial 100-step recovery window; run_v2 uses 500 steps, with the same coverage outcomes",
+  "question": "原任务中，哪些恢复只需重绑定，哪些需要重复准备，哪些必须采用初始计划以外的前提/效果路线？",
+  "provenance": {
+    "warehouse_n4_p05_seed900": "原四房/四包裹/四机器人仓储域，本地原论文复现 _cell(4,.5,0)，能力RNG=900，每类别分配两个执行者，镜像目标。",
+    "vh_half_1": "归档 vh_half_25.json id=1，11物体，原有非同构能力，目标牛奶入冰箱。",
+    "vh_homo_2": "归档 vh_homo_25.json id=2，11物体，两机器人均有原左右手能力，目标蛋糕与酒上桌。",
+    "excluded": "没有新增任务、物体、能力、自动掉落、自动释放、失败后移交持物等规则；没有把后来demo或手工figure重构作为原任务。",
+    "runtime_scope": "本地原论文符号复现实现在原子动作、不使用意图共享、不加LLM子树配置下的实测；不等同Unity物理验证或所有论文配置。"
+  },
+  "protocol": {
+    "fault": "在预声明正常前缀边界令一机器人永久退出；不再tick该机器人，不回滚已完成效果。",
+    "fd_prefixes": "Fast Downward生成的正常合法序列，每个非目标动作完成边界，所有机器人分别退出；没有在飞动作。",
+    "native_prefixes": "原MR真实env.step的初态及非目标世界状态变更边界，保留存活机器人BT状态、在飞动作进度与世界事实。",
+    "checkpoint": "py_trees含不能deepcopy的生成器；复用故障前已规划BTML，从初态重放相同正常前缀，逐节点/子树/current_child/agent进度/任务/RNG快照核对一致；随后故障后不reset不规划。",
+    "dag_check": "枚举原计划剩余出现位置的候选执行者，在保守因果/威胁DAG下检验存在性，不是新的控制器墙钟性能评测。",
+    "reorder_check": "去掉DAG顺序，完整枚举剩余出现位置与执行者，仍不允许已完成出现位置重新执行。",
+    "equivalent_closure_check": "整个初始计划中出现过的动作签名；仅归一化动作所属执行者，保留手侧、物体和位置；允许重复执行与任意排序，是诊断oracle，不是已实现的免重规划控制器。",
+    "full_check": "原完整grounded域只删除失败机器人动作，其他动作和目标不变；FD astar(lmcut)找到解后按真实pre/add/delete独立验收。",
+    "strong_gap": "等价动作闭包被证明无解，但完整存活动作域有解。未知不得计为无解。",
+    "oracle_limit": "两种oracle均是同一真实世界状态的存在性分析；不约束幸存者在飞动作承诺或物理时间，不冒充完整执行checkpoint的最优恢复延迟。"
+  },
+  "counts": {
+    "observations": 116,
+    "unique_task_state_failed_triples": 100,
+    "fd_prefix_observations": 56,
+    "native_prefix_observations": 60,
+    "not_independent_trials": true,
+    "full_domain_solved": 108,
+    "full_domain_unreachable": 8,
+    "full_domain_unknown": 0,
+    "equivalent_closure_solved": 108,
+    "equivalent_closure_unreachable": 8,
+    "equivalent_closure_unknown": 0,
+    "strong_gap_witnesses": 0,
+    "fd_dag_solved": 45,
+    "fd_reorder_solved": 45,
+    "fd_remaining_occurrences_fail_but_repetition_succeeds": 7,
+    "native_recoverable": 56,
+    "native_mr_success": 54,
+    "native_mr_horizon_unknown_but_domain_solvable": 2,
+    "native_mr_unfinished_and_domain_unreachable": 4,
+    "oracle_calls": 147
+  },
+  "per_task": [
+    {
+      "task": "warehouse_n4_p05_seed900",
+      "grounded_actions": 16,
+      "fd_prefixes_times_failed_robot": 32,
+      "native_prefixes_times_failed_robot": 28,
+      "dag_and_reorder_solved": 32,
+      "full_domain_solved": 60,
+      "equivalent_closure_solved": 60,
+      "native_mr_success": 28,
+      "strong_gap": 0
+    },
+    {
+      "task": "vh_half_1",
+      "grounded_actions": 90,
+      "fd_prefixes_times_failed_robot": 10,
+      "native_prefixes_times_failed_robot": 10,
+      "dag_and_reorder_solved": 5,
+      "full_domain_solved": 12,
+      "full_domain_unreachable": 8,
+      "equivalent_closure_solved": 12,
+      "repeat_preparation_witnesses": 1,
+      "native_mr_success": 6,
+      "strong_gap": 0
+    },
+    {
+      "task": "vh_homo_2",
+      "grounded_actions": 182,
+      "fd_prefixes_times_failed_robot": 14,
+      "native_prefixes_times_failed_robot": 22,
+      "dag_and_reorder_solved": 8,
+      "full_domain_solved": 36,
+      "equivalent_closure_solved": 36,
+      "repeat_preparation_witnesses": 6,
+      "native_mr_success": 20,
+      "native_mr_horizon_unknown_but_domain_solvable": 2,
+      "strong_gap": 0
+    }
+  ],
+  "concrete_evidence": {
+    "preparation_not_transferable": {
+      "task": "vh_homo_2",
+      "family": "fd_prefix",
+      "prefix": ["Walk(agent-0,wine)"],
+      "failed": 0,
+      "meaning": "到达酒旁的是agent-0，不能只把剩余Grab改给agent-1；后者必须重新执行Walk。剩余出现位置任意重排仍无解，允许复用原Walk/Grab/Put模板即有解。",
+      "evidence_path": "run_v2/vh_homo_2/fd_prefix_audit.json"
+    },
+    "milk_example": {
+      "task": "vh_half_1",
+      "prefix_length": 4,
+      "failed": 0,
+      "remaining_occurrences": ["RightPutIn(agent-0,milk,fridge)"],
+      "closure_recovery": ["Walk(agent-1,milk)", "RightGrab(agent-1,milk)", "Walk(agent-1,fridge)", "RightPutIn(agent-1,milk,fridge)"],
+      "critical_model_limit": "原RightGrab没有禁止抓取别人持有物体的前提，故该符号恢复合法；没有擅自增加掉落/移交，不能宣称物理机器人可从坏机器人手中直接取物。",
+      "evidence_path": "run_v2/vh_half_1/fd_prefix_audit.json"
+    },
+    "missing_capability": {
+      "task": "vh_half_1",
+      "meaning": "唯一会Open的agent-0在冰箱打开前退出，闭包与完整域均无解；不是缺少备用分支。"
+    },
+    "native_uncovered_states": {
+      "task": "vh_homo_2",
+      "normal_ticks": [0, 30],
+      "failed": 0,
+      "recovery_horizon": 500,
+      "net_world_transitions_during_recovery": 0,
+      "full_domain_solved": true,
+      "equivalent_closure_solved": true,
+      "meaning": "原子无IS配置下的预生成树存在已观察覆盖缺口；但既有动作模板已足以构造恢复计划，不证明需要新的动作语义或不同路线。没有定位并修复树生成/分支优先级根因。",
+      "evidence_path": "run_v2/vh_homo_2/native_audit.json"
+    }
+  },
+  "validation": {
+    "tests_passed": 38,
+    "new_audit_tests": 7,
+    "native_observer_matches_uninstrumented_steps": "warehouse and VH regressions passed; VH checked across34 ticks and committed state changes",
+    "source_hashes_rechecked": true,
+    "lints": "no reported diagnostics",
+    "existing_results_modified": false,
+    "existing_project_code_modified_this_round": false,
+    "added_code": ["examples/tro_unified_benchmark/audit_original_tasks.py", "examples/tro_unified_benchmark/test_original_audit.py"]
+  },
+  "decision": {
+    "selective_generation_started": false,
+    "new_TRO_contribution_established": false,
+    "finding": "不是所有恢复都只需改执行者：原任务存在需要恢复执行者本地前提、重复准备步骤的真实缺口。",
+    "gate_result": "三个原任务的本轮故障状态中未发现必须走初始计划签名以外动作路线的证据，因此不启动以这种必要性为依据的选择性生成。",
+    "important_nonclaim": "等价闭包由规划oracle求解；其有解不证明一个廉价、已预生成的控制器能免重规划实现同样覆盖，也不证明所有完整替代续局研究无价值。",
+    "stop_scope": "结束本轮三个实例的区别性审计，不扩同类矩阵、不改动作规则制造正例、不把重复准备直接包装成TRO新算法。",
+    "remaining_unverified": "覆盖可控的反应策略是否比前提回归修复BT或多计划库更有价值；需要单独论证，不由本轮结果保证。",
+    "not_generalized_to": "其余归档任务、其他能力分配、全部可达状态、任意故障时刻、带IS或LLM子树配置、Unity物理执行、CABTO研究。"
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "robot": "fetch1",
+  "type": "ReactiveFallback",
+  "status": "DESIGN_NOT_RUNNING",
+  "children": [
+    {
+      "type": "GoalCondition",
+      "conditions": [
+        "At(parcel,goal)",
+        "TrayEmpty(drone)",
+        "Landed(drone,retreat)",
+        "RotorsStopped(drone)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch1,retreat)"
+      ]
+    },
+    {
+      "type": "LocalSequence",
+      "children": [
+        {
+          "type": "GuardedPrimitive",
+          "action": "NavigateDock(fetch1,unload_bay)",
+          "wait_for": [
+            "AtBase(fetch1,start)"
+          ],
+          "acquire": [
+            "fetch1_staging"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "Unload(fetch1,parcel,drone,goal)",
+          "wait_for": [
+            "Docked(drone,delivery)",
+            "Docked(fetch1,unload_bay)",
+            "Landed(drone,delivery)",
+            "On(parcel,drone)",
+            "RotorsStopped(drone)"
+          ],
+          "acquire": [
+            "unload_bay"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "ClearBay(fetch1)",
+          "wait_for": [
+            "At(parcel,goal)"
+          ],
+          "acquire": [
+            "unload_bay"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "Retreat(fetch1)",
+          "wait_for": [
+            "BayClear(fetch1,unload_bay)"
+          ],
+          "acquire": [
+            "fetch1_retreat"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        }
+      ]
+    }
+  ]
+}

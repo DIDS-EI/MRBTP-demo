@@ -1,0 +1,139 @@
+[
+  {
+    "time": 4.999999999999671,
+    "request": {
+      "robot": "fetch0",
+      "type": "NavigateDock",
+      "resources": [
+        "load_bay"
+      ],
+      "name": "NavigateDock(fetch0)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "target_xy": [
+      -0.02,
+      -0.62
+    ],
+    "accepted": true
+  },
+  {
+    "time": 4.999999999999671,
+    "request": {
+      "robot": "fetch1",
+      "type": "NavigateDock",
+      "resources": [
+        "unload_bay"
+      ],
+      "name": "NavigateDock(fetch1)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "target_xy": [
+      1.1,
+      -0.62
+    ],
+    "accepted": true
+  },
+  {
+    "time": 38.66000000000128,
+    "request": {
+      "robot": "fetch0",
+      "type": "Load",
+      "resources": [
+        "load_bay"
+      ],
+      "object": "parcel",
+      "name": "Load(fetch0,parcel)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "accepted": true
+  },
+  {
+    "time": 71.08000000001574,
+    "request": {
+      "robot": "fetch0",
+      "type": "Retreat",
+      "resources": [
+        "fetch0_retreat"
+      ],
+      "name": "Retreat(fetch0)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "target_xy": [
+      -2.4,
+      -2.4
+    ],
+    "accepted": true
+  },
+  {
+    "time": 71.08000000001574,
+    "request": {
+      "robot": "go2",
+      "type": "WalkLoaded",
+      "resources": [
+        "ground_lane"
+      ],
+      "dock": "delivery",
+      "object": "parcel",
+      "name": "WalkLoaded(go2,delivery,parcel)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "target_xy": [
+      0.85,
+      0
+    ],
+    "accepted": true
+  },
+  {
+    "time": 463.3000000014841,
+    "request": {
+      "robot": "fetch1",
+      "type": "Unload",
+      "resources": [
+        "unload_bay"
+      ],
+      "object": "parcel",
+      "target": "goal",
+      "name": "Unload(fetch1,parcel,goal)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "accepted": true
+  },
+  {
+    "time": 498.6600000016529,
+    "request": {
+      "robot": "fetch1",
+      "type": "Retreat",
+      "resources": [
+        "fetch1_retreat"
+      ],
+      "name": "Retreat(fetch1)"
+    },
+    "backend": "local_restaurant_world_job_api",
+    "target_source": "configured_station_or_dock",
+    "localization_source": "mujoco_state_not_vision",
+    "bt_gate_external": true,
+    "target_xy": [
+      2.4,
+      -2.4
+    ],
+    "accepted": true
+  }
+]

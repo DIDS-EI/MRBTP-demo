@@ -1,0 +1,143 @@
+{
+  "id": "og_spot_fetch",
+  "title": "Spot 越3cm门槛 + Fetch 卸货",
+  "kind": "spot",
+  "carrier": "spot",
+  "baseline": "spot_terrain",
+  "robots": [
+    {
+      "id": "spot",
+      "kind": "spot",
+      "initial": [
+        -1.45,
+        0,
+        0.46
+      ],
+      "work": [
+        1.2,
+        0,
+        0.46
+      ],
+      "retreat": [
+        1.7,
+        1.4,
+        0.46
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "fetch1",
+      "kind": "fetch",
+      "initial": [
+        2.4,
+        -2.4,
+        0
+      ],
+      "work": [
+        1.25,
+        -0.72,
+        0
+      ],
+      "retreat": [
+        2.4,
+        -2.4,
+        0
+      ],
+      "yaw": 1.5707963268
+    }
+  ],
+  "stations": {
+    "goal": [
+      1.95,
+      -0.25,
+      0.6
+    ]
+  },
+  "docks": {
+    "pickup": [
+      -1.45,
+      0,
+      0.46
+    ],
+    "delivery": [
+      1.2,
+      0,
+      0.46
+    ]
+  },
+  "threshold": {
+    "center": [
+      0,
+      0,
+      0.015
+    ],
+    "half": [
+      0.06,
+      0.75,
+      0.015
+    ]
+  },
+  "routes": {
+    "loaded": [
+      [
+        -1.45,
+        0
+      ],
+      [
+        -0.4,
+        0
+      ],
+      [
+        0.4,
+        0
+      ],
+      [
+        1.2,
+        0
+      ]
+    ],
+    "retreat": [
+      [
+        1.2,
+        0
+      ],
+      [
+        1.7,
+        0.6
+      ],
+      [
+        1.7,
+        1.4
+      ]
+    ]
+  },
+  "initial": [
+    "On(parcel,spot)",
+    "AtBase(spot,start)",
+    "AtBase(fetch1,start)",
+    "HandEmpty(fetch1)",
+    "Clear(goal)",
+    "ZoneFree(unload_bay)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "TrayEmpty(spot)",
+    "AtBase(fetch1,retreat)",
+    "AtBase(spot,retreat)"
+  ],
+  "concurrent_windows": [
+    [
+      "spot.WalkLoadedAcrossThreshold",
+      "fetch1.NavigateDock"
+    ],
+    [
+      "spot.WalkEmpty(retreat)",
+      "fetch1.Retreat"
+    ]
+  ],
+  "pending": [
+    "沿2.65m路线复验原低门槛步态，不扩大3cm高度",
+    "Spot已载货初态，原臂收拢",
+    "越障与Fetch进站空间隔离"
+  ]
+}

@@ -1,0 +1,8 @@
+(define (domain team)
+(:requirements :strips)
+(:predicates (p0) (p1) (p2) (p3) (p4) (p5) (p6) (p7))
+(:action a0 :parameters () :precondition (and (p0) (p7)) :effect (and (p3) (p6) (not (p7))))
+(:action a1 :parameters () :precondition (and (p0) (p6)) :effect (and (p5)))
+(:action a2 :parameters () :precondition (and (p1) (p5)) :effect (and (p4)))
+(:action a3 :parameters () :precondition (and (p2) (p6)) :effect (and (p5)))
+)

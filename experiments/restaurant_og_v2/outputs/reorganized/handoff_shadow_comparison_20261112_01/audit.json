@@ -1,0 +1,72 @@
+{
+  "audit": "passed",
+  "both_physical_rollouts_successful": true,
+  "identical_physical_snapshots": 26878,
+  "qpos_qvel_ctrl_and_time_bitwise_identical": true,
+  "bt_events_and_skill_calls_identical": true,
+  "shadow_samples_verified": 533,
+  "observer_mutation_checks_passed": 533,
+  "lifecycle_phases": {
+    "not_requested": {
+      "n": 157,
+      "decisions": [
+        "hold"
+      ]
+    },
+    "delayed_pending": {
+      "n": 130,
+      "decisions": [
+        "hold"
+      ]
+    },
+    "delayed_expired": {
+      "n": 20,
+      "decisions": [
+        "ask"
+      ]
+    },
+    "fresh": {
+      "n": 10,
+      "decisions": [
+        "proceed"
+      ]
+    },
+    "revision_changed": {
+      "n": 10,
+      "decisions": [
+        "hold"
+      ]
+    },
+    "withdrawn": {
+      "n": 10,
+      "decisions": [
+        "wait"
+      ]
+    },
+    "request_unavailable": {
+      "n": 110,
+      "decisions": [
+        "hold"
+      ]
+    },
+    "restored": {
+      "n": 86,
+      "decisions": [
+        "hold",
+        "proceed"
+      ]
+    }
+  },
+  "unload_dispatch_sim_time": 463.3000000014841,
+  "new_model_calls": 0,
+  "new_physical_rollouts": 2,
+  "execution_source": "local job API; MuJoCo state localization, configured targets, static paths",
+  "visual_localization_implemented": false,
+  "shadow_controls_execution": false,
+  "limitations": [
+    "Physical facts are MuJoCo state, not visual localization.",
+    "Independent shadow reports are fixtures, not new live peer reports or receiver sensors.",
+    "Cached-model receipt delays are simulated; this is lifecycle engineering, not model accuracy.",
+    "Start-only checks; no continuous authorization or safe interruption implementation."
+  ]
+}

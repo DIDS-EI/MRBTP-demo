@@ -1,0 +1,44 @@
+{
+  "name": "r1_manipulation",
+  "legacy_id": "r1",
+  "scene": "independent_demo",
+  "backend": "native robots + ControlWorld (calibration harness retained)",
+  "default_seconds": null,
+  "run_limitation": "Frozen harness only supplies scene/calibration/assertions; all runtime control and physics stepping go through robots and sim.ControlWorld.",
+  "backend_sources": [
+    "demos/runners.py",
+    "robots/components/spot_mobile_controller.py",
+    "robots/components/r1_mobile_controller.py"
+  ],
+  "media": {
+    "source": "home_r1_spot/r1_handle_test/video.mp4",
+    "manifest": "home_r1_spot/r1_handle_test/video_metadata.json",
+    "result": "home_r1_spot/r1_handle_test/result.json",
+    "scene": "home_r1_spot/r1_handle_test/scene.xml",
+    "trajectory": "home_r1_spot/r1_handle_test/trajectory.npz",
+    "sha256": {
+      "source": "09ec3de3efcb23450742d40562c3912462d5f32b23d8b59737904c4e70089bed",
+      "manifest": "3712bef3c3966915f6db70b219f5274fec9048d917dff8597afb97d84b773f45",
+      "result": "4558fd6dae85574d3822bbadf8096694482c4dfd4a2138cbd2e76c540df75187",
+      "scene": "aff7f6f18560f528bc1c54091a599c21b29c80d4cbff3fe2e2fdc49e6591b355",
+      "trajectory": "7840a14bcdab095bf8432f284293b3a663f5d3330e26320cd6e608b7344da719"
+    }
+  },
+  "render": {
+    "fps": 12,
+    "speed": 1
+  },
+  "cargo_bodies": [
+    "parcel"
+  ],
+  "focus_bodies": [
+    "base_link"
+  ],
+  "legacy_script": "home_r1_spot/test_r1_handle.py",
+  "legacy_argv": [
+    "--attempt",
+    "reorganized_trial",
+    "--mode",
+    "full"
+  ]
+}

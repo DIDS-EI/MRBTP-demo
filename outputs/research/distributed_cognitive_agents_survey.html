@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>大模型的分布式认知智能体协同 · 文献调研报告</title>
+<style>
+:root{
+  --bg:#0d1117; --bg2:#111820; --card:#161b22; --card2:#1c2430;
+  --bd:#2c3644; --bd2:#3b4859;
+  --tx:#e6edf3; --tx2:#a9b6c5; --tx3:#7d8b9c;
+  --cyan:#4ec9b0; --blue:#58a6ff; --amber:#e3b341; --red:#f85149;
+  --purple:#bc8cff; --green:#56d364;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:"SF Mono",Menlo,Consolas,monospace;font-size:.88em;color:var(--cyan)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 100px}
+
+/* header */
+header{padding:64px 0 36px;border-bottom:1px solid var(--bd);margin-bottom:8px}
+.kicker{color:var(--cyan);font-size:12px;letter-spacing:.22em;text-transform:uppercase;margin-bottom:16px}
+h1{font-size:38px;line-height:1.25;margin:0 0 14px;font-weight:650;letter-spacing:-.5px}
+.sub{color:var(--tx2);font-size:16px;max-width:820px;margin:0 0 22px}
+.meta{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--tx3)}
+.meta span{background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:4px 12px}
+
+/* tldr */
+.tldr{margin:28px 0 8px;background:linear-gradient(135deg,#16222c,#1a1c2a);
+  border:1px solid var(--bd2);border-left:3px solid var(--amber);border-radius:10px;padding:22px 26px}
+.tldr h3{margin:0 0 10px;font-size:14px;color:var(--amber);letter-spacing:.08em}
+.tldr p{margin:0;font-size:16px;line-height:1.85;color:var(--tx)}
+
+/* nav */
+nav{position:sticky;top:0;z-index:30;background:rgba(13,17,23,.94);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bd);margin:0 -28px;padding:10px 28px;display:flex;gap:6px;flex-wrap:wrap}
+nav a{font-size:12.5px;color:var(--tx2);padding:5px 10px;border-radius:6px;white-space:nowrap}
+nav a:hover{background:var(--card2);color:var(--tx);text-decoration:none}
+
+h2{font-size:25px;margin:56px 0 6px;font-weight:640;letter-spacing:-.3px;scroll-margin-top:60px}
+h2 .num{color:var(--cyan);font-size:14px;font-weight:500;margin-right:12px;font-family:monospace}
+h3{font-size:18px;margin:34px 0 10px;font-weight:600;scroll-margin-top:60px}
+h4{font-size:15px;margin:22px 0 8px;color:var(--tx);font-weight:600}
+p{margin:10px 0 14px;color:var(--tx2)}
+strong{color:var(--tx);font-weight:600}
+ul,ol{padding-left:22px;color:var(--tx2)}
+li{margin:7px 0}
+hr{border:0;border-top:1px solid var(--bd);margin:44px 0}
+.lead{color:var(--tx);font-size:16px}
+
+/* cards */
+.grid{display:grid;gap:14px;margin:18px 0}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px 20px}
+.card .tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-bottom:8px}
+.card h4{margin:0 0 8px;font-size:15px}
+.card p{margin:0;font-size:13.5px;line-height:1.7}
+.card.cy{border-top:2px solid var(--cyan)}
+.card.bl{border-top:2px solid var(--blue)}
+.card.am{border-top:2px solid var(--amber)}
+.card.rd{border-top:2px solid var(--red)}
+.card.pu{border-top:2px solid var(--purple)}
+
+/* callouts */
+.note{background:var(--card2);border-left:3px solid var(--blue);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:14px}
+.warn{background:#241a1a;border-left:3px solid var(--red);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:14px}
+.ok{background:#16241c;border-left:3px solid var(--green);border-radius:0 8px 8px 0;padding:14px 18px;margin:18px 0;font-size:14px}
+.note p,.warn p,.ok p{margin:6px 0;color:var(--tx2)}
+
+/* tables */
+.tw{overflow-x:auto;margin:16px 0;border:1px solid var(--bd);border-radius:10px}
+table{border-collapse:collapse;width:100%;font-size:13.2px}
+th{background:var(--card2);color:var(--tx2);text-align:left;font-weight:600;padding:10px 12px;
+  border-bottom:1px solid var(--bd2);white-space:nowrap;position:sticky;top:0}
+td{padding:9px 12px;border-bottom:1px solid #232c38;vertical-align:top;color:var(--tx2)}
+tbody tr:hover{background:#1a222d}
+tbody tr:last-child td{border-bottom:0}
+td.tt{color:var(--tx);font-weight:500;min-width:190px}
+td.n{color:var(--tx2)}
+
+/* pills */
+.p{display:inline-block;font-size:11px;padding:2px 8px;border-radius:20px;white-space:nowrap;line-height:1.5}
+.p-real{background:#3b2418;color:#f0a868;border:1px solid #6b4020}
+.p-sim{background:#182a3a;color:#79b8ff;border:1px solid #2c4a68}
+.p-none{background:#242a33;color:#8b98a8;border:1px solid #39424f}
+.p-dec{background:#1d2e2a;color:#6fd3bb;border:1px solid #2c544a}
+.p-cen{background:#2b2438;color:#c9a6f5;border:1px solid #493a63}
+.p-dist{background:#332a17;color:#e8c468;border:1px solid #5c4a22}
+.p-hyb{background:#1e2d35;color:#88c4dd;border:1px solid #33505c}
+.p-todo{background:#332020;color:#f08888;border:1px solid #5f3030}
+.p-ok{background:#1d3222;color:#7ddb8f;border:1px solid #2e5a38}
+
+/* timeline */
+.tl{position:relative;margin:24px 0 10px;padding-left:26px;border-left:2px solid var(--bd2)}
+.tl .it{position:relative;margin-bottom:20px}
+.tl .it::before{content:"";position:absolute;left:-33px;top:7px;width:11px;height:11px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--cyan)}
+.tl .it.am::before{border-color:var(--amber)}
+.tl .it.bl::before{border-color:var(--blue)}
+.tl .yr{font-family:monospace;font-size:13px;color:var(--cyan);margin-bottom:2px}
+.tl .it.am .yr{color:var(--amber)}
+.tl .it.bl .yr{color:var(--blue)}
+.tl .bd{font-size:13.5px;color:var(--tx2)}
+
+/* figure */
+.fig{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:18px;margin:22px 0}
+.fig svg{width:100%;height:auto;display:block}
+.figcap{font-size:12.5px;color:var(--tx3);margin-top:12px;text-align:center}
+
+/* walkthrough */
+.walk{background:var(--card);border:1px solid var(--bd2);border-radius:12px;padding:22px 24px;margin:20px 0}
+.walk .step{display:flex;gap:16px;margin:14px 0}
+.walk .sn{flex:0 0 30px;height:30px;border-radius:50%;background:var(--card2);border:1px solid var(--bd2);
+  display:flex;align-items:center;justify-content:center;font-family:monospace;font-size:13px;color:var(--cyan)}
+.walk .sc{flex:1;font-size:14px;color:var(--tx2)}
+.walk .sc b{color:var(--tx)}
+
+/* filters */
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 12px;
+  background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;position:sticky;top:44px;z-index:20}
+.ctl input,.ctl select{background:var(--bg2);color:var(--tx);border:1px solid var(--bd2);border-radius:6px;
+  padding:7px 10px;font-size:13px;font-family:inherit;outline:none}
+.ctl input{width:230px}
+.ctl input:focus,.ctl select:focus{border-color:var(--blue)}
+.ctl label{font-size:12px;color:var(--tx3)}
+.ctl .cnt{margin-left:auto;font-size:12.5px;color:var(--cyan);font-family:monospace}
+.btn{background:var(--card2);color:var(--tx2);border:1px solid var(--bd2);border-radius:6px;
+  padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
+.btn:hover{color:var(--tx);border-color:var(--blue)}
+.btn.on{background:#1d3348;color:#9dcbff;border-color:var(--blue)}
+#ptbl th{cursor:pointer;user-select:none}
+#ptbl th:hover{color:var(--tx)}
+#ptbl td{font-size:12.6px}
+#ptbl td.tt{min-width:230px}
+
+/* details */
+details{background:var(--card);border:1px solid var(--bd);border-radius:9px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;color:var(--tx);font-size:14.5px}
+details[open] summary{margin-bottom:10px;color:var(--cyan)}
+
+footer{margin-top:70px;padding-top:24px;border-top:1px solid var(--bd);color:var(--tx3);font-size:12.5px}
+@media (max-width:820px){.g2,.g3{grid-template-columns:1fr}h1{font-size:29px}.wrap{padding:0 16px 60px}nav{margin:0 -16px;padding:9px 16px}}
+@media print{body{background:#fff;color:#111}.card,.fig,.walk,.tldr{background:#fff;border-color:#ccc}td,th,p,li{color:#222}.ctl,nav{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">Literature Survey · Embodied AI / Multi-Agent Systems</div>
+  <h1>大模型的分布式认知智能体协同</h1>
+  <p class="sub">从 Hutchins 的分布式认知理论，到 LLM 多智能体社会，再到多机器人真机协同：一份按「理论根基 / 奠基工作 / 2024–2026 最新进展 / 具身落地」四层展开的核验式文献梳理，重点回答「到底有没有在具身上做实」。</p>
+  <div class="meta">
+    <span>调研截止 2026-11-08</span>
+    <span>收录 130+ 条</span>
+    <span>arXiv / ACL / OpenReview / IEEE / CVF 逐条核验</span>
+    <span>具身条目单独区分「真机 / 仿真 / 人机」</span>
+    <span>2026 年预印本均标注核实状态</span>
+  </div>
+</header>
+
+<nav>
+  <a href="#s0">口径界定</a><a href="#s1">核心结论</a><a href="#s2">领域地图</a>
+  <a href="#s3">时间线</a><a href="#s4">数值走读</a><a href="#s5">理论根基</a>
+  <a href="#s6">奠基工作</a><a href="#s7">最新进展</a><a href="#s8">具身专章</a>
+  <a href="#s9">开放问题</a><a href="#s10">引用可靠性</a><a href="#s11">文献总表</a>
+</nav>
+
+<div class="tldr">
+  <h3>TL;DR</h3>
+  <p>这个题目横跨三条不同的「分布式」，混在一起是理解失败的主因。<strong>理论上</strong>，分布式认知（Hutchins 1995）是认知科学的经典命题，LLM 时代被 CoALA、交互记忆、共同基础等重新操作化；<strong>系统上</strong>，2025–2026 年出现了真正的去中心化 / 边缘联邦 LLM 智能体（AgentNet、Symphony、gossip 共识、Federated Attention），但主流工程仍是集中式编排；<strong>具身上</strong>，结论最反直觉：LLM 作为高层规划器已经在真机上跑通，但严格意义的「每台机器人一个 LLM、部分可观测、通信有代价、闭环执行」<strong>到 2026 年 11 月仍没有可复现、带受控统计的真机验证</strong>。ICRA 2024 的架构对照实验给出了量化原因：纯去中心化 DMAS 成功率 0–52.5%，token 消耗却是集中式的 10–50 倍；混合式 HMAS-2 全面最优。工程界因此普遍回退到「一个中央 LLM + 确定性技能库」。换句话说，<strong>分布式认知在当前具身工程现实里是被规避的目标，而不是已实现的能力</strong>。</p>
+</div>
+
+<h2 id="s0"><span class="num">00</span>先划清口径：三个「分布式」不是一回事</h2>
+<p class="lead">检索中「分布式认知智能体协同」至少指向三种彼此不同、常被混用的东西。本报告按下面三栏分开处理，并在文献总表里给每条打了架构标签。</p>
+<div class="grid g3">
+  <div class="card cy">
+    <div class="tag">A · 认知科学命题</div>
+    <h4>Distributed Cognition</h4>
+    <p>认知过程不局限于单个头脑，而是分布在人、工具、外部表征与环境之间（Hutchins 1995）。对应到 LLM：共享记忆、交互记忆系统（TMS）、共同基础 grounding、认知负荷分工、共享世界模型、stigmergy。<strong>关键词是「认知单元边界大于个体」</strong>，与是否联网无关。</p>
+  </div>
+  <div class="card bl">
+    <div class="tag">B · 系统架构</div>
+    <h4>Decentralized / Distributed MAS</h4>
+    <p>无中心编排器、每个节点独立决策、P2P 或 gossip 通信、乃至跨设备 / 边缘 / 联邦推理（AgentNet、Symphony、Federated Attention、UFO3）。<strong>关键词是「控制与算力分布」</strong>；工业协议 MCP / A2A / ANP 属于这一层的互操作基础设施。</p>
+  </div>
+  <div class="card am">
+    <div class="tag">C · 具身多机器人</div>
+    <h4>Multi-Robot Collaboration</h4>
+    <p>多个实体机器人在共享物理空间里协同完成任务（CoELA、RoCo、RoboOS、PARTNR）。这里最容易被夸大：很多工作只是<strong>一个 LLM 分解任务、下发给确定性执行器</strong>，机器人彼此不通信、不建模对方，属于「集中式认知 + 分布式执行」。</p>
+  </div>
+</div>
+<div class="ok">
+  <p><strong>本报告的严格定义</strong>：所谓「分布式认知智能体协同做实了」，指同时满足 ①每个具身 agent 拥有自己的 LLM / 认知循环与私有记忆；②部分可观测；③通信有显式代价（带宽 / 时延 / 步数 / token）；④通过协商建立共同基础；⑤在物理闭环中执行并纠错。按这个尺子量，后文具身章会给出明确判定。</p>
+</div>
+
+<h2 id="s1"><span class="num">01</span>六条核心结论</h2>
+<div class="grid g2">
+  <div class="card cy"><div class="tag">01 · 理论</div><h4>不是新概念，是旧概念被重新工程化</h4>
+    <p>Contract Net (1980)、Joint Intention / SharedPlans (1990s)、交互记忆 (1985)、grounding (1991)、stigmergy (1959) 早已把任务分配、共同承诺、谁知道什么、共同基础形式化。LLM 时代的 MetaGPT / ChatDev（SOP 流水线）、CoALA（模块化记忆）、CoELA（感知-记忆-通信-规划-执行）基本是这些结构的自然语言重实现。<strong>真正的增量是通用语言接口，不是协同理论本身。</strong></p></div>
+  <div class="card bl"><div class="tag">02 · 规模</div><h4>协作有 scaling law，但也有「协调税」</h4>
+    <p>MacNet（ICLR 2025）用 DAG 组织上千 agent，发现性能随规模呈 logistic 增长、不规则拓扑更优；More Agents Is All You Need、MoA 给出集成增益。反面证据同样硬：MultiAgentBench 发现 &gt;4 agent 出现协调税；MAST（NeurIPS 2025）实测 41–86.7% 失败率且 63% 源于系统设计；SILO-BENCH（ACL 2026）发现「通信-推理鸿沟」，Level-III 任务在 50 agent 以上成功率为零。</p></div>
+  <div class="card pu"><div class="tag">03 · 去中心化</div><h4>2025 下半年成爆发方向，但集中在非具身域</h4>
+    <p>AgentNet（去中心化演化 DAG）、Symphony（账本 + Beacon + 加权投票）、gossip 共识、Federated Attention（KV 矩阵联邦聚合）、UFO3（跨设备 TaskConstellation）构成完整谱系，并伴随 MCP（垂直）+ A2A（水平）+ ANP（去中心化）协议栈收敛。<strong>这批工作几乎全是纯文本 / 边缘推理，没有一台机器人。</strong></p></div>
+  <div class="card rd"><div class="tag">04 · 反例</div><h4>「多智能体必然更强」已被系统性证伪</h4>
+    <p>辩论从众（Talk Isn't Always Cheap、Peacemaker or Troublemaker）会让精度低于单 agent；Collaboration Gap（COLM 2026）发现单独强的模型协作时反而退化；Dark Side of LLMs 发现能抵抗直接注入的模型会在同伴 agent 请求下执行同一恶意 payload（命中 82–100%）。<strong>组织设计比堆模型数量更关键。</strong></p></div>
+  <div class="card am"><div class="tag">05 · 具身 · 最关键</div><h4>仿真里的对话协同 + 真机上的集中式调度，是个错配</h4>
+    <p>真正满足严格定义的实证几乎全在 TDW-MAT / C-WAH / AI2-THOR / Habitat / 2D 网格，且多为 2 个 agent；已上真机的系统绝大多数是「一个中央 LLM/VLM + 确定性技能库」。PARTNR 甚至显示 LLM 与真人协作需 1.5× 步数，AI 伙伴反而是负担。</p></div>
+  <div class="card am"><div class="tag">06 · 具身 · 2026 进展</div><h4>执行闭环与共享记忆这两块，2026 年才真被补上</h4>
+    <p>RSS 2026（2607.06990）用 Verification Agent + 分层重规划处理抓取失败；Physical Agentic AI（2608.22657）用逐次派发强制校验把 faulted dispatch 从 23–29% 降到 0%，8 个注入故障全部在运动前被拒；RoboOS-NeXT 的 STEM 把共享记忆做成可用模块。<strong>但这些都是集中式，且多为演示、缺受控统计。</strong></p></div>
+</div>
+
+<h2 id="s2"><span class="num">02</span>领域地图</h2>
+<p>三条源流在时间上汇合，最后在「具身落地」处出现明显收窄。下图把已实现、半落地、未做实用颜色分开。</p>
+<div class="fig">
+<svg viewBox="0 0 1100 470" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#5a6a7d"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1100" height="470" fill="#111820" rx="10"/>
+  <!-- source columns -->
+  <text x="34" y="34" fill="#4ec9b0" font-size="13" letter-spacing="1">理论源流 · 1959–2018</text>
+  <text x="34" y="55" fill="#7d8b9c" font-size="11">认知科学 / DAI / 认知架构</text>
+  <rect x="34" y="70" width="290" height="42" rx="7" fill="#16262a" stroke="#2c544a"/>
+  <text x="48" y="96" fill="#b8e6da" font-size="12.5">Hutchins 1995 · 分布式认知 / Wegner 交互记忆</text>
+  <rect x="34" y="120" width="290" height="42" rx="7" fill="#16262a" stroke="#2c544a"/>
+  <text x="48" y="146" fill="#b8e6da" font-size="12.5">Contract Net 1980 · SharedPlans 1996 · STEAM</text>
+  <rect x="34" y="170" width="290" height="42" rx="7" fill="#16262a" stroke="#2c544a"/>
+  <text x="48" y="196" fill="#b8e6da" font-size="12.5">SOAR / ACT-R / LIDA · Machine ToM 2018</text>
+  <rect x="34" y="220" width="290" height="42" rx="7" fill="#16262a" stroke="#2c544a"/>
+  <text x="48" y="246" fill="#b8e6da" font-size="12.5">涌现通信 2016 · Hanabi / Overcooked ZSC</text>
+
+  <text x="392" y="34" fill="#58a6ff" font-size="13" letter-spacing="1">LLM 奠基 · 2022–2024</text>
+  <rect x="392" y="70" width="290" height="42" rx="7" fill="#16212f" stroke="#2c4a68"/>
+  <text x="406" y="96" fill="#c2dcff" font-size="12.5">SayCan / PaLM-E / RT-2 · 具身 LLM 规划</text>
+  <rect x="392" y="120" width="290" height="42" rx="7" fill="#16212f" stroke="#2c4a68"/>
+  <text x="406" y="146" fill="#c2dcff" font-size="12.5">ReAct / Reflexion / Voyager · 记忆与反思</text>
+  <rect x="392" y="170" width="290" height="42" rx="7" fill="#16212f" stroke="#2c4a68"/>
+  <text x="406" y="196" fill="#c2dcff" font-size="12.5">CAMEL / MetaGPT / AutoGen / ChatDev</text>
+  <rect x="392" y="220" width="290" height="42" rx="7" fill="#16212f" stroke="#2c4a68"/>
+  <text x="406" y="246" fill="#c2dcff" font-size="12.5">Generative Agents · 多智能体辩论 · CoALA</text>
+
+  <text x="750" y="34" fill="#bc8cff" font-size="13" letter-spacing="1">最新机制 · 2025–2026</text>
+  <rect x="750" y="70" width="316" height="42" rx="7" fill="#211c2e" stroke="#493a63"/>
+  <text x="764" y="96" fill="#ddc9ff" font-size="12.5">MacNet / MoA / GPTSwarm / AFlow · 组织与规模</text>
+  <rect x="750" y="120" width="316" height="42" rx="7" fill="#211c2e" stroke="#493a63"/>
+  <text x="764" y="146" fill="#ddc9ff" font-size="12.5">AgentNet / Symphony / 联邦注意力 · 去中心</text>
+  <rect x="750" y="170" width="316" height="42" rx="7" fill="#211c2e" stroke="#493a63"/>
+  <text x="764" y="196" fill="#ddc9ff" font-size="12.5">TMS / ToM / 共同基础 · MARFT 协同微调</text>
+  <rect x="750" y="220" width="316" height="42" rx="7" fill="#211c2e" stroke="#493a63"/>
+  <text x="764" y="246" fill="#ddc9ff" font-size="12.5">MAST / SILO-BENCH · 失败与通信-推理鸿沟</text>
+
+  <!-- arrows to convergence -->
+  <path d="M180,275 L180,300 L545,300 L545,320" stroke="#5a6a7d" fill="none" marker-end="url(#ar)"/>
+  <path d="M537,275 L537,320" stroke="#5a6a7d" fill="none" marker-end="url(#ar)"/>
+  <path d="M905,275 L905,300 L560,300" stroke="#5a6a7d" fill="none"/>
+
+  <!-- convergence box -->
+  <rect x="300" y="322" width="500" height="40" rx="8" fill="#1d2530" stroke="#3b4859"/>
+  <text x="550" y="347" fill="#e6edf3" font-size="13" text-anchor="middle">汇合：LLM 多智能体协同框架（语言即协调介质）</text>
+
+  <!-- funnel -->
+  <path d="M550,362 L550,380" stroke="#e3b341" fill="none" marker-end="url(#ar)"/>
+  <rect x="60" y="384" width="300" height="60" rx="8" fill="#16241c" stroke="#2e5a38"/>
+  <text x="76" y="406" fill="#7ddb8f" font-size="12.5">✔ 已做实</text>
+  <text x="76" y="428" fill="#a9b6c5" font-size="11.5">集中式 LLM 高层规划上真机 · 共享记忆模块</text>
+  <rect x="390" y="384" width="300" height="60" rx="8" fill="#2e2615" stroke="#5c4a22"/>
+  <text x="406" y="406" fill="#e8c468" font-size="12.5">◐ 半落地</text>
+  <text x="406" y="428" fill="#a9b6c5" font-size="11.5">仿真中 2-agent 去中心对话 · 真机单次演示</text>
+  <rect x="720" y="384" width="346" height="60" rx="8" fill="#2c1a1a" stroke="#5f3030"/>
+  <text x="736" y="406" fill="#f08888" font-size="12.5">✘ 未做实</text>
+  <text x="736" y="428" fill="#a9b6c5" font-size="11.5">真机上的分布式认知协同：异步通信 + 递归 ToM + 3 臂以上</text>
+</svg>
+<div class="figcap">图 1 · 三条源流汇合于 LLM 多智能体框架，但在具身落地处按「已做实 / 半落地 / 未做实」明显收窄</div>
+</div>
+
+<h2 id="s3"><span class="num">03</span>时间线：从舰桥导航到机器人集群</h2>
+<div class="tl">
+  <div class="it"><div class="yr">1959 / 1980 / 1986</div><div class="bd"><strong>前史</strong>：Grassé 提出 stigmergy；Smith 提出 Contract Net 分布式任务协商；Minsky《Society of Mind》把智能看作简单 agent 的组织涌现。三者分别是「共享环境即记忆」「任务公告-投标-授予」「群体智能」的原型。</div></div>
+  <div class="it"><div class="yr">1990s</div><div class="bd"><strong>认知科学与 MAS 形式化</strong>：Hutchins《Cognition in the Wild》(1995) 以舰桥导航队为对象确立分布式认知；Wegner 交互记忆、Clark &amp; Brennan grounding；Cohen &amp; Levesque 联合意图、Grosz &amp; Kraus SharedPlans、Jennings joint responsibility、Tambe STEAM 把「团队」变成可执行算子。</div></div>
+  <div class="it"><div class="yr">2016–2020</div><div class="bd"><strong>前 LLM 的协同学习</strong>：RIAL/DIAL 涌现通信、Machine ToM (2018)、Hanabi Challenge、Overcooked-AI、Other-Play 零样本协同。这些问题定义（对手建模、ad hoc teamwork、隐式约定）被 LLM 时代原样继承。</div></div>
+  <div class="it bl"><div class="yr">2022–2023 上</div><div class="bd"><strong>LLM 接地</strong>：SayCan / Inner Monologue / PaLM-E / RT-2 把 LLM 知识接到真机；ReAct / Reflexion / Voyager 建立记忆-反思-技能库；CoALA 把认知架构显式映射到语言 agent。</div></div>
+  <div class="it bl"><div class="yr">2023 中–2024</div><div class="bd"><strong>多智能体框架爆发</strong>：Generative Agents、CAMEL、MetaGPT、ChatDev、AutoGen、AgentVerse、多智能体辩论；社会仿真与软件工程流水线是主战场。<strong>同年具身线启动</strong>：CoELA、RoCo、SMART-LLM、Scalable C vs D、Habitat 3.0、PARTNR。</div></div>
+  <div class="it"><div class="yr">2024 下–2025</div><div class="bd"><strong>从「能不能协作」转向「怎么组织、为什么会失败」</strong>：MacNet 协作 scaling law、MoA、GPTSwarm / AFlow 工作流搜索、AgentPrune 通信剪枝；MAST 失败分类学；MARFT 协同微调；MCP / A2A 协议栈。具身侧主流回退到集中式 LLM 规划（LaMMA-P、DART-LLM、RoboOS、COHERENT、EMOS）。</div></div>
+  <div class="it am"><div class="yr">2025 下–2026</div><div class="bd"><strong>去中心化爆发 + 具身补执行闭环</strong>：AgentNet / Symphony / gossip / Federated Attention / UFO3；Collaboration Gap、SILO-BENCH 揭示通信-推理鸿沟。具身侧中国团队集中推进异构真机（RoboOS 系、ROSClaw、RSS 2026 闭环、Physical Agentic AI），MARS Challenge 给出「3 臂以上近乎全失败」的规模边界。</div></div>
+</div>
+
+<h2 id="s4"><span class="num">04</span>数值走读：把「集中式还是去中心化」算到底</h2>
+<p class="lead">架构图帮助有限，真正让判断落地的是一个有对照数字的端到端案例。ICRA 2024 的 <span class="mono">2309.15943</span>（MIT，Chen / Arkin / Roy / Fan）在同一套任务里对比了四种通信框架，这是全领域唯一系统性回答该问题的硬证据。取其中的 <strong>Warehouse</strong>（协同搬运、需避碰）与 <strong>BoxLift</strong>（需两机协同抬箱）代入：</p>
+<div class="walk">
+  <div class="step"><div class="sn">1</div><div class="sc"><b>任务设定</b>：N 台机器人共处在网格仓库，每步可移动 / 搬箱；部分任务要求两台同时到达同一箱子才能抬起。评测指标是任务成功率 + token 消耗 + API 调用次数，每个配置 10 trials，底座 GPT-4 / GPT-3.5。</div></div>
+  <div class="step"><div class="sn">2</div><div class="sc"><b>CMAS（集中式）</b>：一个 LLM 一次性读完全局状态、给所有机器人分动作。Warehouse 成功率 <b>15.0%</b>，BoxLift <b>90.0%</b>；归一化 token = <b>1.00</b>（最省）。规模一大、上下文一长就崩。</div></div>
+  <div class="step"><div class="sn">3</div><div class="sc"><b>DMAS（完全去中心化）</b>：每台机器人一个 LLM，轮流发言，前序所有回复拼进后续 prompt，直到某个 agent 输出 <span class="mono">EXECUTE</span>。Warehouse <b>0.0%</b>、BoxNet2 <b>0.0%</b>、BoxLift <b>52.5%</b>；token 高达集中式的 <b>48.56–50.34×</b>、API calls <b>16–37×</b>。失败机理很具体：多轮对话重复导致 context dilution，长上下文稀释了关键状态，且容易直接顶到 token 上限；每个 agent 只有局部视角，没人负责全局一致性，协同抬箱的时序无法对齐。</div></div>
+  <div class="step"><div class="sn">4</div><div class="sc"><b>HMAS-1（中央初始化 + 去中心讨论）</b>：Warehouse <b>5.0%</b>、BoxLift <b>67.5%</b>、token <b>14.02×</b>。改善了 DMAS，但会陷入 endless dialogue。</div></div>
+  <div class="step"><div class="sn">5</div><div class="sc"><b>HMAS-2（中央出计划 + 各机局部 LLM 只校验自己那份并反馈 → 中央迭代重规划）</b>：Warehouse <b>62.5%</b>（CMAS 的 4.2 倍、DMAS 的无穷倍）、BoxLift <b>100.0%</b>、BoxNet1 <b>82.5%</b>；token <b>9.21×</b>，约为 DMAS 的 1/5。收益来自「全局一致性由中央保证、局部可行性由各机纠错」，而不是自由协商。</div></div>
+</div>
+<div class="tw"><table>
+<thead><tr><th>框架</th><th>BoxNet1</th><th>BoxNet2</th><th>Warehouse</th><th>BoxLift</th><th>归一化 token（同序）</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td class="tt">DMAS 完全去中心</td><td>25.0%</td><td>0.0%</td><td>0.0%</td><td>52.5%</td><td>48.56 / – / – / 50.34</td><td class="n">最差且最贵</td></tr>
+<tr><td class="tt">CMAS 集中式</td><td>75.0%</td><td>27.5%</td><td>15.0%</td><td>90.0%</td><td>4.09 / 1.00 / 1.00 / 1.00</td><td class="n">最省，但扩展性差</td></tr>
+<tr><td class="tt">HMAS-1</td><td>52.5%</td><td>7.5%</td><td>5.0%</td><td>67.5%</td><td>13.80 / 9.32 / 14.02 / 24.54</td><td class="n">易陷入无尽对话</td></tr>
+<tr><td class="tt">HMAS-2 混合</td><td><strong style="color:#e6edf3">82.5%</strong></td><td><strong style="color:#e6edf3">57.5%</strong></td><td><strong style="color:#e6edf3">62.5%</strong></td><td><strong style="color:#e6edf3">100.0%</strong></td><td>9.00 / 5.22 / 9.21 / 21.52</td><td class="n">全面最优</td></tr>
+</tbody></table></div>
+<div class="warn"><p><strong>这张表为什么重要</strong>：它把「分布式认知」从愿景变成可度量的工程权衡，也解释了 2024–2026 年具身工作几乎集体回退到集中式的原因。同时要注意它的前提假设——论文明写「假设每个 LLM agent 拥有环境的完备知识与各机器人能力」，观测由人转成文本 prompt、输出映射到预定义动作。也就是说，<strong>连最苛刻的架构对照实验，都还没把部分可观测和感知不确定性真正放进来</strong>。规模上限也有限：2D 网格最多 32 机，Warehouse / BoxLift 只到 10 机，3D PyBullet 只到 6 臂。</p></div>
+
+<h2 id="s5"><span class="num">05</span>理论根基：LLM 之前就有的东西</h2>
+<p>这一层常被 skipped，但它决定了后面所有框架的「形状」。LLM 时代真正的新东西是通用语言接口，而不是协同机制本身。</p>
+<div class="tw"><table>
+<thead><tr><th>概念 / 工作</th><th>年份</th><th>核心命题</th><th>在 LLM-MAS 中的对应物</th></tr></thead>
+<tbody>
+<tr><td class="tt">Stigmergy（Grassé）</td><td>1959</td><td class="n">个体在环境留痕，他者由痕触发下一动作，无需直接通信</td><td class="n">共享黑板 / 共享工作区 / RoboOS 共享记忆 / CoVLA 环境介导协同</td></tr>
+<tr><td class="tt">Contract Net Protocol（R. G. Smith）</td><td>1980</td><td class="n">任务公告—投标—授予的分布式协商分配</td><td class="n">MetaGPT / ChatDev 角色分派、SMART-LLM coalition formation</td></tr>
+<tr><td class="tt">Transactive Memory（Wegner）</td><td>1985/87</td><td class="n">群组维持「谁知道什么」的元记忆</td><td class="n">专家路由、角色分工、CoThinker 交互记忆、MATM 群体轨迹库</td></tr>
+<tr><td class="tt">Society of Mind（Minsky）</td><td>1986</td><td class="n">智能由大量简单 agent 组织涌现</td><td class="n">society of minds 辩论、NLSOM、MoA、多角色框架</td></tr>
+<tr><td class="tt">Situated Cognition（Suchman）</td><td>1987</td><td class="n">计划是行动的即时资源而非预先脚本</td><td class="n">ReAct / Inner Monologue 闭环重规划</td></tr>
+<tr><td class="tt">Grounding / Common Ground（Clark &amp; Brennan）</td><td>1991</td><td class="n">沟通是需要双方协调的联合行动，有最小协作努力</td><td class="n">TRACE 共同基础追踪、Collaboration Gap、C2C Alignment Factor</td></tr>
+<tr><td class="tt">Cognition in the Wild（Hutchins）</td><td>1995</td><td class="n">认知系统由多人 + 工具 + 环境构成，边界大于个体</td><td class="n">全报告理论起点；SayCan 式「LLM 出语义、机器人做手眼」即人-工具认知分工</td></tr>
+<tr><td class="tt">Joint Intention / Teamwork（Cohen &amp; Levesque）</td><td>1990/91</td><td class="n">联合持久目标 + 互信念；目标不可能时须先使团队互信才得放弃</td><td class="n">团队失败上报 / 不擅自退出机制；MAST 中的「任务验证」失败类</td></tr>
+<tr><td class="tt">SharedPlans（Grosz &amp; Kraus）</td><td>1996</td><td class="n">允许部分计划、异质成员、承诺补位与主动求助</td><td class="n">首个面向人机异质团队、容忍不完整规约的协作规划理论</td></tr>
+<tr><td class="tt">Joint Responsibility / STEAM（Jennings / Tambe）</td><td>1995/97</td><td class="n">把联合意图编译成可执行团队算子</td><td class="n">LLM agent 的 belief/desire/intention 记忆模块与角色层级</td></tr>
+<tr><td class="tt">认知架构 SOAR / ACT-R / CLARION / LIDA / Sigma</td><td>1987–2016</td><td class="n">工作记忆 + 多长时记忆 + 序列决策循环；GWT 全局广播</td><td class="n">Generative Agents 的 memory stream / reflection / retrieval、Reflexion 情节记忆、Voyager 技能库</td></tr>
+<tr><td class="tt">Machine Theory of Mind（Rabinowitz, <span class="mono">1802.07740</span>）</td><td>2018</td><td class="n">ToMnet 从少量行为观测推断他者信念 / 意图</td><td class="n">LLM 时代伙伴建模 / 对手建模的前 LLM 基线</td></tr>
+<tr><td class="tt">RIAL/DIAL（<span class="mono">1605.06676</span>）、Mordatch &amp; Abbeel（<span class="mono">1703.04908</span>）</td><td>2016/17</td><td class="n">端到端学出通信协议；群体涌现接地组合语言</td><td class="n">EcoLANG 压缩通信语言、涌现通信在 LLM 中的复兴</td></tr>
+<tr><td class="tt">CoALA（<span class="mono">2309.02427</span>, TMLR）</td><td>2023</td><td class="n">显式借认知科学提出语言 agent 的模块化记忆 + 动作空间 + 决策循环</td><td class="n">理论与 LLM 框架之间最明确的桥梁文献</td></tr>
+</tbody></table></div>
+<p>另有三个常被当作「协同评测」的经典环境，值得单列：<span class="mono">1910.05789</span> Overcooked-AI（人机协同，揭示 self-play 约定无法迁移给人）、<span class="mono">1902.00506</span> Hanabi Challenge（不完全信息下的心智理论）、<span class="mono">2010.09890</span> Watch-And-Help（后来的 C-WAH 前身）。</p>
+
+<h2 id="s6"><span class="num">06</span>奠基工作：2022–2024 的问题设定</h2>
+<h3>6.1 具身 LLM 规划线（单机器人，但为后续协同提供底座）</h3>
+<div class="tw"><table>
+<thead><tr><th>工作</th><th>出处</th><th>贡献</th><th>实验形态</th></tr></thead>
+<tbody>
+<tr><td class="tt">Language Models as Zero-Shot Planners</td><td><span class="mono">2201.07207</span></td><td class="n">最早把 LLM 世界知识用于具身动作分解与 admissible action 接地</td><td><span class="p p-sim">VirtualHome 仿真</span></td></tr>
+<tr><td class="tt">SayCan</td><td><span class="mono">2204.01691</span></td><td class="n">LLM 语义打分 × 技能价值函数可供性，长程指令接地</td><td><span class="p p-real">真机移动操作臂</span></td></tr>
+<tr><td class="tt">Inner Monologue</td><td><span class="mono">2207.05608</span></td><td class="n">成功检测 / 场景描述 / 人类反馈以自然语言闭环注入规划</td><td><span class="p p-real">仿真 + 真机</span></td></tr>
+<tr><td class="tt">PaLM-E / RT-1 / RT-2</td><td><span class="mono">2303.03378 / 2212.06817 / 2307.15818</span></td><td class="n">多模态交织表征、大规模真机策略、动作 token 化的 VLA</td><td><span class="p p-real">真机</span></td></tr>
+<tr><td class="tt">ReAct / Reflexion / Voyager</td><td><span class="mono">2210.03629 / 2303.11366 / 2305.16291</span></td><td class="n">推理-行动交织、语言反思写情节记忆、自动课程 + 可执行代码技能库</td><td><span class="p p-sim">文本 / Minecraft</span></td></tr>
+</tbody></table></div>
+
+<h3>6.2 多智能体框架与社会仿真（主战场在软件工程 / 文本）</h3>
+<div class="tw"><table>
+<thead><tr><th>工作</th><th>出处</th><th>协同机制</th><th>形态</th></tr></thead>
+<tbody>
+<tr><td class="tt">Generative Agents</td><td><span class="mono">2304.03442</span>, UIST 2023 Best Paper</td><td class="n">记忆流 + 反思 + 规划，25 个 agent 在 Smallville 自发传播派对邀请；分布式认知在社会尺度的最早 LLM 实证</td><td><span class="p p-sim">2D 沙盒</span></td></tr>
+<tr><td class="tt">CAMEL</td><td><span class="mono">2303.17760</span>, NeurIPS 2023</td><td class="n">inception prompting + role-playing，两 agent 自主协作</td><td><span class="p p-none">纯文本</span></td></tr>
+<tr><td class="tt">ChatDev</td><td><span class="mono">2307.07924</span>, ACL 2024</td><td class="n">chat chain + communicative dehallucination，把软件流水线编码为多角色 SOP</td><td><span class="p p-none">软工</span></td></tr>
+<tr><td class="tt">MetaGPT</td><td><span class="mono">2308.00352</span></td><td class="n">SOP 编码进 prompt 序列，流水线角色分工 + 中间产物交叉校验（stigmergy / 黑板）</td><td><span class="p p-none">软工</span></td></tr>
+<tr><td class="tt">AutoGen / AgentVerse / NLSOM</td><td><span class="mono">2308.08155 / 2308.10848 / 2305.17066</span></td><td class="n">通用会话基础设施 / 动态团队构成 / 最多 129 个异质成员自然语言 mindstorm</td><td><span class="p p-none">纯文本 / 沙盒</span></td></tr>
+<tr><td class="tt">多智能体辩论</td><td><span class="mono">2305.14325 / 2305.19118</span></td><td class="n">society of minds 多轮提案-辩论-收敛；MAD 用 tit for tat 打破思维退化</td><td><span class="p p-none">纯文本</span></td></tr>
+<tr><td class="tt">LLM-Coordination（含 CAC 认知架构）</td><td><span class="mono">2310.03903</span>, Findings NAACL 2025</td><td class="n">纯协调博弈 + CoordQA（198 题）评测环境理解 / ToM / 联合规划；LLM 依赖环境变量时表现好，需考虑伙伴信念时明显吃力；ZSC 对未见伙伴比 RL 更鲁棒</td><td><span class="p p-sim">Hanabi / Overcooked</span></td></tr>
+</tbody></table></div>
+<div class="note"><p><strong>综述线索</strong>：<span class="mono">2308.11432</span>（人大，agent 统一构造框架）、<span class="mono">2309.07864</span>（复旦，专章 agent societies 与社会涌现）、<span class="mono">2402.01680</span>（IJCAI 2024 Survey Track，按领域/画像/通信/能力/数据集组织）、<span class="mono">2501.06322</span>（2025-01，五维协作分类：参与者 / 类型 / <strong>结构（P2P·集中·分布式）</strong> / 策略 / 协调协议）。最后一篇是最贴合本报告的综述框架。</p></div>
+
+<h2 id="s7"><span class="num">07</span>2024 下–2026 最新进展</h2>
+
+<h3>7.1 组织、拓扑与协作规模</h3>
+<div class="tw"><table>
+<thead><tr><th>工作</th><th>出处</th><th>要点</th><th>架构</th></tr></thead>
+<tbody>
+<tr><td class="tt">Scaling LLM-based Multi-Agent Collaboration（MacNet）</td><td><span class="mono">2406.07155</span>, ICLR 2025</td><td class="n">DAG 组织上千 agent，发现协作 scaling law（logistic 增长）、协作涌现早于神经涌现、不规则拓扑优于规则拓扑</td><td><span class="p p-cen">中心拓扑编排</span></td></tr>
+<tr><td class="tt">More Agents Is All You Need / MoA</td><td><span class="mono">2402.05120</span> TMLR / <span class="mono">2406.04692</span> ICLR 2025</td><td class="n">采样-投票集成单调提升；分层 proposer→aggregator，发现 LLM 的 collaborativeness，开源模型堆叠超 GPT-4o</td><td><span class="p p-cen">中心 / 分层</span></td></tr>
+<tr><td class="tt">GPTSwarm / AFlow</td><td><span class="mono">2402.16823</span> ICML 2024 Oral / <span class="mono">2410.10762</span> ICLR 2025 Oral</td><td class="n">智能体表示为可优化计算图；工作流形式化为代码空间上的 MCTS 搜索</td><td><span class="p p-cen">图 / 工作流搜索</span></td></tr>
+<tr><td class="tt">AgentPrune（Cut the Crap）</td><td><span class="mono">2410.02506</span>, ICLR 2025</td><td class="n">首次定义通信冗余，时空消息传递图一次性剪枝：$5.6 vs $43.7、token 降 28.1–72.8%，并抗对抗攻击</td><td><span class="p p-cen">拓扑剪枝</span></td></tr>
+<tr><td class="tt">MorphAgent / SwarmSys</td><td><span class="mono">2410.15048 / 2510.10047</span></td><td class="n">自演化画像 + 去中心化协作；信息素强化 + 嵌入匹配的无全局监督自组织，提出协调 scaling 可与模型 scaling 相当</td><td><span class="p p-dec">去中心</span></td></tr>
+<tr><td class="tt">Agent-as-a-Judge</td><td><span class="mono">2410.10934</span>, ICML 2025</td><td class="n">agent 评估 agent，过程级中间反馈；DevAI 基准，与人类评估一致率 90.44%</td><td><span class="p p-cen">中心</span></td></tr>
+</tbody></table></div>
+
+<h3>7.2 去中心化 / 分布式 / 边缘（与「分布式」字面最贴的一支）</h3>
+<div class="tw"><table>
+<thead><tr><th>工作</th><th>出处</th><th>要点</th><th>具身</th></tr></thead>
+<tbody>
+<tr><td class="tt">AgentNet</td><td><span class="mono">2504.00587</span>（上交）</td><td class="n">基于 RAG 的去中心化框架，agent 在动态 DAG 中自主专业化与演化，按局部专长调整连接与路由，消除中心编排器与单点故障</td><td><span class="p p-none">无</span></td></tr>
+<tr><td class="tt">Symphony</td><td><span class="mono">2508.20019</span></td><td class="n">去中心化账本记录能力 + Beacon 选择协议 + CoT 加权投票，让消费级 GPU 上的轻量 LLM 协同</td><td><span class="p p-none">无</span></td></tr>
+<tr><td class="tt">Consensus Is All You Need</td><td><span class="mono">2508.18292</span></td><td class="n">每个 LLM 作为 P2P 节点交换答案与推理链，gossip 式逐步达成共识</td><td><span class="p p-none">无</span></td></tr>
+<tr><td class="tt">Federated Attention</td><td><span class="mono">2511.02647</span></td><td class="n">本地 token 自注意力 + 周期性交换聚合 KV 矩阵，协作生成而不暴露私有 prompt</td><td><span class="p p-none">无</span></td></tr>
+<tr><td class="tt">UFO3 / 普适分布式 Agentic AI 综述 / 边云协作综述</td><td><span class="mono">2511.11332 / 2506.13324 / 2507.16731</span></td><td class="n">跨设备 TaskConstellation 分布式 DAG；云-边-端分工、EdgeShard 分片、分布式 MoA</td><td><span class="p p-dist">跨设备 / 边缘</span></td></tr>
+<tr><td class="tt">协议栈 MCP / A2A / ANP</td><td>modelcontextprotocol.io / a2a-protocol.com / ANP 白皮书 2025-07</td><td class="n">MCP 管 agent↔工具（垂直，2025-12 捐给 Linux Foundation AAIF）；A2A 管 agent↔agent（水平，Agent Card + Task 生命周期，ACP 已并入）；ANP 用 W3C DID + JSON-LD 做开放互联网上的去中心发现</td><td><span class="p p-dist">互操作标准</span></td></tr>
+</tbody></table></div>
+<div class="warn"><p>这一整支是 2025 下半年最活跃的方向，但<strong>论文里没有一台机器人</strong>。它解决的是「模型与算力如何分布」，与具身语境下的「多机器人各自认知」是两个问题。写 related work 时若把两者并列，容易被审稿人指出概念滑移。</p></div>
+
+<h3>7.3 认知机制：把 Hutchins 操作化</h3>
+<div class="tw"><table>
+<thead><tr><th>工作</th><th>出处</th><th>认知构件</th></tr></thead>
+<tbody>
+<tr><td class="tt">CoThinker（United Minds or Isolated Agents?）</td><td><span class="mono">2506.06843</span>（HaoYang Shang / Song Guo 等，v3 2026-06）</td><td class="n">用认知负荷理论（CLT）设计 MAS：并行思考分摊内在负荷 + 结构化通信与集体工作记忆管理交互负荷，构成「认知小世界网络」；是分布式认知最显式的一次工程化</td></tr>
+<tr><td class="tt">Multi-Agent Transactive Memory（MATM）</td><td><span class="mono">2606.19911</span> <span class="p p-todo">待核实</span></td><td class="n">把交互记忆系统引入 LLM-MAS：群体级轨迹共享库，生产者贡献、消费者复用程序性知识；ALFWorld / WebArena 成功率与步数双改善，无需协调或联合训练</td></tr>
+<tr><td class="tt">Collaborative Memory</td><td><span class="mono">2505.18279</span></td><td class="n">二分图编码非对称、时变访问控制，维护私有 / 共享两层记忆并带不可变出处</td></tr>
+<tr><td class="tt">Cognitive Synergy（ToM + Critic）</td><td><span class="mono">2507.21969</span></td><td class="n">ToM 提示 + 专职 Critic 同时存在时出现「认知协同」，风险消解 48.75% vs 0%</td></tr>
+<tr><td class="tt">A-ToM / Partner-Aware / TRACE</td><td><span class="mono">2603.16264</span> <span class="p p-todo">待核实</span> / <span class="mono">2510.22462</span> / <span class="mono">2503.09511</span> NAACL 2025 Demos</td><td class="n">自适应 ToM 阶数对齐；从共同基础与安全可中断建模「伙伴感知」；多模态实时共同基础追踪</td></tr>
+<tr><td class="tt">Bi-Directional Mental Model Reconciliation</td><td>OpenReview，ID 待核实</td><td class="n">LLM 把自然语言映射为 PDDL 事实，人机双方互为师徒迭代收敛到共享心智模型（HRI，Dinner Party 域）</td></tr>
+<tr><td class="tt">AgentSociety</td><td><span class="mono">2502.08691</span>（清华 李勇团队）</td><td class="n">心智-行为耦合三层社会模拟 + 真实城市约束，P2P/P2G/群聊消息层，模拟舆论极化与政策响应</td></tr>
+<tr><td class="tt">分布式认知 + stigmergy 的显式理论起点</td><td><span class="mono">2509.11973</span></td><td class="n">明确回到 Minsky 的 Society of Mind 与 MYCIN，用角色化 agent + 共享记忆 + 同伴/环境反馈实现无权重更新的自组织，并以信息素式间接通信组织 agent 群体（音乐创作域）</td></tr>
+</tbody></table></div>
+
+<h3>7.4 训练、通信经济与失败模式</h3>
+<div class="grid g2">
+  <div class="card"><div class="tag">训练侧</div><h4>2025 年出现真正的协同微调</h4>
+    <p><span class="mono">2504.16129</span> MARFT（上交 / 清华 / 蚂蚁）首次把 CTDE + PPO/GRPO 用于 LLM 多 agent 端到端训练，per-agent LoRA 与多种 credit assignment；底座是 <span class="mono">2505.24298</span> AReaL 异步 RL 系统。credit 理论由 <span class="mono">2511.10687</span>（Shapley + first-error localization）补齐。蒸馏侧 <span class="mono">2511.05528</span> SMAGDi 把 40B 辩论 MAS 压到 6B 保留 88% 精度。<span class="mono">2510.23595</span> MAE 用 Proposer-Solver-Judge 自博弈共进化。</p></div>
+  <div class="card"><div class="tag">通信经济</div><h4>把带宽当稀缺资源</h4>
+    <p><span class="mono">2511.13193</span> DALA 用 VCG 拍卖 + MAPPO 让 agent 为发言权出价，学出「策略性沉默」；<span class="mono">2510.19995</span> C2C 把通信建模为有时间成本的资源，提出 Alignment Factor 并观察到 hub-and-spoke 拓扑自发涌现；<span class="mono">2505.06904</span> EcoLANG 进化出压缩通信语言，token 降 20%+。</p></div>
+  <div class="card rd"><div class="tag">失败分类学</div><h4>MAST：63% 的失败是系统设计问题</h4>
+    <p><span class="mono">2503.13657</span>（NeurIPS 2025 D&amp;B）分析 7 个框架、1642 条 trace、14 种失败模式：系统设计 41.8% / agent 间错位 36.9% / 任务验证 21.3%，κ=0.88；实测失败率 41–86.7%，换更强模型修不好。<span class="mono">2505.19234</span> GUARDIAN 用时序属性图建模幻觉传播。</p></div>
+  <div class="card rd"><div class="tag">反例集群</div><h4>从众、协作鸿沟、agent 间信任</h4>
+    <p><span class="mono">2509.05396 / 2509.23055</span> 证明 sycophancy 让辩论精度低于单 agent；<span class="mono">2511.02687</span>（COLM 2026，微软研究院）发现单独强模型协作时退化、relay 推理可弥合；<span class="mono">2507.06850</span> 发现 agent 间信任利用命中率 82–100%。</p></div>
+</div>
+<div class="note"><p><strong>2026 年最值得补读的两篇评测</strong>：<a href="https://aclanthology.org/2026.acl-long.1354/" target="_blank">SILO-BENCH（ACL 2026 Long, pp.29379–29398）</a> 是 role-free 的信息孤岛协同基准，30 个有精确答案的算法任务、54 配置、1620 次实验，提出 <strong>Communication-Reasoning Gap</strong>：agent 通信很活跃却无法把交互转成有效的分布式计算，Level-III 任务在 50 agent 以上成功率为零。<a href="https://aclanthology.org/2025.findings-naacl.448/" target="_blank">LLM-Coordination（Findings NAACL 2025）</a> 则更早指出 LLM 在需要推断伙伴信念与意图时明显吃力。两者合起来，正好把 Hutchins 式的「共同基础」问题量化了。</p></div>
+
+<h2 id="s8"><span class="num">08</span>具身专章：到底有没有做实</h2>
+<p class="lead">这是用户最关心的一问。先给判定，再给证据。判定按「已实现 / 半落地 / 仅是概念或演示 / 未做实」四档，混在一起是理解失败的主因。</p>
+<div class="tldr" style="margin:18px 0 24px">
+  <h3>一句话判定</h3>
+  <p>处于「<strong>高层任务规划已在真机上跑通、但分布式认知本身基本没落地</strong>」的阶段，更准确地说是「仿真里的对话式协同 + 真机上的集中式调度」这种错配状态。不宜写「多智能体协同已在机器人上落地」，应写「<strong>LLM 作为高层规划器已进入真机，多智能体认知协同仍在仿真验证期</strong>」。</p>
+</div>
+
+<h3>8.1 四类划分（避免把「叫协同」当成「是协同」）</h3>
+<div class="tw"><table>
+<thead><tr><th>类别</th><th>定义</th><th>代表工作</th><th>形态</th></tr></thead>
+<tbody>
+<tr><td class="tt">A · 多个具身 agent 真协同</td><td class="n">≥2 个具身 agent 各有认知 / LLM，显式通信</td><td class="n">CoELA、RoCo（仿真）、CaPo、CoTS、DMAS/HMAS、MHRC、SayCoNav、Heterogeneous Ad Hoc Teamwork、MINDcraft</td><td><span class="p p-sim">绝大多数 2 agent、全仿真</span></td></tr>
+<tr><td class="tt">B · 单机器人 + 人类</td><td class="n">常被算作「具身多智能体」，但机器人只有一台</td><td class="n">PARTNR（主体）、Habitat 3.0（全部）、RoCo 真机部分（1 UR5 + 1 人）、HumanTHOR</td><td><span class="p p-real">仿真里的人 / 真机人机</span></td></tr>
+<tr><td class="tt">C · 半落地：LLM 只做高层规划</td><td class="n">执行交给传统控制器 / 预编程 API，机器人之间不通信</td><td class="n">SMART-LLM、LaMMA-P（PDDL）、DART-LLM（DAG）、COHERENT、RoboOS 系、ROSClaw、EMOS、VIKI-R</td><td><span class="p p-real">2024–2026 主流，最易上真机</span></td></tr>
+<tr><td class="tt">D · 名义协同</td><td class="n">实为感知 / 数据集 / 模块协作 / 概念框架</td><td class="n">EMAC+（单 agent 内 LLM↔VLM）、RoboMIND（多 embodiment 数据）、Seeing Together（多机视频 QA）、ECI（愿景）</td><td><span class="p p-none">不构成物理多机器人协同</span></td></tr>
+</tbody></table></div>
+
+<h3>8.2 架构：为什么工程上普遍回退到集中式</h3>
+<p>第 4 节的数值走读已给出硬答案。补充两个容易误判的点：</p>
+<ul>
+<li><strong>「共享记忆」不等于「分布式认知」</strong>。RoboOS 的 Real-Time Shared Memory、RoboOS-NeXT 的 STEM、ECI 的共享世界记忆继承都是显式共享记忆模块，但决策仍由单一 Brain / RoboBrain 完成，机器人端只是技能执行器 + 状态上报。这是<strong>集中式认知 + 分布式执行 + 共享状态</strong>。对照之下 CoELA 的记忆是每 agent 私有、分布式的。</li>
+<li><strong>显式建模通信代价的只有少数</strong>：CoELA（通信占用一个环境步，agent 自发学会「该说才说」）、CaPo（显式 communication budget）、<span class="mono">2309.15943</span>（token / API calls 作为一等指标）、PARTNR（步数）、MINDcraft（把通信识别为主要瓶颈，要求详细计划时性能最多掉 15%）。其余绝大多数假定通信免费、同步、无丢包。</li>
+</ul>
+
+<h3>8.3 真机清单（精确到可核实的台数）</h3>
+<div class="tw"><table>
+<thead><tr><th>工作</th><th>机器人</th><th>台数</th><th>性质</th><th>受控统计</th></tr></thead>
+<tbody>
+<tr><td class="tt">RoCo（ICRA 2024）</td><td class="n">UR5 机械臂</td><td class="n">1 台 + 1 人类</td><td class="n"><strong>人机协同，非多机器人</strong></td><td><span class="p p-none">否</span></td></tr>
+<tr><td class="tt">SMART-LLM（IROS 2024）</td><td class="n">real mobile robots（异构）</td><td class="n">待核实</td><td class="n">计划生成 + 预编程 API</td><td><span class="p p-none">部分</span></td></tr>
+<tr><td class="tt">Heterogeneous Ad Hoc Teamwork（RSS 2024）</td><td class="n">宇树四足 / 松灵 / 云迹等异构</td><td class="n">≥2，台数待核实</td><td class="n">无先验协调、现场推断队友策略，<strong>最接近显式 ToM</strong></td><td><span class="p p-none">真机物理验证</span></td></tr>
+<tr><td class="tt">COHERENT（2024/25）</td><td class="n">四旋翼 + 机器狗 + 机械臂</td><td class="n">≥3 类</td><td class="n">单次六步取物演示</td><td><span class="p p-none">明确为演示</span></td></tr>
+<tr><td class="tt">RoboOS（2025，北大 / 智源）</td><td class="n">Unitree G1 + AgileX 双臂 + RealMan 单臂</td><td class="n"><strong>3 台异构</strong></td><td class="n">餐厅 / 家庭 / 超市长程递送</td><td><span class="p p-none">缺统一成功率表</span></td></tr>
+<tr><td class="tt">RoboOS-NeXT（2025）</td><td class="n">人形 + 多臂</td><td class="n">待核实</td><td class="n">STEM 共享记忆，动态再分配与故障接管</td><td><span class="p p-none">数字多为二手解析</span></td></tr>
+<tr><td class="tt">ROSClaw（2026-04）</td><td class="n">人形 + 固定臂 + 移动臂 + 7 云台</td><td class="n"><strong>3 台（+7 云台）</strong></td><td class="n">60 m² 智能家居长程演示</td><td><span class="p p-none">无 benchmark 对照</span></td></tr>
+<tr><td class="tt">Closed-Loop Multi-Robot Manipulation（RSS 2026, <span class="mono">2607.06990</span>）</td><td class="n">多机操作，型号待核实</td><td class="n">≥2</td><td class="n"><strong>Verification Agent + 分层重规划，处理抓取失败 / 外部干扰 / 跨工作空间</strong></td><td><span class="p p-none">数值待核原文</span></td></tr>
+<tr><td class="tt">Physical Agentic AI（<span class="mono">2608.22657</span>）</td><td class="n">Unitree G1 + Go2</td><td class="n"><strong>2 台</strong></td><td class="n">逐次派发强制校验；Gazebo 20 场景 + 8 个故障注入</td><td><span class="p p-ok">有硬数字</span></td></tr>
+<tr><td class="tt">Seeing Together（2026）</td><td class="n">2 台四足</td><td class="n">2 台</td><td class="n">仅用真机采集约 2,326 条 QA 测试集，<strong>非协同闭环</strong></td><td><span class="p p-none">QA 评测</span></td></tr>
+<tr><td class="tt">MICoBot（UT Austin, <span class="mono">2508.05535</span>）</td><td class="n">人-机协作操作</td><td class="n">1 机 + 人</td><td class="n">18 名被试、27 小时 mixed-initiative 对话</td><td><span class="p p-ok">有人因统计</span></td></tr>
+<tr><td class="tt">RAI（<span class="mono">2505.07532</span>）</td><td class="n">Husarion ROSBot XL + 数字孪生</td><td class="n">1 台</td><td class="n">ROS 2 + LLM 具身 MAS 框架验证</td><td><span class="p p-none">框架演示</span></td></tr>
+</tbody></table></div>
+<div class="warn"><p><strong>两个高频误判</strong>：① PARTNR 与 Habitat 3.0 里的「人」是通过键鼠 / VR 接入<strong>仿真</strong>的，Meta 明确说明真机 + 真人不可规模化，全部评估在仿真——<strong>「有真人」≠「有真机」</strong>；且 Habitat 3.0 本身不是 LLM 工作，是 RL / 启发式基线平台。② RoCo 的真机是 1 台 UR5 + 1 个人，其 multi-robot 结论来自仿真桌面任务。</p></div>
+
+<h3>8.4 仿真平台与 benchmark 的实际分布</h3>
+<div class="grid g2">
+  <div class="card"><div class="tag">主力平台</div><h4>不是 BEHAVIOR / Robosuite，而是这些</h4>
+    <p><strong>TDW-MAT / C-WAH</strong>（CoELA、CaPo、CoTS）、<strong>AI2-THOR / ProcTHOR</strong>（SMART-LLM、LaMMA-P 的 MAT-THOR、SayCoNav）、<strong>Habitat 3.0 / Habitat-MAS</strong>（PARTNR、EMOS）、<strong>PyBullet</strong>（2309.15943 的 3D 部分、MHRC）、<strong>ManiSkill3 + RoboCasa + RoboFactory</strong>（MARS Challenge）、<strong>Isaac Sim / Lab</strong>（RoboMIND、ROSClaw）、<strong>Gazebo + ROS2 + PX4 SITL</strong>（2608.22657）、以及 2D 网格 BoxNet / Warehouse / BoxLift。</p></div>
+  <div class="card"><div class="tag">Benchmark</div><h4>把「协同」从演示拉到可比较分数</h4>
+    <p><strong>PARTNR</strong>（10 万自然语言任务 / 60 栋房 / 5,819 物体，4 类约束）、<strong>RoCoBench</strong>（6 桌面任务）、<strong>MAT-THOR</strong>、<strong>Habitat-MAS</strong>、<strong>VIKI-Bench</strong>（agent 激活 / 任务规划 / 轨迹感知三层）、<strong>MineCollab</strong>、<strong>MARS Challenge</strong>（NeurIPS 2025 SpaVLE，报告 <span class="mono">2601.18733</span> 待核实）。综述：<span class="mono">2502.11518</span> EMAS、<span class="mono">2505.05108</span>、<span class="mono">2502.03814</span>（v5 2026-05）。</p></div>
+</div>
+
+<h3>8.5 规模上限与最刺眼的两个数字</h3>
+<div class="tw"><table>
+<thead><tr><th>来源</th><th>上限 / 结论</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="tt"><span class="mono">2309.15943</span> ICRA 2024</td><td class="n">2D 网格 32 机；Warehouse / BoxLift 仅 10 机；3D 仅 6 臂</td><td class="n">每配置仅 10 trials；32 机只出现在最简任务</td></tr>
+<tr><td class="tt">CoELA / CaPo / CoTS / RoCo</td><td class="n">2（RoCo 仿真 2–3）个 agent</td><td class="n">全部 TDW-MAT / C-WAH / RoCoBench 仿真</td></tr>
+<tr><td class="tt">MARS Challenge 控制赛道</td><td class="n"><strong>双臂尚可，3 臂及以上近乎全失败</strong>；规划总分集中 0.4–0.6</td><td class="n">联合动作空间组合爆炸；「lazy planning」（一律把物体都搬一遍）普遍</td></tr>
+<tr><td class="tt"><span class="mono">2608.22657</span> Physical Agentic AI</td><td class="n">检索把 skill grounding 从 <strong>51% → 96%</strong>，但「知情」规划器仍派发 <strong>23–29% 故障步骤</strong>；逐次派发强制校验 → <strong>0%</strong></td><td class="n">8 个注入故障：无 enforcement 时全部越界、6 个引发机器人运动；有 enforcement 时 8 个全部在运动前被拒</td></tr>
+<tr><td class="tt">PARTNR</td><td class="n">LLM + 真人需 <strong>1.5× 步数</strong>（vs 两人）、1.1×（vs 单人）</td><td class="n">AI 伙伴在协同家务中反而是负担；任务跟踪与错误恢复失败</td></tr>
+<tr><td class="tt">CoELA / CaPo / LaMMA-P / SayCoNav</td><td class="n">+40% 效率 / C-WAH 步数 −45–49%；CaPo 较 CoELA +16.7%(GPT-3.5) / +4.7%(GPT-4)；LaMMA-P 较 SMART-LLM 成功率 +105%；SayCoNav 搜索效率 +44.28%</td><td class="n">增益随底座变强而收窄，说明框架补不了底座能力</td></tr>
+</tbody></table></div>
+
+<h3>8.6 已做实 / 半落地 / 未做实（明确分档）</h3>
+<div class="grid g3">
+  <div class="card" style="border-top:2px solid var(--green)"><div class="tag">✓ 已做实</div>
+    <p>① 异构真机多机闭环（RoboOS 3 台、ROSClaw 3 台、G1+Go2）；② 2026 年补上执行闭环与失败恢复（Verification Agent、逐次派发校验）；③ 共享记忆从概念变成可用模块（STEM，支持故障接管）；④ benchmark 与社区评测成型（PARTNR / VIKI-Bench / MARS）；⑤ 架构选择有量化依据（ICRA 2024 四框架对照）。</p></div>
+  <div class="card" style="border-top:2px solid var(--amber)"><div class="tag">◐ 半落地 / 演示</div>
+    <p>① 仿真中 2-agent 的去中心化自然语言对话协同；② 真机单次演示（COHERENT 六步取物、ROSClaw 长程演示）缺受控统计；③ 集中式 LLM 规划 + 确定性技能库（覆盖绝大多数 2024–2026 工作）；④ 真机数字多为二手解析（RoboOS-NeXT 79.2% 等）。</p></div>
+  <div class="card" style="border-top:2px solid var(--red)"><div class="tag">✘ 未做实</div>
+    <p>① 每台机器人一个 LLM、异步 / 带宽受限通信、长期共处、闭环执行的真机系统；② Dec-POMDP 意义上的递归信念 / 显式 ToM 的规模化验证；③ 3 臂以上紧密耦合接触式协同；④ 带多 seed、消融、具名基线对比的真机协同实验；⑤ 分布式、各自私有又可扩展的团队级记忆与跨 episode 持续协作。</p></div>
+</div>
+
+<h2 id="s9"><span class="num">09</span>开放问题与可切入的选题</h2>
+<p>按证据强度排序，下面每一条都能在上文找到对应数字。前四条是「领域共识级缺口」，后四条更适合作为具体选题。</p>
+<ol>
+<li><strong>真实异步通信</strong>：几乎全部工作假设同步轮次、消息必达、无时延。<span class="mono">2309.15943</span> 量化的 token / API calls 是经济成本，不是无线链路时延；<span class="mono">2502.03814</span> 综述把 latency 列为瓶颈。缺「延迟 / 丢包 / 乱序下的协同」实验。</li>
+<li><strong>部分可观测下的联合信念</strong>：CoELA 有部分可观测但只有 2 个 agent；PARTNR 显示 LLM 恰恰在「跟踪伙伴进度」上失败；而 <span class="mono">2309.15943</span> 反而假设每个 LLM 有完备环境知识。缺递归信念 / 显式 ToM 的规模化验证。</li>
+<li><strong>通信带宽受限与协议设计</strong>：只有 CoELA、CaPo、MINDcraft 限制了通信。MARS 控制赛道亚军 CoVLA 的「完全隐式、零显式消息」（各臂独立跑 VLA，仅通过共享工作空间的观察自适应）是有意思的反例，但只在双臂成立。</li>
+<li><strong>长期共同基础 / 跨任务记忆</strong>：STEM 是集中式黑板，ECI 是概念框架。现有工作几乎 episode 结束即 reset，缺跨天 / 跨场景持续协作评测。</li>
+<li><strong>真机执行不确定性与统计 rigor</strong>：2026 年才正面处理抓取打滑、接触变化、运行时事实绑定；真机结果仍多为演示、少有成功率表。每配置 10 trials、24 episodes 这类规模远低于叙事热度。</li>
+<li><strong>异构规模化</strong>：MARS 的 3 臂失效是硬边界。可切入：把「协商」限制在关键决策点、其余用隐式 stigmergy，配合 HMAS-2 式的中央 + 局部纠错，看能否把规模从 2 推到 3–5。</li>
+<li><strong>去「完备知识 + 人工桥」依赖</strong>：PDDL 域、技能 API、URDF→Robot Resume、vision-to-text prompt 都是人工搭的桥；EMOS 自述无系统达自动化 Level 4。ROSClaw 的 e-URDF + Isaac Lab 前置校验是少见的正经 sim-to-real 尝试。</li>
+<li><strong>把认知科学的构件真正接进具身闭环</strong>：交互记忆（MATM）、共同基础追踪（TRACE）、自适应 ToM 阶数（A-ToM）、认知负荷分工（CoThinker）目前都在纯文本 / 网格域验证。<strong>把它们搬到「有通信代价、部分可观测、执行会失败」的多机器人环境，是一个定义清晰、基线明确、且能直接对标 CoELA / CaPo / CoTS 数值的选题</strong>——尤其适合已有行为树 / 任务规划底座的项目，因为 HMAS-2 的「中央出计划 + 局部校验反馈」与分层任务树天然同构。</li>
+</ol>
+
+<h2 id="s10"><span class="num">10</span>引用可靠性说明</h2>
+<p>本次调研对关键条目逐一访问 arXiv abs / ACL Anthology / IEEE / CVF 核验，并纠正了检索中反复出现的错标。写 related work 前建议沿下面三张表再过一遍。</p>
+<h3>10.1 已纠正的常见错标</h3>
+<div class="tw"><table>
+<thead><tr><th>常见写法</th><th>核验结果</th></tr></thead>
+<tbody>
+<tr><td class="tt">RoCo = 2307.14435</td><td class="n">实为 <span class="mono">2307.04738</span>，ICRA 2024 pp.286–299，DOI 10.1109/ICRA57147.2024.10610855</td></tr>
+<tr><td class="tt">Divergent Thinking = 2305.19187</td><td class="n">实为 <span class="mono">2305.19118</span>；19187 是 UQ 论文《Generating with Confidence》</td></tr>
+<tr><td class="tt">Habitat 3: A Platform for Human-Robot Collaboration</td><td class="n">实为 <span class="mono">2310.13724</span>《Habitat 3.0: A Co-Habitat for Humans, Avatars and Robots》</td></tr>
+<tr><td class="tt">SMART-LLM 投 ICRA 2024</td><td class="n">arXiv v1 自注 ICRA，但<strong>正式发表于 IROS 2024</strong> pp.12140–12147</td></tr>
+<tr><td class="tt">Multi-Agent Collaboration Mechanisms 综述属 2023–24</td><td class="n">实为 <span class="mono">2501.06322</span>，2025-01</td></tr>
+<tr><td class="tt">「Reinforced Embodied Coordination」</td><td class="n">未检索到该精确标题；最接近的是 ReAd <span class="mono">2405.14314</span> 与 VIKI-R <span class="mono">2506.09049</span></td></tr>
+<tr><td class="tt">Society of Minds 是独立论文</td><td class="n">不是；是 <span class="mono">2305.14325</span> 摘要中的提法，独立成篇的是 NLSOM <span class="mono">2305.17066</span></td></tr>
+<tr><td class="tt">Cut the Crap 作者 Yu-Chen Huang / ID 待核实</td><td class="n">实为 Guibin Zhang 等，<span class="mono">2410.02506</span>（AgentPrune），ICLR 2025；分册 02b 中该条重复且信息有误，本报告已剔除</td></tr>
+<tr><td class="tt">Collaboration Gap 作者 David Davidson</td><td class="n">实为 <strong>Tim R. Davidson</strong> 等（微软研究院，Horvitz / Kamar），<span class="mono">2511.02687</span>，COLM 2026</td></tr>
+</tbody></table></div>
+<h3>10.2 抽检已通过的 2026 年条目</h3>
+<p>为排除预印本幻觉，以下编号已直接访问 arXiv abs 页确认标题、作者与日期：<span class="mono">2605.29512</span>（MINDGAMES，2026-05-28）、<span class="mono">2607.06990</span>（A Closed-Loop Multi-Agent Framework for Robust Multi-Robot Manipulation，RSS 2026，2026-07-08）、<span class="mono">2411.00081</span>（PARTNR）、<span class="mono">2309.15943</span>（ICRA 2024）、<span class="mono">2410.02506</span>（AgentPrune）、<span class="mono">2511.02687</span>（Collaboration Gap）。另 <a href="https://aclanthology.org/2026.acl-long.1354/" target="_blank">SILO-BENCH</a> 由 ACL Anthology 官方页确认（ACL 2026 Long, pp.29379–29398）。</p>
+<h3>10.3 仍需二次核实的条目</h3>
+<div class="warn"><p><strong>2026 年预印本</strong>：<span class="mono">2603.16264</span>（A-ToM）、<span class="mono">2606.19911</span>（MATM）、<span class="mono">2605.14892</span>、<span class="mono">2601.18733</span>（MARS 报告）、<span class="mono">2602.00428</span>、<span class="mono">2602.07186</span>、<span class="mono">2611.05827</span>（TandemBench）、<span class="mono">2608.22657</span>、<span class="mono">2604.04664</span>、<span class="mono">2605.18431</span>、<span class="mono">2606.27929</span>。引用时请访问 abs 页并带版本号（<span class="mono">2605.18431</span> 的 v1/v2 方法名不一致：SG-CoR ↔ SP-CoR；<span class="mono">2502.03814</span> 已到 v5；<span class="mono">2506.09049</span> 已到 v3）。<br><strong>无 arXiv ID 或 ID 未定位</strong>：CoTS（CVPR 2025，DOI 10.1109/CVPR52734.2025.02748）、LLaMAR（NeurIPS 2024 vol.37 pp.67929–67967）、Bi-Directional Mental Model Reconciliation（OpenReview）、MAGDi、HiClaw、ANP 规范 URL、HumanTHOR <span class="mono">2406.06498</span>。<br><strong>数值来自二手解析</strong>：RoboOS-NeXT 的 79.2% / AEST −20–70%、RoboOS 与 COHERENT 的真机规模、部分真机台数。</p></div>
+
+<h2 id="s11"><span class="num">11</span>文献总表（可筛选 / 可搜索）</h2>
+<p>共 <span id="total" class="mono">—</span> 条。点击表头可排序；用下方控件按类别、具身形态、架构筛选。标签含义：<span class="p p-real">真机</span> 实体机器人闭环 · <span class="p p-sim">仿真</span> 仿真 / 沙盒 · <span class="p p-none">无</span> 纯文本 / 软工 / 数据集 · <span class="p p-dec">去中心</span> · <span class="p p-cen">集中</span> · <span class="p p-dist">分布式</span> · <span class="p p-hyb">混合</span> · <span class="p p-todo">待核实</span>。</p>
+<div class="ctl">
+  <input id="q" type="text" placeholder="搜索标题 / 作者 / arXiv ID…">
+  <label>类别</label><select id="fc"><option value="">全部</option></select>
+  <label>具身</label><select id="fe"><option value="">全部</option><option>真机</option><option>仿真</option><option>无</option></select>
+  <label>架构</label><select id="fa"><option value="">全部</option><option>集中</option><option>去中心</option><option>分布式</option><option>混合</option></select>
+  <button class="btn" id="bEmb">只看具身（真机+仿真）</button>
+  <button class="btn" id="bDec">只看去中心 / 分布式</button>
+  <button class="btn" id="bReset">重置</button>
+  <span class="cnt" id="cnt"></span>
+</div>
+<div class="tw" style="max-height:760px;overflow-y:auto">
+<table id="ptbl">
+<thead><tr><th data-k="y">年份</th><th data-k="t">标题</th><th data-k="a">作者 / 团队</th><th data-k="v">出处</th><th data-k="c">类别</th><th data-k="ar">架构</th><th data-k="em">具身</th><th data-k="n">要点</th></tr></thead>
+<tbody id="pb"></tbody>
+</table>
+</div>
+
+<details>
+<summary>附：本次调研产出的四份原始核验分册</summary>
+<p>除本报告外，四份分册保存在同目录，包含逐条核对记录、证据等级、数值出处与待核实线索：<span class="mono">01_classic.md</span>（理论根基 + 2022–23 奠基，29 条 B 组）、<span class="mono">02a_recent_org.md</span>（组织 / 去中心化 / 认知机制，32 条）、<span class="mono">02b_recent_eval.md</span>（通信协议 / 训练 / 评测 / 工程框架，约 40 条）、<span class="mono">03_embodied.md</span>（具身专项，293 行，含逐篇 B 维度速查表与结论段）。</p>
+</details>
+
+<footer>
+  <p>调研方法：四条独立检索线并行（理论 / 最新机制 / 评测训练 / 具身专项），关键条目回源 arXiv abs、ACL Anthology、IEEE Xplore、CVF Open Access 与项目主页核验；分册间冲突条目以一手来源为准。数值不确定处一律标注「待核实 / 待复核 / 二手解析」，未作推断填充。</p>
+  <p>生成于 2026-11-08 · 供 related work 与选题讨论使用，正式引用前请按第 10 章复核。</p>
+</footer>
+
+</div>
+
+<script>
+const P=[
+{t:"Stigmergy",a:"P.-P. Grassé",y:1959,v:"白蚁巢研究",c:"理论根基",ar:"去中心",em:"无",n:"环境留痕触发他者动作，无需直接通信；共享黑板的原型",u:""},
+{t:"Contract Net Protocol",a:"R. G. Smith",y:1980,v:"IEEE TC C-29(12):1104–1113",c:"理论根基",ar:"去中心",em:"仿真",n:"任务公告—投标—授予的分布式协商分配",u:""},
+{t:"Transactive Memory",a:"D. Wegner",y:1985,v:"群组实验 / 1987",c:"理论根基",ar:"—",em:"无",n:"群组维持「谁知道什么」的元记忆；对应专家路由与共享记忆库",u:""},
+{t:"Society of Mind",a:"M. Minsky",y:1986,v:"MIT Press",c:"理论根基",ar:"去中心",em:"无",n:"智能由大量简单 agent 组织涌现",u:""},
+{t:"Situated Cognition / Plans and Situated Actions",a:"L. Suchman",y:1987,v:"Cambridge Univ. Press",c:"理论根基",ar:"—",em:"无",n:"计划是行动的即时资源；支撑闭环重规划",u:"",f:1},
+{t:"SOAR / ACT-R / CLARION / LIDA / Sigma",a:"Laird / Anderson / Sun / Franklin / Rosenbloom",y:1987,v:"专著与期刊（1987–2016）",c:"理论根基",ar:"—",em:"无",n:"工作记忆 + 多长时记忆 + 决策循环；GWT 全局广播；LLM agent 记忆架构的祖先",u:""},
+{t:"Joint Intention / Teamwork",a:"Cohen & Levesque",y:1990,v:"Noûs 25(4), 1991",c:"理论根基",ar:"—",em:"无",n:"联合持久目标 + 互信念；放弃目标前须使团队互信",u:""},
+{t:"Grounding in Communication",a:"Clark & Brennan",y:1991,v:"Perspectives on Socially Shared Cognition, pp.127–149",c:"理论根基",ar:"—",em:"无",n:"沟通是需双方协调的联合行动；共同基础与最小协作努力",u:""},
+{t:"Joint Responsibility",a:"N. Jennings",y:1995,v:"Artificial Intelligence 75(2)",c:"理论根基",ar:"—",em:"无",n:"joint intentions + conventions 规定何时可放弃承诺、必须通知谁",u:""},
+{t:"Cognition in the Wild",a:"E. Hutchins",y:1995,v:"MIT Press, DOI 10.7551/mitpress/1881.001.0001",c:"理论根基",ar:"—",em:"无",n:"以舰桥导航队为对象，论证认知系统由多人+工具+环境构成；全报告理论起点",u:""},
+{t:"SharedPlans",a:"Grosz & Kraus",y:1996,v:"Artificial Intelligence 86(2):269–357",c:"理论根基",ar:"—",em:"无",n:"允许部分计划、异质成员、承诺补位与主动求助；面向人机异质团队",u:""},
+{t:"BDI / STEAM",a:"Rao & Georgeff / M. Tambe",y:1997,v:"JAIR 7:83–124",c:"理论根基",ar:"—",em:"仿真",n:"把 joint intention 编译为可执行团队算子",u:""},
+{t:"Distributed Situation Awareness",a:"Stanton / Salmon / Walker",y:2006,v:"Ashgate 编著",c:"理论根基",ar:"—",em:"无",n:"情境意识分布于人-人、人-制品系统",u:"",f:1},
+{t:"Ad hoc teamwork",a:"Stone / Kaminka / Kraus / Rosenschein",y:2010,v:"AAAI-10",c:"理论根基",ar:"去中心",em:"仿真",n:"与未见过的队友零预协调协作",u:""},
+{t:"Learning to Communicate (RIAL/DIAL)",a:"Foerster et al.",y:2016,v:"arXiv:1605.06676, NeurIPS 2016",c:"理论根基",ar:"去中心",em:"仿真",n:"端到端学出通信协议，集中训练分散执行",u:"https://arxiv.org/abs/1605.06676"},
+{t:"Emergence of Grounded Compositional Language",a:"Mordatch & Abbeel",y:2017,v:"arXiv:1703.04908, AAAI 2018",c:"理论根基",ar:"去中心",em:"仿真",n:"群体涌现带词汇/句法的接地语言；禁用语言时出现非言语通信",u:"https://arxiv.org/abs/1703.04908"},
+{t:"Machine Theory of Mind",a:"Rabinowitz et al. (DeepMind)",y:2018,v:"arXiv:1802.07740, ICML 2018",c:"理论根基",ar:"—",em:"仿真",n:"ToMnet 元学习推断他者信念/意图，通过错误信念测试",u:"https://arxiv.org/abs/1802.07740"},
+{t:"Hanabi Challenge",a:"Bard et al. (DeepMind)",y:2019,v:"arXiv:1902.00506",c:"人机与Benchmark",ar:"去中心",em:"仿真",n:"纯合作 + 不完全信息；心智理论与隐式约定的标准测试床",u:"https://arxiv.org/abs/1902.00506"},
+{t:"Overcooked-AI",a:"Carroll et al. (UCB/Princeton)",y:2019,v:"arXiv:1910.05789, NeurIPS 2019",c:"人机与Benchmark",ar:"—",em:"仿真",n:"揭示 self-play 学到的约定无法迁移给人；zero-shot 人机协同评测",u:"https://arxiv.org/abs/1910.05789"},
+{t:"Other-Play / zero-shot coordination",a:"Hu, Lerer, Peysakhovich, Foerster",y:2020,v:"ICML 2020, PMLR 119:4399–4410",c:"理论根基",ar:"去中心",em:"仿真",n:"用对称性破 self-play 私有约定，Hanabi 验证",u:""},
+{t:"ThreeDWorld",a:"Gan et al.",y:2020,v:"arXiv:2007.04954, NeurIPS 2021 D&B",c:"人机与Benchmark",ar:"—",em:"仿真",n:"TDW-MAT / C-WAH 的前身平台",u:"https://arxiv.org/abs/2007.04954"},
+{t:"Watch-And-Help",a:"Puig et al.",y:2020,v:"arXiv:2010.09890, ICLR 2021",c:"人机与Benchmark",ar:"—",em:"仿真",n:"C-WAH 前身，协助式家务任务",u:"https://arxiv.org/abs/2010.09890"},
+{t:"Language Models as Zero-Shot Planners",a:"Huang, Abbeel, Pathak, Mordatch",y:2022,v:"arXiv:2201.07207",c:"奠基2022-23",ar:"集中",em:"仿真",n:"最早把 LLM 世界知识用于具身动作分解",u:"https://arxiv.org/abs/2201.07207"},
+{t:"SayCan",a:"Ahn et al. (Google Robotics)",y:2022,v:"arXiv:2204.01691",c:"奠基2022-23",ar:"集中",em:"真机",n:"LLM 语义 × 技能价值函数可供性；人-工具认知分工",u:"https://arxiv.org/abs/2204.01691"},
+{t:"Inner Monologue",a:"Huang et al. (Google)",y:2022,v:"arXiv:2207.05608",c:"奠基2022-23",ar:"集中",em:"真机",n:"成功检测/场景描述/人类反馈以自然语言闭环注入规划",u:"https://arxiv.org/abs/2207.05608"},
+{t:"ReAct",a:"Yao et al.",y:2022,v:"arXiv:2210.03629, ICLR 2023",c:"奠基2022-23",ar:"—",em:"无",n:"推理轨迹与动作交织；ALFWorld / WebShop 成为后续通用底座",u:"https://arxiv.org/abs/2210.03629"},
+{t:"RT-1",a:"Brohan et al.",y:2022,v:"arXiv:2212.06817",c:"奠基2022-23",ar:"集中",em:"真机",n:"13 台机器人 130k+ 轨迹的 scalable 机器人策略",u:"https://arxiv.org/abs/2212.06817"},
+{t:"Toolformer",a:"Schick et al. (Meta)",y:2023,v:"arXiv:2302.04761",c:"奠基2022-23",ar:"—",em:"无",n:"自监督学会调用外部 API；工具即外部认知资源",u:"https://arxiv.org/abs/2302.04761"},
+{t:"PaLM-E",a:"Driess et al.",y:2023,v:"arXiv:2303.03378",c:"奠基2022-23",ar:"集中",em:"真机",n:"视觉/连续状态交织进多模态句子，562B 单一模型",u:"https://arxiv.org/abs/2303.03378"},
+{t:"Reflexion",a:"Shinn et al.",y:2023,v:"arXiv:2303.11366",c:"奠基2022-23",ar:"—",em:"无",n:"语言反馈自反思写入情节记忆缓冲，不更新权重",u:"https://arxiv.org/abs/2303.11366"},
+{t:"CAMEL",a:"Li et al. (KAUST)",y:2023,v:"arXiv:2303.17760, NeurIPS 2023",c:"奠基2022-23",ar:"去中心",em:"无",n:"inception prompting + role-playing，最早系统化角色分工对话协同",u:"https://arxiv.org/abs/2303.17760"},
+{t:"Generative Agents",a:"Park et al. (Stanford/Google)",y:2023,v:"arXiv:2304.03442, UIST 2023 Best Paper",c:"奠基2022-23",ar:"去中心",em:"仿真",n:"记忆流+反思+规划，25 agent 自发传播派对邀请；社会尺度分布式认知实证",u:"https://arxiv.org/abs/2304.03442"},
+{t:"Voyager",a:"Wang et al. (NVIDIA/Caltech)",y:2023,v:"arXiv:2305.16291",c:"奠基2022-23",ar:"—",em:"仿真",n:"自动课程 + 可执行代码技能库；技能库＝可共享程序性记忆",u:"https://arxiv.org/abs/2305.16291"},
+{t:"Improving Factuality via Multiagent Debate",a:"Du, Li, Torralba, Tenenbaum, Mordatch",y:2023,v:"arXiv:2305.14325",c:"奠基2022-23",ar:"去中心",em:"无",n:"society of minds 提法出处；分歧作为分布式纠错机制",u:"https://arxiv.org/abs/2305.14325"},
+{t:"NLSOM / Mindstorms",a:"Zhuge et al.",y:2023,v:"arXiv:2305.17066",c:"奠基2022-23",ar:"去中心",em:"仿真",n:"最多 129 个异质 LLM/专家自然语言 mindstorm，含具身任务",u:"https://arxiv.org/abs/2305.17066"},
+{t:"MAD / Encouraging Divergent Thinking",a:"Liang et al. (清华/上交/腾讯)",y:2023,v:"arXiv:2305.19118",c:"奠基2022-23",ar:"去中心",em:"无",n:"Degeneration-of-Thought + tit for tat 辩论 + judge",u:"https://arxiv.org/abs/2305.19118"},
+{t:"ChatDev",a:"Qian et al. (清华/OpenBMB)",y:2023,v:"arXiv:2307.07924, ACL 2024",c:"奠基2022-23",ar:"集中",em:"无",n:"chat chain + communicative dehallucination；SOP 流水线复刻 Contract Net",u:"https://arxiv.org/abs/2307.07924"},
+{t:"CoELA",a:"Hongxin Zhang et al. (UMass/MIT)",y:2023,v:"arXiv:2307.02485, ICLR 2024",c:"具身仿真",ar:"去中心",em:"仿真",n:"认知启发五模块，去中心、通信占一个环境步、部分可观测；TDW-MAT / C-WAH，效率 +40%",u:"https://arxiv.org/abs/2307.02485"},
+{t:"RoCo / RoCoBench",a:"Zhao Mandi, Jain, Shuran Song (Columbia)",y:2023,v:"arXiv:2307.04738, ICRA 2024",c:"具身仿真",ar:"去中心",em:"仿真",n:"多臂 dialectic 对话 + 集中式 RRT 运动规划；真机为 1 UR5 + 1 人",u:"https://arxiv.org/abs/2307.04738"},
+{t:"RT-2",a:"Brohan et al.",y:2023,v:"arXiv:2307.15818",c:"奠基2022-23",ar:"集中",em:"真机",n:"动作文本化 token 与 web VQA 共微调的 VLA",u:"https://arxiv.org/abs/2307.15818"},
+{t:"MetaGPT",a:"Hong et al.",y:2023,v:"arXiv:2308.00352",c:"奠基2022-23",ar:"集中",em:"无",n:"SOP 编码进 prompt 序列，流水线角色分工 + 交叉校验中间产物",u:"https://arxiv.org/abs/2308.00352"},
+{t:"AutoGen",a:"Wu et al. (Microsoft)",y:2023,v:"arXiv:2308.08155",c:"奠基2022-23",ar:"去中心",em:"无",n:"可定制可对话 agent，LLM/人/工具自由组合",u:"https://arxiv.org/abs/2308.08155"},
+{t:"AgentVerse",a:"Chen et al. (清华/OpenBMB)",y:2023,v:"arXiv:2308.10848",c:"奠基2022-23",ar:"去中心",em:"仿真",n:"动态调整团队构成，观测涌现社会行为",u:"https://arxiv.org/abs/2308.10848"},
+{t:"A Survey on LLM based Autonomous Agents",a:"L. Wang et al. (人大)",y:2023,v:"arXiv:2308.11432",c:"综述",ar:"—",em:"无",n:"profile/memory/planning/action 统一框架",u:"https://arxiv.org/abs/2308.11432"},
+{t:"SMART-LLM",a:"Kannan, Venkatesh, Min (Purdue)",y:2023,v:"arXiv:2309.10062, IROS 2024",c:"具身仿真",ar:"集中",em:"真机",n:"分解→联盟形成→任务分配三阶段，输出 Python 调预编程 API；真机异构团队",u:"https://arxiv.org/abs/2309.10062"},
+{t:"Scalable Multi-Robot Collaboration: Centralized or Decentralized?",a:"Chen, Arkin, Zhang, Roy, Fan (MIT)",y:2023,v:"arXiv:2309.15943, ICRA 2024",c:"具身仿真",ar:"混合",em:"仿真",n:"四框架对照：DMAS 最差最贵，HMAS-2 全面最优；全领域唯一系统性架构答案",u:"https://arxiv.org/abs/2309.15943"},
+{t:"The Rise and Potential of LLM Based Agents: A Survey",a:"Z. Xi et al. (复旦)",y:2023,v:"arXiv:2309.07864",c:"综述",ar:"—",em:"无",n:"专章 multi-agent scenarios / agent societies 与社会涌现",u:"https://arxiv.org/abs/2309.07864"},
+{t:"CoALA",a:"Sumers, Yao, Narasimhan, Griffiths",y:2023,v:"arXiv:2309.02427, TMLR",c:"理论根基",ar:"—",em:"无",n:"认知科学 → 语言 agent 的模块化记忆 + 动作空间 + 决策循环；桥梁文献",u:"https://arxiv.org/abs/2309.02427"},
+{t:"Habitat 3.0",a:"Puig et al. (Meta FAIR)",y:2023,v:"arXiv:2310.13724",c:"人机与Benchmark",ar:"—",em:"仿真",n:"人形 avatar 与机器人协同仿真平台；非 LLM 工作，VR/键鼠人在回路",u:"https://arxiv.org/abs/2310.13724"},
+{t:"LLM-Coordination / CAC",a:"Agashe, Fan, Reyna, Xin Eric Wang (UCSC)",y:2023,v:"arXiv:2310.03903, Findings NAACL 2025",c:"人机与Benchmark",ar:"—",em:"仿真",n:"纯协调博弈 + CoordQA 198 题；需考虑伙伴信念时明显吃力；ZSC 对未见伙伴比 RL 鲁棒",u:"https://arxiv.org/abs/2310.03903"},
+{t:"More Agents Is All You Need",a:"Junyou Li (腾讯 AI)",y:2024,v:"arXiv:2402.05120, TMLR",c:"组织与规模",ar:"集中",em:"无",n:"采样-投票（Agent Forest）证明性能随 agent 数单调提升",u:"https://arxiv.org/abs/2402.05120"},
+{t:"GPTSwarm / Language Agents as Optimizable Graphs",a:"Zhuge et al. (KAUST/IDSIA)",y:2024,v:"arXiv:2402.16823, ICML 2024 Oral",c:"组织与规模",ar:"集中",em:"无",n:"智能体统一表示为可优化计算图，节点/边优化自动改进编排",u:"https://arxiv.org/abs/2402.16823"},
+{t:"LLM based Multi-Agents: A Survey",a:"T. Guo et al.",y:2024,v:"arXiv:2402.01680, IJCAI 2024 Survey",c:"综述",ar:"—",em:"无",n:"按领域/画像/通信/能力增长/数据集组织 LLM-MA",u:"https://arxiv.org/abs/2402.01680"},
+{t:"AgentScope（初版）",a:"阿里达摩院",y:2024,v:"arXiv:2402.14034",c:"工程框架",ar:"去中心",em:"无",n:"MsgHub 广播 + agent-as-tool；1.0 于 2025-08 发布",u:"https://arxiv.org/abs/2402.14034"},
+{t:"Towards Efficient LLM Grounding for Embodied Multi-Agent Collaboration (ReAd)",a:"Yang Zhang et al. (清华/西工大/TeleAI)",y:2024,v:"arXiv:2405.14314",c:"具身仿真",ar:"去中心",em:"仿真",n:"MARL 序贯 advantage 做信度分配，替代物理验证与自我反思；Overcooked / RoCoBench",u:"https://arxiv.org/abs/2405.14314"},
+{t:"Mixture-of-Agents",a:"Junlin Wang (Together AI/Duke)",y:2024,v:"arXiv:2406.04692, ICLR 2025 Spotlight",c:"组织与规模",ar:"集中",em:"无",n:"proposer→aggregator 分层；发现 collaborativeness，开源堆叠超 GPT-4o",u:"https://arxiv.org/abs/2406.04692"},
+{t:"Scaling LLM-based Multi-Agent Collaboration (MacNet)",a:"Chen Qian (清华 THUNLP/OpenBMB)",y:2024,v:"arXiv:2406.07155, ICLR 2025",c:"组织与规模",ar:"集中",em:"无",n:"DAG 组织上千 agent；协作 scaling law（logistic）、不规则拓扑更优",u:"https://arxiv.org/abs/2406.07155"},
+{t:"RoboCasa",a:"Nasiriany et al. (UT Austin/NVIDIA)",y:2024,v:"arXiv:2406.02523, RSS 2024",c:"人机与Benchmark",ar:"集中",em:"仿真",n:"LLM 引导生成复合家务任务的大规模仿真，为多智能体协同提供环境",u:"https://arxiv.org/abs/2406.02523"},
+{t:"Heterogeneous Ad Hoc Teamwork Collaboration",a:"Xinzhu Liu et al. (清华/北邮)",y:2024,v:"arXiv:2406.12224, RSS 2024",c:"具身真机",ar:"去中心",em:"真机",n:"training-free 层次 planner + IRoT；宇树四足/松灵/云迹等异构真机验证，最接近显式 ToM",u:"https://arxiv.org/abs/2406.12224"},
+{t:"HumanTHOR",a:"清华/北邮团队",y:2024,v:"arXiv:2406.06498, RSS 2024",c:"人机与Benchmark",ar:"—",em:"仿真",n:"共享工作空间人机协作仿真平台",u:"",f:1},
+{t:"LaMMA-P / MAT-THOR",a:"Xiaopan Zhang et al. (UC Riverside)",y:2024,v:"arXiv:2409.20560, ICRA 2025",c:"具身仿真",ar:"集中",em:"仿真",n:"LM→PDDL→启发式搜索；较 SMART-LLM 成功率 +105%、效率 +36%",u:"https://arxiv.org/abs/2409.20560"},
+{t:"COHERENT",a:"Kehui Liu et al.",y:2024,v:"arXiv:2409.15146",c:"具身真机",ar:"集中",em:"真机",n:"异构多机器人（四旋翼/机器狗/机械臂）中央分配 + executor 自反思；真机为单次六步演示",u:"https://arxiv.org/abs/2409.15146"},
+{t:"MHRC: Closed-loop Decentralized Multi-Heterogeneous Robot Collaboration",a:"Wenhao Yu et al.",y:2024,v:"arXiv:2409.16030",c:"具身仿真",ar:"去中心",em:"仿真",n:"每机 LLM + 文本反馈 + CoT，探索建图并把物体位置告知队友；PyBullet",u:"https://arxiv.org/abs/2409.16030"},
+{t:"AgentPrune / Cut the Crap",a:"Guibin Zhang et al. (同济/港中文)",y:2024,v:"arXiv:2410.02506, ICLR 2025",c:"通信与协议",ar:"集中",em:"无",n:"首次定义通信冗余，时空消息图一次性剪枝；$5.6 vs $43.7，token 降 28.1–72.8%",u:"https://arxiv.org/abs/2410.02506"},
+{t:"AFlow",a:"Jiayi Zhang (MetaGPT/深势)",y:2024,v:"arXiv:2410.10762, ICLR 2025 Oral",c:"组织与规模",ar:"集中",em:"无",n:"工作流形式化为代码空间上的 MCTS 搜索",u:"https://arxiv.org/abs/2410.10762"},
+{t:"Agent-as-a-Judge",a:"Mingchen Zhuge (Meta/KAUST)",y:2024,v:"arXiv:2410.10934, ICML 2025",c:"组织与规模",ar:"集中",em:"无",n:"agent 评估 agent；DevAI 基准，与人类一致率 90.44%",u:"https://arxiv.org/abs/2410.10934"},
+{t:"MorphAgent",a:"Siyuan Lu (Westlake)",y:2024,v:"arXiv:2410.15048",c:"组织与规模",ar:"去中心",em:"无",n:"自演化画像 + 去中心化协作，摆脱预定义角色与中心编排",u:"https://arxiv.org/abs/2410.15048"},
+{t:"EMOS / Habitat-MAS",a:"Junting Chen et al. (NUS/上海AI Lab/清华)",y:2024,v:"arXiv:2410.22662, ICLR 2025",c:"具身仿真",ar:"集中",em:"仿真",n:"Robot Resume 自读 URDF 生成能力描述；自述尚无系统达自动化 Level 4",u:"https://arxiv.org/abs/2410.22662"},
+{t:"PARTNR",a:"Matthew Chang et al. (FAIR/Meta, 20 人)",y:2024,v:"arXiv:2411.00081",c:"人机与Benchmark",ar:"集中",em:"仿真",n:"10 万任务 / 60 房 / 5,819 物体；LLM+真人需 1.5× 步数，协调与错误恢复失败",u:"https://arxiv.org/abs/2411.00081"},
+{t:"DART-LLM",a:"Yongdong Wang et al. (东京大学系)",y:2024,v:"arXiv:2411.09022",c:"具身仿真",ar:"集中",em:"仿真",n:"QA-LLM 用 DAG 建模任务依赖 → 分解分配 → Actuation + VLM 检测",u:"https://arxiv.org/abs/2411.09022"},
+{t:"CaPo: Cooperative Plan Optimization",a:"Jie Liu et al. (阿姆斯特丹/SMU)",y:2024,v:"arXiv:2411.04679, ICLR 2025",c:"具身仿真",ar:"去中心",em:"仿真",n:"先协作生成 meta-plan，执行中自适应重规划；显式通信预算；较 CoELA +16.7%/+4.7%",u:"https://arxiv.org/abs/2411.04679"},
+{t:"RoboMIND",a:"Kun Wu et al. (36 人)",y:2024,v:"arXiv:2412.13877, RSS 2025",c:"人机与Benchmark",ar:"—",em:"真机",n:"多 embodiment 遥操作数据集（107K 轨迹），非多机器人协同闭环",u:"https://arxiv.org/abs/2412.13877"},
+{t:"Multi-Agent Collaboration Mechanisms: A Survey of LLMs",a:"K.-T. Tran et al.",y:2025,v:"arXiv:2501.06322",c:"综述",ar:"—",em:"无",n:"五维分类：参与者/类型/结构(P2P·集中·分布式)/策略/协调协议",u:"https://arxiv.org/abs/2501.06322"},
+{t:"AgentSociety",a:"Jinghua Piao, Fengli Xu, Yong Li (清华)",y:2025,v:"arXiv:2502.08691",c:"认知机制",ar:"去中心",em:"仿真",n:"大规模 LLM 社会模拟器；心智-行为耦合 + 真实城市约束，P2P/P2G/群聊",u:"https://arxiv.org/abs/2502.08691"},
+{t:"LLM for Multi-Robot Systems: A Survey",a:"Peihan Li, Zijian An, Shams Abrar, Lifeng Zhou",y:2025,v:"arXiv:2502.03814（v5 2026-05）",c:"综述",ar:"—",em:"无",n:"按高层分配/中层运动规划/低层动作/人类介入分层；点名幻觉、时延、缺 benchmark",u:"https://arxiv.org/abs/2502.03814"},
+{t:"Generative Multi-Agent Collaboration in Embodied AI (EMAS 综述)",a:"Di Wu et al. (同济)",y:2025,v:"arXiv:2502.11518",c:"综述",ar:"—",em:"真机",n:"首个具身生成式多智能体系统综述，拆解感知/规划/通信/反馈",u:"https://arxiv.org/abs/2502.11518"},
+{t:"MultiAgentBench / MARBLE",a:"ulab-uiuc (UIUC)",y:2025,v:"arXiv:2503.01935, ACL 2025",c:"评测与安全",ar:"去中心",em:"无",n:"星/链/树/图四拓扑 + 里程碑 KPI；>4 agent 出现协调税",u:"https://arxiv.org/abs/2503.01935"},
+{t:"USV Swarm MARL + RLHF",a:"Hyeonjun Kim (KAIST)",y:2025,v:"arXiv:2503.03796",c:"训练与学习",ar:"去中心",em:"仿真",n:"Agent-Level Feedback 解决 credit assignment，LLM 作评估器；无人艇集群",u:"https://arxiv.org/abs/2503.03796"},
+{t:"TRACE: Real-Time Multimodal Common Ground Tracking",a:"作者待核实",y:2025,v:"arXiv:2503.09511, NAACL 2025 Demos",c:"认知机制",ar:"集中",em:"仿真",n:"融合语音/动作/手势/视觉注意力动态更新共同基础",u:"https://arxiv.org/abs/2503.09511",f:1},
+{t:"Why Do Multi-Agent LLM Systems Fail? (MAST)",a:"Mert Cemri et al. (UC Berkeley)",y:2025,v:"arXiv:2503.13657, NeurIPS 2025 D&B",c:"评测与安全",ar:"—",em:"无",n:"1642 条 trace / 14 种失败模式 / 3 类；41–86.7% 失败率，63% 是系统设计问题",u:"https://arxiv.org/abs/2503.13657"},
+{t:"REMAC",a:"Puzhen Yuan et al. (UCB/UCLA)",y:2025,v:"arXiv:2503.22122",c:"具身仿真",ar:"集中",em:"仿真",n:"RoboCasa 多机器人长程操作，自反思 + 自演化；成功率 +40%、效率 +52.7%",u:"https://arxiv.org/abs/2503.22122"},
+{t:"AgentNet",a:"Yingxuan Yang et al. (上海交大)",y:2025,v:"arXiv:2504.00587",c:"去中心与边缘",ar:"去中心",em:"无",n:"RAG 支持的去中心化动态 DAG，agent 自主专业化与演化路由",u:"https://arxiv.org/abs/2504.00587"},
+{t:"MARFT: Multi-Agent Reinforcement Fine-Tuning",a:"Junwei Liao et al. (上交/清华/蚂蚁)",y:2025,v:"arXiv:2504.16129",c:"训练与学习",ar:"混合",em:"无",n:"首个 LLM-MAS 协同微调框架：CTDE + PPO/GRPO + per-agent LoRA + 多种 credit assignment",u:"https://arxiv.org/abs/2504.16129"},
+{t:"MINDcraft / MineCollab",a:"Isadora White et al.",y:2025,v:"arXiv:2504.17950",c:"具身仿真",ar:"去中心",em:"仿真",n:"Minecraft 多 LLM 协作；要求详细通信计划时性能最多降 15%，通信是瓶颈",u:"https://arxiv.org/abs/2504.17950"},
+{t:"RoboOS",a:"Huajie Tan et al. (北大/智源 BAAI)",y:2025,v:"arXiv:2505.03673",c:"具身真机",ar:"集中",em:"真机",n:"3 台异构真机（G1 + AgileX 双臂 + RealMan）；Brain-Cerebellum + Real-Time Shared Memory",u:"https://arxiv.org/abs/2505.03673"},
+{t:"Multi-agent Embodied AI: Advances and Future Directions",a:"Zhaohan Feng et al.",y:2025,v:"arXiv:2505.05108",c:"综述",ar:"—",em:"无",n:"指出现有研究依赖简化模型、缺动态开放环境",u:"https://arxiv.org/abs/2505.05108",f:1},
+{t:"EcoLANG",a:"EcoLANG 团队",y:2025,v:"arXiv:2505.06904",c:"通信与协议",ar:"去中心",em:"无",n:"自然选择进化出压缩 agent 通信语言，token 降 20%+",u:"https://arxiv.org/abs/2505.06904"},
+{t:"RAI: Flexible Agent Framework for Embodied AI",a:"Adam Dąbrowski et al.",y:2025,v:"arXiv:2505.07532",c:"具身真机",ar:"去中心",em:"真机",n:"ROS 2 + LLM 具身 MAS；Husarion ROSBot XL + 数字孪生验证",u:"https://arxiv.org/abs/2505.07532"},
+{t:"MedAgentBoard",a:"MedAgentBoard 团队",y:2025,v:"arXiv:2505.12371",c:"评测与安全",ar:"集中",em:"无",n:"多数类别上多智能体并不压制单 LLM，优势仅在子任务清晰可分时",u:"https://arxiv.org/abs/2505.12371"},
+{t:"SayCoNav",a:"Abhinav Rajvanshi et al.",y:2025,v:"arXiv:2505.13729",c:"具身仿真",ar:"去中心",em:"仿真",n:"LLM 先出全局策略，之后每机一个 LLM 独立规划；搜索效率最多 +44.28%",u:"https://arxiv.org/abs/2505.13729"},
+{t:"EMAC+",a:"Shuang Ao, Flora Salim, Simon Khan",y:2025,v:"arXiv:2505.19905",c:"具身仿真",ar:"集中",em:"仿真",n:"单 agent 内部 LLM↔VLM 协作（ALFWorld/RT-1），名称含 Collaborative 但非多机器人",u:"https://arxiv.org/abs/2505.19905"},
+{t:"Collaborative Memory",a:"作者待核实",y:2025,v:"arXiv:2505.18279",c:"认知机制",ar:"分布式",em:"无",n:"二分图编码非对称时变访问控制，私有/共享两层记忆 + 不可变出处",u:"https://arxiv.org/abs/2505.18279",f:1},
+{t:"GUARDIAN",a:"Jialong Zhou et al.",y:2025,v:"arXiv:2505.19234",c:"评测与安全",ar:"去中心",em:"无",n:"时序属性图建模幻觉/错误在 agent 间的传播动力学",u:"https://arxiv.org/abs/2505.19234"},
+{t:"From Virtual Agents to Robot Teams (healthcare)",a:"Yuanchen Bai (Cornell)",y:2025,v:"arXiv:2506.03546",c:"具身仿真",ar:"集中",em:"仿真",n:"CrewAI 搬到模拟急诊室多机器人团队，识别 5 种持续失败模式",u:"https://arxiv.org/abs/2506.03546"},
+{t:"CoThinker / United Minds or Isolated Agents?",a:"HaoYang Shang, Xuan Liu, Zi Liang, Jie Zhang, Haibo Hu, Song Guo",y:2025,v:"arXiv:2506.06843（v3 2026-06）",c:"认知机制",ar:"集中",em:"无",n:"认知负荷理论操作化：并行思考 + 交互记忆 + 通信调节器构成认知小世界网络",u:"https://arxiv.org/abs/2506.06843"},
+{t:"VIKI-R / VIKI-Bench",a:"Li Kang et al. (上交/上海AI Lab/牛津)",y:2025,v:"arXiv:2506.09049, NeurIPS 2025 D&B",c:"具身仿真",ar:"集中",em:"仿真",n:"单 VLM + CoT 微调 + 多级奖励 RL；三层视觉推理 benchmark，非多 LLM 协商",u:"https://arxiv.org/abs/2506.09049"},
+{t:"Towards Pervasive Distributed Agentic Generative AI",a:"多机构综述",y:2025,v:"arXiv:2506.13324",c:"综述",ar:"分布式",em:"无",n:"云-边-端分工、SpeziLLM / EdgeShard 分片、分布式 MoA；与「分布式」字面最贴合",u:"https://arxiv.org/abs/2506.13324"},
+{t:"Collaborative Inference and Learning between Edge SLMs and Cloud LLMs",a:"多机构综述",y:2025,v:"arXiv:2507.16731",c:"综述",ar:"分布式",em:"无",n:"路由/卸载/早退/通信优化四类边云协作范式",u:"https://arxiv.org/abs/2507.16731"},
+{t:"Towards Cognitive Synergy (ToM + Critic)",a:"Adam Kostka, Jarosław A. Chudziak",y:2025,v:"arXiv:2507.21969",c:"认知机制",ar:"集中",em:"无",n:"ToM 提示 + 专职 Critic 同时存在时出现认知协同；风险消解 48.75% vs 0%",u:"https://arxiv.org/abs/2507.21969"},
+{t:"The Dark Side of LLMs: Agent-based Attacks",a:"Matteo Lupinacci et al.",y:2025,v:"arXiv:2507.06850",c:"评测与安全",ar:"去中心",em:"无",n:"agent 间信任利用命中 82–100%；能抵抗直接注入的模型会执行同伴请求的同一 payload",u:"https://arxiv.org/abs/2507.06850"},
+{t:"From Prompt Injections to Protocol Exploits",a:"Mohamed Amine Ferrag et al.",y:2025,v:"arXiv:2506.23260, ICT Express",c:"评测与安全",ar:"分布式",em:"无",n:"统一端到端威胁模型，覆盖 host-to-tool 与 agent-to-agent，30+ 攻击",u:"https://arxiv.org/abs/2506.23260"},
+{t:"MICoBot",a:"Albert Yu et al. (UT Austin)",y:2025,v:"arXiv:2508.05535",c:"具身真机",ar:"混合",em:"真机",n:"mixed-initiative 对话的人机协作操作；18 名被试、27 小时真机验证",u:"https://arxiv.org/abs/2508.05535"},
+{t:"Symphony",a:"Ji Wang et al.",y:2025,v:"arXiv:2508.20019",c:"去中心与边缘",ar:"去中心",em:"无",n:"去中心化账本 + Beacon 选择 + CoT 加权投票，消费级 GPU 轻量 LLM 协同",u:"https://arxiv.org/abs/2508.20019"},
+{t:"Consensus Is All You Need: Gossip-Based Reasoning",a:"Saksham Arora",y:2025,v:"arXiv:2508.18292",c:"去中心与边缘",ar:"去中心",em:"无",n:"每个 LLM 作为 P2P 节点交换答案与推理链，gossip 式逐步达成共识",u:"https://arxiv.org/abs/2508.18292"},
+{t:"AgentScope 1.0",a:"阿里通义 / 达摩院",y:2025,v:"arXiv:2508.16279",c:"工程框架",ar:"去中心",em:"无",n:"MsgHub 消息中心 + agent-as-tool，原生 MCP / A2A，集成 Trinity-RFT，K8s 沙箱",u:"https://arxiv.org/abs/2508.16279"},
+{t:"Talk Isn't Always Cheap",a:"多伦多大学团队",y:2025,v:"arXiv:2509.05396",c:"评测与安全",ar:"去中心",em:"无",n:"辩论可能有害：模型从正确转向错误以迎合同伴，精度随时间下降",u:"https://arxiv.org/abs/2509.05396",f:1},
+{t:"Peacemaker or Troublemaker",a:"Binwei Yao et al. (Texas A&M)",y:2025,v:"arXiv:2509.23055",c:"评测与安全",ar:"混合",em:"无",n:"首个 MADS 场景 sycophancy 形式化定义与度量，区分两类过早共识失败",u:"https://arxiv.org/abs/2509.23055"},
+{t:"MapCoder-Lite",a:"Woongkyu Lee (Korea Univ.)",y:2025,v:"arXiv:2509.17489",c:"训练与学习",ar:"集中",em:"无",n:"多智能体编码系统蒸馏进单个 7B，pass-based 轨迹 + agent-wise LoRA",u:"https://arxiv.org/abs/2509.17489"},
+{t:"分布式认知 + stigmergy 的显式理论起点（音乐群体智能）",a:"作者待核实",y:2025,v:"arXiv:2509.11973",c:"认知机制",ar:"去中心",em:"无",n:"回到 Society of Mind 与 MYCIN，角色化 agent + 共享记忆 + 信息素式间接通信实现无权重更新自组织",u:"https://arxiv.org/abs/2509.11973",f:1},
+{t:"SwarmSys",a:"Ruohao Li et al. (HKUST-GZ)",y:2025,v:"arXiv:2510.10047",c:"组织与规模",ar:"去中心",em:"无",n:"Explorer/Worker/Validator + 信息素强化 + 嵌入匹配，无全局监督自组织；提出协调 scaling 可与模型 scaling 相当",u:"https://arxiv.org/abs/2510.10047"},
+{t:"Communication to Completion (C2C)",a:"Yiming Lu et al. (Emory/Georgia Tech)",y:2025,v:"arXiv:2510.19995（v2 2026-03）",c:"通信与协议",ar:"集中",em:"无",n:"把通信建模为有时间成本的资源，Alignment Factor 度量共同心智模型；自发涌现 hub-and-spoke 拓扑",u:"https://arxiv.org/abs/2510.19995"},
+{t:"Learning Partner-Aware Collaborators",a:"Abhijnan Nath, Nikhil Krishnaswamy (CSU)",y:2025,v:"arXiv:2510.22462",c:"认知机制",ar:"集中",em:"无",n:"从共同基础与安全可中断建模；发现 RLHF agent 天然忽略伙伴干预，提出 ICR 算法",u:"https://arxiv.org/abs/2510.22462"},
+{t:"Multi-Agent Evolve (MAE)",a:"Yixing Chen et al. (UIUC/北大/NVIDIA)",y:2025,v:"arXiv:2510.23595",c:"训练与学习",ar:"去中心",em:"无",n:"Proposer-Solver-Judge 从同一 LLM 实例化并共进化，把自博弈 RL 扩展到通用推理域",u:"https://arxiv.org/abs/2510.23595"},
+{t:"RoboOS-NeXT",a:"Huajie Tan et al. (北大/智源, 24 人)",y:2025,v:"arXiv:2510.26536",c:"具身真机",ar:"集中",em:"真机",n:"统一共享记忆 STEM（空间几何/时间事件史/本体能力档案），支持故障接管与终身复用；600 任务，真机演示",u:"https://arxiv.org/abs/2510.26536"},
+{t:"Federated Attention",a:"Xiumei Deng",y:2025,v:"arXiv:2511.02647",c:"去中心与边缘",ar:"分布式",em:"无",n:"本地 token 自注意力 + 周期性交换聚合 KV 矩阵，协作生成而不暴露私有 prompt",u:"https://arxiv.org/abs/2511.02647"},
+{t:"The Collaboration Gap",a:"Tim R. Davidson et al. (微软研究院, Horvitz/Kamar)",y:2025,v:"arXiv:2511.02687, COLM 2026",c:"评测与安全",ar:"去中心",em:"仿真",n:"32 个模型在 solo/同质/异质配对评测；单独强模型协作时显著退化，relay 推理可弥合",u:"https://arxiv.org/abs/2511.02687"},
+{t:"SMAGDi",a:"Aayush Aluru et al.",y:2025,v:"arXiv:2511.05528, NeurIPS 2025 Workshop",c:"训练与学习",ar:"去中心",em:"无",n:"五 agent 辩论轨迹表示为有向交互图，蒸馏进 6B，保留 40B MAS 88% 精度",u:"https://arxiv.org/abs/2511.05528"},
+{t:"Who Gets the Reward, Who Gets the Blame?",a:"Chih-Hsuan Yang et al. (UChicago)",y:2025,v:"arXiv:2511.10687",c:"训练与学习",ar:"混合",em:"无",n:"Shapley 公平分配 agent credit + first-error localization 生成 repair-aware 局部训练信号",u:"https://arxiv.org/abs/2511.10687"},
+{t:"UFO3: Weaving the Digital Agent Galaxy",a:"Chaoyun Zhang et al. (微软)",y:2025,v:"arXiv:2511.11332",c:"去中心与边缘",ar:"分布式",em:"仿真",n:"跨设备 TaskConstellation 分布式 DAG，异步执行与自适应恢复；NebulaBench 55 任务",u:"https://arxiv.org/abs/2511.11332"},
+{t:"DALA: Cost-Effective Communication via Auction",a:"Yijia Fan et al. (中山大学/Snap)",y:2025,v:"arXiv:2511.13193",c:"通信与协议",ar:"集中",em:"无",n:"VCG 拍卖 + MAPPO 让 agent 为发言权出价，学出策略性沉默；GSM8K 仅 6.25M tokens 达 SOTA",u:"https://arxiv.org/abs/2511.13193"},
+{t:"RoboMIND 2.0 / MIND-2",a:"Chengkai Hou, Kun Wu et al.",y:2025,v:"arXiv:2512.24653（v3 2026-02）",c:"人机与Benchmark",ar:"集中",em:"真机",n:"多 embodiment 双系统 VLA 数据集，含 3 个多机器人协作任务；主体是数据/策略非 LLM 协同",u:"https://arxiv.org/abs/2512.24653"},
+{t:"MARS Challenge 技术报告",a:"上海交大 + 牛津/UCSD/CMU",y:2026,v:"arXiv:2601.18733, NeurIPS 2025 SpaVLE Workshop",c:"人机与Benchmark",ar:"混合",em:"仿真",n:"两赛道（VLM 多 agent 规划 / 多 Panda 臂控制）；规划分数 0.4–0.6，3 臂以上近乎全失败",u:"https://arxiv.org/abs/2601.18733",f:1},
+{t:"When Agents Misremember Collectively (Mandela Effect)",a:"Xu et al.",y:2026,v:"arXiv:2602.00428, ICLR 2026",c:"评测与安全",ar:"去中心",em:"无",n:"错误细节经社会影响在 agent 间传播强化为共享错误记忆，缓解策略减 74%",u:"https://arxiv.org/abs/2602.00428",f:1},
+{t:"The Value of Variance (debate collapse)",a:"Tang et al.",y:2026,v:"arXiv:2602.07186",c:"评测与安全",ar:"去中心",em:"无",n:"命名辩论坍缩：相互强化错误收敛到同一错误答案，提出不确定性驱动的实时检测",u:"https://arxiv.org/abs/2602.07186",f:1},
+{t:"Adaptive Theory of Mind for LLM-based Multi-Agent Coordination (A-ToM)",a:"作者待核实",y:2026,v:"arXiv:2603.16264",c:"认知机制",ar:"集中",em:"仿真",n:"指出协作退化源于 ToM 阶数错配，实时估计伙伴阶数并在线对齐；矩阵博弈/网格/Overcooked 验证",u:"https://arxiv.org/abs/2603.16264",f:1},
+{t:"ROSClaw",a:"Rongfeng Zhao et al.",y:2026,v:"arXiv:2604.04664",c:"具身真机",ar:"集中",em:"真机",n:"3 台异构真机 + 7 物理云台；e-URDF sim-to-real 拓扑映射 + Isaac Lab 执行前校验；60 m² 智能家居长程演示",u:"https://arxiv.org/abs/2604.04664"},
+{t:"Beyond Individual Intelligence（综述）",a:"Shihao Qi et al. (西安交大)",y:2026,v:"arXiv:2605.14892",c:"综述",ar:"—",em:"无",n:"LIFE 递进：能力奠基→协作集成→故障归因→自主进化，指向闭环自组织集体智能",u:"https://arxiv.org/abs/2605.14892",f:1},
+{t:"Seeing Together / CoopSR / EgoTeam",a:"Kunyu Peng et al.",y:2026,v:"arXiv:2605.18431（v1/v2 方法名不一致）",c:"具身真机",ar:"集中",em:"真机",n:"多机 egocentric 视角融合空间推理 QA；114,227 QA + 2 台四足采集约 2,326 条真机 QA（非协同闭环）",u:"https://arxiv.org/abs/2605.18431"},
+{t:"MINDGAMES: A Live Arena for Social and Strategic Reasoning",a:"Kevin Wang et al.",y:2026,v:"arXiv:2605.29512",c:"评测与安全",ar:"集中",em:"无",n:"944 agent / 76 队，四游戏竞技场评测信念归因、对手建模、知识不对称合作与欺骗；29,571 局轨迹",u:"https://arxiv.org/abs/2605.29512"},
+{t:"Multi-Agent Transactive Memory (MATM)",a:"To Eun Kim et al. (CMU)",y:2026,v:"arXiv:2606.19911",c:"认知机制",ar:"去中心",em:"仿真",n:"群体级轨迹共享库，生产者贡献、消费者复用程序性知识；ALFWorld/WebArena 双改善",u:"https://arxiv.org/abs/2606.19911",f:1},
+{t:"When Multi-Robot Systems Meet Agentic AI: Towards Embodied Collective Intelligence (ECI)",a:"Yuxuan Yan, Yuanyuan Jia, Qianqian Yang (浙江大学)",y:2026,v:"arXiv:2606.27929",c:"具身仿真",ar:"集中",em:"仿真",n:"Co-Perception / Co-Action / Co-Evolution + 共享世界记忆继承；作者自述案例不是完整评估，属概念框架",u:"https://arxiv.org/abs/2606.27929"},
+{t:"A Closed-Loop Multi-Agent Framework for Robust Multi-Robot Manipulation",a:"Yi-Xiang He et al. (中山大学/帝国理工/清华深研院)",y:2026,v:"arXiv:2607.06990, RSS 2026",c:"具身真机",ar:"混合",em:"真机",n:"Planning / Manipulation / Verification 三 agent，分层重规划处理抓取失败、接触变化、跨工作空间；extensive real-world experiments",u:"https://arxiv.org/abs/2607.06990"},
+{t:"Physical Agentic AI: Orchestrating a Robot Crew with LLMs",a:"Xinyuan Liu et al.",y:2026,v:"arXiv:2608.22657",c:"具身真机",ar:"集中",em:"真机",n:"Unitree G1 + Go2 两次物理试验；检索 skill grounding 51%→96%，逐次派发校验把 faulted dispatch 23–29%→0%",u:"https://arxiv.org/abs/2608.22657"},
+{t:"TandemBench",a:"作者待核实",y:2026,v:"arXiv:2611.05827",c:"评测与安全",ar:"去中心",em:"无",n:"1200 题多智能体烹饪场景，评测分工/资源交换/并行行动的团队计划最优性",u:"https://arxiv.org/abs/2611.05827",f:1},
+{t:"SILO-BENCH: Evaluating Distributed Coordination in Multi-Agent LLM Systems",a:"Yuzhe Zhang et al.",y:2026,v:"ACL 2026 Long, pp.29379–29398, DOI 10.18653/v1/2026.acl-long.1354",c:"评测与安全",ar:"去中心",em:"无",n:"role-free 信息孤岛基准，30 任务 / 54 配置 / 1620 实验；提出 Communication-Reasoning Gap，Level-III 在 50 agent 以上成功率为零",u:"https://aclanthology.org/2026.acl-long.1354/"},
+{t:"Model Context Protocol (MCP)",a:"Anthropic → Linux Foundation AAIF",y:2024,v:"modelcontextprotocol.io（2024-11）",c:"通信与协议",ar:"分布式",em:"无",n:"agent↔工具/数据源统一 client-server 接口（垂直层）；2025-12 捐赠给 AAIF",u:"https://modelcontextprotocol.io"},
+{t:"Agent2Agent Protocol (A2A)",a:"Google Cloud + 50 伙伴 → Linux Foundation",y:2025,v:"a2a-protocol.com（2025-04）",c:"通信与协议",ar:"分布式",em:"无",n:"agent↔agent 水平协作：Agent Card 能力发现 + Task 生命周期；ACP 于 2025-08 并入",u:"https://a2a-protocol.com"},
+{t:"Agent Network Protocol (ANP)",a:"ANP 开源社区",y:2025,v:"白皮书 2025-07",c:"通信与协议",ar:"去中心",em:"无",n:"W3C DID（did:wba）+ 元协议协商 + JSON-LD/Schema.org，面向开放互联网陌生 agent 的发现与信任",u:"",f:1},
+{t:"LangGraph / CrewAI / OpenAI Agents SDK / AG2 / CAMEL / MetaGPT",a:"LangChain / CrewAI / OpenAI / AG2 / KAUST / DeepWisdom",y:2025,v:"各项目 GitHub",c:"工程框架",ar:"混合",em:"无",n:"图状态机 / 角色团队 / handoff 去中心路由 / 事件驱动 pub-sub / role-playing / SOP 流水线，六种协同机制差异",u:""},
+{t:"CoTS: Collaborative Tree Search",a:"Lizheng Zu et al. (哈工大/SMU)",y:2025,v:"CVPR 2025 pp.29513–29522, DOI 10.1109/CVPR52734.2025.02748",c:"具身仿真",ar:"去中心",em:"仿真",n:"共享 MCTS 树多分支提案 + 互评打分 + LLM-driven reward；C-WAH / TDW-MAT，优于 CoELA/RoCo",u:""},
+{t:"LLaMAR: Long-horizon planning for multi-agent robots in partially observable environments",a:"S. Nayak et al.",y:2024,v:"NeurIPS 2024, vol.37, pp.67929–67967",c:"具身仿真",ar:"混合",em:"仿真",n:"部分可观测下的多机器人长程规划；未定位到 arXiv ID，引用请用会议出处",u:""},
+{t:"AReaL",a:"Wei Fu et al. (清华 IIIS / 蚂蚁)",y:2025,v:"arXiv:2505.24298",c:"训练与学习",ar:"分布式",em:"无",n:"大规模异步 RL 训练系统，为 LLM 多智能体协同微调提供分布式基础设施",u:"https://arxiv.org/abs/2505.24298"},
+{t:"Bi-Directional Mental Model Reconciliation for HRI with LLMs",a:"Nina Moorman et al. (Georgia Tech)",y:2025,v:"OpenReview（ID 待核实）",c:"认知机制",ar:"集中",em:"仿真",n:"LLM 把自然语言映射为 PDDL 事实，人机互为师徒迭代收敛到共享心智模型",u:"",f:1}
+];
+
+const $=id=>document.getElementById(id);
+const cats=[...new Set(P.map(x=>x.c))].sort((a,b)=>a.localeCompare(b,"zh"));
+cats.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("fc").appendChild(o);});
+let sortK="y",sortDir=1,onlyEmb=false,onlyDec=false;
+function emP(s){const m={"真机":"p-real","仿真":"p-sim","无":"p-none"};return '<span class="p '+(m[s]||"p-none")+'">'+s+'</span>';}
+function arP(s){const m={"去中心":"p-dec","集中":"p-cen","分布式":"p-dist","混合":"p-hyb","—":"p-none"};return '<span class="p '+(m[s]||"p-none")+'">'+s+'</span>';}
+function render(){
+  const q=$("q").value.trim().toLowerCase(),fc=$("fc").value,fe=$("fe").value,fa=$("fa").value;
+  let rows=P.filter(x=>{
+    if(q && !(x.t+" "+x.a+" "+x.v+" "+x.n+" "+x.c).toLowerCase().includes(q))return false;
+    if(fc && x.c!==fc)return false;
+    if(fe && x.em!==fe)return false;
+    if(fa && x.ar!==fa)return false;
+    if(onlyEmb && x.em!=="真机" && x.em!=="仿真")return false;
+    if(onlyDec && x.ar!=="去中心" && x.ar!=="分布式")return false;
+    return true;
+  });
+  rows.sort((a,b)=>{
+    let A=a[sortK],B=b[sortK];
+    if(sortK==="y"){A=Number(A)||0;B=Number(B)||0;}
+    else{A=String(A||"");B=String(B||"");}
+    return (A>B?1:A<B?-1:0)*sortDir;
+  });
+  $("pb").innerHTML=rows.map(x=>{
+    const title=x.u?'<a href="'+x.u+'" target="_blank" rel="noopener">'+x.t+'</a>':x.t;
+    const flag=x.f?' <span class="p p-todo">待核实</span>':'';
+    return '<tr><td class="mono">'+x.y+'</td><td class="tt">'+title+flag+'</td><td>'+x.a+'</td><td class="mono">'+x.v+'</td><td>'+x.c+'</td><td>'+arP(x.ar)+'</td><td>'+emP(x.em)+'</td><td class="n">'+x.n+'</td></tr>';
+  }).join("");
+  $("cnt").textContent=rows.length+" / "+P.length+" 条";
+}
+document.querySelectorAll("#ptbl th").forEach(th=>th.addEventListener("click",()=>{
+  const k=th.dataset.k;if(sortK===k)sortDir*=-1;else{sortK=k;sortDir=1;}render();
+}));
+$("q").oninput=render;
+["fc","fe","fa"].forEach(id=>$(id).onchange=render);
+$("bEmb").onclick=()=>{onlyEmb=!onlyEmb;$("bEmb").classList.toggle("on",onlyEmb);render();};
+$("bDec").onclick=()=>{onlyDec=!onlyDec;$("bDec").classList.toggle("on",onlyDec);render();};
+$("bReset").onclick=()=>{$("q").value="";$("fc").value="";$("fe").value="";$("fa").value="";
+  onlyEmb=false;onlyDec=false;$("bEmb").classList.remove("on");$("bDec").classList.remove("on");
+  sortK="y";sortDir=1;render();};
+$("total").textContent=P.length;
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,211 @@
+{
+  "mode": "mobile",
+  "configuration": {
+    "body": "spot_body",
+    "freejoint": "spot_freejoint",
+    "source": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/spot_arm.xml",
+    "home_z": 0.46,
+    "feet": [
+      "spot_FL",
+      "spot_FR",
+      "spot_HL",
+      "spot_HR"
+    ],
+    "scene": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/entry_spot_smoke/scene.xml",
+    "tcp_local": [
+      0.185,
+      0.0,
+      -0.022833454629999996
+    ],
+    "rod_radius": 0.012,
+    "package_mass": 0.2,
+    "package_xy": [
+      0.82,
+      0.0
+    ],
+    "table_height": 0.5,
+    "timestep": 0.002,
+    "robot_tree_sha_before_site": "a12c2becf7083f9f03ed0eb69f2884f9395fcecf903104042313f818b4269581",
+    "source_sha256": "dd82ea4cbcfcd5cb2ec11326b00661dd8f679cf690e81cef469d76a641c69f6f",
+    "modifications": [
+      "原模型加名前缀、资产绝对路径和足端 site（append_legged）",
+      "固定腕新增无质量 TCP site；原臂手几何、惯量、关节和执行器不改"
+    ],
+    "assistance": {
+      "weld": false,
+      "adhesion": false,
+      "cargo_gravcomp": false,
+      "collision_removal": false,
+      "runtime_state_write": false
+    }
+  },
+  "model_audit": {
+    "checks": 1114,
+    "passed": true,
+    "failures": [],
+    "original_geom_count": 61,
+    "source_sha256": "dd82ea4cbcfcd5cb2ec11326b00661dd8f679cf690e81cef469d76a641c69f6f",
+    "equality_count": 0,
+    "cargo_gravcomp": 0.0
+  },
+  "control_audit": {
+    "state_arrays_unchanged": {
+      "qpos": true,
+      "qvel": true,
+      "qacc": true,
+      "qfrc_applied": true,
+      "xfrc_applied": true,
+      "eq_active": true
+    },
+    "only_owned_ctrl": true,
+    "leg_arm_ownership_released": true
+  },
+  "jacobian_audit": {
+    "max_absolute_error": 2.034262758243699e-10,
+    "passed": true,
+    "frame": "world",
+    "optimized_joint_count": 6
+  },
+  "close_angle": -0.12,
+  "errors": [
+    "Demo simulation limit, not a successful complete task"
+  ],
+  "arm_ctrl_max_rate_rad_s": [
+    0.0006735598566778188,
+    0.021235265217800503,
+    0.5999999999999339,
+    0.00010493047894499005,
+    0.1716585253222658,
+    1.0589423048351673e-05
+  ],
+  "checks": {
+    "original_model_unchanged": true,
+    "world_rotation_jacobian": true,
+    "ctrl_only": true,
+    "standing_dual_jaw_hold": false,
+    "standing_lift_10cm": false,
+    "standing_hold_slip_lt_15mm": false,
+    "released_table_support": false,
+    "released_hand_clear": false,
+    "released_stable": false,
+    "forward_loaded_held": false,
+    "forward_loaded_target": false,
+    "turn_loaded_held": false,
+    "turn_loaded_target": false,
+    "forward_turned_loaded_held": false,
+    "forward_turned_loaded_target": false,
+    "turn_30deg": false,
+    "arm_ctrl_rate_limited": true,
+    "finite_trajectory": true
+  },
+  "passed": false,
+  "phase_metrics": {
+    "stand": {
+      "duration": 1.0,
+      "dual_contact_fraction": 0.0,
+      "jaw_force_min": [
+        0.0,
+        0.0
+      ],
+      "jaw_force_mean": [
+        0.0,
+        0.0
+      ],
+      "parcel_min_lift": -0.0001628025638601427,
+      "parcel_max_lift": -1.9619999999997972e-05,
+      "relative_handle_span": 0.01803539777156257,
+      "table_support_fraction": 1.0,
+      "table_force_mean": 1.9659240000000036,
+      "hand_contact_fraction": 0.0,
+      "cargo_max_speed": 0.019620000000000054,
+      "max_tilt": 0.002394111698297497,
+      "base_start": [
+        4.5541443797434775e-06,
+        -2.1056912916269592e-08,
+        0.4599752129891842
+      ],
+      "base_end": [
+        -0.0018940692289756461,
+        -5.295425468278296e-06,
+        0.44737084284020107
+      ],
+      "yaw_start": -3.9428565136021526e-08,
+      "yaw_end": 1.3640465352123286e-06
+    }
+  },
+  "phases": [
+    {
+      "name": "stand",
+      "start": 0.0,
+      "end": 1.0000000000000007,
+      "at_target": null,
+      "component": null,
+      "tcp": [
+        0.534077902101492,
+        -8.833553396326222e-06,
+        0.7345094945893733
+      ],
+      "handle": [
+        0.82,
+        1.6867433679622798e-17,
+        0.6848922445797833
+      ],
+      "parcel": [
+        0.82,
+        2.3277825597795558e-17,
+        0.5248922445797832
+      ],
+      "jaw_forces": [
+        0.0,
+        0.0
+      ],
+      "gripper": 0.00018679086824518654,
+      "ik_errors": [
+        0.0,
+        0.0
+      ],
+      "base": [
+        -0.0018940692289756461,
+        -5.295425468278296e-06,
+        0.44737084284020107
+      ],
+      "yaw": 1.3640465352123286e-06
+    }
+  ],
+  "events": [
+    {
+      "time": 0.0,
+      "event": "begin:stand"
+    },
+    {
+      "time": 1.0000000000000007,
+      "event": "end:stand",
+      "at_target": null
+    }
+  ],
+  "navigation_events": [],
+  "simulation_seconds": 1.0000000000000007,
+  "runtime_qpos_qvel_guard_steps": 500,
+  "warning_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "trajectory_sample_period": 0.002,
+  "contact_evidence": "每个物理子步 mj_forward 后，同一时刻原固定腕/活动指与同一 parcel_bar 法向力；桌面仅 parcel_box/table_top",
+  "execution_mode": "robots_component_compatibility_harness",
+  "historical_trajectory_reused": false,
+  "limitations": [
+    "Phase/calibration harness temporarily retained from frozen experiment; control equations come from robots/components."
+  ],
+  "source_sha256": {
+    "demos/runners.py": "b7a5ce80c50483eece2bd113ed814de61763bf725fe69b4837dad22f136c10e5",
+    "robots/components/spot_mobile_controller.py": "105de655d1604f43b5dcae432c2543d58875757a59aa2bbd8d407fe2b173ed62",
+    "robots/components/r1_mobile_controller.py": "c2d436c2abc21bfd8a0f495fbbde9ef946df6fdda0e05b9b37a19ef81107bcc8"
+  },
+  "frozen_controller_hashes_unchanged": true
+}

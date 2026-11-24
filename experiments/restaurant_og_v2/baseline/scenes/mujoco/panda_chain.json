@@ -1,0 +1,11 @@
+{
+  "id":"panda_chain", "title":"三 Panda 多工位接力", "description":"三台固定 Panda 各持独立行为树。arm0 将零件送到 handoff0，arm1 送到 handoff1，arm2 完成终点放置。每次交接必须先释放并退手。",
+  "robots":[{"id":"arm0","base":[-1,-0.45,0.72],"yaw":1.5707963267948966},{"id":"arm1","base":[0,-0.45,0.72],"yaw":1.5707963267948966},{"id":"arm2","base":[1,-0.45,0.72],"yaw":1.5707963267948966}],
+  "stations":{"source":[-1,0,0.72],"handoff0":[-0.5,0,0.72],"handoff1":[0.5,0,0.72],"goal":[1,0,0.72]},
+  "objects":[{"id":"parcel","station":"source","shape":"box","half_size":[0.023,0.023,0.023],"mass":0.07,"rgba":[0.91,0.65,0.12,1]}],
+  "routes":[{"robot":"arm0","object":"parcel","src":"source","dst":"handoff0"},{"robot":"arm1","object":"parcel","src":"handoff0","dst":"handoff1"},{"robot":"arm2","object":"parcel","src":"handoff1","dst":"goal"}],
+  "initial":["At(parcel,source)","Clear(handoff0)","Clear(handoff1)","Clear(goal)","Free(arm0)","Free(arm1)","Free(arm2)","Capable(arm0,source,handoff0)","Capable(arm1,handoff0,handoff1)","Capable(arm2,handoff1,goal)"],
+  "goal":["At(parcel,goal)","Free(arm0)","Free(arm1)","Free(arm2)"],
+  "obstacles":[],"table":{"center":[0,-0.12,0.68],"half_size":[1.5,0.55,0.04]},"max_sim_time":180,
+  "capability_semantics":"Explicit allowed routes, not learned capability discovery", "physics_mode":"strict_actuator_contact"
+}

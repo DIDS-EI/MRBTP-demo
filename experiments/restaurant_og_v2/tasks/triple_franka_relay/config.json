@@ -1,0 +1,41 @@
+{
+  "name": "triple_franka_relay",
+  "legacy_id": "og_triple_franka",
+  "scene": "restaurant_brunch",
+  "backend": "native robots + ControlWorld",
+  "default_seconds": null,
+  "run_limitation": "New runtime uses unified robots and single ControlWorld. Scene assembly temporarily reads the frozen builder; historical media is immutable.",
+  "backend_sources": [
+    "tasks/restaurant_runner.py",
+    "sim/restaurant_world.py",
+    "sim/base_world.py"
+  ],
+  "media": {
+    "source": "outputs/og_triple_franka/video.mp4",
+    "manifest": "outputs/og_triple_franka/video_metadata.json",
+    "result": "outputs/og_triple_franka/result.json",
+    "scene": "outputs/og_triple_franka/scene.xml",
+    "trajectory": "outputs/og_triple_franka/trajectory.npz",
+    "trace": "outputs/og_triple_franka/bt_trace.json",
+    "sha256": {
+      "source": "2d4ccb1b3441727a3454c227fd317910a6028fa6bd18e7071514c91a8102b41c",
+      "manifest": "39eb44276234b60c6b9ebc58b911a6c991820088ebb9a826e2dc9c8303ae4821",
+      "result": "65db7403eb50b9371a60e5aff8d3e6b3c59f2fb4079532d9b5924efd29da9357",
+      "scene": "4d76e3063ba279ee90eb406a5deb2eed1748be1a0268031d8dd7515ea68c75bf",
+      "trajectory": "8aa809a2fa0585c46d27ec726497cc336d4dfe16542e4b0cf682f76141f98e26",
+      "trace": "679dc7351dcfec8d24360f7bfcd4c321041f71a4b78836748dfded97c4dbcbfd"
+    }
+  },
+  "render": {
+    "fps": 12,
+    "speed": 1
+  },
+  "cargo_bodies": [
+    "object_parcel"
+  ],
+  "focus_bodies": [
+    "arm0_link0",
+    "arm1_link0",
+    "arm2_link0"
+  ]
+}

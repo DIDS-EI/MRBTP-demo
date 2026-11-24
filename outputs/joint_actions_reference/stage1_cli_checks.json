@@ -1,0 +1,38 @@
+{
+  "status": "passed",
+  "original_output_unchanged": true,
+  "checks": [
+    {
+      "check": "help",
+      "args": [
+        "--help"
+      ],
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "stdout": "usage: run.py [-h] [--out OUT] [--order {forward,reverse}]\n              [--max-cycles MAX_CYCLES]\n\nRun: python -m examples.joint_actions_reference.run --out NEW_FILE.json\n\noptions:\n  -h, --help            show this help message and exit\n  --out OUT             new JSON file, refuses overwrite\n  --order {forward,reverse}\n  --max-cycles MAX_CYCLES\n",
+      "stderr": ""
+    },
+    {
+      "check": "refuse_overwrite",
+      "args": [
+        "--out",
+        "outputs/joint_actions_reference/stage1_20261109_v2_forward.json"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "usage: run.py [-h] [--out OUT] [--order {forward,reverse}]\n              [--max-cycles MAX_CYCLES]\nrun.py: error: --out already exists; choose a new file\n"
+    },
+    {
+      "check": "invalid_limit",
+      "args": [
+        "--max-cycles",
+        "0"
+      ],
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "stdout": "",
+      "stderr": "usage: run.py [-h] [--out OUT] [--order {forward,reverse}]\n              [--max-cycles MAX_CYCLES]\nrun.py: error: --max-cycles must be positive\n"
+    }
+  ]
+}

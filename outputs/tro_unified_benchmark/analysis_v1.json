@@ -1,0 +1,572 @@
+{
+  "schema_version": 1,
+  "cohort_counts": {
+    "no_fault": 48,
+    "fault_unreachable": 72,
+    "fault_solvable": 24
+  },
+  "scope": "deterministic factorial cells; hashes are not independent task samples; timings descriptive only",
+  "runs": {
+    "outputs/tro_unified_benchmark/matrix_seed0_v1": {
+      "no_fault": {
+        "cells": 48,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 44,
+            "statuses": {
+              "goal": 44,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.7652165415056515,
+            "median_construction_seconds": 0.007107791490852833,
+            "median_execution_seconds": 0.004942000057781115
+          },
+          "mrbtp_atomic_is": {
+            "goals": 44,
+            "statuses": {
+              "goal": 44,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.7652165415056515,
+            "median_construction_seconds": 0.007023166457656771,
+            "median_execution_seconds": 0.00429437548154965
+          },
+          "fd_native_dag": {
+            "goals": 48,
+            "statuses": {
+              "goal": 48
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.2875167505117133,
+            "median_construction_seconds": 4.952101153321564e-05,
+            "median_execution_seconds": 8.606200572103262e-05
+          },
+          "fd_plan_bt": {
+            "goals": 48,
+            "statuses": {
+              "goal": 48
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.2875167505117133,
+            "median_construction_seconds": 0.0001568750012665987,
+            "median_execution_seconds": 0.0003217079793103039
+          }
+        }
+      },
+      "fault_solvable": {
+        "cells": 24,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 20,
+            "statuses": {
+              "goal": 20,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.7700560830126051,
+            "median_construction_seconds": 0.0057102079736068845,
+            "median_execution_seconds": 0.003604729543440044
+          },
+          "mrbtp_atomic_is": {
+            "goals": 20,
+            "statuses": {
+              "goal": 20,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.7700560830126051,
+            "median_construction_seconds": 0.005884770507691428,
+            "median_execution_seconds": 0.0038831874262541533
+          },
+          "fd_native_dag": {
+            "goals": 24,
+            "statuses": {
+              "goal": 24
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.485859854525188,
+            "median_construction_seconds": 7.912551518529654e-05,
+            "median_execution_seconds": 8.889593300409615e-05
+          },
+          "fd_plan_bt": {
+            "goals": 24,
+            "statuses": {
+              "goal": 24
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.485859854525188,
+            "median_construction_seconds": 0.00024610350374132395,
+            "median_execution_seconds": 0.0003576890449039638
+          }
+        }
+      },
+      "fault_unreachable": {
+        "cells": 72,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 0,
+            "statuses": {
+              "stalled_unknown": 66,
+              "timeout_unknown": 6
+            },
+            "fault_exposed": 68,
+            "replans": 68,
+            "median_planning_seconds": 1.5143939585250337,
+            "median_construction_seconds": 0.01812456251354888,
+            "median_execution_seconds": 0.005231250455835834
+          },
+          "mrbtp_atomic_is": {
+            "goals": 0,
+            "statuses": {
+              "stalled_unknown": 66,
+              "timeout_unknown": 6
+            },
+            "fault_exposed": 68,
+            "replans": 68,
+            "median_planning_seconds": 1.5143939585250337,
+            "median_construction_seconds": 0.014073479018406942,
+            "median_execution_seconds": 0.004684583080234006
+          },
+          "fd_native_dag": {
+            "goals": 0,
+            "statuses": {
+              "unreachable": 72
+            },
+            "fault_exposed": 72,
+            "replans": 72,
+            "median_planning_seconds": 0.5362342715088744,
+            "median_construction_seconds": 3.8666476029902697e-05,
+            "median_execution_seconds": 1.868695835582912e-05
+          },
+          "fd_plan_bt": {
+            "goals": 0,
+            "statuses": {
+              "unreachable": 72
+            },
+            "fault_exposed": 72,
+            "replans": 72,
+            "median_planning_seconds": 0.5362342715088744,
+            "median_construction_seconds": 0.00013204201241023839,
+            "median_execution_seconds": 8.96874989848584e-05
+          }
+        }
+      },
+      "all_solvable": {
+        "cells": 72,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 64,
+            "statuses": {
+              "goal": 64,
+              "timeout_unknown": 8
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.766039083013311,
+            "median_construction_seconds": 0.00612039546831511,
+            "median_execution_seconds": 0.004700062534539029
+          },
+          "mrbtp_atomic_is": {
+            "goals": 64,
+            "statuses": {
+              "goal": 64,
+              "timeout_unknown": 8
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.766039083013311,
+            "median_construction_seconds": 0.0060913954803254455,
+            "median_execution_seconds": 0.00429437548154965
+          },
+          "fd_native_dag": {
+            "goals": 72,
+            "statuses": {
+              "goal": 72
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.29641629196703434,
+            "median_construction_seconds": 5.354202585294843e-05,
+            "median_execution_seconds": 8.63115128595382e-05
+          },
+          "fd_plan_bt": {
+            "goals": 72,
+            "statuses": {
+              "goal": 72
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.29641629196703434,
+            "median_construction_seconds": 0.00019054149743169546,
+            "median_execution_seconds": 0.0003391460340935737
+          }
+        }
+      },
+      "makespan_pairs": {
+        "mrbtp_atomic_is_minus_fd_native_dag_no_fault": {
+          "common_goals": 44,
+          "faster": 0,
+          "equal": 40,
+          "slower": 4,
+          "deltas": {
+            "0": 40,
+            "2": 2,
+            "6": 2
+          }
+        },
+        "mrbtp_atomic_is_minus_fd_native_dag_fault_solvable": {
+          "common_goals": 20,
+          "faster": 8,
+          "equal": 10,
+          "slower": 2,
+          "deltas": {
+            "0": 10,
+            "1": 2,
+            "-1": 3,
+            "-5": 3,
+            "-2": 1,
+            "-8": 1
+          }
+        },
+        "mrbtp_atomic_is_minus_mrbtp_no_is_no_fault": {
+          "common_goals": 44,
+          "faster": 4,
+          "equal": 38,
+          "slower": 2,
+          "deltas": {
+            "0": 38,
+            "-1": 2,
+            "-3": 2,
+            "2": 1,
+            "6": 1
+          }
+        },
+        "mrbtp_atomic_is_minus_mrbtp_no_is_fault_solvable": {
+          "common_goals": 20,
+          "faster": 0,
+          "equal": 8,
+          "slower": 12,
+          "deltas": {
+            "1": 12,
+            "0": 8
+          }
+        }
+      },
+      "fd_pairs_equal": 144,
+      "unique_planning_calls": 106
+    },
+    "outputs/tro_unified_benchmark/matrix_seed7_v1": {
+      "no_fault": {
+        "cells": 48,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 44,
+            "statuses": {
+              "goal": 44,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.6460205625044182,
+            "median_construction_seconds": 0.007813541480572894,
+            "median_execution_seconds": 0.006118874560343102
+          },
+          "mrbtp_atomic_is": {
+            "goals": 44,
+            "statuses": {
+              "goal": 44,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.6460205625044182,
+            "median_construction_seconds": 0.005154166487045586,
+            "median_execution_seconds": 0.004155896458541974
+          },
+          "fd_native_dag": {
+            "goals": 48,
+            "statuses": {
+              "goal": 48
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.2406338335131295,
+            "median_construction_seconds": 4.793750122189522e-05,
+            "median_execution_seconds": 7.37076043151319e-05
+          },
+          "fd_plan_bt": {
+            "goals": 48,
+            "statuses": {
+              "goal": 48
+            },
+            "fault_exposed": 0,
+            "replans": 0,
+            "median_planning_seconds": 0.2406338335131295,
+            "median_construction_seconds": 0.000139354495331645,
+            "median_execution_seconds": 0.00022625044221058488
+          }
+        }
+      },
+      "fault_solvable": {
+        "cells": 24,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 20,
+            "statuses": {
+              "goal": 20,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.9763895409996621,
+            "median_construction_seconds": 0.0062725835014134645,
+            "median_execution_seconds": 0.0032026039843913168
+          },
+          "mrbtp_atomic_is": {
+            "goals": 20,
+            "statuses": {
+              "goal": 20,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.9763895409996621,
+            "median_construction_seconds": 0.005286895524477586,
+            "median_execution_seconds": 0.0034822704328689724
+          },
+          "fd_native_dag": {
+            "goals": 24,
+            "statuses": {
+              "goal": 24
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.433172438031761,
+            "median_construction_seconds": 7.729200297035277e-05,
+            "median_execution_seconds": 8.184995385818183e-05
+          },
+          "fd_plan_bt": {
+            "goals": 24,
+            "statuses": {
+              "goal": 24
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.433172438031761,
+            "median_construction_seconds": 0.00022204199922271073,
+            "median_execution_seconds": 0.00029666940099559724
+          }
+        }
+      },
+      "fault_unreachable": {
+        "cells": 72,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 0,
+            "statuses": {
+              "stalled_unknown": 68,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 68,
+            "replans": 68,
+            "median_planning_seconds": 1.1474773955123965,
+            "median_construction_seconds": 0.012274603475816548,
+            "median_execution_seconds": 0.0041178539977408946
+          },
+          "mrbtp_atomic_is": {
+            "goals": 0,
+            "statuses": {
+              "stalled_unknown": 68,
+              "timeout_unknown": 4
+            },
+            "fault_exposed": 68,
+            "replans": 68,
+            "median_planning_seconds": 1.1474773955123965,
+            "median_construction_seconds": 0.014006874989718199,
+            "median_execution_seconds": 0.0037394590326584876
+          },
+          "fd_native_dag": {
+            "goals": 0,
+            "statuses": {
+              "unreachable": 72
+            },
+            "fault_exposed": 72,
+            "replans": 72,
+            "median_planning_seconds": 0.43330129151581787,
+            "median_construction_seconds": 3.268750151619315e-05,
+            "median_execution_seconds": 1.672952203080058e-05
+          },
+          "fd_plan_bt": {
+            "goals": 0,
+            "statuses": {
+              "unreachable": 72
+            },
+            "fault_exposed": 72,
+            "replans": 72,
+            "median_planning_seconds": 0.43330129151581787,
+            "median_construction_seconds": 0.00010841648327186704,
+            "median_execution_seconds": 8.033300400711596e-05
+          }
+        }
+      },
+      "all_solvable": {
+        "cells": 72,
+        "methods": {
+          "mrbtp_no_is": {
+            "goals": 64,
+            "statuses": {
+              "goal": 64,
+              "timeout_unknown": 8
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.6593823125003837,
+            "median_construction_seconds": 0.006889395473990589,
+            "median_execution_seconds": 0.005044938065111637
+          },
+          "mrbtp_atomic_is": {
+            "goals": 64,
+            "statuses": {
+              "goal": 64,
+              "timeout_unknown": 8
+            },
+            "fault_exposed": 20,
+            "replans": 0,
+            "median_planning_seconds": 0.6593823125003837,
+            "median_construction_seconds": 0.005154166487045586,
+            "median_execution_seconds": 0.004155896458541974
+          },
+          "fd_native_dag": {
+            "goals": 72,
+            "statuses": {
+              "goal": 72
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.24234727100702003,
+            "median_construction_seconds": 5.218747537583113e-05,
+            "median_execution_seconds": 7.554201874881983e-05
+          },
+          "fd_plan_bt": {
+            "goals": 72,
+            "statuses": {
+              "goal": 72
+            },
+            "fault_exposed": 24,
+            "replans": 24,
+            "median_planning_seconds": 0.24234727100702003,
+            "median_construction_seconds": 0.00015910403453744948,
+            "median_execution_seconds": 0.00025204248959198594
+          }
+        }
+      },
+      "makespan_pairs": {
+        "mrbtp_atomic_is_minus_fd_native_dag_no_fault": {
+          "common_goals": 44,
+          "faster": 0,
+          "equal": 40,
+          "slower": 4,
+          "deltas": {
+            "0": 40,
+            "2": 2,
+            "6": 2
+          }
+        },
+        "mrbtp_atomic_is_minus_fd_native_dag_fault_solvable": {
+          "common_goals": 20,
+          "faster": 8,
+          "equal": 10,
+          "slower": 2,
+          "deltas": {
+            "0": 10,
+            "1": 2,
+            "-1": 3,
+            "-5": 3,
+            "-2": 1,
+            "-8": 1
+          }
+        },
+        "mrbtp_atomic_is_minus_mrbtp_no_is_no_fault": {
+          "common_goals": 44,
+          "faster": 4,
+          "equal": 38,
+          "slower": 2,
+          "deltas": {
+            "0": 38,
+            "-1": 2,
+            "-3": 2,
+            "2": 1,
+            "6": 1
+          }
+        },
+        "mrbtp_atomic_is_minus_mrbtp_no_is_fault_solvable": {
+          "common_goals": 20,
+          "faster": 0,
+          "equal": 8,
+          "slower": 12,
+          "deltas": {
+            "1": 12,
+            "0": 8
+          }
+        }
+      },
+      "fd_pairs_equal": 144,
+      "unique_planning_calls": 106
+    }
+  },
+  "hashseed_comparison": {
+    "sources_equal": true,
+    "differences": [
+      {
+        "name": "n2_l3_w2_k2_token_d1_critical",
+        "method": "mrbtp_no_is",
+        "changes": {
+          "terminal": [
+            "timeout_unknown",
+            "stalled_unknown"
+          ]
+        }
+      },
+      {
+        "name": "n2_l3_w2_k2_token_d1_critical",
+        "method": "mrbtp_atomic_is",
+        "changes": {
+          "terminal": [
+            "timeout_unknown",
+            "stalled_unknown"
+          ]
+        }
+      },
+      {
+        "name": "n2_l3_w2_k2_token_d3_critical",
+        "method": "mrbtp_no_is",
+        "changes": {
+          "terminal": [
+            "timeout_unknown",
+            "stalled_unknown"
+          ]
+        }
+      },
+      {
+        "name": "n2_l3_w2_k2_token_d3_critical",
+        "method": "mrbtp_atomic_is",
+        "changes": {
+          "terminal": [
+            "timeout_unknown",
+            "stalled_unknown"
+          ]
+        }
+      }
+    ]
+  }
+}

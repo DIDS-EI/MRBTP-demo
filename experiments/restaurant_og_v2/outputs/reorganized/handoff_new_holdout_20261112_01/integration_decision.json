@@ -1,0 +1,41 @@
+{
+  "phase": "post_result_integration_decision_not_new_evaluation",
+  "decision": "Do not enable the dual-dimension frontend to drive physical actions yet; next allow only shadow-mode admission checking with recorded executor state.",
+  "basis": {
+    "primary_full_denominator": "model 9/12, template 0/12, lexical 0/12",
+    "action_correct_full_denominator": "model 9/12, template 4/12, lexical 5/12",
+    "valid_model_responses": 9,
+    "unobserved_model_cases": ["u05", "u11", "u12"],
+    "failure_type": "transport_exit_28 at approximately 180 seconds; no valid extraction, not established semantic mistakes",
+    "median_valid_api_seconds": 114.17047470796388,
+    "all_model_attempt_seconds": 1563.3190246680751,
+    "valid_response_tokens": 72035,
+    "replays_verified": 165,
+    "new_physical_rollouts": 0
+  },
+  "independent_agent_post_result_review": {
+    "not_human_or_external_validation": true,
+    "no_obvious_scope_dimension_correction_or_reference_error_in_nine_valid_outputs": true,
+    "positive_evidence": ["u07 preserves current alias-linked claims despite later history and unrelated color", "u08 blocks expired alias-dependent permission while retaining direct readiness", "u09/u10 apply and cite corrections per dimension"],
+    "unverified_coverage": ["u05 other-object interference", "u11 cross-reporter permission conflict", "u12 same-reporter per-dimension updates"],
+    "u06_limit": "Correct under the conservative convention disclosed before calls; not a uniquely true interpretation of '能收'.",
+    "score_limit": "Joint decision/evidence correctness is not independent ground-truth annotation of every intermediate extraction field."
+  },
+  "distribution_limits": {
+    "permission": {"true": 8, "false": 1, "unknown": 3},
+    "readiness": {"true": 8, "false": 3, "unknown": 1},
+    "action": {"proceed": 4, "wait": 4, "ask": 4},
+    "dimension_labels_not_balanced": true,
+    "comparison": "Frontend benefit relative only to two fixed adapted rules with severe paraphrase coverage gaps; not a strong-baseline or architecture novelty result."
+  },
+  "clock_boundary": "Holdout observations use a fixed simulated evaluation time of 160. API wall-clock latency does not automatically advance that time. Deployment must bind request, response, report TTL and executor snapshots to consistent clocks; these scores are not execution-time validity scores.",
+  "next_minimum_work": [
+    "Build a separate non-authorizing shadow adapter from real executor facts, robot-idle and resource state; never inject report-derived beliefs into physical facts.",
+    "Recheck current reports, target/action identity, source metadata, dependencies and physical freshness at prospective start; extraction failures and timeouts cannot authorize.",
+    "Define an asynchronous latency budget and explicit treatment of pending/unavailable reports before enabling action-driving integration.",
+    "Use newly frozen independent cases to fill unobserved conflict/object/update coverage; do not retry these cases or tune prompts/rules against their original scores."
+  ],
+  "no_old_case_retry_or_post_result_tuning": true,
+  "original_artifacts_unchanged": true,
+  "no_population_generalization_real_world_safety_or_novelty_guarantee": true
+}

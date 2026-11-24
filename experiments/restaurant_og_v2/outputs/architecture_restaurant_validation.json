@@ -1,0 +1,657 @@
+{
+  "name": "fetch_go2_delivery",
+  "mode": "validate_only",
+  "passed": true,
+  "physics_steps": 0,
+  "controller_execution": false,
+  "new_run_success": null,
+  "backend": "native robots + ControlWorld",
+  "dimensions": {
+    "nq": 56,
+    "nv": 54,
+    "nu": 36,
+    "nbody": 74,
+    "ngeom": 209,
+    "nmesh": 53,
+    "neq": 0
+  },
+  "assets_checked": 45,
+  "external_assets": 45,
+  "missing_assets": [],
+  "scene_manifest": {
+    "scene": "restaurant_brunch",
+    "task_id": "og_fetch_go2",
+    "builder": "runtime.assemble(task) -> build.create(task)",
+    "backend": "legacy_pass_through",
+    "physics_steps": 0,
+    "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/scenes/tasks.json",
+    "source_sha256": "ee9c144b669d5e7f49b038d65a5b61ef5e8990fafef06ee3f740e939a31aa01d",
+    "provenance": [
+      {
+        "instance": "main_bar",
+        "kind": "bar",
+        "source_body": "bar_jvkwcc_0",
+        "position": [
+          -3.5,
+          -3.9
+        ],
+        "yaw": 1.5707963268,
+        "size_m": [
+          0.5505952163643297,
+          2.0298667293671473,
+          1.237357714044144
+        ],
+        "aabb": [
+          -4.514933364684978,
+          -4.1752976081873445,
+          -2.4850666353150217,
+          -3.6247023918126553
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/bar-jvkwcc-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/bar_jvkwcc_0.obj"
+        ]
+      },
+      {
+        "instance": "side_bar",
+        "kind": "bar",
+        "source_body": "bar_jvkwcc_0",
+        "position": [
+          3.4,
+          3.95
+        ],
+        "yaw": 1.5707963268,
+        "size_m": [
+          0.5505952163643297,
+          2.0298667293671473,
+          1.237357714044144
+        ],
+        "aabb": [
+          2.385066635315021,
+          3.6747023918126556,
+          4.414933364684979,
+          4.225297608187344
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/bar-jvkwcc-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/bar_jvkwcc_0.obj"
+        ]
+      },
+      {
+        "instance": "kitchen_fridge",
+        "kind": "fridge",
+        "source_body": "fridge_jtqazu_0",
+        "position": [
+          -5.4,
+          -3.9
+        ],
+        "yaw": 0,
+        "size_m": [
+          0.7726321331436671,
+          0.9456328954266142,
+          2.1166876141658033
+        ],
+        "aabb": [
+          -5.786316066571834,
+          -4.372816447713307,
+          -5.013683933428167,
+          -3.4271835522866927
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/fridge-jtqazu-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/fridge-jtqazu-link_0-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/fridge_jtqazu_0.obj",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/fridge_jtqazu_1.obj"
+        ]
+      },
+      {
+        "instance": "storage_shelf",
+        "kind": "shelf",
+        "source_body": "shelf_dvnwfa_0",
+        "position": [
+          0.0,
+          4.65
+        ],
+        "yaw": 1.5707963268,
+        "size_m": [
+          0.42665366152043616,
+          3.5947468748975906,
+          0.6972891032412919
+        ],
+        "aabb": [
+          -1.797373437449884,
+          4.43667316923061,
+          1.797373437449884,
+          4.863326830769391
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/shelf/dvnwfa/usd/materials/shelf-dvnwfa-base_link-albedo.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/shelf_dvnwfa_0.obj"
+        ]
+      },
+      {
+        "instance": "service_cart",
+        "kind": "serving_cart",
+        "source_body": "serving_cart_revrxw_0",
+        "position": [
+          5.45,
+          3.7
+        ],
+        "yaw": 0,
+        "size_m": [
+          0.4103672100531953,
+          1.5960821057991588,
+          1.5967740400021588
+        ],
+        "aabb": [
+          5.244816394973403,
+          2.901958947100421,
+          5.655183605026598,
+          4.49804105289958
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/serving_cart-revrxw-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/serving_cart_revrxw_0.obj"
+        ]
+      },
+      {
+        "instance": "table1",
+        "kind": "breakfast_table",
+        "source_body": "breakfast_table_hmzwxn_0",
+        "position": [
+          -3.6,
+          -1.1
+        ],
+        "yaw": 0,
+        "size_m": [
+          0.6944575141222258,
+          1.2135837668262028,
+          0.8304652189729713
+        ],
+        "aabb": [
+          -3.947228757061113,
+          -1.7067918834131015,
+          -3.2527712429388873,
+          -0.49320811658689867
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/breakfast_table-hmzwxn-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/breakfast_table_hmzwxn_0.obj"
+        ]
+      },
+      {
+        "instance": "table2",
+        "kind": "breakfast_table",
+        "source_body": "breakfast_table_hmzwxn_0",
+        "position": [
+          -3.6,
+          1.9
+        ],
+        "yaw": 0,
+        "size_m": [
+          0.6944575141222258,
+          1.2135837668262028,
+          0.8304652189729713
+        ],
+        "aabb": [
+          -3.947228757061113,
+          1.2932081165868985,
+          -3.2527712429388873,
+          2.5067918834131016
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/breakfast_table-hmzwxn-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/breakfast_table_hmzwxn_0.obj"
+        ]
+      },
+      {
+        "instance": "table4",
+        "kind": "breakfast_table",
+        "source_body": "breakfast_table_hmzwxn_0",
+        "position": [
+          3.6,
+          -1.1
+        ],
+        "yaw": 0,
+        "size_m": [
+          0.6944575141222258,
+          1.2135837668262028,
+          0.8304652189729713
+        ],
+        "aabb": [
+          3.2527712429388873,
+          -1.7067918834131015,
+          3.947228757061113,
+          -0.49320811658689867
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/breakfast_table-hmzwxn-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/breakfast_table_hmzwxn_0.obj"
+        ]
+      },
+      {
+        "instance": "table7",
+        "kind": "breakfast_table",
+        "source_body": "breakfast_table_hmzwxn_0",
+        "position": [
+          3.6,
+          1.9
+        ],
+        "yaw": 0,
+        "size_m": [
+          0.6944575141222258,
+          1.2135837668262028,
+          0.8304652189729713
+        ],
+        "aabb": [
+          3.2527712429388873,
+          1.2932081165868985,
+          3.947228757061113,
+          2.5067918834131016
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/breakfast_table-hmzwxn-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/breakfast_table_hmzwxn_0.obj"
+        ]
+      },
+      {
+        "instance": "chair1",
+        "kind": "armchair",
+        "source_body": "armchair_hdibix_0",
+        "position": [
+          -5.1,
+          -1.1
+        ],
+        "yaw": 1.5707963268,
+        "size_m": [
+          1.5462277848441617,
+          0.9323101007933798,
+          1.4694609626845856
+        ],
+        "aabb": [
+          -5.566155050400635,
+          -1.87311389242446,
+          -4.633844949599364,
+          -0.32688610757554026
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/armchair-hdibix-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/armchair_hdibix_0.obj"
+        ]
+      },
+      {
+        "instance": "chair2",
+        "kind": "armchair",
+        "source_body": "armchair_hdibix_0",
+        "position": [
+          -5.1,
+          1.9
+        ],
+        "yaw": 1.5707963268,
+        "size_m": [
+          1.5462277848441617,
+          0.9323101007933798,
+          1.4694609626845856
+        ],
+        "aabb": [
+          -5.566155050400635,
+          1.12688610757554,
+          -4.633844949599364,
+          2.6731138924244595
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/armchair-hdibix-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/armchair_hdibix_0.obj"
+        ]
+      },
+      {
+        "instance": "chair4",
+        "kind": "armchair",
+        "source_body": "armchair_hdibix_0",
+        "position": [
+          5.1,
+          -1.1
+        ],
+        "yaw": -1.5707963268,
+        "size_m": [
+          1.5462277848441617,
+          0.9323101007933798,
+          1.4694609626845856
+        ],
+        "aabb": [
+          4.633844949599364,
+          -1.87311389242446,
+          5.566155050400635,
+          -0.32688610757554026
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/armchair-hdibix-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/armchair_hdibix_0.obj"
+        ]
+      },
+      {
+        "instance": "chair7",
+        "kind": "armchair",
+        "source_body": "armchair_hdibix_0",
+        "position": [
+          5.1,
+          1.6
+        ],
+        "yaw": -1.5707963268,
+        "size_m": [
+          1.5462277848441617,
+          0.9323101007933798,
+          1.4694609626845856
+        ],
+        "aabb": [
+          4.633844949599364,
+          0.8268861075755403,
+          5.566155050400635,
+          2.3731138924244597
+        ],
+        "collision": "primitive approximation; source visual meshes/materials retained",
+        "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/scene_editor_web/scene_library/xml/restaurant_brunch.xml",
+        "assets": [
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/armchair-hdibix-base_link-albedo_fill.png",
+          "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/armchair_hdibix_0.obj"
+        ]
+      }
+    ],
+    "assets": [
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/shelf/dvnwfa/usd/materials/shelf-dvnwfa-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/base_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/elbow_flex_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/forearm_roll_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/gripper_link.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/head_pan_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/head_tilt_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/l_wheel_link.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/r_wheel_link.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/shoulder_lift_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/shoulder_pan_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/torso_fixed_link.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/torso_lift_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/upperarm_roll_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/wrist_flex_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/genesis/assets/fetch_description/meshes/wrist_roll_link_collision.STL",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/armchair_hdibix_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/bar_jvkwcc_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/breakfast_table_hmzwxn_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/fridge_jtqazu_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/fridge_jtqazu_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/serving_cart_revrxw_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/meshes/shelf_dvnwfa_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/armchair-hdibix-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/bar-jvkwcc-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/breakfast_table-hmzwxn-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/fridge-jtqazu-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/fridge-jtqazu-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/restaurant_brunch/tex/serving_cart-revrxw-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/base_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/base_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/base_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/base_3.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/base_4.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/calf_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/calf_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/calf_mirror_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/calf_mirror_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/foot.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/hip_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/hip_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/thigh_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/thigh_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/thigh_mirror_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/assets/thigh_mirror_1.obj",
+        "exists": true,
+        "external": true
+      }
+    ],
+    "limitations": [
+      "新场景接口已拆分；实际运行暂经 legacy provider，不宣称使用新 world。"
+    ]
+  },
+  "execution_scene": null,
+  "history": {
+    "name": "fetch_go2_delivery",
+    "passed": true,
+    "historical_only": true,
+    "physics_steps": 0,
+    "new_run_success": null,
+    "media_source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/video.mp4",
+    "files": {
+      "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/video.mp4",
+      "manifest": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/video_metadata.json",
+      "result": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/result.json",
+      "scene": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/scene.xml",
+      "trajectory": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/trajectory.npz",
+      "trace": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/og_fetch_go2/bt_trace.json"
+    },
+    "sha256": {
+      "source": "d81ac04e2066a0bfe93d912ee1c428d8cde5d1c5c022d9c4d95bc807125bc554",
+      "manifest": "9471aecf0fb30951161fe93136612b64c1bc51d2830f239bf4d474ebfd28de0d",
+      "result": "e3b77288438f741b8048c4d523425b86e71179faf5b3afc437b5df50c5987cc3",
+      "scene": "0f4c2cc1d31615cb8df194ecbb2936e680aead6c2cc0ca3ca13862cbf93b5ba4",
+      "trajectory": "a1b2f9758b5816bb415441090e0f83e8c07f003f97ccc27ef2e809c336179ed1",
+      "trace": "8b6686ffbee986f485be4d702d894e004a3606982d94aab3ca2cef95303b29b3"
+    },
+    "historical_result_success": true,
+    "errors": [],
+    "historical_physics_source_drift": [],
+    "note": "只读检查历史视频、结果及哈希；不执行物理，不证明新入口端到端成功。"
+  },
+  "demo_cli": null,
+  "source_sha256": {
+    "tasks/registry.py": "4c9a3d691b500e188f2bd405b090a20ce5e4458508c06a009f79d51041cd34a6",
+    "tasks/entrypoints.py": "91439d7d76ed20fa7340727788c155fe24693eb70fc53a0a9fac1a537f8bb041",
+    "tasks/__init__.py": "e27f096a128a247ec9defdd608043281d5d15ff57d24a09d29ca1825c8026bb4",
+    "tasks/fetch_go2_delivery/run.py": "0716411ab7bc125363963f5706ad0b383b59d17e86baa2c5d091d69d34e5f8fc",
+    "tasks/fetch_go2_delivery/render.py": "406a95c20c6db89e14d5c8d8a6f5ecd986eba1164c0a364334b5ce8532a51d39",
+    "tasks/fetch_go2_delivery/config.json": "c9ae4fc08bf11006aa984ffd85565af001556e436d32bc49e77115f1e3a08437",
+    "tasks/restaurant_runner.py": "12f5966e374fe180466a54dad7a94bdd424e5cff4eb53d98308dcc293cc7d224",
+    "sim/restaurant_world.py": "9c90f688fa5cb5aea9f72832facd58af23ca5f9114e9d63d1040fe5c29d80c12",
+    "sim/base_world.py": "74d46e071929fbe6c16a7240884e618760c6b689a875bdde9b1f30bef318beb6"
+  },
+  "contract": "仅编译模型、检查资产/registry/历史媒体及哈希，不初始化任务、不执行物理、不写输出。"
+}

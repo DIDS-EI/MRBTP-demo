@@ -1,0 +1,104 @@
+{
+  "planner": "core.btp.MRBTP / MABTP",
+  "initial": [
+    "At(parcel,source)",
+    "Clear(goal)",
+    "Clear(handoff0)",
+    "Clear(handoff1)",
+    "HandEmpty(arm0)",
+    "HandEmpty(arm1)",
+    "HandEmpty(arm2)",
+    "Home(arm0)",
+    "Home(arm1)",
+    "Home(arm2)"
+  ],
+  "physical_goal": [
+    "At(parcel,goal)",
+    "HandEmpty(arm0)",
+    "HandEmpty(arm1)",
+    "HandEmpty(arm2)",
+    "Home(arm0)",
+    "Home(arm1)",
+    "Home(arm2)"
+  ],
+  "planning_goal": [
+    "At(parcel,goal)",
+    "Completed(arm0,PickPlace,source,handoff0,-)",
+    "Completed(arm1,PickPlace,handoff0,handoff1,-)",
+    "Completed(arm2,PickPlace,handoff1,goal,-)",
+    "HandEmpty(arm0)",
+    "HandEmpty(arm1)",
+    "HandEmpty(arm2)",
+    "Home(arm0)",
+    "Home(arm1)",
+    "Home(arm2)"
+  ],
+  "actions": {
+    "arm0": [
+      {
+        "name": "PickPlace(arm0,parcel,source,handoff0)",
+        "pre": [
+          "At(parcel,source)",
+          "Clear(handoff0)",
+          "HandEmpty(arm0)",
+          "Home(arm0)"
+        ],
+        "add": [
+          "At(parcel,handoff0)",
+          "Clear(source)",
+          "Completed(arm0,PickPlace,source,handoff0,-)"
+        ],
+        "del": [
+          "At(parcel,source)",
+          "Clear(handoff0)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "arm1": [
+      {
+        "name": "PickPlace(arm1,parcel,handoff0,handoff1)",
+        "pre": [
+          "At(parcel,handoff0)",
+          "Clear(handoff1)",
+          "HandEmpty(arm1)",
+          "Home(arm1)"
+        ],
+        "add": [
+          "At(parcel,handoff1)",
+          "Clear(handoff0)",
+          "Completed(arm1,PickPlace,handoff0,handoff1,-)"
+        ],
+        "del": [
+          "At(parcel,handoff0)",
+          "Clear(handoff1)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "arm2": [
+      {
+        "name": "PickPlace(arm2,parcel,handoff1,goal)",
+        "pre": [
+          "At(parcel,handoff1)",
+          "Clear(goal)",
+          "HandEmpty(arm2)",
+          "Home(arm2)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "Clear(handoff1)",
+          "Completed(arm2,PickPlace,handoff1,goal,-)"
+        ],
+        "del": [
+          "At(parcel,handoff1)",
+          "Clear(goal)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "expanded_conditions": 4,
+  "planning_seconds": 0.0003910064697265625,
+  "termination_reason": "start_reached"
+}

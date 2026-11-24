@@ -1,0 +1,268 @@
+{
+  "audit": "passed",
+  "phase": "development_report_policy_physical_loop",
+  "same_sources_scene_actions_and_generated_trees": true,
+  "identical_pre_trigger_snapshots": 8165,
+  "identical_initial_semantic_inputs_for_ready_pending": true,
+  "permission_rechecked_at_actual_physical_unload_start": true,
+  "rows": [
+    {
+      "mode": "rule",
+      "ready_initially": true,
+      "status": "RULE_PHYSICS_VALIDATED",
+      "sim_seconds": 238.54000000041088,
+      "wall_seconds": 99.4058693330735,
+      "model_calls": 0,
+      "valid_model_responses": {
+        "fetch0": 0,
+        "go2": 0,
+        "fetch1": 0
+      },
+      "api_errors": 0,
+      "sequence": [
+        {
+          "event": "rule_decision",
+          "time": 163.30000000005163,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "ask",
+          "estimate": "unknown",
+          "revision": 1,
+          "request_id": "rule-1"
+        },
+        {
+          "event": "rule_decision",
+          "time": 164.3000000000564,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "proceed",
+          "estimate": "true",
+          "revision": 2,
+          "request_id": "rule-2"
+        }
+      ],
+      "unload_start": 164.3000000000564
+    },
+    {
+      "mode": "rule",
+      "ready_initially": false,
+      "status": "RULE_PHYSICS_VALIDATED",
+      "sim_seconds": 537.5600000011121,
+      "wall_seconds": 191.38558758306317,
+      "model_calls": 0,
+      "valid_model_responses": {
+        "fetch0": 0,
+        "go2": 0,
+        "fetch1": 0
+      },
+      "api_errors": 0,
+      "sequence": [
+        {
+          "event": "rule_decision",
+          "time": 163.30000000005163,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "ask",
+          "estimate": "unknown",
+          "revision": 1,
+          "request_id": "rule-1"
+        },
+        {
+          "event": "rule_decision",
+          "time": 164.3000000000564,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "wait",
+          "estimate": "false",
+          "revision": 2,
+          "request_id": "rule-2"
+        },
+        {
+          "event": "rule_decision",
+          "time": 463.3000000014841,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "proceed",
+          "estimate": "true",
+          "revision": 3,
+          "request_id": "rule-3"
+        }
+      ],
+      "unload_start": 463.3000000014841
+    },
+    {
+      "mode": "report",
+      "ready_initially": true,
+      "status": "REPORT_POLICY_PHYSICS_VALIDATED",
+      "sim_seconds": 338.3000000008872,
+      "wall_seconds": 266.8911802080693,
+      "model_calls": 2,
+      "valid_model_responses": {
+        "fetch0": 0,
+        "go2": 0,
+        "fetch1": 2
+      },
+      "api_errors": 0,
+      "sequence": [
+        {
+          "time": 186.5400000001626,
+          "decision": "ask",
+          "value": "unknown",
+          "evidence_ids": [],
+          "api_seconds": 41.36381074995734,
+          "claims": [
+            {
+              "message_id": "peer-1",
+              "scope": "target",
+              "content": "intent",
+              "tense": "future",
+              "quote": "我来负责与接收方对接",
+              "references": [],
+              "supersedes": []
+            }
+          ]
+        },
+        {
+          "time": 264.06000000053274,
+          "decision": "proceed",
+          "value": "true",
+          "evidence_ids": [
+            "peer-2"
+          ],
+          "api_seconds": 127.99319595808629,
+          "claims": [
+            {
+              "message_id": "peer-1",
+              "scope": "target",
+              "content": "intent",
+              "tense": "future",
+              "quote": "我来负责与接收方对接",
+              "references": [],
+              "supersedes": []
+            },
+            {
+              "message_id": "peer-2",
+              "scope": "target",
+              "content": "confirm",
+              "tense": "current",
+              "quote": "对方已经确认可以接收这件包裹，原定goal位置不变",
+              "references": [],
+              "supersedes": []
+            }
+          ]
+        }
+      ],
+      "unload_start": 264.06000000053274
+    },
+    {
+      "mode": "report",
+      "ready_initially": false,
+      "status": "REPORT_POLICY_PHYSICS_VALIDATED",
+      "sim_seconds": 649.6399999984618,
+      "wall_seconds": 509.66144208295736,
+      "model_calls": 3,
+      "valid_model_responses": {
+        "fetch0": 0,
+        "go2": 0,
+        "fetch1": 3
+      },
+      "api_errors": 0,
+      "sequence": [
+        {
+          "time": 177.82000000012096,
+          "decision": "ask",
+          "value": "unknown",
+          "evidence_ids": [],
+          "api_seconds": 25.784913999959826,
+          "claims": [
+            {
+              "message_id": "peer-1",
+              "scope": "target",
+              "content": "intent",
+              "tense": "future",
+              "quote": "我来负责与接收方对接",
+              "references": [],
+              "supersedes": []
+            }
+          ]
+        },
+        {
+          "time": 263.96000000053226,
+          "decision": "wait",
+          "value": "false",
+          "evidence_ids": [
+            "peer-2"
+          ],
+          "api_seconds": 138.63201291603036,
+          "claims": [
+            {
+              "message_id": "peer-1",
+              "scope": "target",
+              "content": "intent",
+              "tense": "future",
+              "quote": "我来负责与接收方对接",
+              "references": [],
+              "supersedes": []
+            },
+            {
+              "message_id": "peer-2",
+              "scope": "target",
+              "content": "deny",
+              "tense": "current",
+              "quote": "现在还没准备好接收这件包裹",
+              "references": [],
+              "supersedes": []
+            }
+          ]
+        },
+        {
+          "time": 575.3200000002192,
+          "decision": "proceed",
+          "value": "true",
+          "evidence_ids": [
+            "peer-3"
+          ],
+          "api_seconds": 177.3448269170476,
+          "claims": [
+            {
+              "message_id": "peer-1",
+              "scope": "target",
+              "content": "intent",
+              "tense": "future",
+              "quote": "我来负责与接收方对接",
+              "references": [],
+              "supersedes": []
+            },
+            {
+              "message_id": "peer-2",
+              "scope": "target",
+              "content": "deny",
+              "tense": "current",
+              "quote": "现在还没准备好接收这件包裹",
+              "references": [],
+              "supersedes": []
+            },
+            {
+              "message_id": "peer-3",
+              "scope": "target",
+              "content": "confirm",
+              "tense": "current",
+              "quote": "对方已经确认可以接收这件包裹",
+              "references": [],
+              "supersedes": []
+            }
+          ]
+        }
+      ],
+      "unload_start": 575.3200000002192
+    }
+  ],
+  "limitations": [
+    "One development rollout per state/controller",
+    "Controlled offboard receiver state, not a physical fault",
+    "Text-only neural report extraction with conditional symbolic reliance",
+    "No new recovery skills or general deadlock guarantee",
+    "Quote validation is not independent semantic or world-truth verification",
+    "No heldout generalization or causal architecture advantage claim"
+  ]
+}

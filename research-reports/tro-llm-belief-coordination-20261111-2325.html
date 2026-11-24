@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>MRBTP：大模型参与条件判断与信念协调</title>
+<style>
+:root{--bg:#0d1117;--bg-2:#161b22;--bg-3:#1f242c;--border:#30363d;--text:#e6edf3;--dim:#9aa4b2;--accent:#58a6ff;--accent-2:#79c0ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.8 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}aside{position:sticky;top:0;height:100vh;background:var(--bg-2);padding:24px 18px;border-right:1px solid var(--border);overflow:auto}aside h2{font-size:14px;color:var(--dim)}aside ol{padding-left:20px}aside li{margin:8px 0}main{max-width:1050px;min-width:0;margin:auto;padding:44px 42px 70px}header{border-bottom:1px solid var(--border);padding-bottom:22px}h1{font-size:29px;line-height:1.4}.subtitle,.meta{color:var(--dim)}.meta{font-size:13px;margin-top:12px}section{margin:34px 0;scroll-margin-top:20px}h2{font-size:22px;border-left:4px solid var(--accent);padding-left:10px}h3{font-size:17px;color:var(--accent-2)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}blockquote{margin:18px 0;padding:12px 18px;border-left:3px solid var(--accent);background:var(--bg-2)}code{background:#0b1020;color:var(--accent-2);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:var(--bg-3)}tr:nth-child(even) td{background:var(--bg-2)}.scroll{overflow-x:auto}.references li{margin:10px 0;overflow-wrap:anywhere}footer{border-top:1px solid var(--border);padding-top:14px;color:var(--dim);font-size:12px}@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}main{padding:25px 18px}h1{font-size:25px}}
+</style></head><body><div class="layout">
+<aside><h2>目录</h2><ol><li><a href="#summary">理解用户设想</a></li><li><a href="#goal">研究目标与范围</a></li><li><a href="#condition">哪些条件交给模型</a></li><li><a href="#belief">意图、事实与信念</a></li><li><a href="#mechanism">运行机制建议</a></li><li><a href="#prior">已有研究与差异</a></li><li><a href="#question">科学问题与最小辨别</a></li><li><a href="#references">参考资料</a></li></ol></aside>
+<main><header><h1>大模型不只生成行为树：执行中的条件判断与信念协调</h1><div class="subtitle">MRBTP 研究设想分析 · 可行的系统机制不等于已成立的创新</div><div class="meta">2026-11-11 23:25 CST · academic · 定向文献核对＋现有代码只读 · 无新实验、无模型调用实现</div></header>
+<section id="summary"><h2>一、你提出的是什么？</h2>
+<p>本轮理解：大模型在理解用户目标、帮助生成各机器人行为树之后，继续参与执行期的环境理解、条件判断、伙伴意图解释与本地信念更新，让机器人据此决定继续、等待、核实、协商或改变任务，而不是只在规划前调用模型。</p>
+<blockquote><strong>可以这样做。但应让模型提供有证据的判断与协调建议，而不是允许每个机器人随意把自己相信的事情写成世界事实。</strong></blockquote>
+<p>规划后“死板”可能来自三种不同缺口：条件检测不能表达现实语义；伙伴信息已过时或互相矛盾；行为树没有覆盖必要的恢复动作。模型可能改善前两者，并建议修复第三者；只替换条件判断不能创造缺失的动作或解除真实资源占用。这是本轮机制分析，不是已测结论。</p>
+<p>当前复现中，<code>SymbolicCondition</code>读取预测条件及真实符号状态，意图更新则按任务效果对成功／失败集合进行集合运算。这个“信念空间”首先是<strong>预期效果形成的符号视图</strong>，并非已经包含观测噪声与伙伴可靠性的概率信念估计。<a href="#r1">[1]</a><a href="#r2">[2]</a></p>
+</section>
+<section id="goal"><h2>二、研究目标与范围</h2>
+<p><strong>问题：</strong>LLM/VLM 能否帮助 MRBTP 在执行期解释条件和伙伴意图，并在不混淆事实与承诺的前提下更新信念、调整协作？如果能，何种新增结果超越已有语言协作与执行监控？</p>
+<p>检索词：</p><ul><li><code>CoELA RoCo multi robot large language models communication belief environment feedback collaboration</code></li><li><code>DoReMi REFLECT robot execution monitoring vision language model success condition task failure recovery</code></li><li><code>multi-robot AND language models AND (belief OR communication)</code>（arXiv API）</li><li><code>CoELA Building memory communication</code></li></ul>
+<p>外网与 arXiv 并行检索，二次核对五篇直接相关来源。CoELA 最初请求的 HTML 版本不存在，后以实际摘要页核对；没有把获取失败当作论文不存在。无可用 iWiki 专用接口，未完成内网检索；学术主题未用 HackerNews。不是穷尽综述，不能据此证明原创性。</p>
+</section>
+<section id="condition"><h2>三、条件节点可以交给模型，但不能一刀切</h2>
+<table><thead><tr><th>条件种类</th><th>建议判定方式</th><th>限制</th></tr></thead><tbody>
+<tr><td>可直接测量的事实：物体姿态、门开角度、夹爪状态、资源所有权</td><td>优先传感器、状态估计与确定性资源管理</td><td>传感器也可能不确定；不需要用语言推理覆盖可信测量。</td></tr>
+<tr><td>开放语义条件：“桌面整理好了”“物品按要求摆齐了”</td><td>VLM结合当前图像、任务标准与必要历史给出判断</td><td>先固定任务含义与验收标准；“看起来成功”不等于完成全部任务。</td></tr>
+<tr><td>伙伴执行状态：“它是否还在做”“承诺是否失效”</td><td>结合带时效的伙伴消息、观测与行动记录推断</td><td>模型给出的是可修订估计，不是读心或无误事实。</td></tr>
+<tr><td>阻塞与协调：“该等待、询问、接替还是退让”</td><td>模型提出信息获取或协商建议；依据已验证的依赖与资源状态执行</td><td>模型不能通过修改判断消除物理死锁；必须存在合法释放、交接或恢复动作。</td></tr>
+</tbody></table>
+<p>以上是建议的职责划分。VLM参与执行中约束检测已有 DoReMi 等直接相关研究，不能把“条件节点调用模型”本身作为新贡献。<a href="#r4">[4]</a></p>
+<p><strong>内部判断建议保留真／假／未知。</strong>未知不应被无条件写成失败触发重复劳动，也不应被写成成功继续执行。传统二值条件叶不必直接返回第三种状态：可以由显式“观测／询问／等待”子树承接未知，在外层返回运行中，并定义超时、重试或升级处理。这个三值接口及其适配本身不是新颖性主张。</p>
+<p>若输入只有文字日志，LLM并没有获得被遮挡场景的视觉证据；即使用VLM，遮挡与物体识别歧义也可能仍然存在。模型自报的置信分数不应直接解释为校准概率。任务级完成还需要汇总正确对象、所有子目标及必要持续条件，而非某一个动作返回成功。</p>
+</section>
+<section id="belief"><h2>四、意图共享最关键的是分清信息类型</h2>
+<table><thead><tr><th>信息</th><th>例子</th><th>如何使用</th></tr></thead><tbody>
+<tr><td>观测证据</td><td>相机当前看到箱子位于托盘上</td><td>形成当前状态估计，记录时间、对象身份和观测范围。</td></tr>
+<tr><td>执行报告</td><td>伙伴说“我已经放好了”</td><td>是来源于伙伴的声明；根据任务风险与证据决定是否进一步确认。</td></tr>
+<tr><td>意图／承诺</td><td>伙伴说“我负责把箱子放上去”</td><td>可据此安排准备工作，但不等于箱子已经放上去。</td></tr>
+<tr><td>推断</td><td>伙伴长时间没进展，可能受阻</td><td>触发询问、观察或协商；不能直接当作“已经失败”的事实。</td></tr>
+</tbody></table>
+<p>建议每条状态估计携带来源、时间、证据以及依赖的承诺；每个承诺携带对象／任务身份、承担者、当前阶段与撤销版本。<strong>本地世界视图可以不同，但同一资源的分配和协作承诺不能只靠各自自由解释。</strong>需要明确的确认与冲突处理规则；给消息添加版本号本身不等于在任意网络故障下获得一致性保证。</p>
+<blockquote>“我打算做到” → “别人报告做到” → “获得足够证据，允许依赖它行动”，应是不同的更新步骤。多个机器人复述同一份报告，也不能冒充多个独立证据。</blockquote>
+<p>当前论文已区分预测条件与动作真实前提，并说明阻塞的原子动作不会先注册新意图。扩展模型时不能丢掉这道边界，否则模型的乐观判断可能沿协作依赖传播。<a href="#r3">[3]</a></p>
+<p>这里推荐分离两个用途：<strong>面向准备的预期视图</strong>可使用伙伴承诺；<strong>面向实际动作启动与任务验收的证据视图</strong>必须满足相应验证要求。两类视图及来源记录是设计基础，不自动构成新理论。</p>
+</section>
+<section id="mechanism"><h2>五、一个贴合 MRBTP 的运行机制</h2>
+<p>以下均是待验证设计，不是已实现功能：</p>
+<ol><li><strong>先形成可执行目标和行为树。</strong>模型协助理解任务与语义验收条件；符号规划器生成树并保留可用的执行分支。原有规划假设不因接入模型自动扩展。</li><li><strong>持续获取状态，但不逐 tick 都调用大模型。</strong>普通可测谓词由轻量检测器与执行器更新；出现遮挡、观测矛盾、承诺变化、语义验收或无进展时，触发模型分析。</li><li><strong>模型生成结构化建议。</strong>包括条件估计、证据索引、未知项、建议询问对象、协作提议及必要的局部修复，不直接改写世界状态。</li><li><strong>校验再更新。</strong>检查对象身份、消息时效、证据适用性、资源排他和真实动作前件；语义判断若无独立可验证证据，不冒充形式化证书。</li><li><strong>先利用已有树的反应性。</strong>可靠的新状态改变选枝；缺少恢复分支时，再调用受约束的局部重规划。状态更新、承诺更新和树结构更新分别记录。</li><li><strong>协作改变需要确认。</strong>退让、接替或取消任务应明确谁负责、谁释放资源、谁确认完成；真实释放后才允许依赖资源可用性。</li></ol>
+<h3>示意例子：托盘搬运</h3>
+<p>R1承诺把箱子放到托盘上，R2准备搬运托盘。R2看不清箱子是否已放稳：</p><ul><li>可以根据承诺先接近托盘，但不能把“已装载”直接判真。</li><li>先请求R1提供完成状态或改变视角观察；如果证据仍不足，保持未知。</li><li>若R1报告受阻，模型可建议R2提供帮助或重新分工，经确认后撤销旧依赖并重新tick。</li><li>若出现实际资源循环等待，仍需执行合法退让／释放／交接，不能只改信念或把等待条件判假。</li></ul>
+<p>该例只说明分工，不是已验证反例，更不是新的机器人基准。</p>
+</section>
+<section id="prior"><h2>六、接近的工作已经做到哪里</h2>
+<div class="scroll"><table><thead><tr><th>工作／来源层次</th><th>与设想的重叠</th><th>本轮证据边界</th></tr></thead><tbody>
+<tr><td>DoReMi，公开正文</td><td>LLM生成执行约束，VLM在技能运行中检查，违反后反馈重规划。</td><td>支持“模型做执行条件监控”已有；未提出多机器人信念协作。<a href="#r4">[4]</a></td></tr>
+<tr><td>CoELA，实际v2摘要</td><td>去中心化合作、原始感官观测、有代价通信，语言能力与感知、记忆、执行结合。</td><td>摘要不能用于断言具体记忆融合算法或严格无死锁保证。<a href="#r5">[5]</a></td></tr>
+<tr><td>RoCo，项目页</td><td>每机器人LLM参与对话与任务协商；环境反馈后修改计划。</td><td>通过验证的子任务仍交给集中式多臂运动规划器；不是纯语言直接控制。<a href="#r6">[6]</a></td></tr>
+<tr><td>DuoMind，2026摘要</td><td>VLM协调器结合局部观测与伙伴消息生成指令和语义消息，VLA负责底层执行。</td><td>与“环境＋别人状态＋语言协作”高度重叠；未阅读全文，不推断其所有保证与限制。<a href="#r7">[7]</a></td></tr>
+<tr><td>EmboTeam，2026当前摘要</td><td>LLM状态期望、PDDL协调、团队并行BT、前提与效果校验、黑板同步、局部重规划。</td><td>与“LLM＋多机器人BT＋执行反馈”架构直接接近；新方法必须逐项对照，不能仅靠架构组合声称创新。<a href="#r8">[8]</a></td></tr>
+</tbody></table></div>
+<p>关键原句：</p><blockquote>DoReMi：“If any constraint is violated, the language model is invoked for immediate re-planning to facilitate recovery.” <a href="#r4">[4]</a></blockquote>
+<blockquote>RoCo：“A validated sub-task plan then produces goal configurations for the robot arms, which are used by a centralized multi-arm motion planner that outputs trajectories for each robot.” <a href="#r6">[6]</a></blockquote>
+<p><strong>结论：</strong>设想可行且有机器人问题动机，但“LLM判断条件、协商意图、维护记忆”已经不是空白。重点应是具体的信息错误与协作决策问题，而不是模块名称。</p>
+</section>
+<section id="question"><h2>七、可能的科学问题与最小辨别</h2>
+<blockquote><strong>候选研究问题：</strong>在局部观测不完整、伙伴承诺可能过时或失败时，机器人何时可以依赖伙伴信息继续行动，何时应核实、撤销依赖或重新协作，才能在有限通信和模型推理预算下减少误执行与无效等待？</blockquote>
+<p>比“让大模型更智能”更可检验，但尚未证明新颖性。这里的潜在核心是<strong>依据下一步决策的后果，选择验证哪些信息</strong>：准备工作和不可逆执行对证据的要求不同；不是盲目验证全部条件，也不是相信全部消息。风险敏感验证、主动感知和信念维护本身都有成熟背景，需要进一步比较，不能凭这个表述就认定创新。</p>
+<h3>建议只做一轮小型辨别，不立即训练模型</h3>
+<p>保持任务、动作库、初始生成树及执行器一致；用语义理解与信息可靠性两个因素区分来源：一组条件完全符号化，一组需要语言／视觉解释；分别加入遮挡、延迟报告、承诺撤回与重复转述。变化必须在任务中合理，不制造不存在的物理规则。</p>
+<table><thead><tr><th>对照</th><th>目的</th></tr></thead><tbody>
+<tr><td>原 MRBTP，明确模型外信息的适配规则</td><td>提供起点，不把模型外输入造成的失败当新方法胜利。</td></tr>
+<tr><td>同一LLM/VLM直接二值判断＋自然语言通信</td><td>检验“简单接入模型”能做到多少。</td></tr>
+<tr><td>同一感知模型＋结构化状态、时效、未知状态与标准询问策略</td><td>排除收益其实只来自常规状态维护和通信协议。</td></tr>
+<tr><td>候选决策相关验证／协商策略</td><td>感知输入、模型及预算匹配，仅改变信息验证和协调决策。</td></tr>
+<tr><td>同模型的集中共享信息参考</td><td>若主张去中心化或通信优势，用它判断收益与信息代价的关系，不作为等信息量对照。</td></tr>
+</tbody></table>
+<p>不要只看任务成功率；同时记录错误完成判定、由伙伴错误消息引发的下游误执行、无效等待、实际完工时间、消息量、模型调用与推理延迟。最终成功由独立评估证据判定，不能让同一个LLM既控制又给自己打分。学习判断如无校准保证，应报告经验误差而非形式化正确性。</p>
+<p><strong>停止条件：</strong>若标准结构化记忆、超时和询问机制已解释全部收益，则归入系统工程改进；若在同模型、同信息与预算下，候选在决策错误／效率上表现出可解释且可重复的差异，再研究可推广方法及条件性保证。</p>
+<p>原 MRBTP 的确定符号保证不能自动继承到有误感知与语言推断的执行器。可以限定保证所依赖的已验证接口和环境假设，或明确采用经验／概率评价；不能声称模型智能地更新信念便保证安全、无死锁或任务必达。研究范围也不必扩张为CABTO的技能契约学习。</p>
+</section>
+<section id="references"><h2>参考资料</h2><ol class="references">
+<li id="r1"><a href="../examples/paper_reproduction/repro/legacy_runtime/nodes.py"><code>legacy_runtime/nodes.py</code></a>，当前复现条件节点实现；本轮直接读取。</li>
+<li id="r2"><a href="../examples/paper_reproduction/repro/legacy_runtime/agent.py"><code>legacy_runtime/agent.py</code></a>，当前意图队列与预测集合维护；本轮直接读取。</li>
+<li id="r3"><a href="../../IEEE-TRO-MRBTP/New_IEEEtran_how-to.tex"><code>New_IEEEtran_how-to.tex</code></a>，当前论文，意图共享、真实前提阻塞及并发保证边界；延用本轮对话已核对内容。</li>
+<li id="r4">Yanjiang Guo, Yen-Jen Wang, Lihan Zha, Jianyu Chen. <em>DoReMi: Grounding Language Model by Detecting and Recovering from Plan-Execution Misalignment.</em> <a href="https://arxiv.org/html/2307.00329v4">正文</a>，2024-09-14 v4。核对执行期约束监控与重规划分工。</li>
+<li id="r5">Hongxin Zhang, Weihua Du, Jiaming Shan, Qinhong Zhou, Yilun Du, Joshua B. Tenenbaum, Tianmin Shu, Chuang Gan. <em>Building Cooperative Embodied Agents Modularly with Large Language Models.</em> <a href="https://arxiv.org/abs/2307.02485">摘要与版本记录</a>，首发2023-07-05，v2 2024-02-17。</li>
+<li id="r6">Zhao Mandi, Shreeya Jain, Shuran Song. <em>RoCo: Dialectic Multi-Robot Collaboration with Large Language Models.</em> <a href="https://project-roco.github.io/">官方项目页</a>，2023预印本。核对对话、环境验证与集中式运动规划分工。</li>
+<li id="r7">Hanchu Zhou, Dechen Gao, Hang Wang, Brendan Lynch, Boqi Zhao, Qiyao Ma, Raman Goyal, Junshan Zhang. <em>DuoMind: Enabling Distributed Multi-Robot Coordination with Semantic Communication.</em> <a href="https://arxiv.org/abs/2610.02161">摘要</a>，2026-10-01 v1；未阅读全文。</li>
+<li id="r8">Haishan Zeng, Mengna Wang, Peng Li. <em>EmboTeam: Asymmetric State Grounding for Heterogeneous Multi-Robot Collaboration.</em> <a href="https://arxiv.org/abs/2601.11063">摘要</a>，首发2026-01-16，v3 2026-11-05；未阅读全文。</li>
+</ol></section><footer>按深度调研模板组织 · 单文件离线可读 · 提案而非已实现系统或已确认创新</footer>
+</main></div></body></html>

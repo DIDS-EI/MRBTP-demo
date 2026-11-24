@@ -1,0 +1,1677 @@
+{
+  "passed": true,
+  "python_executable": "/Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python",
+  "mujoco_version": "3.10.0",
+  "timestep_s": 0.002,
+  "tray_description": "机身中心上方改装载货盘（底板和四面短壁），非 Skydio 原厂功能",
+  "cargo_side_m": 0.04,
+  "cargo_mass_kg": 0.04,
+  "cargo_placement": "仅在 MJCF 初始化中放入托盘；未执行 Fetch 装卸",
+  "propulsion": "源 x2.xml 的四个 site motor，复用源 PID 与 mixer，仅写自己的 ctrl",
+  "collision_policy": "允许货箱-托盘和机身落台接触；转子、货箱落台/地面等其余接触均失败",
+  "limitations": [
+    "水平站台高度 0.12–0.30 m；飞行目标高度 1.0 m，水平运输 0.8–1.2 m",
+    "静风、4 cm/0.04 kg 单层轻货、慢速近水平运动；未验证重载、避障及动态装卸",
+    "源四 motor 为直接推力模型，不含电机转速动态或空气下洗",
+    "货物滑移和禁碰撞按每个 0.002 s 物理步检查；轨迹按 0.02 s 采样"
+  ],
+  "unit_tests": {
+    "run": 5,
+    "failures": 0,
+    "errors": 0
+  },
+  "sources_sha256": {
+    "/Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/test_drone.py": "c544674f08aef2096d929a1819fc76e9704ee86a604fda95dc2a0755742b7412",
+    "/Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/drone.py": "964be70fb0e6214b9761d693a09fceff3455478ec99031401cbf2fae2ca72199",
+    "/Users/yishuaicai/mywork/mujoco-robotics-demos/drone_delivery/assets/mujoco_menagerie/skydio_x2/x2.xml": "5e8f14afe735d07e0b299444d68927058a757149761313c2f0d2f88264c2ae7b",
+    "/Users/yishuaicai/mywork/mujoco-robotics-demos/drone_delivery/drone_delivery/main.py": "bb42401a036400980eb0370866e4cb4257e1a54f6639807d10ccb4628af6d168",
+    "/Users/yishuaicai/mywork/mujoco-robotics-demos/drone_delivery/drone_delivery/controllers/pid.py": "380655a90e12e993c96e32e6391de21aaddd216e94900c9bd888fe6c0b39d3b4",
+    "/Users/yishuaicai/mywork/mujoco-robotics-demos/drone_delivery/drone_delivery/controllers/mixer.py": "a965d51e51b3015417092d902f0c43559cb701730450368b122531037d0bb593"
+  },
+  "flights": [
+    {
+      "name": "pad_020_distance_100",
+      "passed": true,
+      "configuration": {
+        "pad_height": 0.2,
+        "distance": 1.0
+      },
+      "checks": {
+        "all_phases_passed": true,
+        "roll_pitch_under_6deg": true,
+        "cargo_retained": true,
+        "cargo_slip_under_12mm": true,
+        "no_forbidden_collision": true,
+        "no_equality_or_weld": true,
+        "no_external_applied_force": true,
+        "flight_altitude_reached": true,
+        "delivered_horizontal_distance": true,
+        "finally_supported": true,
+        "motors_off_on_pad": true,
+        "supported_stable_window": true,
+        "cargo_mass_not_world_mass": true,
+        "no_simulation_warning": true
+      },
+      "phases": [
+        {
+          "phase": "pad_settle",
+          "passed": true,
+          "elapsed_s": 2.3259999999999654,
+          "continuous_stable_s": 1.500000000000001,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              -1.528313604657078e-07,
+              -4.002415355800662e-18,
+              0.19984359036845453
+            ],
+            "tray_position": [
+              -0.00013831381389929607,
+              -3.9634533822198946e-18,
+              0.31584350809059303
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.199
+            ],
+            "yaw_target": 0.0,
+            "euler_rpy": [
+              -3.3792073877384866e-19,
+              -0.0011910432345200745,
+              1.7141751068010302e-18
+            ],
+            "linear_velocity": [
+              2.652005368054019e-13,
+              1.2188964878473252e-19,
+              -9.570807296858555e-11
+            ],
+            "body_angular_velocity": [
+              7.531617960281576e-18,
+              -2.614901751782163e-09,
+              6.318021756701001e-20
+            ],
+            "position_error_m": 0.000843590382298578,
+            "speed_m_s": 9.570844039417222e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000007,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "climb",
+          "passed": true,
+          "elapsed_s": 5.9539999999994695,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              -1.408350309340507e-05,
+              -1.9378330257679725e-16,
+              1.004330476328795
+            ],
+            "tray_position": [
+              -1.4057144330842118e-05,
+              -1.686004139459258e-16,
+              1.120330476328792
+            ],
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "yaw_target": 0.0,
+            "euler_rpy": [
+              -2.1709381707020631e-16,
+              2.2723071174959262e-07,
+              2.2196518125182988e-16
+            ],
+            "linear_velocity": [
+              -7.876419151101871e-07,
+              -3.4903218140042865e-16,
+              -0.0016562456979968964
+            ],
+            "body_angular_velocity": [
+              -4.685642072994789e-16,
+              -1.6613863550415224e-07,
+              2.91438633448483e-17
+            ],
+            "position_error_m": 0.004330499229801729,
+            "speed_m_s": 0.001656245885281836,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.4683318354839257,
+              3.4683318354839257,
+              3.4683233232653787,
+              3.468323323265378
+            ]
+          }
+        },
+        {
+          "phase": "translate",
+          "passed": true,
+          "elapsed_s": 7.542000000002519,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              0.9936902200751453,
+              1.809204468393143e-16,
+              1.0011045118974469
+            ],
+            "tray_position": [
+              0.9935810916820164,
+              1.7714850013486078e-16,
+              1.1171044605655123
+            ],
+            "target": [
+              1.0,
+              0.0,
+              1.0
+            ],
+            "yaw_target": 0.0,
+            "euler_rpy": [
+              3.231247409657136e-17,
+              -0.0009407621484998886,
+              2.171727134591406e-16
+            ],
+            "linear_velocity": [
+              0.012963106620068094,
+              4.3849481667090815e-16,
+              -0.00011146632117392374
+            ],
+            "body_angular_velocity": [
+              8.702507890990116e-18,
+              0.0005811469561108477,
+              5.26472811889346e-18
+            ],
+            "position_error_m": 0.006405721601170407,
+            "speed_m_s": 0.012963585845899633,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.4702808697565084,
+              3.4702808697565084,
+              3.4703052489530317,
+              3.4703052489530326
+            ]
+          }
+        },
+        {
+          "phase": "descend",
+          "passed": true,
+          "elapsed_s": 9.239999999995035,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              1.0055844665597202,
+              2.4833989244532176e-16,
+              0.1998435902223564
+            ],
+            "tray_position": [
+              1.0054463051141191,
+              2.483576749462229e-16,
+              0.3158435079439434
+            ],
+            "target": [
+              1.0,
+              0.0,
+              0.199
+            ],
+            "yaw_target": 0.0,
+            "euler_rpy": [
+              -4.177655517594797e-19,
+              -0.0011910472264380029,
+              2.220467726690167e-16
+            ],
+            "linear_velocity": [
+              2.6520206496439723e-13,
+              1.0309294138939601e-19,
+              -9.570810083199246e-11
+            ],
+            "body_angular_velocity": [
+              8.316918600171915e-19,
+              -2.6149100821941135e-09,
+              4.854430690986551e-20
+            ],
+            "position_error_m": 0.005647823582574861,
+            "speed_m_s": 9.570846826170659e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881149999999996,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "supported_hold",
+          "passed": true,
+          "elapsed_s": 1.9999999999988916,
+          "continuous_stable_s": 2.0000000000000013,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              1.0055844665601643,
+              2.4832922394967176e-16,
+              0.1998435900309526
+            ],
+            "tray_position": [
+              1.0054463045079034,
+              2.483103716813057e-16,
+              0.3158435077518172
+            ],
+            "target": [
+              1.0,
+              0.0,
+              0.199
+            ],
+            "yaw_target": 0.0,
+            "euler_rpy": [
+              -1.0194118416413872e-19,
+              -0.0011910524562691758,
+              2.2203959210980125e-16
+            ],
+            "linear_velocity": [
+              2.6520254098488397e-13,
+              -1.1603433171932848e-19,
+              -9.57081259275107e-11
+            ],
+            "body_angular_velocity": [
+              -6.089866983222459e-18,
+              -2.6149211845626627e-09,
+              -5.480542798797004e-20
+            ],
+            "position_error_m": 0.005647823554424838,
+            "speed_m_s": 9.57084933584475e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000012,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "metrics": {
+        "simulation_time_s": 27.06199999999588,
+        "max_roll_pitch_deg": 2.5499569761959435,
+        "max_position_error_including_waypoint_steps_m": 1.0011043687252694,
+        "final_position_error_m": 0.005647823554424838,
+        "max_speed_m_s": 0.22053992875874304,
+        "max_angular_speed_rad_s": 0.2741871158702525,
+        "max_cargo_slip_m": 1.6550933060036873e-05,
+        "min_cargo_wall_clearance_m": 0.011982362112242875,
+        "cargo_dropped": false,
+        "max_base_height_m": 1.0045085335204815,
+        "free_flight_above_0_8m_s": 11.85800000000063,
+        "cargo_destination_xy_error_m": 0.005406064877348404,
+        "final_support_min_N": 13.881149999999908,
+        "final_cargo_support_min_N": 0.3923999999999759,
+        "final_hold_max_speed_m_s": 9.570863613419148e-11,
+        "final_hold_max_angular_speed_rad_s": 2.614921245045312e-09,
+        "final_hold_max_motor_ctrl_N": 0.0,
+        "motor_ctrl_min_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_ctrl_max_N": [
+          3.8528530862543002,
+          3.852853086254301,
+          3.741354728801362,
+          3.7413547288013635
+        ]
+      },
+      "forbidden_collision_samples": [],
+      "final_state": {
+        "mode": "supported",
+        "base_position": [
+          1.0055844665601643,
+          2.4832922394967176e-16,
+          0.1998435900309526
+        ],
+        "tray_position": [
+          1.0054463045079034,
+          2.483103716813057e-16,
+          0.3158435077518172
+        ],
+        "target": [
+          1.0,
+          0.0,
+          0.199
+        ],
+        "yaw_target": 0.0,
+        "euler_rpy": [
+          -1.0194118416413872e-19,
+          -0.0011910524562691758,
+          2.2203959210980125e-16
+        ],
+        "linear_velocity": [
+          2.6520254098488397e-13,
+          -1.1603433171932848e-19,
+          -9.57081259275107e-11
+        ],
+        "body_angular_velocity": [
+          -6.089866983222459e-18,
+          -2.6149211845626627e-09,
+          -5.480542798797004e-20
+        ],
+        "position_error_m": 0.005647823554424838,
+        "speed_m_s": 9.57084933584475e-11,
+        "at_target": true,
+        "supported": true,
+        "support_force_N": 13.881150000000012,
+        "dry_mass_kg": 1.375,
+        "cargo_mass_kg": 0.04,
+        "contact_detected_cargo_mass_kg": 0.04,
+        "motor_ctrl_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_cargo_position": [
+        1.0054060648773484,
+        2.5173699186407834e-16,
+        0.33573236691079045
+      ]
+    },
+    {
+      "name": "pad_012_distance_080_yaw",
+      "passed": true,
+      "configuration": {
+        "pad_height": 0.12,
+        "distance": 0.8,
+        "yaw": 0.6,
+        "cargo_offset": [
+          0.003,
+          -0.002
+        ]
+      },
+      "checks": {
+        "all_phases_passed": true,
+        "roll_pitch_under_6deg": true,
+        "cargo_retained": true,
+        "cargo_slip_under_12mm": true,
+        "no_forbidden_collision": true,
+        "no_equality_or_weld": true,
+        "no_external_applied_force": true,
+        "flight_altitude_reached": true,
+        "delivered_horizontal_distance": true,
+        "finally_supported": true,
+        "motors_off_on_pad": true,
+        "supported_stable_window": true,
+        "cargo_mass_not_world_mass": true,
+        "no_simulation_warning": true
+      },
+      "phases": [
+        {
+          "phase": "pad_settle",
+          "passed": true,
+          "elapsed_s": 2.311999999999967,
+          "continuous_stable_s": 1.500000000000001,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              6.125284275068823e-06,
+              7.764719035350431e-07,
+              0.1198436818892641
+            ],
+            "tray_position": [
+              -0.00010712249377286336,
+              -7.786366028899257e-05,
+              0.23584359995246973
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.119
+            ],
+            "yaw_target": 0.6000000000000001,
+            "euler_rpy": [
+              8.25924370041049e-06,
+              -0.0011885433545740895,
+              0.6000139557058775
+            ],
+            "linear_velocity": [
+              2.1405669923269722e-13,
+              1.554050721997477e-13,
+              -9.552420957360092e-11
+            ],
+            "body_angular_velocity": [
+              8.919779481707772e-11,
+              -2.6095767510738097e-09,
+              -4.2210842287352686e-14
+            ],
+            "position_error_m": 0.0008437044816097151,
+            "speed_m_s": 9.552457582040436e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000021,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "climb",
+          "passed": true,
+          "elapsed_s": 6.353999999999596,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              0.0009597933831221392,
+              4.131704281476102e-06,
+              1.0043298114121062
+            ],
+            "tray_position": [
+              0.0009601856592247188,
+              4.149859883197411e-06,
+              1.1203298114114413
+            ],
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "yaw_target": 0.6000000000000001,
+            "euler_rpy": [
+              1.7802692296207197e-06,
+              2.8794042694619633e-06,
+              0.5999998399223506
+            ],
+            "linear_velocity": [
+              -0.0002932677045373321,
+              -3.617869710729764e-06,
+              -0.001656663568054098
+            ],
+            "body_angular_velocity": [
+              -6.191290741644597e-07,
+              -1.1142155685488862e-06,
+              8.714048504194556e-08
+            ],
+            "position_error_m": 0.004434916828269769,
+            "speed_m_s": 0.0016824248016549135,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.4673213226030595,
+              3.465142067252519,
+              3.4693359638867554,
+              3.4715143982178245
+            ]
+          }
+        },
+        {
+          "phase": "translate",
+          "passed": true,
+          "elapsed_s": 6.626000000002213,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              0.6550162624456528,
+              0.4481363545319717,
+              1.0012110681732602
+            ],
+            "tray_position": [
+              0.6549261627964749,
+              0.44807455449728195,
+              1.117211016719839
+            ],
+            "target": [
+              0.6602684919277427,
+              0.4517139787160283,
+              1.0
+            ],
+            "yaw_target": 0.6000000000000001,
+            "euler_rpy": [
+              1.135212988766519e-06,
+              -0.0009418740512950367,
+              0.5999999648677207
+            ],
+            "linear_velocity": [
+              0.010628963213169343,
+              0.007341136703373771,
+              -0.0001221942208561366
+            ],
+            "body_angular_velocity": [
+              4.095229760246418e-08,
+              0.0005829285971067972,
+              9.905799378478087e-09
+            ],
+            "position_error_m": 0.006469311822378412,
+            "speed_m_s": 0.012918284658271752,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.469268873122455,
+              3.467088637583994,
+              3.4713181185728295,
+              3.4734981939910985
+            ]
+          }
+        },
+        {
+          "phase": "descend",
+          "passed": true,
+          "elapsed_s": 9.93599999999512,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              0.6640847252031385,
+              0.45454690600960956,
+              0.11984368175421033
+            ],
+            "tray_position": [
+              0.6639714759970714,
+              0.4544682671833306,
+              0.23584359981690695
+            ],
+            "target": [
+              0.6602684919277427,
+              0.4517139787160283,
+              0.119
+            ],
+            "yaw_target": 0.6000000000000001,
+            "euler_rpy": [
+              8.25941141353157e-06,
+              -0.001188547044053257,
+              0.60000014865284
+            ],
+            "linear_velocity": [
+              2.1405945725526213e-13,
+              1.5540292620224305e-13,
+              -9.552415926081162e-11
+            ],
+            "body_angular_velocity": [
+              8.91996407793146e-11,
+              -2.609584581322212e-09,
+              -4.221174633519733e-14
+            ],
+            "position_error_m": 0.0048271018598475155,
+            "speed_m_s": 9.552452551049712e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000044,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "supported_hold",
+          "passed": true,
+          "elapsed_s": 1.9999999999988916,
+          "continuous_stable_s": 2.0000000000000013,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              0.6640847252035826,
+              0.45454690600994263,
+              0.11984368156316147
+            ],
+            "tray_position": [
+              0.6639714755095222,
+              0.4544682668247353,
+              0.23584359962513846
+            ],
+            "target": [
+              0.6602684919277427,
+              0.4517139787160283,
+              0.119
+            ],
+            "yaw_target": 0.6000000000000001,
+            "euler_rpy": [
+              8.259589814829793e-06,
+              -0.001188552263233605,
+              0.6000001486527182
+            ],
+            "linear_velocity": [
+              2.1406148329334043e-13,
+              1.554046974271812e-13,
+              -9.552436262901579e-11
+            ],
+            "body_angular_velocity": [
+              8.920149673304203e-11,
+              -2.6095958282142345e-09,
+              -4.221266055369177e-14
+            ],
+            "position_error_m": 0.004827101827002526,
+            "speed_m_s": 9.55247288853432e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000043,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "metrics": {
+        "simulation_time_s": 27.227999999995788,
+        "max_roll_pitch_deg": 2.5554208415957556,
+        "max_position_error_including_waypoint_steps_m": 0.882231634050891,
+        "final_position_error_m": 0.004827101827002526,
+        "max_speed_m_s": 0.22065550954951235,
+        "max_angular_speed_rad_s": 0.27476748487468383,
+        "max_cargo_slip_m": 1.607466594734877e-05,
+        "min_cargo_wall_clearance_m": 0.00899941412954899,
+        "cargo_dropped": false,
+        "max_base_height_m": 1.0045079976069489,
+        "free_flight_above_0_8m_s": 10.946000000000325,
+        "cargo_destination_xy_error_m": 0.007786879687397188,
+        "final_support_min_N": 13.881149999999852,
+        "final_cargo_support_min_N": 0.39239999999996655,
+        "final_hold_max_speed_m_s": 9.55248865600644e-11,
+        "final_hold_max_angular_speed_rad_s": 2.611119931262151e-09,
+        "final_hold_max_motor_ctrl_N": 0.0,
+        "motor_ctrl_min_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_ctrl_max_N": [
+          3.8524414272086704,
+          3.850713425718134,
+          3.742251564556392,
+          3.7425560787991343
+        ]
+      },
+      "forbidden_collision_samples": [],
+      "final_state": {
+        "mode": "supported",
+        "base_position": [
+          0.6640847252035826,
+          0.45454690600994263,
+          0.11984368156316147
+        ],
+        "tray_position": [
+          0.6639714755095222,
+          0.4544682668247353,
+          0.23584359962513846
+        ],
+        "target": [
+          0.6602684919277427,
+          0.4517139787160283,
+          0.119
+        ],
+        "yaw_target": 0.6000000000000001,
+        "euler_rpy": [
+          8.259589814829793e-06,
+          -0.001188552263233605,
+          0.6000001486527182
+        ],
+        "linear_velocity": [
+          2.1406148329334043e-13,
+          1.554046974271812e-13,
+          -9.552436262901579e-11
+        ],
+        "body_angular_velocity": [
+          8.920149673304203e-11,
+          -2.6095958282142345e-09,
+          -4.221266055369177e-14
+        ],
+        "position_error_m": 0.004827101827002526,
+        "speed_m_s": 9.55247288853432e-11,
+        "at_target": true,
+        "supported": true,
+        "support_force_N": 13.881150000000043,
+        "dry_mass_kg": 1.375,
+        "cargo_mass_kg": 0.04,
+        "contact_detected_cargo_mass_kg": 0.04,
+        "motor_ctrl_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_cargo_position": [
+        0.6675441971322903,
+        0.4544887956545881,
+        0.2557360085863347
+      ]
+    },
+    {
+      "name": "pad_030_distance_120_yaw",
+      "passed": true,
+      "configuration": {
+        "pad_height": 0.3,
+        "distance": 1.2,
+        "yaw": -0.8,
+        "cargo_offset": [
+          -0.003,
+          0.002
+        ]
+      },
+      "checks": {
+        "all_phases_passed": true,
+        "roll_pitch_under_6deg": true,
+        "cargo_retained": true,
+        "cargo_slip_under_12mm": true,
+        "no_forbidden_collision": true,
+        "no_equality_or_weld": true,
+        "no_external_applied_force": true,
+        "flight_altitude_reached": true,
+        "delivered_horizontal_distance": true,
+        "finally_supported": true,
+        "motors_off_on_pad": true,
+        "supported_stable_window": true,
+        "cargo_mass_not_world_mass": true,
+        "no_simulation_warning": true
+      },
+      "phases": [
+        {
+          "phase": "pad_settle",
+          "passed": true,
+          "elapsed_s": 2.321999999999966,
+          "continuous_stable_s": 1.500000000000001,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              -3.7800736444426786e-06,
+              9.423489488128811e-06,
+              0.29984349892576845
+            ],
+            "tray_position": [
+              -9.955153335897471e-05,
+              0.00010941047909880224,
+              0.4158434162982796
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.299
+            ],
+            "yaw_target": -0.7999999999999998,
+            "euler_rpy": [
+              -8.257969321106092e-06,
+              -0.0011935425639359608,
+              -0.8000104160203434
+            ],
+            "linear_velocity": [
+              1.800020704409426e-13,
+              -1.959616608854773e-13,
+              -9.588130781025246e-11
+            ],
+            "body_angular_velocity": [
+              -8.916438874073273e-11,
+              -2.62021378554816e-09,
+              4.2373203771410404e-14
+            ],
+            "position_error_m": 0.000843560032767933,
+            "speed_m_s": 9.588167702497844e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881149999999899,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "climb",
+          "passed": true,
+          "elapsed_s": 5.4539999999994,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              -0.00023615725916391038,
+              0.0012356657667079718,
+              1.0043312831763649
+            ],
+            "tray_position": [
+              -0.00023612479410574103,
+              0.0012355867158686934,
+              1.1203312831763335
+            ],
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "yaw_target": -0.7999999999999998,
+            "euler_rpy": [
+              2.740194385614287e-07,
+              6.838467249101249e-07,
+              -0.7999998488829743
+            ],
+            "linear_velocity": [
+              5.238987073085351e-05,
+              -0.00028928201366397514,
+              -0.0016557208556774211
+            ],
+            "body_angular_velocity": [
+              -1.0475367885966324e-06,
+              -1.73583275711443e-06,
+              -8.727125214196619e-08
+            ],
+            "position_error_m": 0.004510283149862246,
+            "speed_m_s": 0.0016816183674989553,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.469342236914714,
+              3.4715215469362275,
+              3.467310465558088,
+              3.465131843900153
+            ]
+          }
+        },
+        {
+          "phase": "translate",
+          "passed": true,
+          "elapsed_s": 8.462000000002513,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              0.8316682185273058,
+              -0.8562937737162465,
+              1.0010069822749756
+            ],
+            "tray_position": [
+              0.8315924313767946,
+              -0.8562155168414946,
+              1.1170069311205217
+            ],
+            "target": [
+              0.8360480512165984,
+              -0.8608273090794273,
+              1.0
+            ],
+            "yaw_target": -0.7999999999999998,
+            "euler_rpy": [
+              -1.3423961392832888e-06,
+              -0.0009391334311369388,
+              -0.7999999789696384
+            ],
+            "linear_velocity": [
+              0.009015241704159979,
+              -0.009369339468760618,
+              -0.00010165664002727532
+            ],
+            "body_angular_velocity": [
+              1.0944946152040798e-07,
+              0.0005790767766825108,
+              -6.519840604296575e-09
+            ],
+            "position_error_m": 0.006383564096766199,
+            "speed_m_s": 0.013002670461784474,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.4712929464814297,
+              3.473473181648045,
+              3.4692923742832154,
+              3.467112313916949
+            ]
+          }
+        },
+        {
+          "phase": "descend",
+          "passed": true,
+          "elapsed_s": 8.387999999995351,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              0.840500823188429,
+              -0.8656403695986944,
+              0.29984349876886573
+            ],
+            "tray_position": [
+              0.8404050503694587,
+              -0.8655403832221189,
+              0.4158434161407829
+            ],
+            "target": [
+              0.8360480512165984,
+              -0.8608273090794273,
+              0.299
+            ],
+            "yaw_target": -0.7999999999999998,
+            "euler_rpy": [
+              -8.258126420905834e-06,
+              -0.0011935468518957104,
+              -0.8000001567890415
+            ],
+            "linear_velocity": [
+              1.800052740671777e-13,
+              -1.9596146381422986e-13,
+              -9.588076305834664e-11
+            ],
+            "body_angular_velocity": [
+              -8.916629172966899e-11,
+              -2.620222655707762e-09,
+              4.237436850806503e-14
+            ],
+            "position_error_m": 0.006610916726772908,
+            "speed_m_s": 9.588113228078193e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881149999999803,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "supported_hold",
+          "passed": true,
+          "elapsed_s": 1.9999999999988916,
+          "continuous_stable_s": 2.0000000000000013,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              0.8405008231887621,
+              -0.8656403695991385,
+              0.29984349857710973
+            ],
+            "tray_position": [
+              0.8404050499611088,
+              -0.8655403827720749,
+              0.4158434159483012
+            ],
+            "target": [
+              0.8360480512165984,
+              -0.8608273090794273,
+              0.299
+            ],
+            "yaw_target": -0.7999999999999998,
+            "euler_rpy": [
+              -8.258304755372067e-06,
+              -0.0011935520923528316,
+              -0.800000156788913
+            ],
+            "linear_velocity": [
+              1.8000514452715987e-13,
+              -1.9596142284033332e-13,
+              -9.588157876653366e-11
+            ],
+            "body_angular_velocity": [
+              -8.916807251820653e-11,
+              -2.6202341345655028e-09,
+              4.2375349447843874e-14
+            ],
+            "position_error_m": 0.006610916702854072,
+            "speed_m_s": 9.588194798550088e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000012,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "metrics": {
+        "simulation_time_s": 26.62599999999612,
+        "max_roll_pitch_deg": 2.5430723045794776,
+        "max_position_error_including_waypoint_steps_m": 1.2021067477509533,
+        "final_position_error_m": 0.006610916702854072,
+        "max_speed_m_s": 0.22040687748245644,
+        "max_angular_speed_rad_s": 0.2734358656886703,
+        "max_cargo_slip_m": 1.707265287823818e-05,
+        "min_cargo_wall_clearance_m": 0.008982206780335525,
+        "cargo_dropped": false,
+        "max_base_height_m": 1.0045091797250743,
+        "free_flight_above_0_8m_s": 12.776000000000936,
+        "cargo_destination_xy_error_m": 0.0038456776773928085,
+        "final_support_min_N": 13.881149999999696,
+        "final_cargo_support_min_N": 0.39239999999998165,
+        "final_hold_max_speed_m_s": 9.588260174602514e-11,
+        "final_hold_max_angular_speed_rad_s": 2.621750954856631e-09,
+        "final_hold_max_motor_ctrl_N": 0.0,
+        "motor_ctrl_min_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_ctrl_max_N": [
+          3.8531823294770375,
+          3.854609063750178,
+          3.740466885746252,
+          3.7400256702641674
+        ]
+      },
+      "forbidden_collision_samples": [],
+      "final_state": {
+        "mode": "supported",
+        "base_position": [
+          0.8405008231887621,
+          -0.8656403695991385,
+          0.29984349857710973
+        ],
+        "tray_position": [
+          0.8404050499611088,
+          -0.8655403827720749,
+          0.4158434159483012
+        ],
+        "target": [
+          0.8360480512165984,
+          -0.8608273090794273,
+          0.299
+        ],
+        "yaw_target": -0.7999999999999998,
+        "euler_rpy": [
+          -8.258304755372067e-06,
+          -0.0011935520923528316,
+          -0.800000156788913
+        ],
+        "linear_velocity": [
+          1.8000514452715987e-13,
+          -1.9596142284033332e-13,
+          -9.588157876653366e-11
+        ],
+        "body_angular_velocity": [
+          -8.916807251820653e-11,
+          -2.6202341345655028e-09,
+          4.2375349447843874e-14
+        ],
+        "position_error_m": 0.006610916702854072,
+        "speed_m_s": 9.588194798550088e-11,
+        "at_target": true,
+        "supported": true,
+        "support_force_N": 13.881150000000012,
+        "dry_mass_kg": 1.375,
+        "cargo_mass_kg": 0.04,
+        "contact_detected_cargo_mass_kg": 0.04,
+        "motor_ctrl_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_cargo_position": [
+        0.8397214766346939,
+        -0.8619653699284541,
+        0.4357286772113549
+      ]
+    },
+    {
+      "name": "hover_init_distance_100",
+      "passed": true,
+      "configuration": {
+        "pad_height": 0.2,
+        "distance": 1.0,
+        "initial": "hover",
+        "yaw": 1.2
+      },
+      "checks": {
+        "all_phases_passed": true,
+        "roll_pitch_under_6deg": true,
+        "cargo_retained": true,
+        "cargo_slip_under_12mm": true,
+        "no_forbidden_collision": true,
+        "no_equality_or_weld": true,
+        "no_external_applied_force": true,
+        "flight_altitude_reached": true,
+        "delivered_horizontal_distance": true,
+        "finally_supported": true,
+        "motors_off_on_pad": true,
+        "supported_stable_window": true,
+        "cargo_mass_not_world_mass": true,
+        "no_simulation_warning": true
+      },
+      "phases": [
+        {
+          "phase": "initial_hover",
+          "passed": true,
+          "elapsed_s": 1.0040000000000007,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              4.423389438894542e-11,
+              -1.719731813656185e-11,
+              0.64984964691435
+            ],
+            "tray_position": [
+              5.824076979932648e-11,
+              -2.264291426622757e-11,
+              0.7658496469143498
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.65
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              1.2955352879380096e-10,
+              -7.343385011480627e-17,
+              1.2000000000017634
+            ],
+            "linear_velocity": [
+              2.9404390103368625e-10,
+              -1.1431858247023204e-10,
+              0.0002976449800947531
+            ],
+            "body_angular_velocity": [
+              4.248952072175937e-10,
+              -1.355828994657508e-16,
+              1.0995332177215795e-12
+            ],
+            "position_error_m": 0.0001503530856500421,
+            "speed_m_s": 0.0002976449800949203,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.4702295558610694,
+              3.470229552692,
+              3.4702295527671896,
+              3.470229555785881
+            ]
+          }
+        },
+        {
+          "phase": "initial_land",
+          "passed": true,
+          "elapsed_s": 6.18599999999943,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              -2.9356257846578514e-07,
+              -7.652649307098454e-07,
+              0.19984359041597816
+            ],
+            "tray_position": [
+              -5.0357208514344794e-05,
+              -0.00012953656153827028,
+              0.315843508138296
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.199
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              2.657627523684716e-11,
+              -0.001191041936004802,
+              1.199999999990256
+            ],
+            "linear_velocity": [
+              9.609725449520106e-14,
+              2.4717657861483214e-13,
+              -9.570620246177619e-11
+            ],
+            "body_angular_velocity": [
+              2.874198298683341e-16,
+              -2.614898873363795e-09,
+              -1.751908671733817e-19
+            ],
+            "position_error_m": 0.0008435908141626383,
+            "speed_m_s": 9.570656989255143e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000032,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "pad_settle",
+          "passed": true,
+          "elapsed_s": 1.5000000000001412,
+          "continuous_stable_s": 1.500000000000001,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              -2.935624343195638e-07,
+              -7.652645599438674e-07,
+              0.19984359027242599
+            ],
+            "tray_position": [
+              -5.03573732403175e-05,
+              -0.00012953698523859793,
+              0.315843507994202
+            ],
+            "target": [
+              0.0,
+              0.0,
+              0.199
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              2.6576705448698506e-11,
+              -0.0011910458583593133,
+              1.1999999999902884
+            ],
+            "linear_velocity": [
+              9.609762127124602e-14,
+              2.471774945632868e-13,
+              -9.570769534877054e-11
+            ],
+            "body_angular_velocity": [
+              2.859223522169658e-16,
+              -2.614907018437467e-09,
+              -1.8827283314091568e-19
+            ],
+            "position_error_m": 0.0008435906706101494,
+            "speed_m_s": 9.570806277654827e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.881150000000032,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "climb",
+          "passed": true,
+          "elapsed_s": 5.954000000001988,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              -5.412432324651558e-06,
+              -1.3925474346212818e-05,
+              1.0043304763097765
+            ],
+            "tray_position": [
+              -5.403004919101863e-06,
+              -1.3901229119456175e-05,
+              1.1203304763097734
+            ],
+            "target": [
+              0.0,
+              0.0,
+              1.0
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              1.0901097142077166e-11,
+              2.242551076798103e-07,
+              1.2000000000001239
+            ],
+            "linear_velocity": [
+              -1.9006797284120746e-07,
+              -4.873567405797234e-07,
+              -0.0016562457099025948
+            ],
+            "body_angular_velocity": [
+              -5.650529790283003e-12,
+              -1.66290361956366e-07,
+              1.1908639809981946e-13
+            ],
+            "position_error_m": 0.004330502082067913,
+            "speed_m_s": 0.0016562457925118413,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.468334044839233,
+              3.4683340378264664,
+              3.468321113960455,
+              3.468321120970502
+            ]
+          }
+        },
+        {
+          "phase": "translate",
+          "passed": true,
+          "elapsed_s": 7.541999999997023,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "flying",
+            "base_position": [
+              0.36007137971895276,
+              0.9261581848081452,
+              1.0011045119094228
+            ],
+            "tray_position": [
+              0.3600318359842997,
+              0.9260564723255341,
+              1.1171044605769282
+            ],
+            "target": [
+              0.3623577544766736,
+              0.9320390859672263,
+              1.0
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              4.3054221833489396e-12,
+              -0.0009407672785697249,
+              1.2000000000000146
+            ],
+            "linear_velocity": [
+              0.004697319877775167,
+              0.01208221928399552,
+              -0.00011146634730014863
+            ],
+            "body_angular_velocity": [
+              -1.0288696533955863e-12,
+              0.0005811532842554508,
+              -1.578422171277932e-14
+            ],
+            "position_error_m": 0.006405658009422751,
+            "speed_m_s": 0.012963690123081288,
+            "at_target": true,
+            "supported": false,
+            "support_force_N": 0.0,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              3.470283121107563,
+              3.4702831140915618,
+              3.4703029976372513,
+              3.4703030046528536
+            ]
+          }
+        },
+        {
+          "phase": "descend",
+          "passed": true,
+          "elapsed_s": 9.239999999994879,
+          "continuous_stable_s": 1.0000000000000007,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              0.36438143760524494,
+              0.9372443077403241,
+              0.19984359012366
+            ],
+            "tray_position": [
+              0.3643313736235821,
+              0.9371155355801716,
+              0.31584350784487436
+            ],
+            "target": [
+              0.3623577544766736,
+              0.9320390859672263,
+              0.199
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              2.657725568181999e-11,
+              -0.0011910499231738124,
+              1.200000000000842
+            ],
+            "linear_velocity": [
+              9.60982337039277e-14,
+              2.471789686084104e-13,
+              -9.570787274500009e-11
+            ],
+            "body_angular_velocity": [
+              2.9604472565255423e-16,
+              -2.6149158644450863e-09,
+              -1.649141329074272e-19
+            ],
+            "position_error_m": 0.005648121051175528,
+            "speed_m_s": 9.570824017651863e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.88115000000001,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "phase": "supported_hold",
+          "passed": true,
+          "elapsed_s": 2.0000000000014246,
+          "continuous_stable_s": 2.0000000000000013,
+          "state": {
+            "mode": "supported",
+            "base_position": [
+              0.3643814376054115,
+              0.9372443077407682,
+              0.1998435899322558
+            ],
+            "tray_position": [
+              0.3643313734039203,
+              0.9371155350151835,
+              0.3158435076527475
+            ],
+            "target": [
+              0.3623577544766736,
+              0.9320390859672263,
+              0.199
+            ],
+            "yaw_target": 1.2000000000000002,
+            "euler_rpy": [
+              2.6577852969386025e-11,
+              -0.0011910551530164932,
+              1.200000000000883
+            ],
+            "linear_velocity": [
+              9.609898863868053e-14,
+              2.4718116837484464e-13,
+              -9.570795727555947e-11
+            ],
+            "body_angular_velocity": [
+              2.88438647049751e-16,
+              -2.614926849686044e-09,
+              -2.280534060793243e-20
+            ],
+            "position_error_m": 0.005648121023056782,
+            "speed_m_s": 9.57083247131927e-11,
+            "at_target": true,
+            "supported": true,
+            "support_force_N": 13.88115000000002,
+            "dry_mass_kg": 1.375,
+            "cargo_mass_kg": 0.04,
+            "contact_detected_cargo_mass_kg": 0.04,
+            "motor_ctrl_N": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "metrics": {
+        "simulation_time_s": 33.425999999994886,
+        "max_roll_pitch_deg": 2.549951183970941,
+        "max_position_error_including_waypoint_steps_m": 1.0011051905547272,
+        "final_position_error_m": 0.005648121023056782,
+        "max_speed_m_s": 0.220539857961375,
+        "max_angular_speed_rad_s": 0.27418649992066935,
+        "max_cargo_slip_m": 1.9787679302040588e-05,
+        "min_cargo_wall_clearance_m": 0.011979213163698637,
+        "cargo_dropped": false,
+        "max_base_height_m": 1.004508533505141,
+        "free_flight_above_0_8m_s": 11.85800000000063,
+        "cargo_destination_xy_error_m": 0.005403128626200611,
+        "final_support_min_N": 13.881149999999908,
+        "final_cargo_support_min_N": 0.39239999999997743,
+        "final_hold_max_speed_m_s": 9.570863783935146e-11,
+        "final_hold_max_angular_speed_rad_s": 2.6149268512841487e-09,
+        "final_hold_max_motor_ctrl_N": 0.0,
+        "motor_ctrl_min_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "motor_ctrl_max_N": [
+          3.8528544211241833,
+          3.852854415500005,
+          3.741353220049686,
+          3.7413532267252667
+        ]
+      },
+      "forbidden_collision_samples": [],
+      "final_state": {
+        "mode": "supported",
+        "base_position": [
+          0.3643814376054115,
+          0.9372443077407682,
+          0.1998435899322558
+        ],
+        "tray_position": [
+          0.3643313734039203,
+          0.9371155350151835,
+          0.3158435076527475
+        ],
+        "target": [
+          0.3623577544766736,
+          0.9320390859672263,
+          0.199
+        ],
+        "yaw_target": 1.2000000000000002,
+        "euler_rpy": [
+          2.6577852969386025e-11,
+          -0.0011910551530164932,
+          1.200000000000883
+        ],
+        "linear_velocity": [
+          9.609898863868053e-14,
+          2.4718116837484464e-13,
+          -9.570795727555947e-11
+        ],
+        "body_angular_velocity": [
+          2.88438647049751e-16,
+          -2.614926849686044e-09,
+          -2.280534060793243e-20
+        ],
+        "position_error_m": 0.005648121023056782,
+        "speed_m_s": 9.57083247131927e-11,
+        "at_target": true,
+        "supported": true,
+        "support_force_N": 13.88115000000002,
+        "dry_mass_kg": 1.375,
+        "cargo_mass_kg": 0.04,
+        "contact_detected_cargo_mass_kg": 0.04,
+        "motor_ctrl_N": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "final_cargo_position": [
+        0.3643156253832628,
+        0.9370750109532046,
+        0.33573236295647135
+      ]
+    }
+  ]
+}

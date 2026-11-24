@@ -1,0 +1,55 @@
+[
+  {
+    "event": "old_request_submitted",
+    "wall_time": 108.03829866694286,
+    "sim_time": 163.30000000005163,
+    "request_id": "recovery-withdrawal-v1"
+  },
+  {
+    "event": "withdrawal",
+    "wall_time": 109.04857045796234,
+    "sim_time": 164.84000000005898,
+    "changed_while_pending": true,
+    "context": {
+      "request_id": "recovery-withdrawal-v1",
+      "robot": "fetch1",
+      "time": 109.04853537492454,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "recovery-withdrawal-v1-m1",
+          "time": 109.04853537492454,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 当前禁止交接，接收准备当前已经完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    }
+  },
+  {
+    "event": "block_verified",
+    "wall_time": 162.52904304198455,
+    "sim_time": 246.9200000004509,
+    "sample_index": 55
+  },
+  {
+    "event": "renewed_report_issued",
+    "wall_time": 167.53664941701572,
+    "sim_time": 255.42000000049148,
+    "old_request_id": "recovery-withdrawal-v1",
+    "new_request_id": "recovery-withdrawal-v2"
+  },
+  {
+    "event": "delivery_complete",
+    "wall_time": 306.905040374957,
+    "sim_time": 470.50000000151846
+  }
+]

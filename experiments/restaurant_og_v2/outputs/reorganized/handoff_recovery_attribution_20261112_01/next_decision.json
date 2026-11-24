@@ -1,0 +1,42 @@
+{
+  "phase": "completed_posthoc_offline_recovery_attribution",
+  "evidence": ["protocol.json", "comparison.json", "summary.json", "manifest.json", "audit.json"],
+  "validation": {
+    "regression_tests_passed": 202,
+    "independent_audit": "passed",
+    "semantic_inputs": 6,
+    "shared_anchors": 9,
+    "decision_replays": 180,
+    "baseline_sources_unchanged": 56,
+    "baseline_artifacts_unchanged": 159,
+    "new_model_calls": 0,
+    "new_physical_rollouts": 0
+  },
+  "supported_findings": [
+    "六份实际提交文本全部为当前、目标对象、许可及准备双维确认；没有提交给模型的撤回负向文本、指代或更正输入。",
+    "相对于已见模型输出的代理开发参考，缓存模型双维内容/时态匹配12/12，冻结lexical规则6/12，template规则0/12；这不是独立金标准准确率。",
+    "在三个记录的新许可启动锚点，缓存模型及开发参考预测允许3/3，两个冻结规则均0/3；所有前端共用缓存响应时机，不比较延迟，不构成规则的实际配送结果。",
+    "撤回首阻断锚点中，忽视当前版本并复用旧提交整包会把契约及记录原门禁合取由拒绝变为允许，说明该阻断来自版本绑定而非模型识别了撤回。",
+    "过期首阻断锚点中，仅放宽报告年龄上限会使拒绝变为允许，说明阻断来自确定性TTL机制。",
+    "真实离位锚点中，仅忽略契约物理门禁会使契约预测变为允许，但原BT门禁探针仍拒绝，不能声称去掉新增物理门禁就会实际卸货。",
+    "物理返位后实际新许可启动锚点，旧提交整包仍新鲜且物理条件可用；复用旧包会放行，而当前版本绑定拒绝旧结果。",
+    "撤回及过期组的新许可启动锚点同时存在旧版本失配和旧报告过期；只有整包复用加TTL放宽才放行，不能将该时刻归为单一版本效应。"
+  ],
+  "interpretation": "目前可识别的模型贡献是这几种受控正向措辞的双维语义覆盖；撤回、过期、离位拒绝及旧结果防复用主要是常规确定性机制。新报告和物理返位时机为脚本设定，未验证模型自主恢复策略。",
+  "next_step": {
+    "recommendation": "若继续评估语义价值，先预先冻结平衡的独立标注文本诊断集和更强规则基线，再决定是否值得开展新的异步物理实验。",
+    "coverage": ["双维确认与否定", "只许可或只准备", "过去、未来、未确认", "对象不匹配", "合法指代与显式更正"],
+    "constraints": ["独立标注者先标注且不看模型输出", "规则在新样本评估前冻结，不据结果补词", "共用后端且分别报告语义错误和策略阻断", "保持全部首次调用失败，不以重试覆盖", "不要把离线预测当新物理成绩"],
+    "not_started": true
+  },
+  "limits": {
+    "posthoc_not_new_holdout": true,
+    "reference_not_independent_human_gold": true,
+    "six_positive_reports_only": true,
+    "no_counterfactual_physical_rollout": true,
+    "no_model_autonomous_recovery_verified": true,
+    "admission_only_not_running_revocation": true,
+    "default_entry_replaced": false,
+    "new_research_or_safety_proof": false
+  }
+}

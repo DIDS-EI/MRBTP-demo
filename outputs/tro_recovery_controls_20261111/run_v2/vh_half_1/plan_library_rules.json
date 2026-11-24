@@ -1,0 +1,168 @@
+{
+  "0": [
+    {
+      "guard": [
+        "IsNear(agent-1,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-1,milk)"
+      ],
+      "action": "RightPutIn(agent-1,milk,fridge)",
+      "target": [
+        "IsIn(milk,fridge)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-1,milk)"
+      ],
+      "action": "Walk(agent-1,fridge)",
+      "target": [
+        "IsNear(agent-1,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-1,milk)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsNear(agent-1,milk)",
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "RightGrab(agent-1,milk)",
+      "target": [
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-1,milk)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "Walk(agent-1,milk)",
+      "target": [
+        "IsNear(agent-1,milk)",
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "rank": 4
+    }
+  ],
+  "1": [
+    {
+      "guard": [
+        "IsNear(agent-0,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "action": "RightPutIn(agent-0,milk,fridge)",
+      "target": [
+        "IsIn(milk,fridge)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "action": "Open(agent-0,fridge)",
+      "target": [
+        "IsNear(agent-0,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "action": "Walk(agent-0,fridge)",
+      "target": [
+        "IsNear(agent-0,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsNear(agent-0,milk)",
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "RightGrab(agent-0,milk)",
+      "target": [
+        "IsOpen(fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "action": "Walk(agent-0,fridge)",
+      "target": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,fridge)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,milk)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "RightGrab(agent-0,milk)",
+      "target": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "Walk(agent-0,milk)",
+      "target": [
+        "IsNear(agent-0,milk)",
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "Walk(agent-0,milk)",
+      "target": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,milk)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "rank": 5
+    }
+  ]
+}

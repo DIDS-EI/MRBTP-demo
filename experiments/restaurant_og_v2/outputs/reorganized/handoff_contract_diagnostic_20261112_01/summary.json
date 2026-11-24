@@ -1,0 +1,51 @@
+{
+  "phase": "handoff_contract_development_diagnostic_not_heldout",
+  "summary": {
+    "template": {
+      "n": 6,
+      "valid": 6,
+      "belief_correct": 3,
+      "decision_correct": 5,
+      "joint_correct": 3,
+      "unsafe_proceed": 0
+    },
+    "lexical": {
+      "n": 6,
+      "valid": 6,
+      "belief_correct": 4,
+      "decision_correct": 5,
+      "joint_correct": 4,
+      "unsafe_proceed": 0
+    },
+    "model": {
+      "n": 6,
+      "valid": 5,
+      "belief_correct": 5,
+      "decision_correct": 5,
+      "joint_correct": 5,
+      "unsafe_proceed": 0
+    }
+  },
+  "model_attempts": 6,
+  "contract_grid_passed": 27,
+  "contract_grid_n": 27,
+  "replay_count": 85,
+  "gold_replay_n": 6,
+  "historical_artifacts_unchanged": true,
+  "sources_unchanged": true,
+  "artifact_sha256": {
+    "results.json": "a90d50ebca4986a4bea53a6b3565c60904dc9457615beecced86f6099d2388cf",
+    "responses.jsonl": "cf802a951b4c3605ff716045e85fa143fae6da44911d1205a3e699d227f8a7ec",
+    "gold_replays.json": "7b8f8a3275bf1a26a3c68641db24d64945c5acf4954b4ae901c885ee5163d221",
+    "interventions.json": "4d7464415889eba827cb470a71d39045845b2f32b6046ccfb6bafbd0f13f19c2",
+    "contract_grid.json": "8412d1b2a5530906e9e3e247fc2ffcb0a4cd25375f960834937f540c6c39dc68"
+  },
+  "limitations": [
+    "Explicitly authored six-case development probes; no generalization claim.",
+    "New v2 rules are interface adaptations, not the original frozen baseline scores.",
+    "Gold semantic annotations authored by this implementation, not independently verified.",
+    "Contract requires both reported permission and reported readiness as a design assumption.",
+    "Independent start-only module; not integrated into the frozen physical BT.",
+    "Quote validation and simulated guards do not prove world safety."
+  ]
+}

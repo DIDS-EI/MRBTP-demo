@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI2-THOR 模块全景与 MRBTP 多机器人规划可行性 · Deep Research Report</title>
+<style>
+  :root {
+    --bg: #0d1117; --bg-2: #161b22; --bg-3: #1f242c; --border: #30363d;
+    --text: #e6edf3; --text-dim: #9aa4b2; --accent: #58a6ff; --accent-2: #79c0ff;
+    --green: #3fb950; --orange: #d29922; --red: #f85149; --code-bg: #0b1020;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  html, body { background: var(--bg); color: var(--text); }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; line-height: 1.7; font-size: 15.5px; }
+  .layout { display: grid; grid-template-columns: 270px 1fr; min-height: 100vh; }
+  aside.toc { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: var(--bg-2); border-right: 1px solid var(--border); padding: 28px 18px; }
+  aside.toc h2 { font-size: 13px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin: 0 0 12px; }
+  aside.toc ol { margin: 0; padding: 0 0 0 18px; }
+  aside.toc li { margin: 6px 0; }
+  aside.toc a { color: var(--text); text-decoration: none; font-size: 14px; }
+  aside.toc a:hover { color: var(--accent-2); }
+  main { max-width: 980px; margin: 0 auto; padding: 48px 56px 80px; }
+  header.report-head { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+  header.report-head h1 { font-size: 30px; margin: 0 0 10px; line-height: 1.3; }
+  header.report-head .subtitle { color: var(--text-dim); font-size: 16px; }
+  header.report-head .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  header.report-head .meta span { background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); padding: 4px 10px; border-radius: 6px; font-size: 12px; }
+  section { margin: 36px 0; scroll-margin-top: 24px; }
+  section h2 { font-size: 22px; margin: 0 0 14px; padding-left: 10px; border-left: 4px solid var(--accent); }
+  section h3 { font-size: 17px; margin-top: 24px; color: var(--accent-2); }
+  section h4 { font-size: 15px; margin: 18px 0 6px; color: var(--text); }
+  p, li { color: var(--text); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  blockquote { border-left: 3px solid var(--accent); background: var(--bg-2); margin: 14px 0; padding: 10px 16px; color: var(--text-dim); border-radius: 0 6px 6px 0; }
+  code { background: var(--code-bg); padding: 2px 6px; border-radius: 4px; font-family: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-size: 13.5px; color: var(--accent-2); }
+  pre { background: var(--code-bg); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  pre code { background: none; padding: 0; color: var(--text); }
+  table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 14.5px; }
+  th, td { border: 1px solid var(--border); padding: 9px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--bg-3); color: var(--accent-2); font-weight: 600; }
+  tr:nth-child(even) td { background: var(--bg-2); }
+  .timeline { list-style: none; padding-left: 16px; border-left: 2px solid var(--border); }
+  .timeline li { position: relative; padding: 8px 0 8px 18px; }
+  .timeline li::before { content: ""; position: absolute; left: -7px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+  sup.cite a { background: var(--bg-3); border: 1px solid var(--border); padding: 1px 6px; border-radius: 4px; font-size: 11px; margin-left: 2px; }
+  ol.references { padding-left: 22px; }
+  ol.references li { margin: 8px 0; font-size: 14px; color: var(--text-dim); word-break: break-all; }
+  ol.references li a { color: var(--accent-2); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; margin-right: 6px; }
+  .badge.web { background: rgba(88,166,255,.15); color: var(--accent); }
+  .badge.arxiv { background: rgba(63,185,80,.15); color: var(--green); }
+  .badge.hn { background: rgba(210,153,34,.15); color: var(--orange); }
+  .badge.local { background: rgba(154,164,178,.15); color: var(--text-dim); }
+  .callout { border: 1px solid var(--border); border-left: 4px solid var(--green); background: var(--bg-2); border-radius: 0 8px 8px 0; padding: 14px 18px; margin: 16px 0; }
+  .callout.warn { border-left-color: var(--orange); }
+  .callout.danger { border-left-color: var(--red); }
+  .callout p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 7px; border: 1px solid var(--border); border-radius: 4px; color: var(--text-dim); margin-right: 4px; }
+  .tag.ok { color: var(--green); border-color: rgba(63,185,80,.4); }
+  .tag.no { color: var(--red); border-color: rgba(248,81,73,.4); }
+  .tag.mid { color: var(--orange); border-color: rgba(210,153,34,.4); }
+  .small { font-size: 13px; color: var(--text-dim); }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } aside.toc { position: static; height: auto; } main { padding: 32px 20px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#summary">1 · 摘要与研究目标</a></li>
+      <li><a href="#baseline">2 · 本机已跑通的环境（实测基线）</a></li>
+      <li><a href="#architecture">3 · 总体架构：Python 与 Unity 的分工</a></li>
+      <li><a href="#modules">4 · 模块全景与功能详解</a></li>
+      <li><a href="#usage">5 · 用户使用方法（可运行示例）</a></li>
+      <li><a href="#usecases">6 · 能如何使用：典型用途</a></li>
+      <li><a href="#multiagent">7 · 多智能体能力深挖与限制</a></li>
+      <li><a href="#mrbtp">8 · 能否做 MRBTP 多机器人行为规划</a></li>
+      <li><a href="#roadmap">9 · 接入路线图与风险</a></li>
+      <li><a href="#conclusion">10 · 结论与建议</a></li>
+      <li><a href="#appendix">附录 A · 本机运行手册</a></li>
+      <li><a href="#method">附录 B · 调研方法与检索说明</a></li>
+      <li><a href="#references">参考资料</a></li>
+    </ol>
+  </aside>
+  <main>
+    <header class="report-head">
+      <h1>AI2-THOR 模块全景与 MRBTP 多机器人规划可行性</h1>
+      <div class="subtitle">基于本地克隆源码（AI2-THOR 5.0.0 / git HEAD 24f79883）与 mrbtp-demo 工程的一手分析</div>
+      <div class="meta">
+        <span>生成时间 2026-11-09 04:18</span>
+        <span>类型 general + tech-selection</span>
+        <span>源码优先 · 官方文档交叉验证</span>
+        <span>本机 macOS arm64 / M5 Pro</span>
+      </div>
+    </header>
+
+    <section id="summary">
+      <h2>1 · 摘要与研究目标</h2>
+      <p><strong>研究问题：</strong>AI2-THOR 由哪些模块组成、各模块做什么、用户该如何使用，以及它能否承载本项目 MRBTP 的多机器人行为树规划？</p>
+      <p><strong>检索 query（中英混合，覆盖同义词）：</strong></p>
+      <ol>
+        <li>AI2-THOR Python 模块结构 controller server build platform 职责</li>
+        <li>AI2-THOR multi-agent documentation agentCount agentId Initialize Python API</li>
+        <li>AI2-THOR Controller step action metadata documentation actions list</li>
+        <li>MRBTP 多机器人行为树规划 仿真后端 SimBackend 接口 符号谓词</li>
+        <li>AI2-THOR 具身智能 多智能体 行为规划 arXiv 近期工作</li>
+      </ol>
+      <div class="callout">
+        <p><strong>TL;DR</strong></p>
+        <ul>
+          <li><strong>模块层面：</strong>AI2-THOR 是「薄 Python 客户端 + 厚 Unity C# 服务端」的双层架构。Python 包只负责进程管理、构建下载、协议编解码与事件对象；真正的物理、渲染、动作与 metadata 全部在 <code>unity/Assets/Scripts/</code> 里。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></li>
+          <li><strong>使用层面：</strong>核心只需一个 <code>Controller</code>：<code>Controller(scene=...)</code> 启动 → <code>step(action=...)</code> 推进 → <code>event.metadata</code> / <code>event.frame</code> 读结果 → <code>stop()</code> 收尾。本机已用 <code>smoke_test.py</code> 与 <code>record_video.py</code> 实测跑通并产出 mp4。<sup class="cite"><a href="#ref-11">[11]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></li>
+          <li><strong>多机器人层面：</strong>AI2-THOR 原生支持 <code>agentCount</code> 多智能体与 <code>agentId</code> 定向动作，但<strong>一次 <code>step</code> 只能下发一个动作给一个 agent</strong>，且程序化 ProcTHOR 场景不支持多 agent。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-10">[10]</a></sup></li>
+          <li><strong>MRBTP 结论：</strong><span class="tag ok">可行</span> 但 <span class="tag mid">非开箱即用</span>。规划器本身只看符号谓词、不看像素/几何，且项目已预留 <code>SimBackend</code> Protocol 与 <code>tick_step()</code> 接缝；需要补的是「3D metadata → 谓词」状态提取、动作模型映射、真实执行钩子与 CLI 判定放宽。<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></li>
+        </ul>
+      </div>
+      <p class="small">注：本报告所有「模块职责 / 接口签名 / 行号」均来自本地源码实读；「安装与 API 语义」用官方文档交叉验证；「本机实测数据」来自本工作区实际运行日志。司内 iWiki 通道在当前环境不可用，见<a href="#method">附录 B</a>。</p>
+    </section>
+
+    <section id="baseline">
+      <h2>2 · 本机已跑通的环境（实测基线）</h2>
+      <p>本报告不是纸上谈兵：AI2-THOR 已在本工作区 <code>third_party/ai2thor</code> 中实际启动并交互成功，下表为本次实测的一手事实。<sup class="cite"><a href="#ref-22">[22]</a></sup></p>
+      <table>
+        <tr><th>项</th><th>实测值</th><th>说明</th></tr>
+        <tr><td>仓库 / 版本</td><td>git HEAD <code>24f79883</code>；运行包 <code>ai2thor==5.0.0</code></td><td>仓库源码缺 CI 生成的 <code>_builds.py</code>/<code>_version.py</code>，已从发行版补齐后直接运行仓库源码</td></tr>
+        <tr><td>Python 环境</td><td><code>third_party/ai2thor/.venv</code>，Python 3.11.9，arm64</td><td>独立 venv，不污染主项目 <code>.venv</code></td></tr>
+        <tr><td>平台 / 构建</td><td><code>OSXIntel64</code>，commit <code>f0825767…</code></td><td>主程序为 x86_64 + arm64 universal；3 个图像插件仅 x86_64，但本机 native arm64 出图正常</td></tr>
+        <tr><td>构建体积</td><td>zip 813 MB（sha256 校验通过）→ 解压 1.0 GB</td><td>实体在 <code>third_party/ai2thor/.builds/</code>，<code>~/.ai2thor/releases/</code> 用软链指回</td></tr>
+        <tr><td>启动耗时</td><td>11–15 s（首次 23 s）</td><td>包含 Unity 进程拉起与首次握手</td></tr>
+        <tr><td>场景 / 交互</td><td><code>FloorPlan10_physics</code>，67 个对象；<code>RotateRight</code> 使 yaw 90°→180°，<code>MoveAhead</code>/<code>RotateLeft</code> 成功</td><td>5.0.0 会给场景名追加 <code>_physics</code> 后缀，断言需放宽</td></tr>
+        <tr><td>观测</td><td><code>event.frame</code> = (300, 300, 3) RGB</td><td>非黑屏，25 376 种颜色</td></tr>
+        <tr><td>视频产物</td><td><code>ai2thor_demo.mp4</code>，H.264/yuv420p，640×480，6 fps，8 s，48 帧</td><td>由 <code>record_video.py</code> 采集帧后交 ffmpeg 编码，失败动作帧已跳过</td></tr>
+      </table>
+      <div class="callout warn">
+        <p><strong>为什么强调基线：</strong>后面第 8 章讨论「能否做 MRBTP」时，一个决定性约束就是<strong>单步成本</strong>。AI2-THOR 每步要走一次 Unity 渲染 + 进程间协议往返，而 MRBTP 的多机器人执行常需数百个 tick；这与 MiniGrid 的纯内存网格步进不是同一量级。<sup class="cite"><a href="#ref-20">[20]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></p>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>3 · 总体架构：Python 与 Unity 的分工</h2>
+      <p>理解 AI2-THOR 最关键的一点是：<strong>Python 包不是仿真器，它只是仿真器的客户端</strong>。所有渲染开关、动作实现、metadata schema 都定义在 Unity C# 侧，Python 侧通过 <code>**unity_initialization_parameters</code> 把参数透传给 <code>Initialize</code> 动作。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></p>
+      <pre><code>┌──────────────────────── 用户代码 ────────────────────────┐
+│  Controller(scene=...) / step(action=...) / event.frame    │
+└───────────────────────────┬──────────────────────────────┘
+                            │
+┌───────────────────────────▼──────────────────────────────┐
+│ Python 层  ai2thor/                                       │
+│  controller.py   生命周期、动作派发、Unity 进程管理          │
+│  server.py       Event / MultiAgentEvent / metadata 包装    │
+│  fifo_server.py  ┐ 两种通信后端（默认 FIFO，Windows/回退 WSGI）│
+│  wsgi_server.py  ┘                                        │
+│  build.py / downloader.py / platform.py  构建发现与平台适配  │
+└───────────────────────────┬──────────────────────────────┘
+                            │  FIFO 命名管道 / HTTP multipart + msgpack
+┌───────────────────────────▼──────────────────────────────┐
+│ Unity 层  unity/Assets/Scripts/  (C#，不随 pip 包分发)      │
+│  AgentManager.cs     动作分派、多 agent 克隆、metadata 组装   │
+│  *FPSAgentController.cs  各 agentMode 的具体动作              │
+│  Assets/Scenes/*.unity    FloorPlan 场景与 3D 资源            │
+└───────────────────────────────────────────────────────────┘</code></pre>
+      <p>因此 <code>setup.py</code> 里 <code>include_package_data=False</code>：pip 安装的只是几十 KB 的 Python 壳，真正的 3D 场景（约 500 MB–1 GB）在首次初始化时按 commit id 从 S3 下载到 <code>~/.ai2thor/releases/</code>。<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup><sup class="cite"><a href="#ref-14">[14]</a></sup></p>
+      <h3>一次 <code>step</code> 的数据流</h3>
+      <ol>
+        <li><code>Controller.step()</code> 把 <code>str</code> 或 <code>dict</code> 规整成 action，处理 <code>headless</code> 与旧参数名映射，交给 <code>server.send()</code>。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+        <li>FIFO/WSGI 把动作序列化后发给 Unity；Unity 由 <code>ProcessControlCommand</code> 设 <code>activeAgentId</code> 并只让该 agent 执行动作。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></li>
+        <li>Unity 回包含 metadata（msgpack）+ 各模态图像二进制段；<code>Server.create_event()</code> 拆段并构造 <code>Event</code>，多 agent 时包装成 <code>MultiAgentEvent</code>。<sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></li>
+        <li>用户从 <code>event.metadata</code>（<code>MetadataWrapper(dict)</code>）与 <code>event.frame</code> 等字段读结果。<sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+      </ol>
+    </section>
+
+    <section id="modules">
+      <h2>4 · 模块全景与功能详解</h2>
+      <p>下表按「你什么时候会碰到它」分组，覆盖 <code>ai2thor/</code> 包下全部 17 个顶层模块、4 个子包以及 Unity 工程。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup></p>
+
+      <h3>4.1 控制与生命周期（几乎每个用户都会用）</h3>
+      <table>
+        <tr><th>模块</th><th>功能</th><th>关键符号</th><th>使用时机</th></tr>
+        <tr><td><code>ai2thor/controller.py</code></td><td>主入口。构造 Unity 进程、选择构建/平台、初始化场景、派发动作、失败重试与崩溃重启，含 <code>find_build</code>、<code>unity_command</code>、<code>prune_releases</code></td><td><code>Controller</code>、<code>BFSController</code>、<code>step/reset/start/stop/stop_unity/interact/multi_step_physics</code></td><td>写任何 AI2-THOR 程序的第一步<sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+        <tr><td><code>ai2thor/__init__.py</code></td><td>仅暴露版本号，从 <code>_version</code> 读取</td><td><code>__version__</code></td><td>检查版本</td></tr>
+        <tr><td><code>ai2thor/_quality_settings.py</code></td><td>画质档位常量，默认 <code>Ultra</code></td><td><code>DEFAULT_QUALITY</code>、<code>QUALITY_SETTINGS</code></td><td>权衡渲染开销</td></tr>
+        <tr><td><code>ai2thor/exceptions.py</code></td><td>Unity 崩溃 / 重启失败异常</td><td><code>UnityCrashException</code>、<code>RestartError</code></td><td>长跑任务的容错</td></tr>
+      </table>
+
+      <h3>4.2 事件与通信协议（决定性能与可用模态）</h3>
+      <table>
+        <tr><th>模块</th><th>功能</th><th>关键符号</th><th>要点</th></tr>
+        <tr><td><code>ai2thor/server.py</code></td><td>把 Unity 回包解码成 Python 事件对象：图像段 → <code>frame/depth_frame/instance_segmentation_frame/…</code>，metadata → <code>MetadataWrapper</code>；多 agent 时组装 <code>MultiAgentEvent</code></td><td><code>Event</code>、<code>MultiAgentEvent</code>、<code>MetadataWrapper</code>、<code>Server(ABC)</code>、<code>DepthFormat</code>、<code>create_event</code></td><td>所有「读结果」的语义都在这里<sup class="cite"><a href="#ref-3">[3]</a></sup></td></tr>
+        <tr><td><code>ai2thor/fifo_server.py</code></td><td>基于命名管道的二进制协议，字段用 <code>FieldType</code> 枚举编码；支持 <code>METADATA_PATCH</code> 增量更新</td><td><code>FifoServer</code>、<code>FieldType</code>、<code>form_field_map</code></td><td><strong>非 Windows 默认后端</strong>，开销低<sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+        <tr><td><code>ai2thor/wsgi_server.py</code></td><td>HTTP + multipart/Flask 后端，解析 Unity POST 的多段表单</td><td><code>WsgiServer</code>、<code>MultipartFormParser</code></td><td>Windows 默认；构建不支持 FIFO 时自动回退<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+        <tr><td><code>ai2thor/mock_real_server.py</code></td><td>Flask 假 Unity 端，返回可预测的 metadata</td><td><code>MockServer</code>、<code>/step</code></td><td>协议单测，不跑真仿真</td></tr>
+      </table>
+
+      <h3>4.3 构建、下载与平台（决定「能不能装上」）</h3>
+      <table>
+        <tr><th>模块</th><th>功能</th><th>关键符号</th><th>要点</th></tr>
+        <tr><td><code>ai2thor/build.py</code></td><td>按 <code>thor-&lt;平台&gt;-&lt;commit&gt;</code> 命名定位/下载/解压构建，管理 <code>metadata.json</code> 中的 <code>server_types</code>；另有连接 Unity Editor 与本地可执行文件的两种 Build</td><td><code>Build</code>、<code>EditorBuild</code>、<code>ExternalBuild</code>、<code>build_name</code>、<code>COMMIT_ID</code></td><td>本机实测：<code>~/.ai2thor/releases</code> 硬编码，已用软链指回 third_party<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td><code>ai2thor/downloader.py</code></td><td>流式下载 + sha256 校验，返回字节</td><td><code>download(url, sha256_digest, ...)</code></td><td>默认把整包读进内存，813 MB 构建建议外部多线程下载后预置目录<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td><code>ai2thor/platform.py</code></td><td>平台抽象与依赖校验：<code>Linux64</code>(X11/GLX)、<code>CloudRendering</code>(Vulkan)、<code>OSXIntel64</code>(解析 .app/Info.plist)、<code>WebGL</code>、<code>StandaloneWindows64</code></td><td><code>select_platforms</code>、<code>Request</code>、<code>STR_PLATFORM_MAP</code></td><td>macOS 只映射 <code>OSXIntel64</code>；Linux 可选 CloudRendering 做无头渲染<sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+        <tr><td><code>ai2thor/docker.py</code></td><td>Xorg 总线探测与容器/镜像辅助</td><td><code>xorg_bus_id</code>、<code>run</code>、<code>build_image</code></td><td>Linux 服务器部署</td></tr>
+      </table>
+
+      <h3>4.4 扩展控制器与工具（按需取用）</h3>
+      <table>
+        <tr><th>模块</th><th>功能</th><th>典型用途</th></tr>
+        <tr><td><code>ai2thor/offline_controller.py</code></td><td>不启动 Unity，从预导出的帧数据集按索引检索；<code>dump_scene()</code> 可批量导出 RGB/深度/分割帧</td><td>离线训练数据、复现实验、无 GPU 环境<sup class="cite"><a href="#ref-7">[7]</a></sup></td></tr>
+        <tr><td><code>ai2thor/video_controller.py</code></td><td><code>VideoController</code>：加第三方相机、把动作生成插值为连续帧、<code>export_video()</code> 合成 mp4</td><td>演示/可视化；注意源码注明「多 agent 旋转不工作」<sup class="cite"><a href="#ref-7">[7]</a></sup></td></tr>
+        <tr><td><code>ai2thor/robot_controller.py</code></td><td>通过 HTTP <code>/step</code> 控制一个固定 <code>agent_id</code> 的轻量 Controller</td><td>真实机器人 / 远程 THOR 服务</td></tr>
+        <tr><td><code>ai2thor/interact.py</code></td><td>交互式命令行提示器 <code>InteractiveControllerPrompt</code> + <code>DefaultActions</code></td><td>手工探索场景、调试动作</td></tr>
+        <tr><td><code>ai2thor/benchmarking.py</code> + <code>ai2thor/benchmarking/*.json</code></td><td>动作吞吐基准与配置（arm / stretch / 测试配置，JSON 含 <code>agentMode</code>、<code>server_type</code>）</td><td>性能评测；注意 <code>benchmarking/</code> 是纯 JSON 配置目录，不是 Python 子包<sup class="cite"><a href="#ref-8">[8]</a></sup></td></tr>
+        <tr><td><code>ai2thor/util/</code></td><td><code>makedirs/atomic_write</code>、<code>LockEx/LockSh</code> 文件锁、深度噪声 <code>generate_noise_indices</code>、<code>compute_spl/get_shortest_path_to_object</code> 指标、<code>trial_runner</code>、坐标变换、场景名与 Unity YAML 编辑</td><td>评测、实验管理、并发下载保护<sup class="cite"><a href="#ref-8">[8]</a></sup></td></tr>
+        <tr><td><code>ai2thor/hooks/</code></td><td><code>MetadataHook</code> 协议 + 程序化资产回调（Objaverse / Web 资产下载）</td><td>ProcTHOR 程序化场景扩展</td></tr>
+        <tr><td><code>ai2thor/tests/</code></td><td>平台选择、Event/FIFO/WSGI 协议、Unity 集成（含多 agent 与第三方相机）、机械臂与程序化场景测试</td><td>查 API 真实用法的最佳示例集<sup class="cite"><a href="#ref-10">[10]</a></sup></td></tr>
+      </table>
+
+      <h3>4.5 Unity C# 侧（真正的仿真器）</h3>
+      <p><code>unity/</code> 是完整 Unity 工程（Editor 2020.3.25f1），不随 pip 包分发。<sup class="cite"><a href="#ref-9">[9]</a></sup></p>
+      <table>
+        <tr><th>位置</th><th>职责</th></tr>
+        <tr><td><code>unity/Assets/Scripts/AgentManager.cs</code></td><td><code>agentCount</code> 克隆 agent、<code>activeAgentId</code> 动作分派、<code>ServerAction</code> 全字段定义（<code>renderImage</code>、<code>renderDepthImage</code>、<code>renderInstanceSegmentation</code>、<code>makeAgentsVisible</code>、<code>allowAgentsToIntersect</code> 等）、<code>MultiAgentMetadata</code> 序列化</td></tr>
+        <tr><td><code>*FPSAgentController.cs</code></td><td><code>default/locobot/drone/stretch/arm/stretchab/fpin</code> 各 <code>agentMode</code> 的具体动作实现；<code>Pass</code>/<code>Done</code> 为 no-op；<code>TeleportFull</code> 各控制器重载</td></tr>
+        <tr><td><code>unity/Assets/Scenes/</code>、<code>unity/builds/</code></td><td>FloorPlan 场景资源；<code>local_build=True</code> 时从 <code>unity/builds</code> 加载本地构建</td></tr>
+        <tr><td><code>WEBGL.md</code>、<code>unity/README.md</code></td><td>WebGL 打包与本地构建流程说明</td></tr>
+      </table>
+
+      <h3>4.6 模块速查：我要做的事该看哪个文件</h3>
+      <table>
+        <tr><th>需求</th><th>看这里</th></tr>
+        <tr><td>启动/停止仿真、切场景</td><td><code>controller.py</code> 的 <code>__init__/reset/stop</code></td></tr>
+        <tr><td>拿到 RGB/深度/分割图</td><td><code>server.py</code> 的 <code>create_event</code> + <code>fifo_server.py</code> 的字段映射</td></tr>
+        <tr><td>换无头/换通信后端</td><td><code>platform.py</code>、<code>controller.py</code> 的 <code>_build_server</code></td></tr>
+        <tr><td>构建下载失败 / 换 commit</td><td><code>build.py</code>、<code>downloader.py</code></td></tr>
+        <tr><td>多机器人</td><td><code>unity/Assets/Scripts/AgentManager.cs</code> + <code>server.py</code> 的 <code>MultiAgentEvent</code></td></tr>
+        <tr><td>加新动作 / 改 metadata</td><td>必须改 Unity C# 并重新出构建，Python 侧只透传参数</td></tr>
+        <tr><td>生成视频 / 离线数据</td><td><code>video_controller.py</code>、<code>offline_controller.py</code></td></tr>
+      </table>
+    </section>
+
+    <section id="usage">
+      <h2>5 · 用户使用方法（可运行示例）</h2>
+
+      <h3>5.1 安装</h3>
+      <p>官方推荐 <code>pip install ai2thor</code>（或 conda-forge），要求 macOS 10.9+ / Ubuntu 14.04+、Python 3.5+、支持 SSE2 的 CPU；Linux 还需带 GLX 的 X server。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup> 首次初始化会自动把约 500 MB 的 3D 构建下载到 <code>~/.ai2thor</code>。<sup class="cite"><a href="#ref-11">[11]</a></sup> 也可用 <code>--extra-index-url https://ai2thor-pypi.allenai.org ai2thor==0+COMMIT_ID</code> 锁定某个 git commit。<sup class="cite"><a href="#ref-11">[11]</a></sup></p>
+      <p>本报告对应的本机可复现安装方式（已实测）：</p>
+      <pre><code>cd third_party/ai2thor
+python3.11 -m venv .venv
+.venv/bin/pip install ai2thor==5.0.0
+# 仓库源码缺 CI 生成文件，补齐后可运行 git HEAD 源码
+cp .venv/lib/python3.11/site-packages/ai2thor/_builds.py  ai2thor/
+cp .venv/lib/python3.11/site-packages/ai2thor/_version.py ai2thor/</code></pre>
+
+      <h3>5.2 最小示例（官方 + 本机实测版）</h3>
+      <pre><code>from ai2thor.controller import Controller
+
+controller = Controller(scene="FloorPlan10")   # 构造即启动 Unity、自动 reset
+event = controller.step(action="RotateRight")
+print(event.metadata["sceneName"], event.metadata["lastActionSuccess"])
+print(event.frame.shape)                       # (300, 300, 3) RGB
+controller.stop()                              # 务必释放 Unity 进程</code></pre>
+      <p>官方 README 用 <code>Controller(scene="FloorPlan10")</code> + <code>step("RotateRight")</code> 验证安装；旧版文档则需要显式 <code>start()</code>、<code>reset()</code> 与 <code>Initialize</code>，新版已把这些收进构造函数。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup> 本机实测输出 <code>FloorPlan10_physics / True / 67 objects</code>。<sup class="cite"><a href="#ref-22">[22]</a></sup></p>
+
+      <h3>5.3 生命周期与常用参数</h3>
+      <table>
+        <tr><th>参数</th><th>作用</th><th>备注</th></tr>
+        <tr><td><code>scene</code></td><td>初始场景</td><td>iTHOR 场景按 <code>FloorPlan1–30 / 201–230 / 301–330 / 401–430</code> 分组（旧版文档示例）<sup class="cite"><a href="#ref-13">[13]</a></sup>；README 宣称整体 200+ 场景（含 RoboTHOR/ProcTHOR）<sup class="cite"><a href="#ref-1">[1]</a></sup>，两处口径不同，此处并列不做推断</td></tr>
+        <tr><td><code>width / height</code></td><td>分辨率</td><td>默认 300×300；本机录像用 640×480</td></tr>
+        <tr><td><code>headless</code></td><td><code>-batchmode -nographics</code></td><td>会强制 <code>renderImage=False</code>，拿不到 RGB 帧<sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+        <tr><td><code>platform=CloudRendering</code></td><td>Linux 无头离屏渲染</td><td>需 Vulkan；官方文档推荐的无头方案<sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+        <tr><td><code>server_class</code></td><td>强制 FIFO / WSGI</td><td>默认非 Windows 走 <code>FifoServer</code>；构建 <code>metadata.json</code> 的 <code>server_types</code> 决定可否回退<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-5">[5]</a></sup></td></tr>
+        <tr><td><code>commit_id / branch / local_build / local_executable_path</code></td><td>指定构建版本 / 用本地 Unity 构建</td><td>外部可执行文件走 <code>ExternalBuild</code>，跳过下载<sup class="cite"><a href="#ref-5">[5]</a></sup></td></tr>
+        <tr><td><code>quality / gpu_device / server_timeout / server_start_timeout</code></td><td>画质、GPU 选择、超时</td><td>启动慢时调大 <code>server_start_timeout</code></td></tr>
+        <tr><td><code>**unity_initialization_parameters</code></td><td>透传给 <code>Initialize</code></td><td><code>gridSize</code>、<code>agentCount</code>、<code>agentMode</code>、各类 <code>render*</code> 开关都走这里<sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+      </table>
+
+      <h3>5.4 动作与 metadata</h3>
+      <p>动作既可以是字符串，也可以是 <code>dict</code>：<code>step(dict(action="MoveAhead", moveMagnitude=0.5))</code>。<sup class="cite"><a href="#ref-2">[2]</a></sup> 官方导航动作包括 <code>MoveAhead/MoveBack/MoveLeft/MoveRight</code>、<code>RotateRight/RotateLeft</code>、<code>LookUp/LookDown</code>、<code>Crouch/Stand</code>、<code>Teleport/TeleportFull</code>、<code>GetReachablePositions</code>、<code>Done</code>；<code>moveMagnitude</code> 覆盖 <code>gridSize</code>（默认 0.25 m），<code>degrees</code> 覆盖旋转步长。<sup class="cite"><a href="#ref-12">[12]</a></sup> 交互类动作如 <code>PickupObject/OpenObject/PutObject/CloseObject</code> 需要先用 <code>objectId</code> 从 <code>event.metadata["objects"]</code> 里定位可见对象。<sup class="cite"><a href="#ref-13">[13]</a></sup></p>
+      <pre><code>positions = controller.step(action="GetReachablePositions").metadata["actionReturn"]
+controller.step(action="Teleport", position=positions[0])
+
+for o in controller.last_event.metadata["objects"]:
+    if o["visible"] and o["pickupable"]:
+        controller.step(dict(action="PickupObject", objectId=o["objectId"]),
+                        raise_for_failure=True)
+        break</code></pre>
+      <p>常用 metadata 字段：<code>agent</code>（位姿/朝向/持物）、<code>objects</code>（每个对象的 <code>objectId/objectType/visible/pickupable/openable/position</code> 等）、<code>lastActionSuccess</code>、<code>errorMessage</code>、<code>actionReturn</code>、<code>sceneName</code>、<code>agentId</code>、<code>agents</code>。<sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></p>
+
+      <h3>5.5 观测模态开关</h3>
+      <p>开关在 Unity <code>ServerAction</code> 定义，Python 透传：<code>renderImage</code>、<code>renderDepthImage</code>、<code>renderInstanceSegmentation</code>、<code>renderSemanticSegmentation</code>、<code>renderNormalsImage</code>、<code>renderFlowImage</code>；<code>Initialize</code> 时一次性设定，也可逐步传。<sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup> 对应 <code>Event</code> 字段为 <code>frame / depth_frame / instance_segmentation_frame / semantic_segmentation_frame / normals_frame / flow_frame</code>，另有 <code>instance_masks</code> 与 <code>third_party_camera_frames</code>。<sup class="cite"><a href="#ref-3">[3]</a></sup> 旧名 <code>renderClassImage→renderSemanticSegmentation</code>、<code>renderObjectImage→renderInstanceSegmentation</code> 由 Controller 自动映射。<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+      <pre><code>c = Controller(scene="FloorPlan10", renderDepthImage=True,
+               renderInstanceSegmentation=True)
+e = c.step(action="Pass")     # Pass 是 no-op，用于占位/同步
+print(e.frame.shape, e.depth_frame.shape, e.instance_segmentation_frame.shape)
+c.stop()</code></pre>
+
+      <h3>5.6 多智能体（最小可用写法）</h3>
+      <pre><code>c = Controller(scene="FloorPlan28", gridSize=0.25, agentCount=2)
+e = c.step(dict(action="MoveAhead", agentId=1))   # agentId 从 0 开始
+print(type(e).__name__, len(e.events))            # MultiAgentEvent, 2
+print(e.events[0].metadata["agentId"], e.metadata["agentId"])
+for sub in e.events:
+    print(sub.frame.shape, sub.metadata["agent"]["position"])
+c.stop()</code></pre>
+      <p><code>agentCount</code> 经 <code>Initialize</code> 在 Unity 侧克隆 agent；官方 2.1.0 示例与本机 <code>test_unity.py</code> 的 <code>test_multi_agent_with_third_party_camera</code> 都验证了这一用法。<sup class="cite"><a href="#ref-13">[13]</a></sup><sup class="cite"><a href="#ref-10">[10]</a></sup> 更多限制见<a href="#multiagent">第 7 章</a>。</p>
+
+      <h3>5.7 本机已验证的两条命令</h3>
+      <pre><code>cd /Users/yishuaicai/mywork/mrbtp-demo/third_party
+./ai2thor/.venv/bin/python ai2thor/smoke_test.py      # 启动 + 动作 + 状态断言 + 存 PNG
+./ai2thor/.venv/bin/python ai2thor/record_video.py    # 采集轨迹帧 → ffmpeg 编码 mp4</code></pre>
+      <p>两个脚本都支持参数（<code>--scene</code>、<code>--headless</code>、<code>--output</code>、<code>--fps</code> 等），详细见<a href="#appendix">附录 A</a> 与脚本文档字符串。<sup class="cite"><a href="#ref-22">[22]</a></sup></p>
+
+      <h3>5.8 部署与常见坑</h3>
+      <table>
+        <tr><th>坑</th><th>处理</th></tr>
+        <tr><td>无 X server（Linux）</td><td>用 <code>platform=CloudRendering</code>，或 Docker / ai2thor-xorg；官方 Colab 也不能开箱即用<sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+        <tr><td>Apple Silicon</td><td>macOS 只映射 <code>OSXIntel64</code>；本机实测 universal 主程序 + x86_64 图像插件在 native arm64 下可正常出图<sup class="cite"><a href="#ref-6">[6]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>首次下载慢 / 内存峰值</td><td>用 aria2c 多线程下载 zip，校验 sha256 后预解压到 <code>~/.ai2thor/releases/&lt;name&gt;</code>，Controller 会自动跳过下载<sup class="cite"><a href="#ref-5">[5]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>仓库源码找不到构建</td><td>git HEAD 缺 <code>_builds.py</code>，<code>COMMIT_ID=None</code> 会拼出 <code>…-None.zip</code>；从发行版补两个生成文件即可</td></tr>
+        <tr><td>场景名对不上断言</td><td>5.0.0 返回 <code>FloorPlan10_physics</code>，不要严格等于 <code>FloorPlan10</code><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>进程残留</td><td><code>try/finally: controller.stop()</code>；也可用 <code>with Controller(...) as c</code><sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+        <tr><td>新 Flask/Werkzeug 兼容</td><td>默认走 FifoServer，不加载 WSGI 栈；本机 Python 3.11 + Flask 3.x 实测无影响<sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+      </table>
+    </section>
+
+    <section id="usecases">
+      <h2>6 · 能如何使用：典型用途</h2>
+      <table>
+        <tr><th>用途</th><th>用哪些模块 / API</th><th>产出</th><th>适配提示</th></tr>
+        <tr><td>具身导航 / ObjectNav</td><td><code>MoveAhead/Rotate*</code>、<code>GetReachablePositions</code>、<code>event.frame</code></td><td>轨迹、成功率、SPL</td><td>官方文档把导航动作与可达点查询列为标准用法<sup class="cite"><a href="#ref-12">[12]</a></sup></td></tr>
+        <tr><td>物体操作 / 任务规划</td><td><code>objects</code> 元数据 + <code>PickupObject/OpenObject/PutObject</code></td><td>状态变化序列、任务成功率</td><td>官方示例给出「拿杯子→开微波炉→放入→关门」全流程<sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td>视觉数据合成</td><td><code>render*</code> 开关 + <code>offline_controller.dump_scene()</code></td><td>RGB/深度/实例分割/法线/光流数据集</td><td>可离线检索，不必每帧启 Unity<sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup></td></tr>
+        <tr><td>多智能体协作研究</td><td><code>agentCount/agentId/MultiAgentEvent</code>、第三方相机</td><td>多视角同步观测</td><td>见第 7 章限制</td></tr>
+        <tr><td>演示 / 可视化</td><td><code>VideoController</code> 或自采帧 + ffmpeg</td><td>mp4</td><td>本机已产出 8 s 演示视频<sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>性能基准</td><td><code>benchmarking.py</code> + <code>benchmarking/*.json</code></td><td>FPS / 动作延迟</td><td>多实例多线程可用官方文档示例<sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td>程序化场景 / 领域随机化</td><td>ProcTHOR、<code>hooks/</code> 资产回调、<code>RandomizeMaterials</code> 等</td><td>大规模场景</td><td>注意 ProcTHOR 不支持多 agent<sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>学术研究基线</td><td>整个平台作为 benchmark 底座</td><td>论文实验</td><td>arXiv 上 2026 年仍有基于 AI2-THOR 的新 benchmark（如 VagueBench 2611.03765、SAGE 2609.34268）<sup class="cite"><a href="#ref-15">[15]</a></sup></td></tr>
+        <tr><td>浏览器 / 无本地环境</td><td>WebGL 构建、AI2-THOR Colab、Docker</td><td>免安装体验</td><td>官方提供入口<sup class="cite"><a href="#ref-11">[11]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+      </table>
+      <p class="small">社区侧：HN 上有 2021 年 <em>Show HN: AI2-THOR, 3D Physics Simulation Framework for Training AI Agents</em> 与更早的 v1.0 发布帖，说明该平台长期作为具身 AI 训练环境被使用，但讨论量很小（7 / 3 分），不宜据此推断流行度。<sup class="cite"><a href="#ref-16">[16]</a></sup></p>
+    </section>
+
+    <section id="multiagent">
+      <h2>7 · 多智能体能力深挖与限制</h2>
+      <p>这一章直接决定第 8 章的结论，因此把源码事实与限制逐条列清。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></p>
+      <table>
+        <tr><th>能力</th><th>结论</th><th>证据 / 说明</th></tr>
+        <tr><td>多 agent 创建</td><td><span class="tag ok">支持</span></td><td><code>Controller(agentCount=N)</code> 或 <code>reset(scene, agentCount=N)</code>；参数经 <code>Initialize</code> 透传，Unity <code>addAgents()</code> 按 reachablePositions 克隆；数量受 <code>agentColors.Length</code> 限制<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>异构 agent 类型</td><td><span class="tag ok">支持</span></td><td><code>agentMode</code> 可选 <code>default/locobot/drone/stretch/arm/stretchab/fpin</code><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>定向动作</td><td><span class="tag ok">支持</span></td><td><code>step(dict(action="MoveAhead", agentId=1))</code>；C# <code>ProcessControlCommand</code> 只派发给 <code>activeAgent()</code><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>全体 agent 观测回传</td><td><span class="tag ok">支持</span></td><td>回包含 <code>agents[] + activeAgentId + sequenceId</code>，<code>Server.create_event</code> 包装成 <code>MultiAgentEvent.events</code>，每个元素有独立 <code>frame/metadata</code><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+        <tr><td>一次 step 下发多个 agent 动作</td><td><span class="tag no">不支持</span></td><td><code>step()</code> 只接受 <code>str</code> 或单个 <code>dict</code>，无 list 分支；全仓检索 <code>step([...])</code> 0 命中；C# <code>ServerAction</code> 只有单个 <code>action</code> 字段。其余 agent 等效 <code>Pass</code><sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>ProcTHOR 程序化场景 + 多 agent</td><td><span class="tag no">不支持</span></td><td><code>addAgents()</code> 在该分支直接抛 <code>NotImplementedException</code><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>VideoController 多 agent 旋转</td><td><span class="tag no">有已知缺陷</span></td><td>源码注释「Multi agent rotations don't work (TeleportFull breaks when passing in an AgentID)」，<code>_rotate</code> 带 agentId 直接抛错<sup class="cite"><a href="#ref-7">[7]</a></sup></td></tr>
+        <tr><td>第三方相机 / 多视角</td><td><span class="tag ok">支持</span></td><td><code>AddThirdPartyCamera/UpdateThirdPartyCamera</code>，<code>MultiAgentEvent.third_party_camera_frames</code><sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>agent 间相交 / 可见性</td><td><span class="tag ok">可配置</span></td><td><code>makeAgentsVisible</code>、<code>allowAgentsToIntersect</code>、<code>maxAgentsDistance</code><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+      </table>
+      <div class="callout danger">
+        <p><strong>对 MRBTP 最关键的一条：</strong>MRBTP 的执行器语义是「每一拍所有机器人各推进一步」，而 AI2-THOR 是「一次 step 只有一个 agent 动，其他 Pass」。因此接入层必须显式实现「一拍 = N 次 step（或 N−1 次 Pass + 1 次动作）」的同步封装，否则条件节点读到的各 agent 状态会处在不同时间点。<sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-20">[20]</a></sup></p>
+      </div>
+    </section>
+
+    <section id="mrbtp">
+      <h2>8 · 能否做 MRBTP 的多机器人行为规划</h2>
+      <div class="callout">
+        <p><strong>结论：可以，且架构上比想象中顺；但必须写一个 AI2-THOR 适配后端，不能只换依赖。</strong>最有利的条件是 MRBTP 规划器完全工作在符号层（谓词集合 + STRIPS 风格动作模型），不消费像素、几何或 gym <code>observation_space</code>；最不利的条件是执行阶段需要逐拍驱动真实 Unity 仿真，状态真值、动作落地、同步语义都要新写。<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-20">[20]</a></sup></p>
+      </div>
+
+      <h3>8.1 MRBTP 侧：它到底依赖什么</h3>
+      <table>
+        <tr><th>层</th><th>关键实现</th><th>规划/执行时用到的契约</th></tr>
+        <tr><td>规划入口</td><td><code>app/planner.py::plan_behavior_trees()</code> → <code>PlanResult</code>（每机器人一棵 BT）</td><td>只调 <code>env.create_action_model()</code> + <code>env.get_initial_state()</code><sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>算法</td><td><code>core/btp/</code> 的 <code>MRBTP(DMR)</code>、<code>MAOBTP.bfs_planning()</code>、<code>MABTP.planning()</code>、<code>PlanningAgent.one_step_expand()</code>、<code>PlanningCondition</code></td><td>回链搜索；节点含 <code>condition_set/action/children/sub_goal</code><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>状态</td><td><code>"Pred(arg1,arg2)"</code> 字符串集合（<code>frozenset</code>），<code>parse_predicate_logic()</code> 解析</td><td>如 <code>IsInRoom(ball-0,room-1)</code>、<code>IsNear(agent-1,obj)</code><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>动作模型</td><td><code>PlanningAction(name, pre, add, del_set, cost)</code>，行为库动作 <code>GoToInRoom/PickUp/PutInRoom/Toggle…</code></td><td>STRIPS 风格前/增/删条件；<code>check_conflict()</code> 排除互斥谓词<sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>输出</td><td><code>BTML</code>（ANTLR4 DSL）→ <code>BehaviorTree</code>（继承 <code>py_trees.trees.BehaviourTree</code>）</td><td>每拍 <code>tick()</code> 从根求值<sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>执行</td><td><code>app/executor.py</code> 逐拍推进；可选共享信念 <code>predict_condition</code></td><td>后端可提供 <code>tick_step()</code> 整拍接管<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>扩展缝</td><td><code>core/interfaces.py</code> 的 <code>SimBackend</code>/<code>SimAgent</code>/<code>Renderer</code> 三个 <code>runtime_checkable Protocol</code> + 工厂注册表</td><td>结构化鸭子类型，<strong>无需继承</strong>，注册新名字即可<sup class="cite"><a href="#ref-18">[18]</a></sup></td></tr>
+      </table>
+      <p>特别值得注意的是，项目里已经存在两个「非 MiniGrid」先例：<code>backends/virtualhome/</code> 是纯符号后端（无位姿、提供 <code>tick_step()</code>），<code>backends/simulator_template/</code> 是真实仿真器接入骨架。<sup class="cite"><a href="#ref-21">[21]</a></sup> 也就是说「换仿真器」这件事在设计上已被预留，不是从零改架构。</p>
+
+      <h3>8.2 概念映射表</h3>
+      <table>
+        <tr><th>MRBTP 概念</th><th>AI2-THOR 对应物</th><th>需要做的工作</th></tr>
+        <tr><td><code>num_agent</code> 个机器人（id 0..N-1）</td><td><code>agentCount=N</code> + <code>agentId</code></td><td>一一对应；异构能力可用 <code>agentMode</code> 或每机器人不同 <code>action_space</code><sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>房间 <code>room-i</code> / <code>get_room_index(pos)</code></td><td>连续 3D 位姿 <code>agent.position</code>、<code>object.position</code></td><td><strong>需人工定义</strong>房间分区（几何区域或对象归属），把连续坐标离散成房间号<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>谓词状态 <code>IsInRoom/IsNear/IsHolding/IsOpen…</code></td><td><code>event.metadata["objects"]</code> 的 <code>visible/pickupable/openable/isPickedUp/position</code> 与 <code>agent</code></td><td>写状态提取器：几何谓词由位姿算，非几何谓词（持物、开关）维护进 <code>domain_state</code><sup class="cite"><a href="#ref-20">[20]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></td></tr>
+        <tr><td>离散原语 <code>left/right/forward/pickup/drop/toggle/done</code></td><td><code>RotateLeft/RotateRight/MoveAhead/PickupObject/PutObject/OpenObject/CloseObject/Done</code></td><td>写动作映射表；注意 3D 下「forward 一格」对应 <code>MoveAhead(moveMagnitude=gridSize)</code> 且可能因碰撞失败<sup class="cite"><a href="#ref-12">[12]</a></sup><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>行为树 Action 节点的 <code>update()</code></td><td><code>controller.step(...)</code></td><td><code>Action.simulator_update()</code> 当前是 <code>pass</code>，正是要填的接缝<sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>一拍所有 agent 同时推进</td><td>一次 step 只动一个 agent</td><td>用 <code>tick_step()</code> 封装「N 次定向 step + 状态汇总」<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>共享信念 <code>predict_condition</code></td><td>无直接对应</td><td>由适配层在每拍末广播，保持原语义即可<sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>2D Pygame 渲染</td><td>Unity RGB 帧 / 第三方相机</td><td>先用 <code>--renderer none</code>，或另写 <code>Renderer</code> 输出帧/mp4<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+      </table>
+
+      <h3>8.3 适配层最小实现清单</h3>
+      <p>以下清单按现有代码的真实契约整理，按 A→K 顺序实现即可（每项都标了落点）。<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup><sup class="cite"><a href="#ref-23">[23]</a></sup></p>
+      <table>
+        <tr><th>#</th><th>要实现</th><th>落点 / 参考</th></tr>
+        <tr><td>A</td><td>后端类形状：<code>agents</code>、<code>reset(seed=)</code>、<code>get_initial_state()</code>、<code>create_action_model()</code>、<code>get_room_index(pos)</code>、<code>width/height</code></td><td><code>core/interfaces.py::SimBackend</code><sup class="cite"><a href="#ref-18">[18]</a></sup></td></tr>
+        <tr><td>B</td><td>注册 <code>register_backend("ai2thor", factory)</code>，工厂签名 <code>(scene, *, render=False, **kwargs)</code></td><td><code>core/interfaces.py</code> 工厂；注意 CLI 目前只显式 import <code>backends.virtualhome</code><sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>C</td><td>实现 <code>tick_step() → bool</code>（推荐路径，绕开 MiniGrid 位姿三件套）</td><td><code>app/executor.py</code>；VirtualHome 已验证此路径<sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></td></tr>
+        <tr><td>D</td><td><strong>3D metadata → 谓词集合</strong> 的状态提取器（最核心工作量）</td><td>参考 <code>core/envs/gridenv/minigrid/minigrid_env.py::get_initial_state()</code><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>E</td><td><code>create_action_model()</code> 返回 <code>List[List[PlanningAction]]</code>（每 agent 一份），并写 <code>blackboard["action_pre"]</code></td><td>参考网格域与 VirtualHome 域的 <code>get_planning_action_list()</code><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>F</td><td>行为库 Action/Condition 节点：规划期 <code>get_planning_action_list()</code>，执行期 <code>update()</code> 真正调用 <code>controller.step()</code></td><td><code>core/behavior_tree/base_nodes/Action.py::simulator_update()</code> 现为 <code>pass</code><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>G</td><td>可执行性 / 冲突判定所需查询表（<code>id2obj</code>、房间索引、互斥谓词）</td><td><code>PlanningAction.pre</code>、<code>check_conflict()</code><sup class="cite"><a href="#ref-20">[20]</a></sup></td></tr>
+        <tr><td>H</td><td>观测转换：不需要 gym <code>observation_space</code>，只需产出谓词；<code>reset()</code> 返回类型后端自定</td><td>项目全仓未定义 <code>observation_space</code><sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>I</td><td>新增 <code>scenes/ai2thor.py</code>（<code>NAME</code> + <code>make(num_agent)</code>），填 <code>goal</code>、每 agent 一份 <code>composite_library</code></td><td><code>app/scenario.py</code>；符号路线可复用 <code>symbolic_task</code><sup class="cite"><a href="#ref-19">[19]</a></sup></td></tr>
+        <tr><td>J</td><td>渲染器：先用 <code>--renderer none</code>，或用 <code>event.frame</code> 直接录 mp4</td><td><code>Renderer</code> 协议；本机 <code>record_video.py</code> 可作模板<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>K</td><td><strong>放宽 CLI 硬编码</strong>：<code>app/run.py</code> 目前把 <code>backend != "minigrid"</code> 一律当纯符号后端，强制 <code>symbolic_task</code> + <code>--renderer none</code></td><td>改判定，或照 <code>examples/projects/_run.py</code> 自建 <code>make_backend → plan → execute</code> 入口<sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></td></tr>
+      </table>
+
+      <h3>8.4 可行性判定矩阵</h3>
+      <table>
+        <tr><th>目标</th><th>判定</th><th>依据</th></tr>
+        <tr><td>用 AI2-THOR 生成符号初始状态，跑 MRBTP 规划（不驱动 Unity 每步）</td><td><span class="tag ok">现在就能做</span></td><td>规划器只读 <code>get_initial_state()</code> + <code>create_action_model()</code>；本机已能稳定拿到 67 个对象与位姿<sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>把规划出的 BT 在 AI2-THOR 里闭环执行（单机器人）</td><td><span class="tag mid">需适配层 A–H</span></td><td>动作映射 + <code>simulator_update()</code> 落地</td></tr>
+        <tr><td>多机器人闭环 + 同步语义</td><td><span class="tag mid">需 C + 同步封装</span></td><td>一次 step 只动一个 agent，须用 <code>tick_step()</code> 对齐「一拍」</td></tr>
+        <tr><td>大规模批量实验 / 强化学习式采样</td><td><span class="tag no">不经济</span></td><td>Unity 单步含渲染与进程间往返，远超网格环境；且 MRBTP 执行本身带非确定性需重试<sup class="cite"><a href="#ref-17">[17]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>作为论文级「真实 3D 多机器人行为树」演示</td><td><span class="tag ok">值得做</span></td><td>已有 mp4 录制与多视角能力，可视化说服力强<sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+      </table>
+
+      <h3>8.5 反方观点（必须诚实列出）</h3>
+      <ul>
+        <li><strong>仓库现状与文档不一致：</strong>顶层 README / 学习导读声称「已砍掉 VirtualHome 三维仿真器、只保留 MiniGrid」，但 <code>backends/virtualhome/</code>、<code>core/envs/domains/virtualhome/</code>、<code>scenes/virtualhome.py</code> 仍存在且被 CLI 使用；同时 <code>core/interfaces.py</code> 注释引用的 <code>docs/PLUGGABLE_BACKEND_DESIGN.html</code> 实际已移到 <code>docs/cys/过时/</code>。接入前需先确认以哪一份为准。<sup class="cite"><a href="#ref-17">[17]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup><sup class="cite"><a href="#ref-23">[23]</a></sup></li>
+        <li><strong>仓库中完全没有 AI2-THOR 代码或依赖：</strong>精确检索 <code>ai2thor|AI2-THOR</code> 为 0 命中，依赖只有 gymnasium/minigrid/py_trees/antlr4。<sup class="cite"><a href="#ref-17">[17]</a></sup></li>
+        <li><strong>两者对「动作」的抽象层级不同：</strong>MRBTP 动作是带 pre/add/del 的符号宏（如 <code>GoToInRoom</code>），AI2-THOR 是低层连续控制；中间需要一个可靠的任务级控制器，否则 BT 的 Condition 求值会与仿真真值脱节。<sup class="cite"><a href="#ref-20">[20]</a></sup><sup class="cite"><a href="#ref-12">[12]</a></sup></li>
+        <li><strong>执行非确定性叠加：</strong>MRBTP 本身因 <code>set</code> 迭代与 <code>PYTHONHASHSEED</code> 存在同 seed 不保证复现的问题，再叠加 Unity 物理与碰撞失败，实验可复现性会进一步下降。<sup class="cite"><a href="#ref-17">[17]</a></sup></li>
+      </ul>
+    </section>
+
+    <section id="roadmap">
+      <h2>9 · 接入路线图与风险</h2>
+      <h3>9.1 建议的三阶段路线</h3>
+      <ol class="timeline">
+        <li><strong>P0 · 纯符号验证（半天到一天）</strong>：不启动 Unity 逐拍执行，只用一次 <code>Controller(scene=..., agentCount=N)</code> 拿 metadata，写一个 <code>state_from_metadata()</code> 生成谓词集合，接到 <code>symbolic_task</code> 格式，验证 <code>plan_behavior_trees()</code> 能产出 N 棵 BT。此阶段完全复用 VirtualHome 符号后端路径。<sup class="cite"><a href="#ref-21">[21]</a></sup></li>
+        <li><strong>P1 · 单机器人闭环</strong>：实现清单 A/B/D/E/F/G，把 <code>simulator_update()</code> 换成 <code>controller.step()</code>，让一棵 BT 真正驱动 Unity；用 <code>smoke_test.py</code> 的断言方式校验每个动作后谓词是否成立。<sup class="cite"><a href="#ref-20">[20]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></li>
+        <li><strong>P2 · 多机器人同步与可视化</strong>：实现 <code>tick_step()</code> 的「一拍 = N 次定向 step」封装，处理 <code>allowAgentsToIntersect</code> 与冲突判定；放宽 <code>app/run.py</code> 的后端判定；用 <code>record_video.py</code> 思路录制多视角 mp4。<sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></li>
+      </ol>
+
+      <h3>9.2 风险清单</h3>
+      <table>
+        <tr><th>风险</th><th>影响</th><th>缓解</th></tr>
+        <tr><td>连续 3D → 离散谓词的信息损失</td><td>规划出的 BT 在真场景中不成立</td><td>先把任务限制在「房间级/对象级」谓词，用 <code>GetReachablePositions</code> 做可达性兜底<sup class="cite"><a href="#ref-12">[12]</a></sup></td></tr>
+        <tr><td>单步延迟与渲染开销</td><td>数百 tick 实验耗时过长</td><td>规划阶段用符号模式；执行阶段降分辨率、关多余渲染通道、必要时 <code>headless</code><sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+        <tr><td>多 agent 同步语义不一致</td><td>条件节点读到混合时刻状态</td><td>统一在 <code>tick_step()</code> 结束处刷新一次全局状态快照</td></tr>
+        <tr><td>ProcTHOR 不支持多 agent</td><td>无法做程序化大规模多机场景</td><td>只用 iTHOR FloorPlan 场景<sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>碰撞导致动作失败</td><td>BT 执行卡死或状态漂移</td><td>每个 <code>step</code> 检查 <code>lastActionSuccess</code>，失败即触发重规划/重试<sup class="cite"><a href="#ref-22">[22]</a></sup></td></tr>
+        <tr><td>文档与代码分歧</td><td>照过时文档实现走弯路</td><td>以 <code>core/interfaces.py</code> 与 <code>backends/virtualhome/</code> 实际代码为准<sup class="cite"><a href="#ref-18">[18]</a></sup><sup class="cite"><a href="#ref-23">[23]</a></sup></td></tr>
+      </table>
+    </section>
+
+    <section id="conclusion">
+      <h2>10 · 结论与建议</h2>
+      <ol>
+        <li><strong>模块认知：</strong>把 AI2-THOR 当作「Python 协议客户端 + Unity 仿真服务」的两层系统。日常只碰 <code>controller.py</code> / <code>server.py</code>；遇到构建、平台、性能问题再看 <code>build.py</code> / <code>platform.py</code>；要加动作或改 metadata 必须动 Unity C# 并重新出包。<sup class="cite"><a href="#ref-2">[2]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></li>
+        <li><strong>使用建议：</strong>本机环境已完全可用，直接用 <code>smoke_test.py</code> 做回归、<code>record_video.py</code> 出演示；需要无头服务器时切 Linux + <code>CloudRendering</code>。<sup class="cite"><a href="#ref-11">[11]</a></sup><sup class="cite"><a href="#ref-22">[22]</a></sup></li>
+        <li><strong>MRBTP 判断：</strong>值得做，但定位应是「把符号规划结果落到真实 3D 仿真中的执行验证与可视化」，而不是「用 AI2-THOR 替换 MiniGrid 做大规模规划实验」——后者的计算成本不划算。<sup class="cite"><a href="#ref-17">[17]</a></sup><sup class="cite"><a href="#ref-20">[20]</a></sup></li>
+        <li><strong>第一优先级：</strong>先做 P0（metadata → 谓词 + 规划验证），因为它能立刻回答「符号抽象是否成立」这个真正的风险点，且完全不需要改 Unity 或 MRBTP 内核。<sup class="cite"><a href="#ref-19">[19]</a></sup><sup class="cite"><a href="#ref-21">[21]</a></sup></li>
+      </ol>
+      <blockquote>一句话：AI2-THOR 提供了「多智能体 + 真实物理 + 丰富观测」的执行端，MRBTP 提供了「符号目标 → 每机器人一棵行为树」的规划端；两者之间缺的不是算法，而是一层约 A–K 项的状态/动作/同步适配。</blockquote>
+    </section>
+
+    <section id="appendix">
+      <h2>附录 A · 本机运行手册</h2>
+      <table>
+        <tr><th>内容</th><th>路径 / 命令</th></tr>
+        <tr><td>仓库源码</td><td><code>third_party/ai2thor/</code>（git HEAD <code>24f79883</code>）</td></tr>
+        <tr><td>独立 Python 环境</td><td><code>third_party/ai2thor/.venv</code>（3.11.9 + ai2thor 5.0.0）</td></tr>
+        <tr><td>Unity 构建</td><td><code>third_party/ai2thor/.builds/thor-OSXIntel64-f0825767…/</code>；<code>~/.ai2thor/releases/</code> 下同名软链</td></tr>
+        <tr><td>冒烟测试</td><td><code>./ai2thor/.venv/bin/python ai2thor/smoke_test.py</code>（在 <code>third_party/</code> 下执行）</td></tr>
+        <tr><td>录制视频</td><td><code>./ai2thor/.venv/bin/python ai2thor/record_video.py</code> → <code>.builds/ai2thor_demo.mp4</code></td></tr>
+        <tr><td>已生成产物</td><td><code>.builds/smoke_frame.png</code>（300×300）、<code>.builds/ai2thor_demo.mp4</code>（640×480 / 8 s / H.264）、<code>.builds/*.log</code></td></tr>
+      </table>
+      <p class="small">本机关键实现细节：仓库根目录与 Python 包同名，故脚本用 <code>sys.path.insert(0, REPO_ROOT)</code> 保证从任意目录都加载仓库源码；仓库源码缺 CI 生成的 <code>_builds.py/_version.py</code>，已从 5.0.0 wheel 补齐；本地生成文件已写入仓库 <code>.git/info/exclude</code>，<code>git status</code> 干净。<sup class="cite"><a href="#ref-22">[22]</a></sup></p>
+    </section>
+
+    <section id="method">
+      <h2>附录 B · 调研方法与检索说明</h2>
+      <table>
+        <tr><th>通道</th><th>状态</th><th>说明</th></tr>
+        <tr><td>本地源码（主）</td><td><span class="tag ok">已执行</span></td><td>两路并行只读探索：AI2-THOR 仓库（73 次工具调用）与 mrbtp-demo（92 次），覆盖全部模块、接口、测试与文档，结论带文件:行号</td></tr>
+        <tr><td>外网 Web</td><td><span class="tag ok">已执行</span></td><td>2 组 query（多智能体 API、Controller/动作文档），并深挖官方 iTHOR 文档、Navigation、2.1.0 Examples 三个页面</td></tr>
+        <tr><td>ArXiv</td><td><span class="tag ok">已执行</span></td><td><code>all:AI2-THOR</code> 共 102 条结果，取最近 8 条；与本报告相关的是「AI2-THOR 仍作为 benchmark 底座」这一生态事实<sup class="cite"><a href="#ref-15">[15]</a></sup></td></tr>
+        <tr><td>HackerNews</td><td><span class="tag ok">已执行</span></td><td>命中 Show HN 2021 与 2019/2018 发布帖，讨论量极小，仅作背景<sup class="cite"><a href="#ref-16">[16]</a></sup></td></tr>
+        <tr><td>司内 iWiki</td><td><span class="tag no">通道不可用</span></td><td>当前环境未连接 <code>mcp__iwiki-woa__*</code> 工具，按降级规则记为「未检索到司内来源」，未做任何推断</td></tr>
+      </table>
+      <p class="small">引用规范：正文中 <code>[n]</code> 指向文末参考资料；本地源码条目以工作区绝对路径标注，外部条目给出 URL。凡本报告未验证的说法一律不写；官方旧版（2.1.0）示例与 5.0.0 行为差异已显式说明（如 <code>start()</code> 已被构造函数取代、场景名 <code>_physics</code> 后缀）。</p>
+    </section>
+
+    <section id="references">
+      <h2>📚 参考资料</h2>
+      <ol class="references">
+        <li id="ref-1"><span class="badge web">Web</span><strong>allenai/ai2thor GitHub README</strong> — 安装、最小示例、特性与环境要求 · <a href="https://github.com/allenai/ai2thor">https://github.com/allenai/ai2thor</a></li>
+        <li id="ref-2"><span class="badge local">本地源码</span><strong>ai2thor/controller.py</strong> — <code>/Users/yishuaicai/mywork/mrbtp-demo/third_party/ai2thor/ai2thor/controller.py</code>（Controller / step / reset / find_build / unity_command / 参数透传）</li>
+        <li id="ref-3"><span class="badge local">本地源码</span><strong>ai2thor/server.py</strong> — <code>…/ai2thor/server.py</code>（Event / MultiAgentEvent / MetadataWrapper / create_event / DepthFormat）</li>
+        <li id="ref-4"><span class="badge local">本地源码</span><strong>ai2thor/fifo_server.py、wsgi_server.py</strong> — <code>…/ai2thor/fifo_server.py</code>、<code>…/ai2thor/wsgi_server.py</code>（两种通信后端与字段映射）</li>
+        <li id="ref-5"><span class="badge local">本地源码</span><strong>ai2thor/build.py、downloader.py</strong> — <code>…/ai2thor/build.py</code>、<code>…/ai2thor/downloader.py</code>（Build / EditorBuild / ExternalBuild / COMMIT_ID / sha256 下载）</li>
+        <li id="ref-6"><span class="badge local">本地源码</span><strong>ai2thor/platform.py</strong> — <code>…/ai2thor/platform.py</code>（五个平台类与 select_platforms，Darwin 只映射 OSXIntel64）</li>
+        <li id="ref-7"><span class="badge local">本地源码</span><strong>ai2thor 扩展控制器群</strong> — <code>…/ai2thor/{offline_controller,video_controller,robot_controller,interact,benchmarking,docker,mock_real_server}.py</code></li>
+        <li id="ref-8"><span class="badge local">本地源码</span><strong>ai2thor/util/、hooks/、benchmarking/、tests/</strong> — <code>/Users/yishuaicai/mywork/mrbtp-demo/third_party/ai2thor/ai2thor/</code> 下四个子目录</li>
+        <li id="ref-9"><span class="badge local">本地源码</span><strong>unity/ Unity C# 工程</strong> — <code>…/third_party/ai2thor/unity/Assets/Scripts/AgentManager.cs</code>、各 <code>*FPSAgentController.cs</code>、<code>unity/README.md</code>、<code>WEBGL.md</code></li>
+        <li id="ref-10"><span class="badge local">本地源码</span><strong>ai2thor/tests/test_unity.py、test_fifo_server.py、test_server.py</strong> — <code>…/ai2thor/tests/</code>（多智能体与协议测试）</li>
+        <li id="ref-11"><span class="badge web">Web</span><strong>AI2-THOR iTHOR API Reference / Installation</strong> — pip/conda/commit 安装、首次下载到 ~/.ai2thor、headless CloudRendering、Colab、Docker、系统要求 · <a href="https://ai2thor.allenai.org/ithor/documentation">https://ai2thor.allenai.org/ithor/documentation</a></li>
+        <li id="ref-12"><span class="badge web">Web</span><strong>AI2-THOR Navigation 文档</strong> — 移动/旋转/俯仰/蹲站/Teleport/GetReachablePositions/Done 及参数 · <a href="https://ai2thor.allenai.org/ithor/documentation/navigation">https://ai2thor.allenai.org/ithor/documentation/navigation</a></li>
+        <li id="ref-13"><span class="badge web">Web</span><strong>AI2-THOR v2.1.0 Examples</strong> — 最小示例、物体操作序列、multi-agent（agentCount/agentId/events）、多线程示例、场景编号分组 · <a href="https://allenai.github.io/ai2thor-v2.1.0-documentation/examples">https://allenai.github.io/ai2thor-v2.1.0-documentation/examples</a></li>
+        <li id="ref-14"><span class="badge web">Web</span><strong>PyPI ai2thor 5.0.0</strong> — 版本与依赖清单 · <a href="https://pypi.org/project/ai2thor/5.0.0/">https://pypi.org/project/ai2thor/5.0.0/</a></li>
+        <li id="ref-15"><span class="badge arxiv">arXiv</span><strong>arXiv API: search_query=all:AI2-THOR</strong> — 102 条结果，取最近 8 条；例：VagueBench (2611.03765)、SAGE (2609.34268) · <a href="https://export.arxiv.org/api/query?search_query=all:AI2-THOR">https://export.arxiv.org/api/query?search_query=all:AI2-THOR</a></li>
+        <li id="ref-16"><span class="badge hn">HN</span><strong>HN Algolia: AI2-THOR</strong> — Show HN 2021（id 26920939）及 2019/2018 发布帖 · <a href="https://hn.algolia.com/api/v1/search?query=AI2-THOR">https://hn.algolia.com/api/v1/search?query=AI2-THOR</a></li>
+        <li id="ref-17"><span class="badge local">本地源码</span><strong>mrbtp-demo README.md、README_STUDY_GUIDE.md、pyproject.toml、requirements.txt</strong> — <code>/Users/yishuaicai/mywork/mrbtp-demo/</code>（项目定位、依赖、CLI、已知坑、文档分歧）</li>
+        <li id="ref-18"><span class="badge local">本地源码</span><strong>mrbtp-demo/core/interfaces.py</strong> — <code>…/mrbtp-demo/core/interfaces.py</code>（SimBackend / SimAgent / Renderer Protocol 与工厂注册表）</li>
+        <li id="ref-19"><span class="badge local">本地源码</span><strong>mrbtp-demo/app/</strong> — <code>…/app/{planner,executor,run,scenario,visualize}.py</code>（规划入口、逐拍执行、CLI 后端判定、场景契约）</li>
+        <li id="ref-20"><span class="badge local">本地源码</span><strong>mrbtp-demo/core/btp/、core/behavior_tree/、core/envs/</strong> — <code>…/mrbtp-demo/core/</code>（回链规划、BTML/py_trees、PlanningAction、谓词状态、simulator_update 空实现）</li>
+        <li id="ref-21"><span class="badge local">本地源码</span><strong>mrbtp-demo/backends/</strong> — <code>…/backends/{README.md,virtualhome/,simulator_template/,pygame/,minigrid/}</code>（纯符号后端与仿真器接入骨架）</li>
+        <li id="ref-22"><span class="badge local">本机实测</span><strong>smoke_test.py、record_video.py 及运行日志/产物</strong> — <code>…/third_party/ai2thor/{smoke_test.py,record_video.py,.builds/smoke_test.log,.builds/record_video.log,.builds/smoke_frame.png,.builds/ai2thor_demo.mp4}</code></li>
+        <li id="ref-23"><span class="badge local">本地文档（已过时）</span><strong>SIMULATOR_BACKEND_GUIDE.html / PLUGGABLE_BACKEND_DESIGN.html</strong> — <code>…/mrbtp-demo/docs/cys/过时/</code>（接口清单参考；代码注释中仍指向顶层 docs/ 旧路径）</li>
+      </ol>
+    </section>
+
+    <footer style="margin-top: 60px; color: var(--text-dim); font-size: 12px; text-align: center; border-top: 1px solid var(--border); padding-top: 18px;">
+      Generated by <code>deep-research-agent</code> skill · 2026-11-09 04:18 · 源码优先，本地实测校验
+    </footer>
+  </main>
+</div>
+</body>
+</html>

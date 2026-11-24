@@ -1,0 +1,75 @@
+{
+  "robot": "drone",
+  "type": "ReactiveFallback",
+  "status": "DESIGN_NOT_RUNNING",
+  "children": [
+    {
+      "type": "GoalCondition",
+      "conditions": [
+        "At(parcel,goal)",
+        "TrayEmpty(drone)",
+        "Landed(drone,retreat)",
+        "RotorsStopped(drone)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch1,retreat)"
+      ]
+    },
+    {
+      "type": "LocalSequence",
+      "children": [
+        {
+          "type": "GuardedPrimitive",
+          "action": "FlyEmpty(drone,pickup)",
+          "wait_for": [
+            "Landed(drone,start)",
+            "TrayEmpty(drone)"
+          ],
+          "acquire": [
+            "air_lane"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "FlyLoaded(drone,parcel,delivery)",
+          "wait_for": [
+            "BayClear(fetch0,load_bay)",
+            "Docked(drone,pickup)",
+            "On(parcel,drone)"
+          ],
+          "acquire": [
+            "air_lane"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "FlyEmpty(drone,retreat)",
+          "wait_for": [
+            "BayClear(fetch1,unload_bay)",
+            "TrayEmpty(drone)"
+          ],
+          "acquire": [
+            "air_lane"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        }
+      ]
+    }
+  ]
+}

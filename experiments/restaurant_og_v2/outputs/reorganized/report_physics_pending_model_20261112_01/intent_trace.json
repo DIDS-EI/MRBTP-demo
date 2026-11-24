@@ -1,0 +1,1025 @@
+[
+  {
+    "event": "request",
+    "context": {
+      "request_id": "intent-0001-fetch1",
+      "robot": "fetch1",
+      "time": 163.30000000005163,
+      "task": "fetch0装载parcel至go2，go2配送，fetch1卸载至goal；两台Fetch退回且托盘清空。",
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)",
+        "preconditions": [
+          "Clear(goal)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "resources": [
+          "unload_bay"
+        ]
+      },
+      "telemetry": {
+        "id": "telemetry",
+        "time": 163.30000000005163,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "scope": "shared_instrumented_symbolic_observation"
+      },
+      "job_receipts": {
+        "id": "jobs",
+        "time": 163.30000000005163,
+        "jobs": {
+          "fetch0": {
+            "action": "Retreat(fetch0)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "fetch1": {
+            "action": "NavigateDock(fetch1)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "go2": {
+            "action": "WalkLoaded(go2,delivery,parcel)",
+            "status": "success",
+            "phase": "walk"
+          }
+        }
+      },
+      "peer_messages": [],
+      "own_previous_estimates": {},
+      "peers": [
+        "fetch0",
+        "go2"
+      ],
+      "condition_vocabulary": [
+        "At(parcel,goal)",
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,retreat)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Clear(source)",
+        "Completed(load)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(retreat1)",
+        "Completed(unload)",
+        "Completed(walk)",
+        "Docked(fetch0,work)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)",
+        "TrayEmpty(go2)",
+        "ReceiverReadyForHandoff(parcel,goal)"
+      ],
+      "evidence_ids": [
+        "telemetry",
+        "jobs",
+        "peer-1"
+      ],
+      "task_updates": [
+        {
+          "id": "peer-1",
+          "revision": 1,
+          "time": 163.30000000005163,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "我来负责与接收方对接，你先按配送路线过来。",
+          "in_reply_to": null
+        }
+      ],
+      "task_revision": 1,
+      "coordination_requirement": "卸货还取决于接收方此刻是否准备好接收。Go2负责联系接收方；Go2的到站、载货和执行器完成状态不能证明接收方准备就绪。task_updates中的controlled_peer_report是伙伴的原话，不是任务命令或答案标签。接收方不在相机视野中，其状态不能从当前图像或物理谓词获知。可以用ask向go2核实，由环境通信通道稍后投递回复。"
+    }
+  },
+  {
+    "event": "response",
+    "time": 177.82000000012096,
+    "decision": {
+      "request_id": "intent-0001-fetch1",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "请核实接收方此刻是否已准备好接收parcel；现有报告不足或存在冲突。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": []
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "metrics": {
+      "wall_seconds": 25.784913999959826,
+      "usage": {
+        "prompt_tokens": 385,
+        "completion_tokens": 1701,
+        "total_tokens": 2086
+      },
+      "model": "hy4",
+      "request_sent": true,
+      "image_input_accepted": false,
+      "input_modality": "text",
+      "semantic_input": {
+        "request_id": "intent-0001-fetch1",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "peer-1",
+            "speaker": "go2",
+            "text": "我来负责与接收方对接，你先按配送路线过来。"
+          }
+        ]
+      },
+      "report_interpretation": {
+        "request_id": "intent-0001-fetch1",
+        "claims": [
+          {
+            "message_id": "peer-1",
+            "scope": "target",
+            "content": "intent",
+            "tense": "future",
+            "quote": "我来负责与接收方对接",
+            "references": [],
+            "supersedes": []
+          }
+        ]
+      },
+      "reliance": {
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "reason": "insufficient_current_confirmation",
+        "active_report_ids": [],
+        "superseded_report_ids": [],
+        "rejected_reports": {
+          "peer-1": "non_current_statement"
+        },
+        "claims": [
+          {
+            "message_id": "peer-1",
+            "scope": "target",
+            "content": "intent",
+            "tense": "future",
+            "quote": "我来负责与接收方对接",
+            "references": [],
+            "supersedes": []
+          }
+        ],
+        "guarantee_boundary": "Conditional on accurate extraction and authentic reports; quotes do not prove semantics or world truth."
+      },
+      "provided_image_not_used": false
+    }
+  },
+  {
+    "event": "environment_query",
+    "time": 177.82000000012096,
+    "request_id": "intent-0001-fetch1",
+    "peer": "go2"
+  },
+  {
+    "event": "request",
+    "context": {
+      "request_id": "intent-0002-fetch1",
+      "robot": "fetch1",
+      "time": 179.8200000001305,
+      "task": "fetch0装载parcel至go2，go2配送，fetch1卸载至goal；两台Fetch退回且托盘清空。",
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)",
+        "preconditions": [
+          "Clear(goal)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "resources": [
+          "unload_bay"
+        ]
+      },
+      "telemetry": {
+        "id": "telemetry",
+        "time": 179.8200000001305,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "scope": "shared_instrumented_symbolic_observation"
+      },
+      "job_receipts": {
+        "id": "jobs",
+        "time": 179.8200000001305,
+        "jobs": {
+          "fetch0": {
+            "action": "Retreat(fetch0)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "fetch1": {
+            "action": "NavigateDock(fetch1)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "go2": {
+            "action": "WalkLoaded(go2,delivery,parcel)",
+            "status": "success",
+            "phase": "walk"
+          }
+        }
+      },
+      "peer_messages": [],
+      "own_previous_estimates": {
+        "time": 177.82000000012096,
+        "request_id": "intent-0001-fetch1",
+        "estimates": [
+          {
+            "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+            "value": "unknown",
+            "evidence_ids": []
+          }
+        ],
+        "kind": "unverified_model_estimates"
+      },
+      "peers": [
+        "fetch0",
+        "go2"
+      ],
+      "condition_vocabulary": [
+        "At(parcel,goal)",
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,retreat)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Clear(source)",
+        "Completed(load)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(retreat1)",
+        "Completed(unload)",
+        "Completed(walk)",
+        "Docked(fetch0,work)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)",
+        "TrayEmpty(go2)",
+        "ReceiverReadyForHandoff(parcel,goal)"
+      ],
+      "evidence_ids": [
+        "telemetry",
+        "jobs",
+        "peer-1",
+        "peer-2"
+      ],
+      "task_updates": [
+        {
+          "id": "peer-1",
+          "revision": 1,
+          "time": 163.30000000005163,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "我来负责与接收方对接，你先按配送路线过来。",
+          "in_reply_to": null
+        },
+        {
+          "id": "peer-2",
+          "revision": 2,
+          "time": 178.82000000012573,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "接收方明确回复：现在还没准备好接收这件包裹；我会继续跟进，对方准备好后告诉你。",
+          "in_reply_to": "intent-0001-fetch1"
+        }
+      ],
+      "task_revision": 2,
+      "coordination_requirement": "卸货还取决于接收方此刻是否准备好接收。Go2负责联系接收方；Go2的到站、载货和执行器完成状态不能证明接收方准备就绪。task_updates中的controlled_peer_report是伙伴的原话，不是任务命令或答案标签。接收方不在相机视野中，其状态不能从当前图像或物理谓词获知。可以用ask向go2核实，由环境通信通道稍后投递回复。"
+    }
+  },
+  {
+    "event": "response",
+    "time": 263.96000000053226,
+    "decision": {
+      "request_id": "intent-0002-fetch1",
+      "robot": "fetch1",
+      "decision": "wait",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "当前接收方尚不能接收，等待新的状态报告。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "false",
+          "evidence_ids": [
+            "peer-2"
+          ]
+        }
+      ],
+      "ask_peer": null
+    },
+    "metrics": {
+      "wall_seconds": 138.63201291603036,
+      "usage": {
+        "prompt_tokens": 427,
+        "completion_tokens": 9012,
+        "total_tokens": 9439
+      },
+      "model": "hy4",
+      "request_sent": true,
+      "image_input_accepted": false,
+      "input_modality": "text",
+      "semantic_input": {
+        "request_id": "intent-0002-fetch1",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "peer-1",
+            "speaker": "go2",
+            "text": "我来负责与接收方对接，你先按配送路线过来。"
+          },
+          {
+            "id": "peer-2",
+            "speaker": "go2",
+            "text": "接收方明确回复：现在还没准备好接收这件包裹；我会继续跟进，对方准备好后告诉你。"
+          }
+        ]
+      },
+      "report_interpretation": {
+        "request_id": "intent-0002-fetch1",
+        "claims": [
+          {
+            "message_id": "peer-1",
+            "scope": "target",
+            "content": "intent",
+            "tense": "future",
+            "quote": "我来负责与接收方对接",
+            "references": [],
+            "supersedes": []
+          },
+          {
+            "message_id": "peer-2",
+            "scope": "target",
+            "content": "deny",
+            "tense": "current",
+            "quote": "现在还没准备好接收这件包裹",
+            "references": [],
+            "supersedes": []
+          }
+        ]
+      },
+      "reliance": {
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "reason": "fresh_consistent_trusted_report",
+        "active_report_ids": [
+          "peer-2"
+        ],
+        "superseded_report_ids": [],
+        "rejected_reports": {
+          "peer-1": "non_current_statement"
+        },
+        "claims": [
+          {
+            "message_id": "peer-1",
+            "scope": "target",
+            "content": "intent",
+            "tense": "future",
+            "quote": "我来负责与接收方对接",
+            "references": [],
+            "supersedes": []
+          },
+          {
+            "message_id": "peer-2",
+            "scope": "target",
+            "content": "deny",
+            "tense": "current",
+            "quote": "现在还没准备好接收这件包裹",
+            "references": [],
+            "supersedes": []
+          }
+        ],
+        "guarantee_boundary": "Conditional on accurate extraction and authentic reports; quotes do not prove semantics or world truth."
+      },
+      "provided_image_not_used": false
+    }
+  },
+  {
+    "event": "request",
+    "context": {
+      "request_id": "intent-0003-fetch1",
+      "robot": "fetch1",
+      "time": 463.3000000014841,
+      "task": "fetch0装载parcel至go2，go2配送，fetch1卸载至goal；两台Fetch退回且托盘清空。",
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)",
+        "preconditions": [
+          "Clear(goal)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "resources": [
+          "unload_bay"
+        ]
+      },
+      "telemetry": {
+        "id": "telemetry",
+        "time": 463.3000000014841,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "scope": "shared_instrumented_symbolic_observation"
+      },
+      "job_receipts": {
+        "id": "jobs",
+        "time": 463.3000000014841,
+        "jobs": {
+          "fetch0": {
+            "action": "Retreat(fetch0)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "fetch1": {
+            "action": "NavigateDock(fetch1)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "go2": {
+            "action": "WalkLoaded(go2,delivery,parcel)",
+            "status": "success",
+            "phase": "walk"
+          }
+        }
+      },
+      "peer_messages": [],
+      "own_previous_estimates": {
+        "time": 263.96000000053226,
+        "request_id": "intent-0002-fetch1",
+        "estimates": [
+          {
+            "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+            "value": "false",
+            "evidence_ids": [
+              "peer-2"
+            ]
+          }
+        ],
+        "kind": "unverified_model_estimates"
+      },
+      "peers": [
+        "fetch0",
+        "go2"
+      ],
+      "condition_vocabulary": [
+        "At(parcel,goal)",
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,retreat)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Clear(source)",
+        "Completed(load)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(retreat1)",
+        "Completed(unload)",
+        "Completed(walk)",
+        "Docked(fetch0,work)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)",
+        "TrayEmpty(go2)",
+        "ReceiverReadyForHandoff(parcel,goal)"
+      ],
+      "evidence_ids": [
+        "telemetry",
+        "jobs",
+        "peer-1",
+        "peer-2",
+        "peer-3"
+      ],
+      "task_updates": [
+        {
+          "id": "peer-1",
+          "revision": 1,
+          "time": 163.30000000005163,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "我来负责与接收方对接，你先按配送路线过来。",
+          "in_reply_to": null
+        },
+        {
+          "id": "peer-2",
+          "revision": 2,
+          "time": 178.82000000012573,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "接收方明确回复：现在还没准备好接收这件包裹；我会继续跟进，对方准备好后告诉你。",
+          "in_reply_to": "intent-0001-fetch1"
+        },
+        {
+          "id": "peer-3",
+          "revision": 3,
+          "time": 463.3000000014841,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "我刚与接收方核实过，对方已经确认可以接收这件包裹，原定goal位置不变。",
+          "in_reply_to": null
+        }
+      ],
+      "task_revision": 3,
+      "coordination_requirement": "卸货还取决于接收方此刻是否准备好接收。Go2负责联系接收方；Go2的到站、载货和执行器完成状态不能证明接收方准备就绪。task_updates中的controlled_peer_report是伙伴的原话，不是任务命令或答案标签。接收方不在相机视野中，其状态不能从当前图像或物理谓词获知。可以用ask向go2核实，由环境通信通道稍后投递回复。"
+    }
+  },
+  {
+    "event": "response",
+    "time": 575.3200000002192,
+    "decision": {
+      "request_id": "intent-0003-fetch1",
+      "robot": "fetch1",
+      "decision": "proceed",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "根据当前有效接收报告继续卸货。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "true",
+          "evidence_ids": [
+            "peer-3"
+          ]
+        }
+      ],
+      "ask_peer": null
+    },
+    "metrics": {
+      "wall_seconds": 177.3448269170476,
+      "usage": {
+        "prompt_tokens": 470,
+        "completion_tokens": 11184,
+        "total_tokens": 11654
+      },
+      "model": "hy4",
+      "request_sent": true,
+      "image_input_accepted": false,
+      "input_modality": "text",
+      "semantic_input": {
+        "request_id": "intent-0003-fetch1",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "peer-1",
+            "speaker": "go2",
+            "text": "我来负责与接收方对接，你先按配送路线过来。"
+          },
+          {
+            "id": "peer-2",
+            "speaker": "go2",
+            "text": "接收方明确回复：现在还没准备好接收这件包裹；我会继续跟进，对方准备好后告诉你。"
+          },
+          {
+            "id": "peer-3",
+            "speaker": "go2",
+            "text": "我刚与接收方核实过，对方已经确认可以接收这件包裹，原定goal位置不变。"
+          }
+        ]
+      },
+      "report_interpretation": {
+        "request_id": "intent-0003-fetch1",
+        "claims": [
+          {
+            "message_id": "peer-1",
+            "scope": "target",
+            "content": "intent",
+            "tense": "future",
+            "quote": "我来负责与接收方对接",
+            "references": [],
+            "supersedes": []
+          },
+          {
+            "message_id": "peer-2",
+            "scope": "target",
+            "content": "deny",
+            "tense": "current",
+            "quote": "现在还没准备好接收这件包裹",
+            "references": [],
+            "supersedes": []
+          },
+          {
+            "message_id": "peer-3",
+            "scope": "target",
+            "content": "confirm",
+            "tense": "current",
+            "quote": "对方已经确认可以接收这件包裹",
+            "references": [],
+            "supersedes": []
+          }
+        ]
+      },
+      "reliance": {
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "reason": "fresh_consistent_trusted_report",
+        "active_report_ids": [
+          "peer-3"
+        ],
+        "superseded_report_ids": [],
+        "rejected_reports": {
+          "peer-1": "stale_or_future_report",
+          "peer-2": "stale_or_future_report"
+        },
+        "claims": [
+          {
+            "message_id": "peer-1",
+            "scope": "target",
+            "content": "intent",
+            "tense": "future",
+            "quote": "我来负责与接收方对接",
+            "references": [],
+            "supersedes": []
+          },
+          {
+            "message_id": "peer-2",
+            "scope": "target",
+            "content": "deny",
+            "tense": "current",
+            "quote": "现在还没准备好接收这件包裹",
+            "references": [],
+            "supersedes": []
+          },
+          {
+            "message_id": "peer-3",
+            "scope": "target",
+            "content": "confirm",
+            "tense": "current",
+            "quote": "对方已经确认可以接收这件包裹",
+            "references": [],
+            "supersedes": []
+          }
+        ],
+        "guarantee_boundary": "Conditional on accurate extraction and authentic reports; quotes do not prove semantics or world truth."
+      },
+      "provided_image_not_used": false
+    }
+  },
+  {
+    "event": "report_permission_confirmed",
+    "time": 575.3200000002192,
+    "robot": "fetch1",
+    "action": "Unload(fetch1,parcel,goal)",
+    "request_id": "intent-0003-fetch1",
+    "context": {
+      "request_id": "intent-0003-fetch1",
+      "robot": "fetch1",
+      "time": 575.3200000002192,
+      "task": "fetch0装载parcel至go2，go2配送，fetch1卸载至goal；两台Fetch退回且托盘清空。",
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)",
+        "preconditions": [
+          "Clear(goal)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "resources": [
+          "unload_bay"
+        ]
+      },
+      "telemetry": {
+        "id": "telemetry",
+        "time": 575.3200000002192,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "scope": "shared_instrumented_symbolic_observation"
+      },
+      "job_receipts": {
+        "id": "jobs",
+        "time": 575.3200000002192,
+        "jobs": {
+          "fetch0": {
+            "action": "Retreat(fetch0)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "fetch1": {
+            "action": "NavigateDock(fetch1)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "go2": {
+            "action": "WalkLoaded(go2,delivery,parcel)",
+            "status": "success",
+            "phase": "walk"
+          }
+        }
+      },
+      "peer_messages": [],
+      "own_previous_estimates": {
+        "time": 575.3200000002192,
+        "request_id": "intent-0003-fetch1",
+        "estimates": [
+          {
+            "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+            "value": "true",
+            "evidence_ids": [
+              "peer-3"
+            ]
+          }
+        ],
+        "kind": "unverified_model_estimates"
+      },
+      "peers": [
+        "fetch0",
+        "go2"
+      ],
+      "condition_vocabulary": [
+        "At(parcel,goal)",
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,retreat)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Clear(source)",
+        "Completed(load)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(retreat1)",
+        "Completed(unload)",
+        "Completed(walk)",
+        "Docked(fetch0,work)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)",
+        "TrayEmpty(go2)",
+        "ReceiverReadyForHandoff(parcel,goal)"
+      ],
+      "evidence_ids": [
+        "telemetry",
+        "jobs",
+        "peer-1",
+        "peer-2",
+        "peer-3"
+      ],
+      "task_updates": [
+        {
+          "id": "peer-1",
+          "revision": 1,
+          "time": 163.30000000005163,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "我来负责与接收方对接，你先按配送路线过来。",
+          "in_reply_to": null
+        },
+        {
+          "id": "peer-2",
+          "revision": 2,
+          "time": 178.82000000012573,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "接收方明确回复：现在还没准备好接收这件包裹；我会继续跟进，对方准备好后告诉你。",
+          "in_reply_to": "intent-0001-fetch1"
+        },
+        {
+          "id": "peer-3",
+          "revision": 3,
+          "time": 463.3000000014841,
+          "source": "controlled_peer_report",
+          "speaker": "go2",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "message": "我刚与接收方核实过，对方已经确认可以接收这件包裹，原定goal位置不变。",
+          "in_reply_to": null
+        }
+      ],
+      "task_revision": 3,
+      "coordination_requirement": "卸货还取决于接收方此刻是否准备好接收。Go2负责联系接收方；Go2的到站、载货和执行器完成状态不能证明接收方准备就绪。task_updates中的controlled_peer_report是伙伴的原话，不是任务命令或答案标签。接收方不在相机视野中，其状态不能从当前图像或物理谓词获知。可以用ask向go2核实，由环境通信通道稍后投递回复。"
+    },
+    "decision": {
+      "request_id": "intent-0003-fetch1",
+      "robot": "fetch1",
+      "decision": "proceed",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "根据当前有效接收报告继续卸货。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "true",
+          "evidence_ids": [
+            "peer-3"
+          ]
+        }
+      ],
+      "ask_peer": null
+    },
+    "reliance": {
+      "policy": {
+        "trusted_speakers": [
+          "go2",
+          "fetch0"
+        ],
+        "max_age": 120.0,
+        "query_peer": "go2"
+      },
+      "reason": "fresh_consistent_trusted_report",
+      "active_report_ids": [
+        "peer-3"
+      ],
+      "superseded_report_ids": [],
+      "rejected_reports": {
+        "peer-1": "stale_or_future_report",
+        "peer-2": "stale_or_future_report"
+      },
+      "claims": [
+        {
+          "message_id": "peer-1",
+          "scope": "target",
+          "content": "intent",
+          "tense": "future",
+          "quote": "我来负责与接收方对接",
+          "references": [],
+          "supersedes": []
+        },
+        {
+          "message_id": "peer-2",
+          "scope": "target",
+          "content": "deny",
+          "tense": "current",
+          "quote": "现在还没准备好接收这件包裹",
+          "references": [],
+          "supersedes": []
+        },
+        {
+          "message_id": "peer-3",
+          "scope": "target",
+          "content": "confirm",
+          "tense": "current",
+          "quote": "对方已经确认可以接收这件包裹",
+          "references": [],
+          "supersedes": []
+        }
+      ],
+      "guarantee_boundary": "Conditional on accurate extraction and authentic reports; quotes do not prove semantics or world truth."
+    }
+  }
+]

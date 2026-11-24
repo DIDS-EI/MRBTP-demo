@@ -1,0 +1,118 @@
+{
+  "arm0": [
+    {
+      "name": "PickPlace(arm0,parcel,source,handoff)",
+      "robot": "arm0",
+      "pre": [
+        "At(parcel,source)",
+        "Clear(handoff)",
+        "HandEmpty(arm0)"
+      ],
+      "add": [
+        "At(parcel,handoff)",
+        "Clear(source)"
+      ],
+      "del": [
+        "At(parcel,source)",
+        "Clear(handoff)",
+        "Home(arm0)"
+      ],
+      "cost": 1,
+      "resources": [
+        "handoff"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ClearHandoff(arm0)",
+      "robot": "arm0",
+      "pre": [
+        "At(parcel,handoff)"
+      ],
+      "add": [
+        "ArmClear(arm0,handoff)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "arm0_local"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ReturnHome(arm0)",
+      "robot": "arm0",
+      "pre": [
+        "ArmClear(arm0,handoff)"
+      ],
+      "add": [
+        "Home(arm0)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "arm0_local"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ],
+  "arm1": [
+    {
+      "name": "PrepareReceive(arm1)",
+      "robot": "arm1",
+      "pre": [
+        "HandEmpty(arm1)"
+      ],
+      "add": [
+        "Prepared(arm1)"
+      ],
+      "del": [
+        "Home(arm1)"
+      ],
+      "cost": 1,
+      "resources": [
+        "arm1_local"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "PickPlace(arm1,parcel,handoff,goal)",
+      "robot": "arm1",
+      "pre": [
+        "ArmClear(arm0,handoff)",
+        "At(parcel,handoff)",
+        "Clear(goal)",
+        "Prepared(arm1)"
+      ],
+      "add": [
+        "At(parcel,goal)",
+        "Clear(handoff)"
+      ],
+      "del": [
+        "At(parcel,handoff)",
+        "Clear(goal)"
+      ],
+      "cost": 1,
+      "resources": [
+        "handoff"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ReturnHome(arm1)",
+      "robot": "arm1",
+      "pre": [
+        "At(parcel,goal)"
+      ],
+      "add": [
+        "Home(arm1)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "arm1_local"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ]
+}

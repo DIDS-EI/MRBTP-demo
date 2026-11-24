@@ -1,0 +1,214 @@
+{
+  "fetch0": [
+    {
+      "name": "NavigateDock(fetch0,load_bay)",
+      "robot": "fetch0",
+      "pre": [
+        "AtBase(fetch0,start)"
+      ],
+      "add": [
+        "Docked(fetch0,load_bay)"
+      ],
+      "del": [
+        "AtBase(fetch0,start)"
+      ],
+      "cost": 1,
+      "resources": [
+        "load_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Load(fetch0,parcel,go2)",
+      "robot": "fetch0",
+      "pre": [
+        "At(parcel,source)",
+        "Docked(fetch0,load_bay)",
+        "Docked(go2,pickup)",
+        "TrayEmpty(go2)"
+      ],
+      "add": [
+        "Clear(source)",
+        "On(parcel,go2)"
+      ],
+      "del": [
+        "At(parcel,source)",
+        "TrayEmpty(go2)"
+      ],
+      "cost": 1,
+      "resources": [
+        "load_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ClearBay(fetch0)",
+      "robot": "fetch0",
+      "pre": [
+        "On(parcel,go2)"
+      ],
+      "add": [
+        "BayClear(fetch0,load_bay)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "load_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Retreat(fetch0)",
+      "robot": "fetch0",
+      "pre": [
+        "BayClear(fetch0,load_bay)"
+      ],
+      "add": [
+        "AtBase(fetch0,retreat)"
+      ],
+      "del": [
+        "Docked(fetch0,load_bay)"
+      ],
+      "cost": 1,
+      "resources": [
+        "fetch0_retreat"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ],
+  "go2": [
+    {
+      "name": "WalkEmpty(go2,pickup)",
+      "robot": "go2",
+      "pre": [
+        "AtBase(go2,start)",
+        "TrayEmpty(go2)"
+      ],
+      "add": [
+        "Docked(go2,pickup)"
+      ],
+      "del": [
+        "AtBase(go2,start)"
+      ],
+      "cost": 1,
+      "resources": [
+        "ground_pickup"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "WalkLoaded(go2,parcel,delivery)",
+      "robot": "go2",
+      "pre": [
+        "BayClear(fetch0,load_bay)",
+        "Docked(go2,pickup)",
+        "On(parcel,go2)"
+      ],
+      "add": [
+        "Docked(go2,delivery)"
+      ],
+      "del": [
+        "Docked(go2,pickup)"
+      ],
+      "cost": 1,
+      "resources": [
+        "ground_lane"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "WalkEmpty(go2,retreat)",
+      "robot": "go2",
+      "pre": [
+        "BayClear(fetch1,unload_bay)",
+        "TrayEmpty(go2)"
+      ],
+      "add": [
+        "AtBase(go2,retreat)"
+      ],
+      "del": [
+        "Docked(go2,delivery)"
+      ],
+      "cost": 1,
+      "resources": [
+        "ground_retreat"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ],
+  "fetch1": [
+    {
+      "name": "NavigateDock(fetch1,unload_bay)",
+      "robot": "fetch1",
+      "pre": [
+        "AtBase(fetch1,start)"
+      ],
+      "add": [
+        "Docked(fetch1,unload_bay)"
+      ],
+      "del": [
+        "AtBase(fetch1,start)"
+      ],
+      "cost": 1,
+      "resources": [
+        "fetch1_staging"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Unload(fetch1,parcel,go2,goal)",
+      "robot": "fetch1",
+      "pre": [
+        "Docked(fetch1,unload_bay)",
+        "Docked(go2,delivery)",
+        "On(parcel,go2)"
+      ],
+      "add": [
+        "At(parcel,goal)",
+        "TrayEmpty(go2)"
+      ],
+      "del": [
+        "On(parcel,go2)"
+      ],
+      "cost": 1,
+      "resources": [
+        "unload_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ClearBay(fetch1)",
+      "robot": "fetch1",
+      "pre": [
+        "At(parcel,goal)"
+      ],
+      "add": [
+        "BayClear(fetch1,unload_bay)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "unload_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Retreat(fetch1)",
+      "robot": "fetch1",
+      "pre": [
+        "BayClear(fetch1,unload_bay)"
+      ],
+      "add": [
+        "AtBase(fetch1,retreat)"
+      ],
+      "del": [
+        "Docked(fetch1,unload_bay)"
+      ],
+      "cost": 1,
+      "resources": [
+        "fetch1_retreat"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ]
+}

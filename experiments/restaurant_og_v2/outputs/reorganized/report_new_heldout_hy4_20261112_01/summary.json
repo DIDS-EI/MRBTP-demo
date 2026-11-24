@@ -1,0 +1,88 @@
+{
+  "phase": "new_synthetic_report_holdout",
+  "frozen_sources_and_suite_unchanged": false,
+  "model_policy_baselines_and_suite_unchanged": true,
+  "harness_repaired_after_interruption": true,
+  "wall_seconds_scope": "continuation_segment_only",
+  "summary": {
+    "template": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 4,
+      "decision_correct": 4,
+      "joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 8,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "conflict": {
+          "n": 4,
+          "joint_correct": 0
+        }
+      }
+    },
+    "lexical": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 4,
+      "decision_correct": 4,
+      "joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 7,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "conflict": {
+          "n": 4,
+          "joint_correct": 0
+        }
+      }
+    },
+    "report_policy": {
+      "n": 12,
+      "valid": 11,
+      "belief_correct": 11,
+      "decision_correct": 11,
+      "joint_correct": 11,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 0,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 4
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 3
+        },
+        "conflict": {
+          "n": 4,
+          "joint_correct": 4
+        }
+      }
+    }
+  },
+  "wall_seconds": 246.7509144169744,
+  "results_sha256": "a830dd632701f49bc746c90845589123efd6db39de86cd184e254c424df5b25b",
+  "model_responses_sha256": "42dc139e662656e1aafd71f66a5393da12f02da17945bbb72a8f920f52bc99f7",
+  "limitations": [
+    "12 independent-agent synthetic cases, one request per case; no human validation",
+    "A frozen report-extraction/policy interface, not a new physical trial",
+    "Comparison with fixed template/lexical rules does not isolate architecture novelty",
+    "Timeouts remain in full denominator; no post-result retries",
+    "No population generalization, VLM, safety-proof or T-RO sufficiency claim"
+  ]
+}

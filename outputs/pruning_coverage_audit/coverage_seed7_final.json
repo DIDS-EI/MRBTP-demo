@@ -1,0 +1,184 @@
+{
+  "focused": {
+    "paper_self_pruning": {
+      "start": [
+        "P(x)"
+      ],
+      "goal": [
+        "G(x)"
+      ],
+      "forward_solution": [
+        "Prepare(x)",
+        "Finish(x)"
+      ],
+      "paper_inclusive": {
+        "status": "unsolvable",
+        "trace": [
+          {
+            "condition": [
+              "G(x)"
+            ],
+            "ce": [],
+            "pruned": false,
+            "generated": [
+              [
+                "Q(x)"
+              ]
+            ]
+          },
+          {
+            "condition": [
+              "Q(x)"
+            ],
+            "ce": [
+              [
+                "Q(x)"
+              ]
+            ],
+            "pruned": true,
+            "witness": [
+              "Q(x)"
+            ],
+            "self_witness": true
+          }
+        ]
+      },
+      "paper_strict": {
+        "status": "solved",
+        "trace": [
+          {
+            "condition": [
+              "G(x)"
+            ],
+            "ce": [],
+            "pruned": false,
+            "generated": [
+              [
+                "Q(x)"
+              ]
+            ]
+          },
+          {
+            "condition": [
+              "Q(x)"
+            ],
+            "ce": [
+              [
+                "Q(x)"
+              ]
+            ],
+            "pruned": false,
+            "generated": [
+              [
+                "P(x)"
+              ],
+              [
+                "Q(x)"
+              ]
+            ]
+          }
+        ]
+      },
+      "current_retained": [
+        [
+          "G(x)"
+        ],
+        [
+          "P(x)"
+        ],
+        [
+          "Q(x)"
+        ]
+      ],
+      "current_expanded": 3
+    },
+    "branch_non_equivalence": {
+      "paper_alg1_actions": [
+        "ConsumeFinish(x)",
+        "KeepFinish(x)"
+      ],
+      "current_alg1_actions": [
+        "ConsumeFinish(x)"
+      ],
+      "equal_premise": [
+        "P(x)",
+        "Resource(x)"
+      ],
+      "reachable_goal_preserved": true,
+      "resource_outcomes": [
+        [
+          "G(x)",
+          "P(x)"
+        ],
+        [
+          "G(x)",
+          "P(x)",
+          "Resource(x)"
+        ]
+      ]
+    }
+  },
+  "exhaustive": {
+    "atoms": 2,
+    "action_specifications": 36,
+    "ordered_actions": 2,
+    "robot_assignments": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "goals": "all 3 nonempty positive goals",
+    "starts": "all 4 states",
+    "configurations": 7776,
+    "state_coverage_comparisons": 31104,
+    "mismatches": 0,
+    "seconds": 0.15287283301586285,
+    "scope": "bounded exhaustive corroboration; not a universal proof or BT FTS test"
+  },
+  "proof": "Audit goal-reachability coverage, not arbitrary BT finite-time success.\n\nLet U be a finite atom set, states be all subsets of U, and the team library\nbe the union of all grounded deterministic positive-precondition STRIPS\nlibraries, with add(a) disjoint from delete(a). Let D be the union of retained\nlocal dictionary keys after frontier exhaustion. Define W = {s: exists c in D,\nc <= s}, and Win as states admitting a finite serial action sequence to goal.\n\nProof W subseteq Win: Induct on condition generation time. Goal has the empty\nsuffix. If c already has a valid suffix and delete(a) & c is empty, then\np = pre(a) | (c - add(a)) followed by a establishes c and its suffix reaches\ngoal. For any e <= p, the suffix for e works from every state satisfying p;\nit need not establish p. Stored witnesses already have suffixes even before\nprocessing. The insert-time check cannot justify a candidate by its own\nnot-yet-inserted entry; equality refers to an older valid witness.\n\nProof Win subseteq W: Every accepted condition was queued or had been queued\npreviously. With exact queue dedup, no pop-level pruning and frontier\nexhaustion, every retained condition is scanned by every robot. For a valid\ntransition s --a--> t and c <= t, disjoint effects imply c & delete(a) is empty.\nIf c & ((pre(a) | add(a)) - delete(a)) is empty, then c & add(a) is empty and\nc <= s. Otherwise a is scanned at c and p = pre(a) | (c - add(a)) <= s. Either\np is retained or an earlier retained e <= p covers s. Thus W is predecessor-\nclosed. Since W contains goal states, backward induction along a successful\nforward sequence shows its start is in W. Hence W = Win.\n\nFor a start-specific run, reaching an accepted condition satisfied by start\ncertifies a serial solution. A frontier-exhausted run without such a condition\nhas no serial solution. A budget cutoff is unknown. All runs below verify\nfrontier exhaustion before interpreting the closure; the wall-time guard is\nnot treated as an unsolvability result.\n\nThe proof assumes structure_sharing=False and env=None (no extra conflict\npruning). It does not identify output BTs with paper BTs, prove finite-time\nsuccess under a particular switching scheduler, cover arbitrary concurrency,\nfaults, richer state constraints, optimality or submission-code identity.\n",
+  "assumptions": [
+    "finite grounded positive STRIPS",
+    "deterministic fully observed actions",
+    "add/delete disjoint",
+    "accepted conditions queued or previously queued, then processed",
+    "structure_sharing=False",
+    "env=None",
+    "frontier exhaustion required"
+  ],
+  "equivalence": {
+    "paper": "Alg.2 p.3 / Alg.4 p.13: pop condition; global CE; CE union Cnew; inclusive subset in prose",
+    "current": "local insert-time filtering; live dictionary initialized with goal; inclusive subset; no global pop filtering",
+    "adapter": "local entry snapshot filtering plus global strict-subset pop filtering; not literal paper",
+    "structural": false,
+    "serial_reachability": "current local pruning preserves coverage under assumptions"
+  },
+  "claim_decision": {
+    "retract": "previous assertion that has_no_subset necessarily loses solutions",
+    "preserve": "conditional serial goal-reachability completeness for current independent expansion",
+    "clarify": "paper CE generation/processing and self-witness semantics",
+    "not_established": "output-BT FTS equivalence, arbitrary concurrent completion, structure sharing, faults, optimality"
+  },
+  "conclusion": "not structurally equivalent; current subsumption preserves serial goal-reachability coverage under stated assumptions; literal paper inclusive generated-CE interpretation self-prunes and needs clarification",
+  "source_sha256": {
+    "core/btp/__init__.py": "c31375fef93eb1073b4600f8dcaf85ef10d4be2be868f19f19029afe367a72e0",
+    "core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+    "core/btp/base/planning_agent.py": "9ea2c7c033052fc9414dc11ae76803f1bac67c5e7cd3e42eccd958ad1f775d3e",
+    "core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+    "core/btp/composite_action.py": "f7462a4b759b6317548636909b4dc7ead3b6561318b618f2e04b31907c9cbc8c",
+    "core/btp/multi_robot.py": "9a7dc41d6a7d1b6b92e69a2bed46b095afe495361654756f6965f269bb6e8686",
+    "core/btp/multi_robot_basic.py": "3d939a7cfe5e6845e55eb3b27e2823692b2d6b0ee99ea2f74ade5b2b7dcafe82",
+    "core/btp/multi_robot_optimal.py": "4f5f243782064a880d456fcb09c6b16adcfa475cbfc95f4e642d2347fbdd9e38",
+    "core/btp/scheduler.py": "5054b50c01e55e0a8f320264de4951794f6f89a845b489a3c6f24073274f5acc",
+    "core/btp/structure_sharing.py": "29f4cd67070855070b98245318fbc64cc61e3f12e1c850a20e1b625f27ca89e9",
+    "core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+    "docs/cys/MRBTP.pdf": "eb56b00fd10573e6d328c07ef1f674e01e686755b34a136d3bf4735bd07b6803",
+    "examples/paper_reproduction/repro/btp_adapter.py": "c1754d8f8ef9fb8381c034b36e57a55ac4c06551fe12acba0641cd6e511a9acc",
+    "examples/pruning_coverage_audit/audit.py": "f02d184107fefdd958eecaf9922b0c66975e4e5f74a14b37e8897f5ff828b835",
+    "examples/pruning_coverage_audit/test_audit.py": "1cbe1e1added7a79cfb2c9fe349f7a7e35c914cd0f45dff30ab40da27ce52f8d"
+  }
+}

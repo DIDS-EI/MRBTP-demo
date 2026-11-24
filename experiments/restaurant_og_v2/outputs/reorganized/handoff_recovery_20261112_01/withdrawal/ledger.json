@@ -1,0 +1,234 @@
+[
+  {
+    "phase": "old",
+    "request": {
+      "context": {
+        "request_id": "recovery-withdrawal-v1",
+        "robot": "fetch1",
+        "time": 108.03672754194122,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-withdrawal-v1-m1",
+            "time": 108.03672754194122,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 108.0368145829998,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "recovery-withdrawal-v1",
+          "robot": "fetch1",
+          "time": 108.03672754194122,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v1-m1",
+              "time": 108.03672754194122,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 108.0368145829998,
+        "submitted_sim_time": 163.30000000005163
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "recovery-withdrawal-v1",
+          "claims": [
+            {
+              "message_id": "recovery-withdrawal-v1-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "当前允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备当前已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 54.45314050000161,
+          "usage": {
+            "prompt_tokens": 473,
+            "completion_tokens": 3821,
+            "total_tokens": 4294
+          },
+          "semantic_input": {
+            "request_id": "recovery-withdrawal-v1",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "recovery-withdrawal-v1-m1",
+                "speaker": "go2",
+                "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 162.49439754197374,
+        "observed_at": 162.50178799999412,
+        "observed_sim_time": 246.8800000004507,
+        "submitted_at": 108.0368145829998,
+        "submitted_sim_time": 163.30000000005163
+      }
+    ]
+  },
+  {
+    "phase": "new",
+    "request": {
+      "context": {
+        "request_id": "recovery-withdrawal-v2",
+        "robot": "fetch1",
+        "time": 167.5301892500138,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-withdrawal-v2-m1",
+            "time": 167.5301892500138,
+            "speaker": "go2",
+            "message": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 167.53024929203093,
+      "submitted_sim_time": 255.42000000049148
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "recovery-withdrawal-v2",
+          "robot": "fetch1",
+          "time": 167.5301892500138,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v2-m1",
+              "time": 167.5301892500138,
+              "speaker": "go2",
+              "message": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 167.53024929203093,
+        "submitted_sim_time": 255.42000000049148
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "recovery-withdrawal-v2",
+          "claims": [
+            {
+              "message_id": "recovery-withdrawal-v2-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "parcel 在 goal 现在允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备现在已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 80.05442166700959,
+          "usage": {
+            "prompt_tokens": 481,
+            "completion_tokens": 5574,
+            "total_tokens": 6055
+          },
+          "semantic_input": {
+            "request_id": "recovery-withdrawal-v2",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "recovery-withdrawal-v2-m1",
+                "speaker": "go2",
+                "text": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 247.58521083300002,
+        "observed_at": 247.58782716700807,
+        "observed_sim_time": 396.2400000011639,
+        "submitted_at": 167.53024929203093,
+        "submitted_sim_time": 255.42000000049148
+      }
+    ]
+  }
+]

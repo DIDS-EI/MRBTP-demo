@@ -1,0 +1,116 @@
+{
+  "request": {
+    "context": {
+      "request_id": "negative-physical_departure",
+      "robot": "fetch1",
+      "time": 103.83185495797079,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "negative-physical_departure-m1",
+          "time": 103.83185495797079,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "submitted_at": 103.83196970797144,
+    "submitted_sim_time": 163.30000000005163
+  },
+  "history": [
+    {
+      "event": "request_started",
+      "context": {
+        "request_id": "negative-physical_departure",
+        "robot": "fetch1",
+        "time": 103.83185495797079,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "negative-physical_departure-m1",
+            "time": 103.83185495797079,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 103.83196970797144,
+      "submitted_sim_time": 163.30000000005163
+    },
+    {
+      "event": "response_observed",
+      "status": "valid",
+      "extraction": {
+        "request_id": "negative-physical_departure",
+        "claims": [
+          {
+            "message_id": "negative-physical_departure-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "当前允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备当前已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 14.53654929192271,
+        "usage": {
+          "prompt_tokens": 473,
+          "completion_tokens": 987,
+          "total_tokens": 1460
+        },
+        "semantic_input": {
+          "request_id": "negative-physical_departure",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "negative-physical_departure-m1",
+              "speaker": "go2",
+              "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 118.36922470794525,
+      "observed_at": 118.37235004198737,
+      "observed_sim_time": 187.56000000016746,
+      "submitted_at": 103.83196970797144,
+      "submitted_sim_time": 163.30000000005163
+    }
+  ],
+  "observed_during_loop": true
+}

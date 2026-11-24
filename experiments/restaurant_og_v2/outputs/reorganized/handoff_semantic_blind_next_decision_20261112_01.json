@@ -1,0 +1,45 @@
+{
+  "phase": "preparation_complete_awaiting_external_human_annotations",
+  "baseline_freeze": "handoff_semantic_rules_v3_freeze_20261112.json",
+  "packet_directory": "handoff_semantic_blind_20261112_01",
+  "readiness_audit": "handoff_semantic_blind_readiness_20261112_01.json",
+  "completed": {
+    "stronger_rule_baseline_frozen_before_diagnostic_texts": true,
+    "designed_families": 10,
+    "cases_per_designed_family": 4,
+    "unlabelled_cases": 40,
+    "reports": 48,
+    "blank_blind_annotation_page": true,
+    "two_human_annotation_schema_and_agreement_gate": true,
+    "independent_packet_hash_audit": "passed",
+    "regression_tests_passed": 233,
+    "javascript_syntax_check": "passed",
+    "live_browser_ui_test": "not_run_browser_cli_unavailable",
+    "missing_annotation_gate_exit_code": 3,
+    "frozen_engineering_and_previous_attribution_unchanged": true
+  },
+  "not_completed_and_not_claimed": {
+    "external_independent_human_annotations": false,
+    "independent_human_gold": false,
+    "actual_label_class_balance_established": false,
+    "model_or_rule_predictions_on_new_packet": false,
+    "new_model_calls": 0,
+    "new_physical_rollouts": 0,
+    "rule_text_author_independence": false
+  },
+  "required_next_input": {
+    "human_count": 2,
+    "instructions": "两位人工在独立会话打开该包annotate.html，使用不同匿名编号，不看模型、规则或彼此答案，逐条标注并分别导出JSON。只分发annotate.html或blind_packet.json，不把设计分类文件作为参考答案。",
+    "exports": ["handoff-annotation-A.json", "handoff-annotation-B.json"],
+    "on_disagreement": "先由人工在不看预测的前提下核查和解决分歧，保留原始两份导出；不得由代理假装第三位人工。",
+    "evaluation": "两份原始人工标签通过结构、引用与一致性检查并冻结后，才开始共享后端的首次调用比较；不能根据结果补词或覆盖失败。"
+  },
+  "limits": [
+    "独立人工标注尚不存在，当前只是已冻结的无标签诊断包。",
+    "十类各四例是作者设计覆盖，不是独立标签的类别均衡证明。",
+    "规则与文本由同一代理编写，尽管先冻结规则再创建文本，仍不声称作者独立。",
+    "人工独立性只能声明和流程约束，不能技术上证明。",
+    "原文有歧义可保留；不通过调文本、补规则或伪造标签使实验通过。",
+    "当前不新增模型成绩，不构成新物理结果、自主恢复或安全证明。"
+  ]
+}

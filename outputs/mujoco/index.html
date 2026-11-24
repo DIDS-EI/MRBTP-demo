@@ -1,0 +1,244 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>MRBTP × MuJoCo · 物理协作验证</title>
+<style>
+:root{color-scheme:dark;--bg:#101720;--card:#17232e;--line:#2e4351;--text:#e7eff5;--muted:#9eafbc;--accent:#7addcd;--amber:#e9b96b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1220px;margin:auto;padding:52px 28px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.eyebrow{letter-spacing:3px;font-size:12px;color:var(--accent)}h1{font-size:clamp(30px,4vw,48px);margin:12px 0;letter-spacing:-1px}h2{font-size:25px;margin:2px 0}h3{font-size:16px}p{color:var(--muted)}.intro{max-width:970px}.banner{padding:20px 24px;border:1px solid var(--line);border-left:4px solid var(--amber);background:#1c2832;margin:28px 0;border-radius:8px}.overview{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}.overview>div{background:var(--card);padding:18px;border-radius:12px}.overview b{display:block;font-size:27px;color:var(--accent)}.overview span,small{font-size:13px;color:var(--muted)}nav{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:14px 0 22px}.task{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:28px 0}.task header{display:flex;align-items:center;gap:18px}.number{font-size:34px;color:var(--amber);font-variant-numeric:tabular-nums}.pill{margin-left:auto;color:var(--accent);font-size:13px;padding:5px 12px;border:1px solid #427e77;border-radius:20px}video{width:100%;aspect-ratio:16/9;background:#080e14;border-radius:10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:21px 0}.stats b{font-size:25px;display:block}.stats em{font-size:13px;font-style:normal;padding-left:5px;color:var(--muted)}.stats span{font-size:12px;color:var(--muted)}.tagline{padding:10px 15px;background:#1d323b;border-radius:7px;color:#b4d1d7;font-size:14px}details{border-top:1px solid var(--line);padding:15px 0}summary{cursor:pointer;color:var(--text);font-weight:600}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0e1822;padding:18px;border-radius:8px;color:#d2e2ef;font:13px/1.8 ui-monospace,SFMono-Regular,monospace}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:20px}.links{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;border-top:1px solid var(--line);padding-top:16px}.action{margin:12px 0}.action b{font-size:14px}.guide{padding:24px;border:1px solid var(--line);border-radius:12px}li{margin:8px 0;color:var(--muted)}footer{margin:25px 0;color:var(--muted);font-size:12px}@media(max-width:700px){main{padding:25px 12px}.task{padding:16px}.overview,.stats{grid-template-columns:1fr 1fr}.twocol{grid-template-columns:1fr}.pill{display:none}h2{font-size:20px}}
+</style><main><div class="eyebrow">MRBTP / NATIVE MUJOCO / CONTACT-DRIVEN</div><h1>每台机器人一棵树。<br>每次交接，都有物理证据。</h1>
+<p class="intro">三个新建的开敞工作单元：由同一个 MRBTP 规划器生成独立行为树，使用关节执行器与真实接触完成取放。固定全景保留完整上下文，操作近景展示夹爪和物体，旁侧显示各棵树的实时状态。</p>
+<div class="banner"><b>范围与边界</b><br>这是新建的固定 Panda 动力学基线，不是旧版 Fetch / Go2 / Spot / 无人机任务的动力学升级。旧版仍保留为运动学演示。机器人带显式重力补偿，物体不带补偿；场景是刚体接触模型，不代表已验证实机性能。</div>
+<div class="overview"><div><b>3</b><span>实际跑通的物理场景</span></div><div><b>2 / 2 / 3</b><span>每任务机器人与行为树数量</span></div><div><b>0</b><span>物体 weld / 逐帧位姿附着</span></div><div><b>12/12</b><span>回归测试通过</span></div></div>
+<nav><a href="#panda_relay">01 双臂接力</a><a href="#panda_divider">02 隔板接力</a><a href="#panda_chain">03 三臂接力</a><a href="#implementation">实现与重跑</a><a href="test_report.json">测试报告</a></nav>
+<article id="panda_relay" class="task">
+          <header><div class="number">01</div><div><small>panda_relay / 2 ROBOTS</small><h2>双 Panda 桌面接力</h2></div><span class="pill">验证通过</span></header>
+          <p>arm0 将橙色零件放到中转工位并退手；arm1 从中转工位接取，放到目标工位。真实摩擦抓持，没有物体焊接。</p>
+          <video controls preload="metadata" poster="panda_relay/preview.png" src="panda_relay/video.mp4"></video>
+          <div class="stats"><div><b>56.44<em>s</em></b><span>总仿真时间（含初始稳定）</span></div><div><b>1397</b><span>25 fps · 1600 × 900</span></div><div><b>0.068<em>mm</em></b><span>最大正常接触穿透</span></div><div><b>0.910<em>mm</em></b><span>最大手–物相对滑移</span></div></div>
+          <div class="tagline">双臂真实释放后再交接 · 禁止碰撞记录 0 · 完成 2 次物理交接</div>
+          <details><summary>Goal / Initial / 每机能力与数量</summary><div class="twocol"><section><h3>实际初始状态</h3><pre>At(parcel,source)
+Capable(arm0,source,handoff)
+Capable(arm1,handoff,goal)
+Clear(goal)
+Clear(handoff)
+Free(arm0)
+Free(arm1)</pre></section><section><h3>目标状态</h3><pre>At(parcel,goal)
+Free(arm0)
+Free(arm1)</pre></section></div><a href="panda_relay/task_and_actions.json">完整场景与动作定义 JSON</a></details>
+          <details><summary>arm0 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1)
+    fallback
+        condition At(parcel,handoff) &amp; Capable(arm1,handoff,goal) &amp; Clear(goal) &amp; Free(arm0) &amp; Free(arm1)
+        sequence
+            condition At(parcel,source) &amp; Capable(arm0,source,handoff) &amp; Capable(arm1,handoff,goal) &amp; Clear(goal) &amp; Clear(handoff) &amp; Free(arm0) &amp; Free(arm1)
+            action Transfer(arm0,parcel,source,handoff)
+</pre><div class="action"><b>Transfer(arm0,parcel,source,handoff)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm0,parcel,source,handoff)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Capable(arm0,source,handoff)&quot;,
+    &quot;Clear(handoff)&quot;,
+    &quot;Free(arm0)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,handoff)&quot;,
+    &quot;Clear(source)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Clear(handoff)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details><details><summary>arm1 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1)
+    sequence
+        condition At(parcel,handoff) &amp; Capable(arm1,handoff,goal) &amp; Clear(goal) &amp; Free(arm0) &amp; Free(arm1)
+        action Transfer(arm1,parcel,handoff,goal)
+</pre><div class="action"><b>Transfer(arm1,parcel,handoff,goal)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm1,parcel,handoff,goal)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,handoff)&quot;,
+    &quot;Capable(arm1,handoff,goal)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;Free(arm1)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;Clear(handoff)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,handoff)&quot;,
+    &quot;Clear(goal)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details>
+          <div class="links"><a href="panda_relay/video.mp4" download>下载视频</a><a href="panda_relay/contact_sheet.jpg">关键帧拼图</a><a href="panda_relay/result.json">验收指标</a><a href="panda_relay/events.json">执行事件</a><a href="panda_relay/bt_trace.jsonl.gz">BT tick 轨迹</a><a href="panda_relay/physics_trace.jsonl.gz">逐子步物理证据</a><a href="panda_relay/scene.xml">装配后的 MJCF</a></div>
+        </article><article id="panda_divider" class="task">
+          <header><div class="number">02</div><div><small>panda_divider / 2 ROBOTS</small><h2>双臂越隔板接力</h2></div><span class="pill">验证通过</span></header>
+          <p>两台 Panda 接力搬运零件，arm0 抬起负载越过有真实碰撞的隔板；碰撞或滑落立即判定失败。不是四足越障。</p>
+          <video controls preload="metadata" poster="panda_divider/preview.png" src="panda_divider/video.mp4"></video>
+          <div class="stats"><div><b>59.46<em>s</em></b><span>总仿真时间（含初始稳定）</span></div><div><b>1472</b><span>25 fps · 1600 × 900</span></div><div><b>0.068<em>mm</em></b><span>最大正常接触穿透</span></div><div><b>0.948<em>mm</em></b><span>最大手–物相对滑移</span></div></div>
+          <div class="tagline">有碰撞隔板；负载抬高越过 · 禁止碰撞记录 0 · 完成 2 次物理交接</div>
+          <details><summary>Goal / Initial / 每机能力与数量</summary><div class="twocol"><section><h3>实际初始状态</h3><pre>At(parcel,source)
+Capable(arm0,source,handoff)
+Capable(arm1,handoff,goal)
+Clear(goal)
+Clear(handoff)
+Free(arm0)
+Free(arm1)</pre></section><section><h3>目标状态</h3><pre>At(parcel,goal)
+Free(arm0)
+Free(arm1)</pre></section></div><a href="panda_divider/task_and_actions.json">完整场景与动作定义 JSON</a></details>
+          <details><summary>arm0 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1)
+    fallback
+        condition At(parcel,handoff) &amp; Capable(arm1,handoff,goal) &amp; Clear(goal) &amp; Free(arm0) &amp; Free(arm1)
+        sequence
+            condition At(parcel,source) &amp; Capable(arm0,source,handoff) &amp; Capable(arm1,handoff,goal) &amp; Clear(goal) &amp; Clear(handoff) &amp; Free(arm0) &amp; Free(arm1)
+            action Transfer(arm0,parcel,source,handoff)
+</pre><div class="action"><b>Transfer(arm0,parcel,source,handoff)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm0,parcel,source,handoff)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Capable(arm0,source,handoff)&quot;,
+    &quot;Clear(handoff)&quot;,
+    &quot;Free(arm0)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,handoff)&quot;,
+    &quot;Clear(source)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Clear(handoff)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details><details><summary>arm1 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1)
+    sequence
+        condition At(parcel,handoff) &amp; Capable(arm1,handoff,goal) &amp; Clear(goal) &amp; Free(arm0) &amp; Free(arm1)
+        action Transfer(arm1,parcel,handoff,goal)
+</pre><div class="action"><b>Transfer(arm1,parcel,handoff,goal)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm1,parcel,handoff,goal)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,handoff)&quot;,
+    &quot;Capable(arm1,handoff,goal)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;Free(arm1)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;Clear(handoff)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,handoff)&quot;,
+    &quot;Clear(goal)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details>
+          <div class="links"><a href="panda_divider/video.mp4" download>下载视频</a><a href="panda_divider/contact_sheet.jpg">关键帧拼图</a><a href="panda_divider/result.json">验收指标</a><a href="panda_divider/events.json">执行事件</a><a href="panda_divider/bt_trace.jsonl.gz">BT tick 轨迹</a><a href="panda_divider/physics_trace.jsonl.gz">逐子步物理证据</a><a href="panda_divider/scene.xml">装配后的 MJCF</a></div>
+        </article><article id="panda_chain" class="task">
+          <header><div class="number">03</div><div><small>panda_chain / 3 ROBOTS</small><h2>三 Panda 多工位接力</h2></div><span class="pill">验证通过</span></header>
+          <p>三台固定 Panda 各持独立行为树。arm0 将零件送到 handoff0，arm1 送到 handoff1，arm2 完成终点放置。每次交接必须先释放并退手。</p>
+          <video controls preload="metadata" poster="panda_chain/preview.png" src="panda_chain/video.mp4"></video>
+          <div class="stats"><div><b>92.36<em>s</em></b><span>总仿真时间（含初始稳定）</span></div><div><b>2295</b><span>25 fps · 1600 × 900</span></div><div><b>0.068<em>mm</em></b><span>最大正常接触穿透</span></div><div><b>1.211<em>mm</em></b><span>最大手–物相对滑移</span></div></div>
+          <div class="tagline">三台机器人、两个中转点 · 禁止碰撞记录 0 · 完成 3 次物理交接</div>
+          <details><summary>Goal / Initial / 每机能力与数量</summary><div class="twocol"><section><h3>实际初始状态</h3><pre>At(parcel,source)
+Capable(arm0,source,handoff0)
+Capable(arm1,handoff0,handoff1)
+Capable(arm2,handoff1,goal)
+Clear(goal)
+Clear(handoff0)
+Clear(handoff1)
+Free(arm0)
+Free(arm1)
+Free(arm2)</pre></section><section><h3>目标状态</h3><pre>At(parcel,goal)
+Free(arm0)
+Free(arm1)
+Free(arm2)</pre></section></div><a href="panda_chain/task_and_actions.json">完整场景与动作定义 JSON</a></details>
+          <details><summary>arm0 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+    fallback
+        condition At(parcel,handoff0) &amp; Capable(arm1,handoff0,handoff1) &amp; Capable(arm2,handoff1,goal) &amp; Clear(goal) &amp; Clear(handoff1) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+        sequence
+            condition At(parcel,source) &amp; Capable(arm0,source,handoff0) &amp; Capable(arm1,handoff0,handoff1) &amp; Capable(arm2,handoff1,goal) &amp; Clear(goal) &amp; Clear(handoff0) &amp; Clear(handoff1) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+            action Transfer(arm0,parcel,source,handoff0)
+</pre><div class="action"><b>Transfer(arm0,parcel,source,handoff0)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm0,parcel,source,handoff0)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Capable(arm0,source,handoff0)&quot;,
+    &quot;Clear(handoff0)&quot;,
+    &quot;Free(arm0)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,handoff0)&quot;,
+    &quot;Clear(source)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Clear(handoff0)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details><details><summary>arm1 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+    fallback
+        condition At(parcel,handoff1) &amp; Capable(arm2,handoff1,goal) &amp; Clear(goal) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+        sequence
+            condition At(parcel,handoff0) &amp; Capable(arm1,handoff0,handoff1) &amp; Capable(arm2,handoff1,goal) &amp; Clear(goal) &amp; Clear(handoff1) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+            action Transfer(arm1,parcel,handoff0,handoff1)
+</pre><div class="action"><b>Transfer(arm1,parcel,handoff0,handoff1)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm1,parcel,handoff0,handoff1)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,handoff0)&quot;,
+    &quot;Capable(arm1,handoff0,handoff1)&quot;,
+    &quot;Clear(handoff1)&quot;,
+    &quot;Free(arm1)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,handoff1)&quot;,
+    &quot;Clear(handoff0)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,handoff0)&quot;,
+    &quot;Clear(handoff1)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details><details><summary>arm2 · 实际生成的行为树与动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+    sequence
+        condition At(parcel,handoff1) &amp; Capable(arm2,handoff1,goal) &amp; Clear(goal) &amp; Free(arm0) &amp; Free(arm1) &amp; Free(arm2)
+        action Transfer(arm2,parcel,handoff1,goal)
+</pre><div class="action"><b>Transfer(arm2,parcel,handoff1,goal)</b><pre>{
+  &quot;name&quot;: &quot;Transfer(arm2,parcel,handoff1,goal)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,handoff1)&quot;,
+    &quot;Capable(arm2,handoff1,goal)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;Free(arm2)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;Clear(handoff1)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,handoff1)&quot;,
+    &quot;Clear(goal)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></div></details>
+          <div class="links"><a href="panda_chain/video.mp4" download>下载视频</a><a href="panda_chain/contact_sheet.jpg">关键帧拼图</a><a href="panda_chain/result.json">验收指标</a><a href="panda_chain/events.json">执行事件</a><a href="panda_chain/bt_trace.jsonl.gz">BT tick 轨迹</a><a href="panda_chain/physics_trace.jsonl.gz">逐子步物理证据</a><a href="panda_chain/scene.xml">装配后的 MJCF</a></div>
+        </article>
+<section class="guide" id="implementation"><h2>实现与验证口径</h2><ul>
+<li>上层动作 <code>Transfer(robot,object,src,dst)</code> 由行为树选择。动作内部是开爪、对齐、抓持、抬升、运输、释放、退手与归位的连续控制状态机。</li>
+<li>所有机器人共享一个 2ms 物理时钟，行为树按 20ms tick。共享作业区互斥，当前是安全串行接力，不宣称同步并行搬运。</li>
+<li>规划器 pre/add/del 仅用于回链；At/Free/Clear 来自真实位置、接触、速度与归位状态。终点需持续稳定，故障时仿真冻结。</li>
+<li>接触力在离桌时可能短暂过零，最多允许 10ms 去抖并记录间断；持续丢失或滑移越界立即失败。并未扩大位置目标容差。</li>
+<li>测试包含三场景闭环、停用第二棵树无法完成、抢占冻结、不同动作不能替旧动作续行、低摩擦拒绝假成功、重力落桌、位置/质量扰动、只读状态和后端协议。</li>
+<li>视频没有快进或删除失败阶段；按仿真时钟 25fps 采样。每份 result.json 记录运行时源代码哈希和相机配置。等待中的树可能显示 FAILURE，表示前提未就绪，并非任务失败。</li>
+</ul><h3>代码目录</h3><pre>/Users/yishuaicai/mywork/mrbtp-demo
+├── backends/mujoco/                  # physics / controller / renderer / backend
+├── core/envs/mujoco/behavior_lib/     # Transfer + At / Free / Clear / Capable
+├── scenes/mujoco/                    # initial / goal / robots / routes / objects
+├── examples/mujoco/run.py            # CLI，真正由生成的行为树驱动
+└── outputs/mujoco/                   # 本页面、视频、树和物理证据</pre><h3>在 mrbtp-demo 根目录重跑</h3><pre>PY=/Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python
+$PY examples/mujoco/run.py --task panda_relay --video
+$PY examples/mujoco/run.py --task panda_divider --video
+$PY examples/mujoco/run.py --task panda_chain --video
+$PY examples/mujoco/test_physics_bt.py
+$PY examples/mujoco/summarize.py</pre><p>其他机器需设置 MRBTP_PANDA_XML 为 Menagerie Panda XML 的绝对路径（保留 assets 目录），并安装可选依赖。网页只浏览完成的结果；修改场景配置后需重新运行验证。</p></section><footer>结果从真实 rollout 文件生成 · 仿真计时包括 0.6s 初始物理稳定 · 视频从稳定后开始 · 没有声称连续规划完备性或旧任务全面升级。</footer></main></html>

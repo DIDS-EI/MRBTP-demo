@@ -1,0 +1,44 @@
+{
+  "frozen_at": "2026-11-12T11:23:51.965563+08:00",
+  "phase": "before_independent_suite_authoring",
+  "files": {
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/audit_peer_verification.py": "7624f687216396d6955b9a824634737faddb56be04f6f97f74b2c8d92253fb4e",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/bt_runtime.py": "6e62b987be8c17ae40e49c2d051a3b652995084947c50d16e2d1c2139a9e9955",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/coordination.py": "763a1cb8e9fc506fe92b716362664e8750e7cb3aa751bed03bba9051b5f1b4df",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/heldout_rules.py": "681b257ee5be24bb41d976ea5819b0e1526e8922901f719a5f0081db519258c9",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/intent_client.py": "4f9787d03b6cc024faa06c0c94fe31c5e4f9b90e296cbdcd714a676763f1b40a",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/peer_verification.py": "10776e81a39eb1b75c5c7ac961533f5a8d6401e091534bb03f5343227c9c20ba",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/render.py": "406a95c20c6db89e14d5c8d8a6f5ecd986eba1164c0a364334b5ce8532a51d39",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/run.py": "0716411ab7bc125363963f5706ad0b383b59d17e86baa2c5d091d69d34e5f8fc",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/run_heldout.py": "f1d7011af3050e07bc64f7a94387667cac3c6ed67a5666422fed3dffd67a683b",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/run_neuro.py": "750a1e62304aa6db0966ac1850a4d3a18127d90d1bbef9da5330ccf76f307515",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/task_updates.py": "43c4ee9417c1ec4444d1a19b76c1ceea1cce2c7283e45fcd48e0ef0a65e788bc",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/test_heldout.py": "34a94014259be5b9baca2712cf67f9330056f3ddad2dd697b367dc007e5aa733",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/test_neuro.py": "7274b5da3dac9bb983e1936696583a675498d7c9e59a7f65745541b59655a9ec",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/test_peer_verification.py": "9e552b37ab09b080c05799dd3cad686e80a4dab28df64c34956a717c4202b641",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/test_task_updates.py": "e5b9718675bfdd4069b86dae65305995fad94ce704c877b7ba142328913ac461"
+  },
+  "system_prompt": "unchanged from peer_verification_v2",
+  "baselines": [
+    "previous exact-template parser",
+    "conservative lexical parser with negation, uncertainty, time, action scope and sender conflict"
+  ],
+  "case_count": 12,
+  "classes": {
+    "true": 4,
+    "false": 4,
+    "unknown": 4
+  },
+  "families": [
+    "paraphrase",
+    "reference",
+    "conflict"
+  ],
+  "primary_metric": "correct belief + correct action + supporting report evidence; unknown must ask go2",
+  "max_model_calls": 12,
+  "retries": 0,
+  "workers": 3,
+  "http_timeout_seconds": 180,
+  "physical_rollouts_this_phase": 0,
+  "data_policy": "Synthetic independent challenge set; not population inference. No prompt/rule tuning or removal of cases after outputs."
+}

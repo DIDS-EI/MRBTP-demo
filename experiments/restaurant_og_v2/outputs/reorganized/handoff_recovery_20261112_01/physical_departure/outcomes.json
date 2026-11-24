@@ -1,0 +1,637 @@
+[
+  {
+    "phase": "old",
+    "request": {
+      "context": {
+        "request_id": "recovery-physical_departure-v1",
+        "robot": "fetch1",
+        "time": 112.17327595793176,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-physical_departure-v1-m1",
+            "time": 112.17327595793176,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 112.17335274990182,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "outcome": {
+      "status": "valid",
+      "extraction": {
+        "request_id": "recovery-physical_departure-v1",
+        "claims": [
+          {
+            "message_id": "recovery-physical_departure-v1-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "当前允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备当前已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 22.207872958038934,
+        "usage": {
+          "prompt_tokens": 479,
+          "completion_tokens": 1577,
+          "total_tokens": 2056
+        },
+        "semantic_input": {
+          "request_id": "recovery-physical_departure-v1",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "recovery-physical_departure-v1-m1",
+              "speaker": "go2",
+              "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 134.3839970419649,
+      "observed_at": 134.39011166698765,
+      "observed_sim_time": 198.28000000021865,
+      "submitted_at": 112.17335274990182,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "sample": {
+      "event": "response_observed",
+      "stage": "blocked",
+      "active_phase": "old",
+      "check": {
+        "checked_at": 134.39015333296265,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 198.28000000021865,
+        "context": {
+          "request_id": "recovery-physical_departure-v1",
+          "robot": "fetch1",
+          "time": 112.17327595793176,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-physical_departure-v1-m1",
+              "time": 112.17327595793176,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 134.39015333296265,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(fetch1,initial)",
+            "AtBase(fetch1,retreat)",
+            "AtBase(fetch1,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(retreat0)",
+            "Completed(walk)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": false,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "evaluated",
+        "result": {
+          "request_id": "recovery-physical_departure-v1",
+          "permission": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "readiness": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "report_decision": "proceed",
+          "ask_peer": null,
+          "policy": {
+            "trusted_speakers": [
+              "go2",
+              "fetch0"
+            ],
+            "max_age": 120.0,
+            "query_peer": "go2"
+          },
+          "boundary": "Conditional on authentic reports and correct interpretation. Reported permission and reported readiness are separate beliefs, neither is a receiver sensor observation. This is a start-only contract, not continuous monitoring or safe interruption.",
+          "physical_guard": {
+            "value": "false",
+            "reason": "physical_start_preconditions",
+            "missing_facts": [
+              "Docked(fetch1,work)"
+            ],
+            "robot_idle": false,
+            "resource_free": true,
+            "observed_at": 134.39015333296265,
+            "max_age": 0.5
+          },
+          "decision": "hold",
+          "start_allowed": false,
+          "checked_at": 134.39015333296265,
+          "lifecycle": "admission_only; running-skill interruption is not implemented"
+        },
+        "start_allowed": false
+      },
+      "fetch1_xy": [
+        2.387314094024727,
+        -2.3800639371063603
+      ],
+      "work_distance_m": 2.1805968539317497,
+      "retreat_distance_m": 0.023630040501713422,
+      "base_allowed_probe": false,
+      "required_physical_facts_present": false,
+      "departure_completed": false,
+      "return_completed": false,
+      "future_pending": false,
+      "started": [
+        "load",
+        "nav0",
+        "nav1",
+        "pending_retreat1",
+        "retreat0",
+        "walk"
+      ],
+      "permissions": {
+        "fetch1": "RetreatPending(fetch1)"
+      }
+    }
+  },
+  {
+    "phase": "new",
+    "request": {
+      "context": {
+        "request_id": "recovery-physical_departure-v2",
+        "robot": "fetch1",
+        "time": 158.95980962493923,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-physical_departure-v2-m1",
+            "time": 158.95980962493923,
+            "speaker": "go2",
+            "message": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 158.9598550829105,
+      "submitted_sim_time": 235.12000000039455
+    },
+    "outcome": {
+      "status": "valid",
+      "extraction": {
+        "request_id": "recovery-physical_departure-v2",
+        "claims": [
+          {
+            "message_id": "recovery-physical_departure-v2-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "parcel 在 goal 目前允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备目前已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 22.08643208409194,
+        "usage": {
+          "prompt_tokens": 490,
+          "completion_tokens": 1606,
+          "total_tokens": 2096
+        },
+        "semantic_input": {
+          "request_id": "recovery-physical_departure-v2",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "recovery-physical_departure-v2-m1",
+              "speaker": "go2",
+              "text": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 181.0466694579227,
+      "observed_at": 181.04891604196746,
+      "observed_sim_time": 274.72000000058364,
+      "submitted_at": 158.9598550829105,
+      "submitted_sim_time": 235.12000000039455
+    },
+    "sample": {
+      "event": "response_observed",
+      "stage": "renewed",
+      "active_phase": "new",
+      "check": {
+        "checked_at": 181.04895429196768,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 274.72000000058364,
+        "context": {
+          "request_id": "recovery-physical_departure-v2",
+          "robot": "fetch1",
+          "time": 158.95980962493923,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-physical_departure-v2-m1",
+              "time": 158.95980962493923,
+              "speaker": "go2",
+              "message": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 181.04895429196768,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(pending_retreat1)",
+            "Completed(retreat0)",
+            "Completed(return_work1)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "evaluated",
+        "result": {
+          "request_id": "recovery-physical_departure-v2",
+          "permission": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-physical_departure-v2-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-physical_departure-v2-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "readiness": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-physical_departure-v2-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-physical_departure-v2-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "report_decision": "proceed",
+          "ask_peer": null,
+          "policy": {
+            "trusted_speakers": [
+              "go2",
+              "fetch0"
+            ],
+            "max_age": 120.0,
+            "query_peer": "go2"
+          },
+          "boundary": "Conditional on authentic reports and correct interpretation. Reported permission and reported readiness are separate beliefs, neither is a receiver sensor observation. This is a start-only contract, not continuous monitoring or safe interruption.",
+          "physical_guard": {
+            "value": "true",
+            "reason": "physical_start_preconditions",
+            "missing_facts": [],
+            "robot_idle": true,
+            "resource_free": true,
+            "observed_at": 181.04895429196768,
+            "max_age": 0.5
+          },
+          "decision": "proceed",
+          "start_allowed": true,
+          "checked_at": 181.04895429196768,
+          "lifecycle": "admission_only; running-skill interruption is not implemented"
+        },
+        "start_allowed": true
+      },
+      "fetch1_xy": [
+        1.114381783600264,
+        -0.6381105457661364
+      ],
+      "work_distance_m": 0.023126339257914158,
+      "retreat_distance_m": 2.1810705278095295,
+      "base_allowed_probe": true,
+      "required_physical_facts_present": true,
+      "departure_completed": true,
+      "return_completed": true,
+      "future_pending": false,
+      "started": [
+        "load",
+        "nav0",
+        "nav1",
+        "pending_retreat1",
+        "retreat0",
+        "return_work1",
+        "walk"
+      ],
+      "permissions": {},
+      "old_against_current": {
+        "checked_at": 181.0494726669276,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 274.72000000058364,
+        "context": {
+          "request_id": "recovery-physical_departure-v2",
+          "robot": "fetch1",
+          "time": 158.95980962493923,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-physical_departure-v2-m1",
+              "time": 158.95980962493923,
+              "speaker": "go2",
+              "message": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 181.0494726669276,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(pending_retreat1)",
+            "Completed(retreat0)",
+            "Completed(return_work1)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "unavailable",
+        "reason": "input_revision_changed",
+        "start_allowed": false
+      },
+      "old_original": {
+        "checked_at": 181.04990295798052,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 274.72000000058364,
+        "context": {
+          "request_id": "recovery-physical_departure-v1",
+          "robot": "fetch1",
+          "time": 112.17327595793176,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-physical_departure-v1-m1",
+              "time": 112.17327595793176,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 181.04990295798052,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(pending_retreat1)",
+            "Completed(retreat0)",
+            "Completed(return_work1)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "evaluated",
+        "result": {
+          "request_id": "recovery-physical_departure-v1",
+          "permission": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "readiness": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-physical_departure-v1-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "report_decision": "proceed",
+          "ask_peer": null,
+          "policy": {
+            "trusted_speakers": [
+              "go2",
+              "fetch0"
+            ],
+            "max_age": 120.0,
+            "query_peer": "go2"
+          },
+          "boundary": "Conditional on authentic reports and correct interpretation. Reported permission and reported readiness are separate beliefs, neither is a receiver sensor observation. This is a start-only contract, not continuous monitoring or safe interruption.",
+          "physical_guard": {
+            "value": "true",
+            "reason": "physical_start_preconditions",
+            "missing_facts": [],
+            "robot_idle": true,
+            "resource_free": true,
+            "observed_at": 181.04990295798052,
+            "max_age": 0.5
+          },
+          "decision": "proceed",
+          "start_allowed": true,
+          "checked_at": 181.04990295798052,
+          "lifecycle": "admission_only; running-skill interruption is not implemented"
+        },
+        "start_allowed": true
+      }
+    }
+  }
+]

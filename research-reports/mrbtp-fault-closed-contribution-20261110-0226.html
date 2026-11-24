@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRBTP 扩刊：新增贡献命题与停止门禁</title>
+<style>
+:root{--bg:#0d1117;--bg-2:#161b22;--bg-3:#1f242c;--border:#30363d;--text:#e6edf3;--text-dim:#9aa4b2;--accent:#58a6ff;--accent-2:#79c0ff;--green:#3fb950;--orange:#d29922;--red:#f85149;--code-bg:#0b1020}
+*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text)}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.75;font-size:15px}.layout{display:grid;grid-template-columns:250px 1fr;min-height:100vh}aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg-2);border-right:1px solid var(--border);padding:28px 18px}aside.toc h2{font-size:13px;color:var(--text-dim)}aside.toc ol{padding-left:20px}aside.toc li{margin:9px 0}aside.toc a{color:var(--text);font-size:14px}main{max-width:1140px;width:100%;margin:auto;padding:44px 42px 70px}header{margin-bottom:32px;padding-bottom:24px;border-bottom:1px solid var(--border)}h1{font-size:29px;line-height:1.35;margin:0 0 12px}.subtitle,.dim{color:var(--text-dim)}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.meta span,.badge{background:var(--bg-3);border:1px solid var(--border);padding:3px 9px;border-radius:5px;font-size:12px}.badge.warn{color:var(--orange)}section{margin:34px 0;scroll-margin-top:22px}h2{font-size:22px;border-left:4px solid var(--accent);padding-left:10px}h3{font-size:17px;color:var(--accent-2);margin-top:24px}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}code{background:var(--code-bg);color:var(--accent-2);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere;font-family:"SF Mono",Menlo,Consolas,monospace;font-size:13px}blockquote,.callout{border-left:3px solid var(--accent);background:var(--bg-2);padding:14px 18px;margin:16px 0;border-radius:0 6px 6px 0}.callout.warn{border-color:var(--orange)}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:15px 0;font-size:13.5px}th,td{border:1px solid var(--border);padding:9px 10px;text-align:left;vertical-align:top}th{background:var(--bg-3);color:var(--accent-2)}tr:nth-child(even) td{background:var(--bg-2)}sup.cite a{font-size:11px;margin-left:3px;white-space:nowrap}.timeline{list-style:none;padding-left:17px;border-left:2px solid var(--border)}.timeline li{position:relative;padding:7px 0 7px 17px}.timeline li:before{content:"";position:absolute;left:-23px;top:19px;width:10px;height:10px;border-radius:50%;background:var(--accent)}ol.references{padding-left:24px}ol.references li{margin:10px 0;overflow-wrap:anywhere;color:var(--text-dim);font-size:13px}footer{border-top:1px solid var(--border);padding-top:18px;margin-top:42px;color:var(--text-dim);font-size:12px}@media(max-width:950px){.layout{grid-template-columns:1fr}aside.toc{position:static;height:auto}main{padding:28px 20px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="toc"><h2>目录</h2><ol>
+<li><a href="#decision">结论与研究目标</a></li>
+<li><a href="#evidence">原稿与既有负证据</a></li>
+<li><a href="#literature">直接相关方法</a></li>
+<li><a href="#candidate">唯一候选贡献命题</a></li>
+<li><a href="#obligations">模型与证明义务</a></li>
+<li><a href="#witness">语义区分，不以小例充当创新</a></li>
+<li><a href="#gates">继续／停止门禁</a></li>
+<li><a href="#timeline">方法演进与证据限制</a></li>
+<li><a href="#references">参考资料</a></li>
+</ol></aside>
+<main>
+<header><h1>MRBTP 扩刊：新增贡献命题与停止门禁</h1><div class="subtitle">从“串行证明与并发执行不对应”收窄到“故障闭包的结构化可恢复性证书”。这是研究决策，不是新算法或已证明创新。</div><div class="meta"><span>2026-11-10</span><span>类型：academic · 有限边界核查</span><span>未运行新实验</span><span>未修改规划／执行算法</span><span>未将候选写入论文贡献</span></div></header>
+
+<section id="decision"><h2>1. 结论与研究目标</h2>
+<div class="callout"><strong>结论：目前仍不能认定 T-RO 核心新贡献成立。</strong>可以明确一个待证明的贡献命题：<strong>利用 MRBTP 的回归分支结构，提取并增量维护故障闭包的可恢复性证书，以此约束异步并发执行，在有界永久能力失效下保持真实目标的有限完成性。</strong>真正可能新增的部分是结构化证书的构造、保持和覆盖／代价优势；不是“故障后切换备份”，也不是给既有获胜集合综合换一个名称。<sup class="cite"><a href="#ref-1">[1]</a><a href="#ref-2">[2]</a><a href="#ref-4">[4]</a><a href="#ref-12">[12]</a></sup></div>
+<p><strong>研究问题：</strong>在明确限制的动作与故障模型内，能否从已有回归分支图中得到一个可核查的执行证书，允许实质并发，同时保证可控决策不会提前耗尽未来故障所需的恢复路径；其计算是否确实利用了 MRBTP 结构，而非全状态综合的重编码？这是本报告提出的研究命题，尚无构造或定理。</p>
+<p><strong>检索查询组：</strong>“behavior tree concurrent liveness synthesis fault recovery”；“Specification-guided behavior tree synthesis and execution”；“behavior tree fault / synthesis”；“fault tolerant nonblocking supervisory control synthesis”；“Cimatti Pistore Roveri Traverso strong cyclic planning”；“behavior tree recoverability certificate concurrency”。前序核查还覆盖并发 BT、时序计划编译、SADG、扩展收敛与 contingency monitors。<sup class="cite"><a href="#ref-7">[7]</a><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a><a href="#ref-10">[10]</a><a href="#ref-11">[11]</a><a href="#ref-12">[12]</a><a href="#ref-13">[13]</a><a href="#ref-14">[14]</a></sup></p>
+<p><strong>执行决策：</strong>只保留这一项候选；不重开已归档的“更大并发批次”或重复扩展优化项目，不运行预算扫描，不立即实施局部证书、故障规划器、LLM 或实机系统。完成边界判断不等于已完成理论方法。<sup class="cite"><a href="#ref-3">[3]</a><a href="#ref-4">[4]</a></sup></p>
+</section>
+
+<section id="evidence"><h2>2. 原稿与既有负证据必须一起约束选题</h2>
+<h3>2.1 原论文已经承诺过什么</h3>
+<p>实际提交稿的本地冻结文本第310—321行明确要求适当串行顺序，并提出执行期死锁检测、仅在例外时串行化。因此，单纯补一个“平时并发、异常串行”的机制仍可能是在兑现原稿承诺，不足以自动成为新增研究贡献。原稿也已有备份结构与意图共享，不能再次列为扩刊新方法。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+<blockquote>“This proposition requires the assumption that robots execute in an appropriate order ... otherwise, deadlocks or departures from the ROA could occur.” <sup class="cite"><a href="#ref-1">[1]</a></sup></blockquote>
+<p>现稿第247—283行已把完成保证绑定到 <code>(Φ, σρ)</code>，明示 <code>σρ</code> 与 Burridge 顺序组合和团队级 <code>Fallback</code> 的关系；并发只有在可串行化且其序列符合该调度器时才继承该保证。共同执行矩阵没有使用该调度器，不能用矩阵成功验证此定理或任意故障下完成性。<sup class="cite"><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a><a href="#ref-5">[5]</a><a href="#ref-6">[6]</a></sup></p>
+<h3>2.2 不能忘记已经做过、并已归档的候选</h3>
+<p>既有并发判别不是空白：首轮精确串行秩参考在33个串行成功域状态内成功，但相对同动作规则额外放行状态为0；第二轮8例找到2条“不同动作仍可下降”的证据，V参考与简单基线同为2批完成，前者3动作、后者2动作，严格完工收益证据为0。不可逆消费后的恢复失败对应无解终态，不能当作“仍可解却死锁”。这些是已有记录，未在本轮重跑。<sup class="cite"><a href="#ref-4">[4]</a><a href="#ref-16">[16]</a></sup></p>
+<div class="callout warn"><strong>因此不得把“局部进展证书允许更多并发”重新包装成新发现。</strong>候选必须处理此前未建立的故障闭包与结构化计算问题，并重新通过理论区别门禁；一个更大的动作批次、一条不可逆反例或少一次重规划都不够。<sup class="cite"><a href="#ref-3">[3]</a><a href="#ref-4">[4]</a></sup></div>
+</section>
+
+<section id="literature"><h2>3. 直接相关方法与新颖性威胁</h2>
+<p class="dim">表中“未确认”指本次证据不足，不代表论文没有该能力。引用数及未列出的机构信息未核查；不以引用数作为创新判断。</p>
+<div class="scroll"><table><thead><tr><th>工作／作者／年份</th><th>已读取或已记录的对象</th><th>对候选的约束</th><th>证据等级</th></tr></thead><tbody>
+<tr><td>Sequential Composition · Burridge / Rizzi / Koditschek · 1999</td><td>基于控制器准备关系与有效域的优先顺序组合。</td><td>优先级、rank下降、串行回退本身不是新增原理；现稿已明示对应关系。</td><td>现稿明确引述＋期刊条目。<a href="#ref-2">[2]</a> <a href="#ref-5">[5]</a></td></tr>
+<tr><td>How Behavior Trees Modularize Hybrid Control Systems… · Colledanchise / Ögren · 在线2016，卷期2017</td><td>BT与顺序组合的对应及模块化分析；现稿引用其 Lemma 9。</td><td>“把跨机器人分支整理成虚拟团队 Fallback”不能单独作为新增理论。</td><td>现稿对应＋出版条目；未重新逐定理核验全文。<a href="#ref-2">[2]</a> <a href="#ref-6">[6]</a></td></tr>
+<tr><td>Handling Concurrency in Behavior Trees · Colledanchise / Natale · 2021</td><td>进度同步、资源同步、优先级和同步装饰器；可读正文讨论性质保持条件。</td><td>同步装饰器、资源协调和避免饥饿不应重命名为新算法；仍需与其形式化条件比较。</td><td>全文读取在VIII-A定义处截断；未核实全部FTS／活性定理。<a href="#ref-7">[7]</a></td></tr>
+<tr><td>Specification-guided BT synthesis and execution… · Tadewos / Redwan Newaz / Karimoddini · 2022</td><td>F-LTL分解，计算安全／可达区域、winning sets和paths，组合在线生成的子BT；摘要声称保证规格满足。</td><td><strong>最直接的新颖性威胁之一：</strong>“获胜集合＋运行时BT＋完成保证”已有。候选须证明具体结构化优势，不能只改术语。</td><td>目录完整摘要；ScienceDirect正文不可读，未认证全部证明。<a href="#ref-12">[12]</a></td></tr>
+<tr><td>An Extended Convergence Result… · Sprague / Ögren · 2023</td><td>准备图／强连通分量及有限时间退出条件，分析允许循环切换的收敛。</td><td>一般图循环、rank或阶段退出证明并非新贡献；故障闭包与执行映射才是待区分对象。</td><td>前序部分正文核查；不声称覆盖所有细节。<a href="#ref-10">[10]</a></td></tr>
+<tr><td>Receding Horizon Re-ordering of Multi-Agent Execution Schedules · Berndt 等 · 2023</td><td>固定路径SADG重排、未启动动作切换、无环与递归可行性。</td><td>固定动作计划重排序和无环保证已存在；要区分备用动作选择与永久能力删除，不能仅改依赖图。</td><td>前序正文部分读取；永久失效会影响“动作最终完成”的前提，不据此断言方法不可扩展。<a href="#ref-9">[9]</a></td></tr>
+<tr><td>Constructing BTs from Temporal Plans… · Zapf 等 · 2024</td><td>Plan→STN→BT；条件、威胁、时长约束和必要并发，条件性的正确执行结果。</td><td>同一固定计划的并发保持及BT编译不是新方法；候选研究对象须包括失败后可选择的其他回归路径。</td><td>前序正文核查；没有据未读到内容否定一般故障扩展。<a href="#ref-8">[8]</a></td></tr>
+<tr><td>Verification of BTs with Contingency Monitors · Serbinowska 等 · 2024</td><td>LTL监控、指定响应和nuXmv组合验证。</td><td>“加监控／shield／模型检查”不能单独称新贡献；验证一个给定系统不等于构造满足保证的高效执行策略。</td><td>前序正文核查。<a href="#ref-11">[11]</a></td></tr>
+<tr><td>Weak, Strong, and Strong Cyclic Planning… · Cimatti / Pistore / Roveri / Traverso · 2003</td><td>非确定规划中不同目标达成语义与符号模型检查。</td><td>对故障分支量化的目标策略不能被当作首次提出；完整状态空间强规划是必要对照框架。</td><td>机构条目及摘要检索；未重新读全篇。<a href="#ref-13">[13]</a></td></tr>
+<tr><td>Structured Synthesis of Fault-Tolerant Supervisory Controllers · 2018</td><td>检索摘要已明确故障容错监督综合以及模型／要求的结构化组织。</td><td>一般故障监督综合是已有路线；nonblocking不能不加条件地写成所有运行有限完成。</td><td>检索元数据；正文被验证页阻挡。作者及完整保证未核查。<a href="#ref-14">[14]</a></td></tr>
+<tr><td>Correct-by-Construction BT Synthesis from STL… · Dong / Huang / Han · 2026线索</td><td>API与可读页面报告STL片段、增广状态、winning sets及运行时约束。</td><td>最新高相关线索，再次提示“证书／获胜集合约束BT”不是足够的区分。</td><td><strong>元数据未独立交叉核查；仅线索，不以其证明有效性或声称证明有误作为创新依据。</strong> <a href="#ref-15">[15]</a></td></tr>
+</tbody></table></div>
+<blockquote>2022摘要：“Then, the safe and reachable regions are calculated to identify the winning set for the sub-BTs and the associated winning paths.” <sup class="cite"><a href="#ref-12">[12]</a></sup></blockquote>
+<p><strong>合成判断：</strong>串行组合、同步、时序计划编译、监督综合与BT形式化构造已有成熟入口。没有证据支持“别人只能串行，所以我们给并发保证就是首次”的叙述。也没有完成足以排除所有直接等价方法的穷尽检索。<sup class="cite"><a href="#ref-5">[5]</a><a href="#ref-7">[7]</a><a href="#ref-8">[8]</a><a href="#ref-12">[12]</a><a href="#ref-13">[13]</a><a href="#ref-14">[14]</a></sup></p>
+</section>
+
+<section id="candidate"><h2>4. 唯一候选：故障闭包的结构化可恢复性证书</h2>
+<p><strong>工作名：</strong>Structure-Based Recoverability Certificates for Fault-Tolerant Concurrent MRBTP Execution。只作为研究标签，不作为已成立算法名称或论文贡献声明。</p>
+<h3>4.1 新研究对象具体是什么</h3>
+<p>不是仅问“当前两动作是否互相干扰”，也不只是“故障后有没有路径”。要问：<strong>当前并发准入和提交，会不会使某个允许的未来故障摧毁所有剩余完成路径；能否在选择动作时就避免这种损失？</strong>这把已有备用结构从被动接替资源，提升为执行过程中必须保持的恢复能力对象。该提升是本报告提出的待证明研究要求，不是原系统已有性质。</p>
+<p>候选证书至少需关联：真实状态支持的条件、剩余机器人／能力、未完成动作及其可能提交结果、剩余故障预算，以及通向真实Goal的后续分支。意图只表示在飞动作，不能把预测效果算作已兑现资源。后续路线是否仍可用必须从真实状态、动作模型和故障模式核查。<sup class="cite"><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a></sup></p>
+<h3>4.2 哪一部分才可能成为方法贡献</h3>
+<ol>
+<li><strong>证书构造：</strong>利用回归条件／分支图提取对受限故障模型闭合的可恢复域及进展证据，而非直接枚举所有世界状态、联合动作和故障模式后调用通用综合。</li>
+<li><strong>增量保持：</strong>准入、完成、取消或能力删除只更新受影响的支持关系；给出可检查的并发放行规则，同时禁止耗尽关键恢复资源的决策。</li>
+<li><strong>覆盖与代价界：</strong>证明签发证书的状态／并发集在所述模型下确实有限完成，并说明保守性、证书规模和更新时间。若要声称相对完备或最大许可，还必须单独证明。</li>
+</ol>
+<p>三者现在都未实现或证明。尤其<strong>不能要求一般STRIPS问题获得无条件多项式故障策略</strong>，也不能把指数大的展开图换名为“结构化证书”后声称效率改进。复杂度必须以动作／谓词／分支图／故障族和实际证书规模分别计量。</p>
+<h3>4.3 与既有方法的真正区别义务</h3>
+<ul>
+<li>相对 <code>σρ</code>：不只重放一条已给出的优先串行序列；须覆盖明确的异步并发、故障取消与备用路径变化。只允许原调度器等价串行化是证明边界修补，不足以支持这一候选。<sup class="cite"><a href="#ref-2">[2]</a></sup></li>
+<li>相对固定Plan／STN／SADG：研究允许不同分支路径的能力残余，而非仅重排一组已选定动作。不能声称这些方法原则上无法加入备用路径。<sup class="cite"><a href="#ref-8">[8]</a><a href="#ref-9">[9]</a></sup></li>
+<li>相对通用获胜集合／故障监督综合：保证思想不新；必须是回归结构产生了可证明的压缩、增量性、保守性边界或更好的保证—代价关系。若仍需同等规模的完整游戏，候选即退化。<sup class="cite"><a href="#ref-12">[12]</a><a href="#ref-13">[13]</a><a href="#ref-14">[14]</a></sup></li>
+<li>相对已归档V参考：不得复用“接受更多批次”作为价值证据；必须处理新故障模型并给出实际的覆盖／计算优势。<sup class="cite"><a href="#ref-4">[4]</a></sup></li>
+</ul>
+</section>
+
+<section id="obligations"><h2>5. 模型边界与证明义务</h2>
+<p>以下是<strong>建议的最窄研究规格</strong>，不是修改现有实验契约：有限事实；已知确定动作；正的有界时长；启动与提交检查真实前提；同机器人互斥；共享状态中的负干扰受控；故障完全可见、永久删除指定能力、取消失效机器人的在飞动作且不提交其效果。先只讨论预声明故障族中的至多一次失效，不同时加入丢包、未知动力学、部分完成副作用或联合动作。已有统一契约提供的是这些语义的参考边界，不提供本候选定理。<sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+<div class="scroll"><table><thead><tr><th>义务</th><th>必须给出的内容</th><th>不可偷换的假设</th></tr></thead><tbody>
+<tr><td>状态与量词</td><td>配置包含真实状态、在飞动作／剩余时长、失效集合和剩余预算。需要的是“存在同一个在线策略，使所有模型内故障及合法完成顺序都达成目标”。</td><td>“每个故障事后各有一条路径”不自动等于存在统一可执行的抗故障策略；不得选取有利提交顺序。</td></tr>
+<tr><td>故障闭包</td><td>签发证书的配置，在每个允许故障、取消和相应提交边界之后仍有有效证书，或已达真实Goal。</td><td>不能预先假定“策略执行后所有故障都仍可解”，然后把这一假定当作保持可恢复性的研究结果。</td></tr>
+<tr><td>并发保持</td><td>被许可集合的所有合法完成前缀，而不仅最终批次状态，都满足证书条件；明确不等时完成及故障与到期提交的边界顺序。</td><td>最终批次可串行化不证明中途故障后仍可恢复；两两无读写冲突不自动保证后续任务路径。</td></tr>
+<tr><td>进展</td><td>故障次数有界、动作在给定时间内完成，并且策略不能无期限等待或反复重做；给出有限事件／时间内的严格进展。</td><td>不变性／nonblocking只保留“还可能完成”，不等于所有受控运行最终完成。rank／字典序证明工具本身也不是新贡献。</td></tr>
+<tr><td>工件覆盖</td><td>明示证书针对已有Φ还是扩展的回归图；若原规划早停／剪枝导致备用路径缺失，需计入补全或离线构造成本。</td><td>不假定原Φ保留所有残余故障所需路径；证书缺失只表示未覆盖，不能自动宣判世界无解。</td></tr>
+<tr><td>表示与计算</td><td>给出证书规模、初始化与更新的复杂度；列出不适用动作／故障结构。相对完备性仅可在明确子类中声称。</td><td>不得把故障族或状态爆炸藏进“图大小”，也不得以离线不计费制造在线优势。</td></tr>
+</tbody></table></div>
+<p><strong>目标定理的精确形状：</strong>若初始真实执行配置属于构造出的证书域，且执行器始终遵守被证明的准入和更新规则，那么对预声明故障族内、预算内的每个故障时序及模型允许的完成顺序，系统安全并在有限时间达成真实Goal；证书域外不作无解或必然失败断言。这只是待证明规格，<strong>本轮没有此定理</strong>。</p>
+<p><strong>通用参考不能省略：</strong>同样的有限配置模型可以交给目标可达游戏／非确定规划作为正确性参考。若结构化构造只是这个参考的不动点、策略与rank换了记号，则没有足够方法区别。经典强规划已区分目标达成语义；本报告不把这种量词区别声称为原创。<sup class="cite"><a href="#ref-13">[13]</a></sup></p>
+</section>
+
+<section id="witness"><h2>6. 语义区分：为何必须保护故障前的选择</h2>
+<p><strong>以下是纸面推演，不是新实验、自动生成MRBTP树的反例或创新证据。</strong>它只解释“当前不冲突”和“未来故障后仍可完成”的区别。既有不可逆消费实验已经说明事后恢复可能因无解失败；不重新运行该任务族。<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+<p>假设初始有一次性资源 <code>q</code>，两机器人均存活，目标 <code>g</code>：</p>
+<ul>
+<li>R1：<code>Prepare1</code> 使用 <code>q</code> 生成 <code>p1</code> 并删除 <code>q</code>；<code>Finish1</code> 需要 <code>p1</code> 和R1存活，添加 <code>g</code>。</li>
+<li>R2：<code>Prepare2</code> 使用但不删除 <code>q</code>，生成 <code>p2</code>；<code>Finish2</code> 需要 <code>p2</code> 和R2存活，添加 <code>g</code>。</li>
+<li>所有动作另有本机器人存活前提；永久失效只删除存活事实，取消未提交动作，不删除已完成事实；最多一台失效，目标事实不会因失效被撤销。</li>
+</ul>
+<p>先执行R1的准备动作没有任何在飞动作冲突；但若R1在该动作提交后、完成目标前失效，资源 <code>q</code> 已消耗，R2无法准备，任务无解。反之，先走R2路线保留 <code>q</code>：若R2失效，未用完的资源允许R1完成；若R1失效，R2继续；无故障则R2完成。这说明有些失败终态是故障前可控选择造成的，不能把它们全部排除为“环境原本不可解”。</p>
+<div class="callout warn"><strong>这一推演仍不能证明候选相对经典方法新颖。</strong>改变顺序的普通串行策略已经能处理它；通用故障策略综合也可建模它。且实际MRBTP的早停、剪枝、分支优先级可能不保留两条完整路线。因此下一理论门禁必须落到真实生成的Φ或明确计费的扩展工件上，并证明超出简单优先顺序与通用综合重编码的区别，而不能直接把这张纸面图变成又一轮小例工程。</div>
+</section>
+
+<section id="gates"><h2>7. 有限继续／停止门禁</h2>
+<div class="scroll"><table><thead><tr><th>门禁</th><th>只接受的交付</th><th>立即停止／降级条件</th><th>当前状态</th></tr></thead><tbody>
+<tr><td>G1：对象不同</td><td>写出故障闭包配置、量词和目标规格；明确与原稿备份、σρ、2022winning-set框架及归档V参考的区别。</td><td>问题仅为原串行证明补假设，或与现有获胜集合综合直接同构而无进一步结构收益。</td><td>问题规格已收窄；方法新颖性未通过。</td></tr>
+<tr><td>G2：结构方法成立</td><td>一份纸面构造和证明：证书怎样从回归图提取，怎样在删除／异步提交下保持，怎样保证有限进展。</td><td>必须重新枚举同等规模全状态游戏，或把闭包／完成性写成外部假设；只给普通rank、装饰器或shield。</td><td>未构造、未证明；不启动实现。</td></tr>
+<tr><td>G3：非平凡区别</td><td>一个绑定真实Φ／明确扩展工件的理论分离见证或实例族：有实质并发与故障接替；相对自然基线存在保证覆盖或表示／更新代价优势。</td><td>只比保守弱基线；只多放行动作而无覆盖／代价优势；依赖预算unknown、删除备份或不一致故障模型。</td><td>没有此证据；既有V小例完工优势为0。</td></tr>
+<tr><td>G4：之后才验证</td><td>只有前三项通过，才另行决定最小实现及评测范围；计入初始化、证书、构造、更新和恢复成本。</td><td>以更多实验、实机、LLM或更高预算代替前三项。</td><td>本轮不进入。</td></tr>
+</tbody></table></div>
+<p><strong>推荐下一步：</strong>若继续，只做G2／G3的一次纸面可行性推导，先明确受限模型并寻找结构化构造及分离见证，不建设新框架。若推导落回通用综合、串行回退，或无法取得非平凡结构优势，就停止这一候选，保留现有实验作为论文补强，重新决定是否另选扩刊主线。没有理由再扫描预算、增加任务或自动重启局部证书工程。</p>
+<p><strong>目前可以写入论文：</strong>已验证的共同契约结果、适用边界与正负讨论；本报告的候选只能列作研究计划，不进入摘要、贡献列表或已证明定理。现稿及冻结数据均未因本轮研究判断改动。<sup class="cite"><a href="#ref-2">[2]</a><a href="#ref-3">[3]</a></sup></p>
+</section>
+
+<section id="timeline"><h2>8. 方法演进与证据限制</h2>
+<ol class="timeline">
+<li><strong>2021：</strong>并发BT已有进度、资源和优先级同步装饰器。<sup class="cite"><a href="#ref-7">[7]</a></sup></li>
+<li><strong>2022：</strong>规格分解、winning sets及在线BT综合已有直接工作。<sup class="cite"><a href="#ref-12">[12]</a></sup></li>
+<li><strong>2023：</strong>扩展BT收敛与多代理执行计划重排分别研究切换／调度保证。<sup class="cite"><a href="#ref-9">[9]</a><a href="#ref-10">[10]</a></sup></li>
+<li><strong>2024：</strong>时序计划编译与contingency monitors继续补充正确执行和验证路线。<sup class="cite"><a href="#ref-8">[8]</a><a href="#ref-11">[11]</a></sup></li>
+<li><strong>2026线索：</strong>STL任务的BT综合与运行时约束再次出现；元数据、全文证明未独立认证。<sup class="cite"><a href="#ref-15">[15]</a></sup></li>
+</ol>
+<ul>
+<li>Web和arXiv已有命中；这是有限直接相关核查，不是系统综述或“首次”认证。</li>
+<li>iWiki工具未发现，无法核查内网沉淀；前序HackerNews仅作旁证，不用于新颖性结论。</li>
+<li>并发BT正文末尾截断；2022及故障监督论文的ScienceDirect被验证页阻挡。目录／摘要与部分正文不能排除它们的全部扩展能力。</li>
+<li>部分前序正文核查只提供模型及已读定理范围，本轮没有重新抓取每篇全文；表中明确保留此限制。</li>
+<li>2026STL线索未独立交叉认证元数据；不引用自动摘要中的证明批评，不以文献可能存在缺陷支撑我们的创新。</li>
+<li>本轮只创建本HTML并追加研究决策记录：无新实验、无依赖安装、无算法编辑、无Git提交、无记忆修改，不覆盖旧论文或冻结结果。</li>
+</ul>
+</section>
+
+<section id="references"><h2>参考资料</h2><ol class="references">
+<li id="ref-1"><strong>实际提交稿冻结文本。</strong>本地来源；重点310—321行及备份／意图共享段。<a href="../outputs/tro_extension_stage1/candidate_baseline_20261109/candidate_paper_text.txt">candidate_paper_text.txt</a>。身份及冻结边界见[3]、[16]。</li>
+<li id="ref-2"><strong>当前T-RO稿。</strong>本地来源；重点247—283行，Controlled Comparison小节。<a href="file:///Users/yishuaicai/mywork/IEEE-TRO-MRBTP/New_IEEEtran_how-to.tex">New_IEEEtran_how-to.tex</a>。本轮仅只读，不修改。</li>
+<li id="ref-3"><strong>TRO投稿边界核查。</strong>本地来源；第11—12节：统一契约、计时限制、有限预算结论和未成立的核心贡献。<a href="../docs/cys/TRO_SUBMISSION_BOUNDARY_AUDIT_20261109.md">TRO_SUBMISSION_BOUNDARY_AUDIT_20261109.md</a>。</li>
+<li id="ref-4"><strong>既有并发完成保证判别。</strong>本地来源；条件性进展、第二轮结果及归档判断。<a href="../docs/cys/MRBTP_CONCURRENCY_DISCRIMINATION_20261109.md">MRBTP_CONCURRENCY_DISCRIMINATION_20261109.md</a>。</li>
+<li id="ref-5"><strong>Sequential Composition of Dynamically Dexterous Robot Behaviors。</strong>Burridge, Rizzi, Koditschek；IJRR，1999；期刊／DOI条目。<a href="https://doi.org/10.1177/02783649922066385">https://doi.org/10.1177/02783649922066385</a>。</li>
+<li id="ref-6"><strong>How Behavior Trees Modularize Hybrid Control Systems and Generalize Sequential Behavior Compositions, the Subsumption Architecture, and Decision Trees。</strong>Colledanchise, Ögren；IEEE T-RO 33(2)，2017，在线2016；现稿直接对应。<a href="https://doi.org/10.1109/TRO.2016.2633567">https://doi.org/10.1109/TRO.2016.2633567</a>。</li>
+<li id="ref-7"><strong>Handling Concurrency in Behavior Trees。</strong>Colledanchise, Natale；arXiv，2021；部分正文，VIII-A处截断。<a href="https://arxiv.org/html/2110.11813v1">https://arxiv.org/html/2110.11813v1</a>。</li>
+<li id="ref-8"><strong>Constructing Behavior Trees from Temporal Plans for Robotic Applications。</strong>Zapf等；arXiv，2024；前序正文核查。<a href="https://arxiv.org/abs/2406.17379">https://arxiv.org/abs/2406.17379</a>。</li>
+<li id="ref-9"><strong>Receding Horizon Re-ordering of Multi-Agent Execution Schedules。</strong>Berndt等；arXiv，2023；前序部分正文核查。<a href="https://arxiv.org/abs/2312.04190">https://arxiv.org/abs/2312.04190</a>。</li>
+<li id="ref-10"><strong>An Extended Convergence Result for Behaviour Tree Controllers。</strong>Sprague, Ögren；arXiv，2023；前序部分正文核查。<a href="https://arxiv.org/abs/2308.08994">https://arxiv.org/abs/2308.08994</a>。</li>
+<li id="ref-11"><strong>Verification of Behavior Trees with Contingency Monitors。</strong>Serbinowska等；arXiv，2024；前序正文核查。<a href="https://arxiv.org/abs/2411.14162">https://arxiv.org/abs/2411.14162</a>。</li>
+<li id="ref-12"><strong>Specification-guided behavior tree synthesis and execution for coordination of autonomous systems。</strong>T. G. Tadewos, A. A. Redwan Newaz, A. Karimoddini；Expert Systems with Applications 201，2022；Mendeley完整摘要，未核验全文。<a href="https://www.mendeley.com/catalogue/c548a9d3-3b5d-3249-a22c-52425690ae50">目录与摘要</a>；<a href="https://doi.org/10.1016/j.eswa.2022.117022">DOI:10.1016/j.eswa.2022.117022</a>。</li>
+<li id="ref-13"><strong>Weak, Strong, and Strong Cyclic Planning via Symbolic Model Checking。</strong>Cimatti, Pistore, Roveri, Traverso；Artificial Intelligence 147，2003；机构条目／摘要检索。<a href="https://hdl.handle.net/11582/353">https://hdl.handle.net/11582/353</a>。</li>
+<li id="ref-14"><strong>Structured Synthesis of Fault-Tolerant Supervisory Controllers。</strong>2018；检索条目／摘要片段，ScienceDirect正文不可读；不认证全部保证。<a href="https://www.sciencedirect.com/science/article/pii/S2405896318323991">https://www.sciencedirect.com/science/article/pii/S2405896318323991</a>；DOI:10.1016/j.ifacol.2018.09.681。</li>
+<li id="ref-15"><strong>Correct-by-Construction Behavior Tree Synthesis from Signal Temporal Logic Specifications with Application to Robotic Missions。</strong>页面报告Jiaheng Dong, Jingyi Huang, Liang Han，2026；<strong>未独立交叉认证元数据，仅高相关线索</strong>。<a href="https://arxiv.org/html/2607.18731v1">https://arxiv.org/html/2607.18731v1</a>；<a href="https://export.arxiv.org/api/query?search_query=all:%22behavior%20tree%22%20AND%20%28all:%22fault%22%20OR%20all:%22synthesis%22%29&amp;max_results=6&amp;sortBy=submittedDate&amp;sortOrder=descending">本轮arXiv检索API</a>。</li>
+<li id="ref-16"><strong>文档变更日志。</strong>本地来源；2026-11-09并发判别与最小领域实例条目，2026-11-10统一矩阵和有限预算收尾条目。<a href="../docs/cys/DOCUMENT_CHANGE_LOG.md">DOCUMENT_CHANGE_LOG.md</a>。</li>
+</ol></section>
+<footer>MRBTP 扩刊研究决策 · 深色单文件报告 · 生成日期2026-11-10 · 文献范围有限，候选创新与定理均未成立。</footer>
+</main></div>
+</body>
+</html>

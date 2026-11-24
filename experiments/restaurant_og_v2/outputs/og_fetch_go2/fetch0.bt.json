@@ -1,0 +1,89 @@
+{
+  "robot": "fetch0",
+  "type": "ReactiveFallback",
+  "status": "DESIGN_NOT_RUNNING",
+  "children": [
+    {
+      "type": "GoalCondition",
+      "conditions": [
+        "At(parcel,goal)",
+        "TrayEmpty(go2)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(go2,retreat)"
+      ]
+    },
+    {
+      "type": "LocalSequence",
+      "children": [
+        {
+          "type": "GuardedPrimitive",
+          "action": "NavigateDock(fetch0,load_bay)",
+          "wait_for": [
+            "AtBase(fetch0,start)"
+          ],
+          "acquire": [
+            "load_bay"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "Load(fetch0,parcel,go2)",
+          "wait_for": [
+            "At(parcel,source)",
+            "Docked(fetch0,load_bay)",
+            "Docked(go2,pickup)",
+            "TrayEmpty(go2)"
+          ],
+          "acquire": [
+            "load_bay"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "ClearBay(fetch0)",
+          "wait_for": [
+            "On(parcel,go2)"
+          ],
+          "acquire": [
+            "load_bay"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "Retreat(fetch0)",
+          "wait_for": [
+            "BayClear(fetch0,load_bay)"
+          ],
+          "acquire": [
+            "fetch0_retreat"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        }
+      ]
+    }
+  ]
+}

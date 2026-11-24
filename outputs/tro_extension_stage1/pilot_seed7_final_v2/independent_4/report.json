@@ -1,0 +1,667 @@
+{
+  "episode": {
+    "case": {
+      "name": "independent_4",
+      "actions": [
+        {
+          "name": "Step(r0,Setup)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(seed)"
+          ],
+          "add": [
+            "P(free)",
+            "P(ready)"
+          ],
+          "delete": [
+            "P(seed)"
+          ]
+        },
+        {
+          "name": "Step(r0,Do0)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(done0)"
+          ],
+          "delete": []
+        },
+        {
+          "name": "Step(r1,Do1)",
+          "robot": 1,
+          "pre": [
+            "P(available1)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(done1)"
+          ],
+          "delete": []
+        },
+        {
+          "name": "Step(r2,Do2)",
+          "robot": 2,
+          "pre": [
+            "P(available2)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(done2)"
+          ],
+          "delete": []
+        },
+        {
+          "name": "Step(r3,Do3)",
+          "robot": 3,
+          "pre": [
+            "P(available3)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(done3)"
+          ],
+          "delete": []
+        }
+      ],
+      "start": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(seed)"
+      ],
+      "goal": [
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)"
+      ],
+      "witness": [
+        "Step(r0,Setup)",
+        "Step(r0,Do0)",
+        "Step(r1,Do1)",
+        "Step(r2,Do2)",
+        "Step(r3,Do3)"
+      ],
+      "focus": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "source": "TRO baseline pilot, explicit symbolic model; not original paper benchmark"
+    },
+    "family": "independent",
+    "disturbance": null
+  },
+  "independent_bfs_witness": [
+    "Step(r0,Setup)",
+    "Step(r0,Do0)",
+    "Step(r1,Do1)",
+    "Step(r2,Do2)",
+    "Step(r3,Do3)"
+  ],
+  "external_initial": {
+    "status": "solved",
+    "plan": [
+      "Step(r0,Setup)",
+      "Step(r0,Do0)",
+      "Step(r1,Do1)",
+      "Step(r2,Do2)",
+      "Step(r3,Do3)"
+    ],
+    "seconds": 0.13314258301397786,
+    "returncode": 0,
+    "expanded": 6,
+    "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_extension_stage1/pilot_seed7_final_v2/independent_4/initial_fd"
+  },
+  "results": {
+    "mrbtp_core_real_state": {
+      "method": "mrbtp_core_real_state",
+      "status": "goal",
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              "root/8/2/0/1/1",
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              "root/8/2/0/1/1",
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              "root/8/2/1",
+              "Step(r0,Do0)"
+            ],
+            "1": [
+              "root/8/1/1",
+              "Step(r1,Do1)"
+            ],
+            "2": [
+              "root/8/1/1",
+              "Step(r2,Do2)"
+            ],
+            "3": [
+              "root/8/1/1",
+              "Step(r3,Do3)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              "root/8/2/1",
+              "Step(r0,Do0)"
+            ],
+            "1": [
+              "root/8/1/1",
+              "Step(r1,Do1)"
+            ],
+            "2": [
+              "root/8/1/1",
+              "Step(r2,Do2)"
+            ],
+            "3": [
+              "root/8/1/1",
+              "Step(r3,Do3)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "committed": [
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "settings": {
+            "planner": "core.btp.multi_robot_basic.MABTP",
+            "queue_dedup": true,
+            "structure_sharing": false,
+            "action_cost": 1,
+            "intention_sharing": false
+          },
+          "trees": [
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3)\n    [-] Sequence\n        [o] Fallback\n            --> P(available0) & P(done1) & P(done2) & P(done3) & P(ready)\n            [-] Sequence\n                --> P(available0) & P(done1) & P(done2) & P(done3) & P(seed)\n                --> Step(r0,Setup)\n        --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(done0) & P(done2) & P(done3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(done2) & P(done3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(done2) & P(done3) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(done0) & P(done1) & P(done3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(done1) & P(done3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(done1) & P(done3) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available3) & P(done0) & P(done1) & P(done2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available3) & P(done1) & P(done2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available3) & P(done1) & P(done2) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done0) & P(done3) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(done3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(done3) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done0) & P(done2) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(done2) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(done2) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done0) & P(done1) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(done1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(done1) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(done0) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(done0) & P(seed)\n            --> Step(r0,Setup)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(available3) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Do0)\n",
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3)\n    [-] Sequence\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(ready)\n        --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(done2) & P(done3) & P(ready)\n            --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(done0) & P(done3) & P(ready)\n            --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(done0) & P(done2) & P(ready)\n            --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(ready)\n            --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(ready)\n            --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(done0) & P(done1) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(ready)\n            --> Step(r1,Do1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(done1) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(ready)\n            --> Step(r1,Do1)\n",
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3)\n    [-] Sequence\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(ready)\n        --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(done1) & P(done3) & P(ready)\n            --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(done0) & P(done3) & P(ready)\n            --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(done0) & P(done1) & P(ready)\n            --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(done3) & P(ready)\n            --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available0) & P(available3) & P(done1) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(ready)\n            --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(done0) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(ready)\n            --> Step(r2,Do2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(done2) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(ready)\n            --> Step(r2,Do2)\n",
+            "[o] Fallback\n    --> P(done0) & P(done1) & P(done2) & P(done3)\n    [-] Sequence\n        --> P(available3) & P(done0) & P(done1) & P(done2) & P(ready)\n        --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available0) & P(done1) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available3) & P(done1) & P(done2) & P(ready)\n            --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available1) & P(done0) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(done0) & P(done2) & P(ready)\n            --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available2) & P(done0) & P(done1) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(done0) & P(done1) & P(ready)\n            --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(done2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(done2) & P(ready)\n            --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(done1) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(done1) & P(ready)\n            --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(done0) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(done0) & P(ready)\n            --> Step(r3,Do3)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(done3) & P(ready)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(ready)\n            --> Step(r3,Do3)\n"
+          ],
+          "expanded": 31,
+          "node_count": 213,
+          "note": "no intention sharing; fresh memoryless queries; normalized executor, not original runtime"
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 2,
+      "actions": 5,
+      "peak_batch": 4,
+      "recovery": {
+        "event_tick": null,
+        "first_completion_tick": null,
+        "goal_tick": null
+      },
+      "costs": {
+        "initial_planning_seconds": 0.000639915990177542,
+        "initial_construction_seconds": 0.003834916977211833,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    },
+    "fd_native_dag": {
+      "method": "fd_native_dag",
+      "status": "goal",
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              1,
+              "Step(r0,Do0)"
+            ],
+            "1": [
+              2,
+              "Step(r1,Do1)"
+            ],
+            "2": [
+              3,
+              "Step(r2,Do2)"
+            ],
+            "3": [
+              4,
+              "Step(r3,Do3)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              1,
+              "Step(r0,Do0)"
+            ],
+            "1": [
+              2,
+              "Step(r1,Do1)"
+            ],
+            "2": [
+              3,
+              "Step(r2,Do2)"
+            ],
+            "3": [
+              4,
+              "Step(r3,Do3)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "committed": [
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "plan": [
+            "Step(r0,Setup)",
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "predecessors": [
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            []
+          ],
+          "bt": {},
+          "node_count": 0
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 2,
+      "actions": 5,
+      "peak_batch": 4,
+      "recovery": {
+        "event_tick": null,
+        "first_completion_tick": null,
+        "goal_tick": null
+      },
+      "costs": {
+        "initial_planning_seconds": 0.13314258301397786,
+        "initial_construction_seconds": 2.8707960154861212e-05,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    },
+    "fd_plan_bt": {
+      "method": "fd_plan_bt",
+      "status": "goal",
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(done0)",
+        "P(done1)",
+        "P(done2)",
+        "P(done3)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "0": [
+              1,
+              "Step(r0,Do0)"
+            ],
+            "1": [
+              2,
+              "Step(r1,Do1)"
+            ],
+            "2": [
+              3,
+              "Step(r2,Do2)"
+            ],
+            "3": [
+              4,
+              "Step(r3,Do3)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              1,
+              "Step(r0,Do0)"
+            ],
+            "1": [
+              2,
+              "Step(r1,Do1)"
+            ],
+            "2": [
+              3,
+              "Step(r2,Do2)"
+            ],
+            "3": [
+              4,
+              "Step(r3,Do3)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "committed": [
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "plan": [
+            "Step(r0,Setup)",
+            "Step(r0,Do0)",
+            "Step(r1,Do1)",
+            "Step(r2,Do2)",
+            "Step(r3,Do3)"
+          ],
+          "predecessors": [
+            [],
+            [
+              0
+            ],
+            [],
+            [],
+            []
+          ],
+          "bt": {
+            "0": "{-} robot0\n    --> 0:Step(r0,Setup)\n    --> 1:Step(r0,Do0)\n",
+            "1": "{-} robot1\n    --> 2:Step(r1,Do1)\n",
+            "2": "{-} robot2\n    --> 3:Step(r2,Do2)\n",
+            "3": "{-} robot3\n    --> 4:Step(r3,Do3)\n"
+          },
+          "node_count": 9
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 2,
+      "actions": 5,
+      "peak_batch": 4,
+      "recovery": {
+        "event_tick": null,
+        "first_completion_tick": null,
+        "goal_tick": null
+      },
+      "costs": {
+        "initial_planning_seconds": 0.13314258301397786,
+        "initial_construction_seconds": 6.658298661932349e-05,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    }
+  },
+  "native_bt_observable_equal": true
+}

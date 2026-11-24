@@ -1,0 +1,4026 @@
+{
+  "rows": [
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsRightHandEmpty(agent-0)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "failed": 0,
+      "split": "construction",
+      "source_status": "unreachable",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 0
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 0
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0003564169746823609,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0030661659548059106,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.006010833021719009,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 3.1125033274292946e-05,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.00022779201390221715,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "unreachable",
+            "plan": [],
+            "seconds": 0.4423787499545142,
+            "returncode": 12,
+            "expanded": 0,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_000"
+          },
+          "success": false,
+          "online_task_planner_calls": 1
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsRightHandEmpty(agent-0)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "failed": 1,
+      "split": "construction",
+      "source_status": "solved",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 0
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 0
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.000516583037097007,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 30,
+              "rank": 5
+            },
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 5,
+          "serial_duration": 74,
+          "execution_seconds": 0.006345374975353479,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 30,
+              "rank": 5
+            },
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 5,
+          "serial_duration": 74,
+          "execution_seconds": 0.016140167019329965,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 30,
+              "rank": 5
+            },
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 5,
+          "serial_duration": 74,
+          "execution_seconds": 0.00016383297042921185,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 5,
+          "serial_duration": 74,
+          "execution_seconds": 0.0018038750276900828,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-0,milk)",
+              "RightGrab(agent-0,milk)",
+              "Walk(agent-0,fridge)",
+              "Open(agent-0,fridge)",
+              "RightPutIn(agent-0,milk,fridge)"
+            ],
+            "seconds": 1.887004915974103,
+            "returncode": 0,
+            "expanded": 8,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_001"
+          },
+          "success": true,
+          "online_task_planner_calls": 1,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 5,
+          "serial_duration": 74,
+          "execution_seconds": 9.095901623368263e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "replay_verified": true
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,milk)",
+        "IsRightHandEmpty(agent-0)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "failed": 0,
+      "split": "held_out_state",
+      "source_status": "unreachable",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 1
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 30
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0006165839731693268,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.004297415958717465,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.00868412503041327,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 7.19579984433949e-05,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0005583750316873193,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "unreachable",
+            "plan": [],
+            "seconds": 0.973845166969113,
+            "returncode": 12,
+            "expanded": 0,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_002"
+          },
+          "success": false,
+          "online_task_planner_calls": 1
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,milk)",
+        "IsRightHandEmpty(agent-0)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "failed": 1,
+      "split": "held_out_state",
+      "source_status": "solved",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 1
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 30
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 44,
+          "execution_seconds": 0.0012509999796748161,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 44,
+          "execution_seconds": 0.0028855829732492566,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 44,
+          "execution_seconds": 0.010484958998858929,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 4
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 44,
+          "execution_seconds": 0.0001163750421255827,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 44,
+          "execution_seconds": 0.001474958029575646,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "solved",
+            "plan": [
+              "RightGrab(agent-0,milk)",
+              "Walk(agent-0,fridge)",
+              "Open(agent-0,fridge)",
+              "RightPutIn(agent-0,milk,fridge)"
+            ],
+            "seconds": 1.9019901659921743,
+            "returncode": 0,
+            "expanded": 5,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_003"
+          },
+          "success": true,
+          "online_task_planner_calls": 1,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightGrab(agent-0,milk)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            },
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 44,
+          "execution_seconds": 4.920799983665347e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "replay_verified": true
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,milk)",
+        "IsRightHandEmpty(agent-1)",
+        "IsRightHandFull(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "failed": 0,
+      "split": "construction",
+      "source_status": "unreachable",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 2
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 32
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0005503339925780892,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.004353083961177617,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.00822000001790002,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 4.654203075915575e-05,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0028069999534636736,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "unreachable",
+            "plan": [],
+            "seconds": 0.5016615409986116,
+            "returncode": 12,
+            "expanded": 0,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_004"
+          },
+          "success": false,
+          "online_task_planner_calls": 1
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,milk)",
+        "IsRightHandEmpty(agent-1)",
+        "IsRightHandFull(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "failed": 1,
+      "split": "construction",
+      "source_status": "solved",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 2
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 32
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 3,
+          "serial_duration": 42,
+          "execution_seconds": 0.0005593330133706331,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 3,
+          "serial_duration": 42,
+          "execution_seconds": 0.0017820000066421926,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 3,
+          "serial_duration": 42,
+          "execution_seconds": 0.007957458030432463,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 3
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 3,
+          "serial_duration": 42,
+          "execution_seconds": 9.799998952075839e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 3,
+          "serial_duration": 42,
+          "execution_seconds": 0.001098542008548975,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-0,fridge)",
+              "Open(agent-0,fridge)",
+              "RightPutIn(agent-0,milk,fridge)"
+            ],
+            "seconds": 1.891993333993014,
+            "returncode": 0,
+            "expanded": 4,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_005"
+          },
+          "success": true,
+          "online_task_planner_calls": 1,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,milk)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 3,
+          "serial_duration": 42,
+          "execution_seconds": 4.470802377909422e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "replay_verified": true
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,fridge)",
+        "IsRightHandEmpty(agent-1)",
+        "IsRightHandFull(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "failed": 0,
+      "split": "held_out_state",
+      "source_status": "unreachable",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 3
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 62
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0006114999996498227,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.004402165999636054,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.008098749967757612,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 5.054200300946832e-05,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": false,
+          "terminal": "no_policy_entry",
+          "events": [],
+          "actions": 0,
+          "serial_duration": 0,
+          "execution_seconds": 0.0003927919897250831,
+          "final_state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "unreachable",
+            "plan": [],
+            "seconds": 1.036290750023909,
+            "returncode": 12,
+            "expanded": 0,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_006"
+          },
+          "success": false,
+          "online_task_planner_calls": 1
+        }
+      }
+    },
+    {
+      "state": [
+        "IsClose(fridge)",
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,fridge)",
+        "IsRightHandEmpty(agent-1)",
+        "IsRightHandFull(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "failed": 1,
+      "split": "held_out_state",
+      "source_status": "solved",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 3
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 62
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 2,
+          "serial_duration": 12,
+          "execution_seconds": 0.0003962499904446304,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 2,
+          "serial_duration": 12,
+          "execution_seconds": 0.0014595420216210186,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 2,
+          "serial_duration": 12,
+          "execution_seconds": 0.005200291983783245,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 2,
+          "serial_duration": 12,
+          "execution_seconds": 8.837500354275107e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 2,
+          "serial_duration": 12,
+          "execution_seconds": 0.0007060000207275152,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "solved",
+            "plan": [
+              "Open(agent-0,fridge)",
+              "RightPutIn(agent-0,milk,fridge)"
+            ],
+            "seconds": 1.9409767500474118,
+            "returncode": 0,
+            "expanded": 3,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_007"
+          },
+          "success": true,
+          "online_task_planner_calls": 1,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Open(agent-0,fridge)",
+              "before": [
+                "IsClose(fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 10,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 2,
+          "serial_duration": 12,
+          "execution_seconds": 4.187499871477485e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "replay_verified": true
+        }
+      }
+    },
+    {
+      "state": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-1)",
+        "IsRightHandFull(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "failed": 0,
+      "split": "construction",
+      "source_status": "solved",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 4
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 72
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 4
+            },
+            {
+              "action": "RightGrab(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 2,
+              "rank": 3
+            },
+            {
+              "action": "Walk(agent-1,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 30,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-1,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 64,
+          "execution_seconds": 0.0008267920347861946,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsNear(agent-1,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 4
+            },
+            {
+              "action": "RightGrab(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 2,
+              "rank": 3
+            },
+            {
+              "action": "Walk(agent-1,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 30,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-1,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 64,
+          "execution_seconds": 0.004472500004339963,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsNear(agent-1,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 4
+            },
+            {
+              "action": "RightGrab(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 2,
+              "rank": 3
+            },
+            {
+              "action": "Walk(agent-1,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 30,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-1,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 64,
+          "execution_seconds": 0.00827362498966977,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsNear(agent-1,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": 4
+            },
+            {
+              "action": "RightGrab(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 2,
+              "rank": 3
+            },
+            {
+              "action": "Walk(agent-1,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 30,
+              "rank": 2
+            },
+            {
+              "action": "RightPutIn(agent-1,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 64,
+          "execution_seconds": 0.00010104203829541802,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsNear(agent-1,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "RightGrab(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            },
+            {
+              "action": "Walk(agent-1,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-1,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 64,
+          "execution_seconds": 0.0005259170429781079,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsNear(agent-1,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,milk)",
+              "RightGrab(agent-1,milk)",
+              "Walk(agent-1,fridge)",
+              "RightPutIn(agent-1,milk,fridge)"
+            ],
+            "seconds": 2.0147528749657795,
+            "returncode": 0,
+            "expanded": 6,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_008"
+          },
+          "success": true,
+          "online_task_planner_calls": 1,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "Walk(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "RightGrab(agent-1,milk)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            },
+            {
+              "action": "Walk(agent-1,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,milk)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "duration": 30,
+              "rank": null
+            },
+            {
+              "action": "RightPutIn(agent-1,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHandFull(agent-1)",
+                "IsRightHolding(agent-0,milk)",
+                "IsRightHolding(agent-1,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsNear(agent-1,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 4,
+          "serial_duration": 64,
+          "execution_seconds": 5.166599294170737e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsNear(agent-1,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "replay_verified": true
+        }
+      }
+    },
+    {
+      "state": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-0,fridge)",
+        "IsOpen(fridge)",
+        "IsRightHandEmpty(agent-1)",
+        "IsRightHandFull(agent-0)",
+        "IsRightHolding(agent-0,milk)"
+      ],
+      "failed": 1,
+      "split": "construction",
+      "source_status": "solved",
+      "origins": [
+        {
+          "family": "fd_prefix",
+          "index": 4
+        },
+        {
+          "family": "native_mr_prefix",
+          "index": 72
+        }
+      ],
+      "results": {
+        "regression_bt_32": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 1,
+          "serial_duration": 2,
+          "execution_seconds": 0.00021962495520710945,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_128": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 1,
+          "serial_duration": 2,
+          "execution_seconds": 0.0013750000507570803,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "regression_bt_512": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 1,
+          "serial_duration": 2,
+          "execution_seconds": 0.003243208979256451,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "plan_library": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": 1
+            }
+          ],
+          "actions": 1,
+          "serial_duration": 2,
+          "execution_seconds": 3.829103661701083e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "original_mr": {
+          "success": true,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 1,
+          "serial_duration": 2,
+          "execution_seconds": 0.00031174998730421066,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "online_task_planner_calls": 0,
+          "replay_verified": true
+        },
+        "online_fd": {
+          "planner": {
+            "status": "solved",
+            "plan": [
+              "RightPutIn(agent-0,milk,fridge)"
+            ],
+            "seconds": 2.6203258340246975,
+            "returncode": 0,
+            "expanded": 2,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_recovery_controls_20261111/run_v1/vh_half_1/online_reference/call_009"
+          },
+          "success": true,
+          "online_task_planner_calls": 1,
+          "terminal": "goal",
+          "events": [
+            {
+              "action": "RightPutIn(agent-0,milk,fridge)",
+              "before": [
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-1)",
+                "IsRightHandFull(agent-0)",
+                "IsRightHolding(agent-0,milk)"
+              ],
+              "after": [
+                "IsIn(milk,fridge)",
+                "IsLeftHandEmpty(agent-0)",
+                "IsLeftHandEmpty(agent-1)",
+                "IsNear(agent-0,fridge)",
+                "IsOpen(fridge)",
+                "IsRightHandEmpty(agent-0)",
+                "IsRightHandEmpty(agent-1)"
+              ],
+              "duration": 2,
+              "rank": null
+            }
+          ],
+          "actions": 1,
+          "serial_duration": 2,
+          "execution_seconds": 3.774999640882015e-05,
+          "final_state": [
+            "IsIn(milk,fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "replay_verified": true
+        }
+      }
+    }
+  ]
+}

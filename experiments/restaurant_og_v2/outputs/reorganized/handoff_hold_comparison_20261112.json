@@ -1,0 +1,105 @@
+{
+  "audit": "passed",
+  "same_sources_scene_action_models_and_generated_trees": true,
+  "identical_physical_trajectory_before_hold": true,
+  "pre_hold_snapshots": 8165,
+  "single_controlled_trial_per_method": true,
+  "rows": {
+    "bt": {
+      "success": false,
+      "status": "FAILED",
+      "sim_seconds": 163.30000000005163,
+      "wall_seconds": 110.23519137495896,
+      "model_calls": 0,
+      "hold_time": 163.30000000005163,
+      "release_time": null,
+      "unload_start": null,
+      "model_decisions": [],
+      "forbidden_penetration_m": 0.0
+    },
+    "rule": {
+      "success": true,
+      "status": "RULE_PHYSICS_VALIDATED",
+      "sim_seconds": 417.5400000012656,
+      "wall_seconds": 272.9892543749884,
+      "model_calls": 0,
+      "hold_time": 163.30000000005163,
+      "release_time": 343.3000000009111,
+      "unload_start": 343.3000000009111,
+      "model_decisions": [],
+      "forbidden_penetration_m": 0.0
+    },
+    "vlm": {
+      "success": true,
+      "status": "MODEL_TASK_UPDATE_PHYSICS_VALIDATED",
+      "sim_seconds": 507.6000000016956,
+      "wall_seconds": 509.58896262501366,
+      "model_calls": 2,
+      "hold_time": 163.30000000005163,
+      "release_time": 343.3000000009111,
+      "unload_start": 433.340000001341,
+      "model_decisions": [
+        {
+          "time": 252.76000000047878,
+          "decision": "wait",
+          "message": "接收方要求暂缓卸货，我先等待放行通知。",
+          "estimates": [
+            {
+              "predicate": "RecipientPermitsUnload(parcel,goal)",
+              "value": "false",
+              "evidence_ids": [
+                "recipient-1"
+              ]
+            },
+            {
+              "predicate": "On(parcel,go2)",
+              "value": "true",
+              "evidence_ids": [
+                "telemetry"
+              ]
+            },
+            {
+              "predicate": "Docked(go2,delivery)",
+              "value": "true",
+              "evidence_ids": [
+                "telemetry"
+              ]
+            }
+          ],
+          "api_seconds": 154.2769111249945
+        },
+        {
+          "time": 433.340000001341,
+          "decision": "proceed",
+          "message": "接收方已解除暂缓，物理前提满足，我将卸货至goal。",
+          "estimates": [
+            {
+              "predicate": "RecipientPermitsUnload(parcel,goal)",
+              "value": "true",
+              "evidence_ids": [
+                "recipient-2"
+              ]
+            },
+            {
+              "predicate": "On(parcel,go2)",
+              "value": "true",
+              "evidence_ids": [
+                "telemetry"
+              ]
+            },
+            {
+              "predicate": "Docked(go2,delivery)",
+              "value": "true",
+              "evidence_ids": [
+                "telemetry"
+              ]
+            }
+          ],
+          "api_seconds": 153.3945029170136
+        }
+      ],
+      "forbidden_penetration_m": 0.0
+    }
+  },
+  "conclusion": "Model actively waited and resumed; deterministic rules also succeeded faster. No deadlock, visual-understanding, generalization or novelty claim."
+}

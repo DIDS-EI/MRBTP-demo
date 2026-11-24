@@ -1,0 +1,28 @@
+{
+  "phase": "explicit_continuation_after_harness_interruption",
+  "original_freeze_sha256": "664c5656f01cb4d75e76724d34789d5f710b5f41e0ddccd66797fed95ce52f54",
+  "persisted_responses_sha256": "e1a349300e7f5f1f5711ed0d07c75e2636b8d0df5e165f307acd6d49e6db0236",
+  "persisted_model_case_ids": ["n01", "n02", "n03", "n04", "n05", "n06", "n07"],
+  "failed_case_id": "n08",
+  "failed_case_status": "transport_exit_35",
+  "failed_case_model_attempts": 1,
+  "remaining_model_case_ids": ["n09", "n10", "n11", "n12"],
+  "harness_changes": {
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/audit_report_heldout.py": {
+      "original_sha256": "cbfa98ce02a39b99d279cb7e79501c940fde89d42da23101283b417b4fbc2b6c",
+      "current_sha256": "5a55e8ef0e4a202173323d5ecf0fdedf72c2e9e7c9e11684e2dc97caabe2d1fe"
+    },
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/run_report_heldout.py": {
+      "original_sha256": "2f748427d47d3b89921e9fb21d6930ece9f48ef45d2542fba656776245676aaf",
+      "current_sha256": "e0dc410798d5248718ea8a09fc145cf81f0f16e9455467312df6d8942b996248"
+    }
+  },
+  "change_scope": "Import IntentError and add explicit interrupted-run recovery and audit bookkeeping only. Model, extraction prompt, symbolic policy, baselines, suite and scoring remain unchanged.",
+  "original_manifest_retained": true,
+  "original_freeze_retained": true,
+  "no_repeat_of_attempted_cases": true,
+  "full_denominator": 12,
+  "continuation_wall_seconds_scope": "continuation_segment_only",
+  "failed_request_wall_seconds_available": false,
+  "resolution": "Record n08 as error without sending again. Resume only unattempted n09..n12. Do not interpret transport_exit_35 as a timeout or claim all originally frozen source files stayed unchanged."
+}

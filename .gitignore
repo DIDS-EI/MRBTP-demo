@@ -29,16 +29,41 @@ output/
 *.log
 *.tmp
 
+# --- heavy/binary experiment artifacts (kept locally; use Git LFS if needed) ---
+*.png
+*.jpg
+*.jpeg
+*.stl
+*.gz
+*.zip
+*.qch
+*.exe
+*.pem
+*.pdf
+*.cmake
+*.rst
+*.bt
+*.xml
+*.lock
+*.diff
+*.sha256
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+
 # Exception: small dataset input required by examples/ai2thor_edge_scene/*.py
 !examples/ai2thor_edge_scene/data/ai2thor_breakfast.json
+
+# --- bundled third-party / environment copies inside experiment dirs ---
+experiments/restaurant_og_v2/r1pro_upstream/
+**/site-packages/
 
 # --- local-only example bundles (ignored wholesale for now) ---
 examples/paper_reproduction/
 examples/multi_robot_intent/
 examples/joint_actions_reference/
-
-# --- research reports (local-only) ---
-research-reports/
 
 # --- local MuJoCo / robotics work (kept locally, not part of the clean demo) ---
 backends/mujoco/
@@ -49,8 +74,6 @@ examples/mujoco/
 examples/mujoco_hetero/
 scenes/mujoco/
 scenes/mujoco_hetero/
-outputs/
-experiments/
 third_party/
 
 # Local copy of the MuJoCo-flavoured README (never committed).

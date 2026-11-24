@@ -1,0 +1,188 @@
+{
+  "scene": {
+    "id": "panda_divider",
+    "title": "双臂越隔板接力",
+    "description": "两台 Panda 接力搬运零件，arm0 抬起负载越过有真实碰撞的隔板；碰撞或滑落立即判定失败。不是四足越障。",
+    "robots": [
+      {
+        "id": "arm0",
+        "base": [
+          -0.48,
+          -0.45,
+          0.72
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "id": "arm1",
+        "base": [
+          0.48,
+          -0.45,
+          0.72
+        ],
+        "yaw": 1.5707963267948966
+      }
+    ],
+    "stations": {
+      "source": [
+        -0.48,
+        0,
+        0.72
+      ],
+      "handoff": [
+        0,
+        0,
+        0.72
+      ],
+      "goal": [
+        0.48,
+        0,
+        0.72
+      ]
+    },
+    "objects": [
+      {
+        "id": "parcel",
+        "station": "source",
+        "shape": "box",
+        "half_size": [
+          0.023,
+          0.023,
+          0.023
+        ],
+        "mass": 0.07,
+        "rgba": [
+          0.18,
+          0.64,
+          0.78,
+          1
+        ]
+      }
+    ],
+    "routes": [
+      {
+        "robot": "arm0",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff"
+      },
+      {
+        "robot": "arm1",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal"
+      }
+    ],
+    "initial": [
+      "At(parcel,source)",
+      "Clear(handoff)",
+      "Clear(goal)",
+      "Free(arm0)",
+      "Free(arm1)",
+      "Capable(arm0,source,handoff)",
+      "Capable(arm1,handoff,goal)"
+    ],
+    "goal": [
+      "At(parcel,goal)",
+      "Free(arm0)",
+      "Free(arm1)"
+    ],
+    "obstacles": [
+      {
+        "name": "divider",
+        "pos": [
+          -0.24,
+          0.02,
+          0.78
+        ],
+        "half_size": [
+          0.035,
+          0.16,
+          0.06
+        ],
+        "rgba": [
+          0.29,
+          0.35,
+          0.42,
+          1
+        ]
+      }
+    ],
+    "table": {
+      "center": [
+        0,
+        -0.12,
+        0.68
+      ],
+      "half_size": [
+        1,
+        0.55,
+        0.04
+      ]
+    },
+    "max_sim_time": 120,
+    "capability_semantics": "Explicit allowed routes, not learned capability discovery",
+    "physics_mode": "strict_actuator_contact"
+  },
+  "observed_initial": [
+    "At(parcel,source)",
+    "Capable(arm0,source,handoff)",
+    "Capable(arm1,handoff,goal)",
+    "Clear(goal)",
+    "Clear(handoff)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "robot_count": 2,
+  "action_models": {
+    "arm0": [
+      {
+        "name": "Transfer(arm0,parcel,source,handoff)",
+        "pre": [
+          "At(parcel,source)",
+          "Capable(arm0,source,handoff)",
+          "Clear(handoff)",
+          "Free(arm0)"
+        ],
+        "add": [
+          "At(parcel,handoff)",
+          "Clear(source)"
+        ],
+        "del": [
+          "At(parcel,source)",
+          "Clear(handoff)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "arm1": [
+      {
+        "name": "Transfer(arm1,parcel,handoff,goal)",
+        "pre": [
+          "At(parcel,handoff)",
+          "Capable(arm1,handoff,goal)",
+          "Clear(goal)",
+          "Free(arm1)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "Clear(handoff)"
+        ],
+        "del": [
+          "At(parcel,handoff)",
+          "Clear(goal)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "planner": "core.btp.MRBTP / MABTP",
+  "atomic_action_adapter": "memory at Transfer parent sequence",
+  "planning_seconds": 0.0001308917999267578,
+  "expanded_conditions": 3
+}

@@ -1,0 +1,18 @@
+{
+  "phase": "paired_mujoco_non_authorizing_shadow",
+  "baseline_success": true,
+  "shadow_success": true,
+  "sources_and_historical_holdout_unchanged": true,
+  "new_model_calls": 0,
+  "new_physical_rollouts": 2,
+  "results_sha256": {
+    "baseline": "bc9798486f9564bbf5e8678f0fefbbe9545be5cb084cee4de68b2aa03e4c5fbe",
+    "shadow": "14dad106d98b3fe0acf4c7e7a9d690d08358ea2bc1e84ad089ffd2978e378018"
+  },
+  "limitations": [
+    "Physical facts are MuJoCo state, not visual localization.",
+    "Independent shadow reports are fixtures, not new live peer reports or receiver sensors.",
+    "Cached-model receipt delays are simulated; this is lifecycle engineering, not model accuracy.",
+    "Start-only checks; no continuous authorization or safe interruption implementation."
+  ]
+}

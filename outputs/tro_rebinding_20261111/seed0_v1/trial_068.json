@@ -1,0 +1,957 @@
+{
+  "name": "n4_l2_w2_k2_token_d1_critical",
+  "factors": {
+    "robots": 4,
+    "depth": 2,
+    "width": 2,
+    "overlap": 2,
+    "coupling": "token",
+    "duration": 1,
+    "fault": "critical"
+  },
+  "cohort": "unreachable_fault",
+  "historical_mr": {
+    "mrbtp_no_is": {
+      "method": "mrbtp_no_is",
+      "terminal": "stalled_unknown",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 1,
+      "first_post_fault_finish": null,
+      "replans": 1,
+      "communication": 0,
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.1791447499999776,
+          "construction_seconds": 0.7188059999607503,
+          "artifact": {
+            "search_seconds": 0.08502508298261091,
+            "btml_seconds": 0.03251541598001495,
+            "expanded": 1382,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0049_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 0.837099666998256,
+          "construction_seconds": 0.5109836669871584,
+          "artifact": {
+            "search_seconds": 0.13399883301462978,
+            "btml_seconds": 0.05359112500445917,
+            "expanded": 1700,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0052_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 1,
+        "completed": 0,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 2.0162444169982336,
+        "construction_seconds": 1.2297896669479087,
+        "execution_seconds": 0.09774258302059025,
+        "charged_compute_seconds": 3.3437766669667326
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      },
+      "new_replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      }
+    },
+    "mrbtp_atomic_is": {
+      "method": "mrbtp_atomic_is",
+      "terminal": "stalled_unknown",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 1,
+      "first_post_fault_finish": null,
+      "replans": 1,
+      "communication": 2,
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.1791447499999776,
+          "construction_seconds": 0.5182557090301998,
+          "artifact": {
+            "search_seconds": 0.08502508298261091,
+            "btml_seconds": 0.03251541598001495,
+            "expanded": 1382,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0049_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 0.837099666998256,
+          "construction_seconds": 0.4630716670071706,
+          "artifact": {
+            "search_seconds": 0.13399883301462978,
+            "btml_seconds": 0.05359112500445917,
+            "expanded": 1700,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0052_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 1,
+        "completed": 0,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 2.0162444169982336,
+        "construction_seconds": 0.9813273760373704,
+        "execution_seconds": 0.11088487505912781,
+        "charged_compute_seconds": 3.108456668094732
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      },
+      "new_replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      }
+    }
+  },
+  "fresh_fd_trajectory_matches_reference": false,
+  "results": {
+    "fd_rebinding_dag": {
+      "method": "fd_rebinding_dag",
+      "terminal": "stalled_unknown",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 0,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 1,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(free)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 1
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": []
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r0,Release0_0)",
+              "Step(r1,C0S1)",
+              "Step(r1,Release0_1)",
+              "Step(r3,C1S0)",
+              "Step(r3,Release1_0)",
+              "Step(r3,C1S1)",
+              "Step(r3,Release1_1)"
+            ],
+            "candidates": [
+              [
+                "Step(r0,C0S0)",
+                "Step(r1,C0S0)"
+              ],
+              [
+                "Step(r0,Release0_0)",
+                "Step(r1,Release0_0)"
+              ],
+              [
+                "Step(r1,C0S1)",
+                "Step(r2,C0S1)"
+              ],
+              [
+                "Step(r1,Release0_1)",
+                "Step(r2,Release0_1)"
+              ],
+              [
+                "Step(r2,C1S0)",
+                "Step(r3,C1S0)"
+              ],
+              [
+                "Step(r2,Release1_0)",
+                "Step(r3,Release1_0)"
+              ],
+              [
+                "Step(r0,C1S1)",
+                "Step(r3,C1S1)"
+              ],
+              [
+                "Step(r0,Release1_1)",
+                "Step(r3,Release1_1)"
+              ]
+            ],
+            "predecessors": [
+              [],
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                0,
+                2,
+                4,
+                6
+              ]
+            ],
+            "normalization": "exact pre/add/delete modulo own availability and declared spent-chain-stage-owner facts",
+            "ordering": "causal and threat DAG; earliest real-ready occurrence; reservation at admission",
+            "binding": "concrete Step and Release guards retain spent owner; cancellation releases only occurrence reservation",
+            "node_count": 8,
+            "candidate_count": 16,
+            "edge_count": 22
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.4072620410006493,
+          "construction_seconds": 0.0003040420124307275,
+          "artifact": {
+            "expanded": 30,
+            "returncode": 0,
+            "search_reported_peak_kb": 435306928,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v1/planner_calls/call_0027_fd"
+          },
+          "status": "solved"
+        }
+      ],
+      "metrics": {
+        "started": 1,
+        "completed": 0,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 1.4072620410006493,
+        "construction_seconds": 0.0003040420124307275,
+        "execution_seconds": 2.979201963171363e-05,
+        "charged_compute_seconds": 1.4075958750327118
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      },
+      "initial_artifact_plus_construction_seconds": 1.40756608301308,
+      "offline_total_exceeds_5_seconds": false
+    },
+    "fd_plan_bt_no_replan": {
+      "method": "fd_plan_bt",
+      "terminal": "stalled_unknown",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 0,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 1,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(free)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 1
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": []
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r0,Release0_0)",
+              "Step(r1,C0S1)",
+              "Step(r1,Release0_1)",
+              "Step(r3,C1S0)",
+              "Step(r3,Release1_0)",
+              "Step(r3,C1S1)",
+              "Step(r3,Release1_1)"
+            ],
+            "predecessors": [
+              [],
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                0,
+                2,
+                4,
+                6
+              ]
+            ],
+            "ordering": "causal links and threats; earliest ready occurrence; robot exclusion only at admission",
+            "trees": {
+              "0": "[o] robot0\n    --> robot0_done\n    --> occurrence0:Step(r0,C0S0)\n    --> occurrence1:Step(r0,Release0_0)\n",
+              "1": "[o] robot1\n    --> robot1_done\n    --> occurrence2:Step(r1,C0S1)\n    --> occurrence3:Step(r1,Release0_1)\n",
+              "2": "[o] robot2\n    --> robot2_done\n",
+              "3": "[o] robot3\n    --> robot3_done\n    --> occurrence4:Step(r3,C1S0)\n    --> occurrence5:Step(r3,Release1_0)\n    --> occurrence6:Step(r3,C1S1)\n    --> occurrence7:Step(r3,Release1_1)\n"
+            },
+            "node_count": 16
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.4072620410006493,
+          "construction_seconds": 0.00018295901827514172,
+          "artifact": {
+            "expanded": 30,
+            "returncode": 0,
+            "search_reported_peak_kb": 435306928,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v1/planner_calls/call_0027_fd"
+          },
+          "status": "solved"
+        }
+      ],
+      "metrics": {
+        "started": 1,
+        "completed": 0,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 1.4072620410006493,
+        "construction_seconds": 0.00018295901827514172,
+        "execution_seconds": 0.00011795799946412444,
+        "charged_compute_seconds": 1.4075629580183886
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      },
+      "initial_artifact_plus_construction_seconds": 1.4074450000189245,
+      "offline_total_exceeds_5_seconds": false
+    },
+    "fd_plan_bt": {
+      "method": "fd_plan_bt",
+      "terminal": "unreachable",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 1,
+      "first_post_fault_finish": null,
+      "replans": 1,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(free)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 1
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": []
+        },
+        {
+          "kind": "replan",
+          "tick": 1,
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r0,Release0_0)",
+              "Step(r1,C0S1)",
+              "Step(r1,Release0_1)",
+              "Step(r3,C1S0)",
+              "Step(r3,Release1_0)",
+              "Step(r3,C1S1)",
+              "Step(r3,Release1_1)"
+            ],
+            "predecessors": [
+              [],
+              [
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                0,
+                2
+              ],
+              [
+                0,
+                1,
+                2,
+                3
+              ],
+              [
+                0,
+                2,
+                4
+              ],
+              [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                0,
+                2,
+                4,
+                6
+              ]
+            ],
+            "ordering": "causal links and threats; earliest ready occurrence; robot exclusion only at admission",
+            "trees": {
+              "0": "[o] robot0\n    --> robot0_done\n    --> occurrence0:Step(r0,C0S0)\n    --> occurrence1:Step(r0,Release0_0)\n",
+              "1": "[o] robot1\n    --> robot1_done\n    --> occurrence2:Step(r1,C0S1)\n    --> occurrence3:Step(r1,Release0_1)\n",
+              "2": "[o] robot2\n    --> robot2_done\n",
+              "3": "[o] robot3\n    --> robot3_done\n    --> occurrence4:Step(r3,C1S0)\n    --> occurrence5:Step(r3,Release1_0)\n    --> occurrence6:Step(r3,C1S1)\n    --> occurrence7:Step(r3,Release1_1)\n"
+            },
+            "node_count": 16
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.4072620410006493,
+          "construction_seconds": 0.0001272080116905272,
+          "artifact": {
+            "expanded": 30,
+            "returncode": 0,
+            "search_reported_peak_kb": 435306928,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v1/planner_calls/call_0027_fd"
+          },
+          "status": "solved"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 2.3194000420044176,
+          "construction_seconds": 0.0,
+          "artifact": {
+            "expanded": 0,
+            "returncode": 12,
+            "search_reported_peak_kb": 435307248,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v1/planner_calls/call_0029_fd"
+          },
+          "status": "unreachable"
+        }
+      ],
+      "metrics": {
+        "started": 1,
+        "completed": 0,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 3.726662083005067,
+        "construction_seconds": 0.0001272080116905272,
+        "execution_seconds": 9.783398127183318e-05,
+        "charged_compute_seconds": 3.7268871249980293
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(free)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      },
+      "initial_artifact_plus_construction_seconds": 1.4073892490123399,
+      "offline_total_exceeds_5_seconds": false
+    }
+  }
+}

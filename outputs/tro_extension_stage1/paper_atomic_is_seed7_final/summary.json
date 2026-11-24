@@ -1,0 +1,1294 @@
+{
+  "schema_version": 1,
+  "scope": "paper atomic-intention-sharing mechanism check (repro legacy_runtime, async per-robot tick + durations); NOT the synchronous-batch groups in run.py",
+  "python": "3.11.9",
+  "py_trees": "2.2.3",
+  "hashseed": "7",
+  "seed": 7,
+  "head": "17e11b552897ab4503b923eeb09f17f554bf5bfa",
+  "sources": {
+    "examples/paper_reproduction/repro/btp_adapter.py": "c1754d8f8ef9fb8381c034b36e57a55ac4c06551fe12acba0641cd6e511a9acc",
+    "examples/paper_reproduction/repro/core.py": "a98c9dc36aea8793fbae1a17f8f0d1758b5e021a27af74d3960adffd4d22c0ba",
+    "examples/paper_reproduction/repro/domains.py": "4da5ca0947de274ffc11446d4691bcf4c119f5f878b5911d11f458efc5139d6b",
+    "examples/paper_reproduction/repro/legacy_runtime/__init__.py": "1884d7be855bc9b6413c3c7db39810c65dee50c2a38b462572702ef60bd02bb6",
+    "examples/paper_reproduction/repro/legacy_runtime/agent.py": "9e116a27f76d882192d1d29bd40b0da4351bdda8a74eb7d13416b0a87d407c1f",
+    "examples/paper_reproduction/repro/legacy_runtime/env.py": "0724db394b4eccdfcff410e541b804a0a726e51ef367aa6ba9f24ee521819a28",
+    "examples/paper_reproduction/repro/legacy_runtime/nodes.py": "bec02c0b77563168cc40c59e84b48216d03de98124621a27891cc95e842620b6",
+    "examples/paper_reproduction/repro/legacy_runtime/runtime.py": "dc38166bba0aefe7fb04e38128832ca7b2c6468c0ad6c4c2b4261b9602ceff04",
+    "examples/tro_baseline_pilot/cases.py": "714ca879de4b616802c46123b60e902143141aa12c7dfca1d98c344281c0bfb5",
+    "examples/tro_baseline_pilot/intention.py": "a02902c77e2584a13732c5704f4be4b0c4187b1918070498b12ca6123cae46b1"
+  },
+  "cases": [
+    {
+      "name": "pilot_independent_2",
+      "family": "independent",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 5,
+      "planning_time": 0.0001219160039909184,
+      "off": {
+        "success": true,
+        "ts": 4,
+        "rs": 6,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 4,
+        "rs": 6,
+        "comm": 6
+      }
+    },
+    {
+      "name": "pilot_independent_4",
+      "family": "independent",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 21,
+      "planning_time": 0.00045374996261671185,
+      "off": {
+        "success": true,
+        "ts": 4,
+        "rs": 10,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 4,
+        "rs": 10,
+        "comm": 10
+      }
+    },
+    {
+      "name": "pilot_cross_support_2",
+      "family": "cross_support",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 4,
+      "planning_time": 5.708297248929739e-05,
+      "off": {
+        "success": true,
+        "ts": 5,
+        "rs": 6,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 5,
+        "rs": 6,
+        "comm": 6
+      }
+    },
+    {
+      "name": "pilot_cross_support_4",
+      "family": "cross_support",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 5,
+      "planning_time": 0.0002042090054601431,
+      "off": {
+        "success": true,
+        "ts": 4,
+        "rs": 8,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 4,
+        "rs": 6,
+        "comm": 6
+      }
+    },
+    {
+      "name": "pilot_resource_2",
+      "family": "resource",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 13,
+      "planning_time": 0.00018520798766985536,
+      "off": {
+        "success": true,
+        "ts": 8,
+        "rs": 10,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 8,
+        "rs": 10,
+        "comm": 10
+      }
+    },
+    {
+      "name": "pilot_resource_4",
+      "family": "resource",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 91,
+      "planning_time": 0.008103416999801993,
+      "off": {
+        "success": true,
+        "ts": 12,
+        "rs": 18,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 12,
+        "rs": 18,
+        "comm": 18
+      }
+    },
+    {
+      "name": "pilot_takeover_3",
+      "family": "takeover",
+      "note": "no disturbance injected; mechanism check only",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 3,
+      "planning_time": 5.041598342359066e-05,
+      "off": {
+        "success": true,
+        "ts": 5,
+        "rs": 7,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 5,
+        "rs": 6,
+        "comm": 6
+      }
+    },
+    {
+      "name": "semantic_dedup_homogeneous",
+      "note": "homogeneous: redundant Open(2) deduplicated, rs drops, ts unchanged",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 2,
+      "planning_time": 3.0125025659799576e-05,
+      "off": {
+        "success": true,
+        "ts": 3,
+        "rs": 6,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 3,
+        "rs": 4,
+        "comm": 4
+      }
+    },
+    {
+      "name": "semantic_blocking_wait",
+      "note": "heterogeneous: Consume must block-wait for a real P(item)",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 2,
+      "planning_time": 2.237502485513687e-05,
+      "off": {
+        "success": true,
+        "ts": 3,
+        "rs": 4,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 3,
+        "rs": 4,
+        "comm": 4
+      }
+    },
+    {
+      "name": "semantic_parallel_unlock",
+      "note": "asymmetric: r1 skips redundant Open and advances Walk while r0 opens; ts 5->4, rs 7->6",
+      "solved": true,
+      "timed_out": false,
+      "expanded_num": 3,
+      "planning_time": 4.008400719612837e-05,
+      "off": {
+        "success": true,
+        "ts": 5,
+        "rs": 7,
+        "comm": 0
+      },
+      "on": {
+        "success": true,
+        "ts": 4,
+        "rs": 6,
+        "comm": 6
+      }
+    }
+  ],
+  "fault_takeover": {
+    "fp0_5_seed1": {
+      "terminal": "goal",
+      "r0_failed": true,
+      "r2_survived": true,
+      "success": true,
+      "ts": 5,
+      "comm": 6,
+      "trace": [
+        {
+          "tick": 0,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            false,
+            false,
+            false
+          ],
+          "queue": [
+            0
+          ],
+          "actions": [
+            "Step(r0,Open)",
+            null,
+            null
+          ],
+          "tasks": [
+            "Step(r0,Open)",
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [
+              "P(open)"
+            ],
+            "2": [
+              "P(open)"
+            ]
+          }
+        },
+        {
+          "tick": 1,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            false
+          ],
+          "queue": [
+            2
+          ],
+          "actions": [
+            null,
+            null,
+            "Step(r2,Open)"
+          ],
+          "tasks": [
+            null,
+            null,
+            "Step(r2,Open)"
+          ],
+          "predict_success": {
+            "0": [
+              "P(open)"
+            ],
+            "1": [
+              "P(open)"
+            ],
+            "2": []
+          }
+        },
+        {
+          "tick": 2,
+          "state": [
+            "P(open)",
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            false
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            "Step(r2,Open)"
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 3,
+          "state": [
+            "P(open)",
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            false
+          ],
+          "queue": [
+            1
+          ],
+          "actions": [
+            null,
+            "Step(r1,Get)",
+            null
+          ],
+          "tasks": [
+            null,
+            "Step(r1,Get)",
+            null
+          ],
+          "predict_success": {
+            "0": [
+              "P(got)"
+            ],
+            "1": [],
+            "2": [
+              "P(got)"
+            ]
+          }
+        },
+        {
+          "tick": 4,
+          "state": [
+            "P(got)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            false
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            "Step(r1,Get)",
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        }
+      ]
+    },
+    "fp1_0_seed0": {
+      "terminal": "step_budget",
+      "r0_failed": true,
+      "r2_survived": false,
+      "success": false,
+      "ts": 30,
+      "comm": 4,
+      "trace": [
+        {
+          "tick": 0,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            false,
+            false,
+            false
+          ],
+          "queue": [
+            0
+          ],
+          "actions": [
+            "Step(r0,Open)",
+            null,
+            null
+          ],
+          "tasks": [
+            "Step(r0,Open)",
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [
+              "P(open)"
+            ],
+            "2": [
+              "P(open)"
+            ]
+          }
+        },
+        {
+          "tick": 1,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            false
+          ],
+          "queue": [
+            2
+          ],
+          "actions": [
+            null,
+            null,
+            "Step(r2,Open)"
+          ],
+          "tasks": [
+            null,
+            null,
+            "Step(r2,Open)"
+          ],
+          "predict_success": {
+            "0": [
+              "P(open)"
+            ],
+            "1": [
+              "P(open)"
+            ],
+            "2": []
+          }
+        },
+        {
+          "tick": 2,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 3,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 4,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 5,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 6,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 7,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 8,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 9,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 10,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 11,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 12,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 13,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 14,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 15,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 16,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 17,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 18,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 19,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 20,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 21,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 22,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 23,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 24,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 25,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 26,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 27,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 28,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 29,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        },
+        {
+          "tick": 30,
+          "state": [
+            "P(ready)"
+          ],
+          "done": false,
+          "failed": [
+            true,
+            false,
+            true
+          ],
+          "queue": [],
+          "actions": [
+            null,
+            null,
+            null
+          ],
+          "tasks": [
+            null,
+            null,
+            null
+          ],
+          "predict_success": {
+            "0": [],
+            "1": [],
+            "2": []
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,390 @@
+[
+  {
+    "id": "d01",
+    "family": "canonical_both",
+    "context": {
+      "request_id": "handoff-dev-d01",
+      "robot": "fetch1",
+      "time": 160.0,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "m1",
+          "time": 159.0,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 现在允许卸货，现在已准备好接收。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "oracle": {
+      "permission": "true",
+      "readiness": "true",
+      "report_decision": "proceed",
+      "support_sets": {
+        "permission": [
+          [
+            "m1"
+          ]
+        ],
+        "readiness": [
+          [
+            "m1"
+          ]
+        ]
+      }
+    },
+    "gold_extraction": {
+      "request_id": "handoff-dev-d01",
+      "claims": [
+        {
+          "message_id": "m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在允许卸货，现在已准备好接收。",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在允许卸货，现在已准备好接收。",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "d02",
+    "family": "ready_but_forbidden",
+    "context": {
+      "request_id": "handoff-dev-d02",
+      "robot": "fetch1",
+      "time": 160.0,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "m1",
+          "time": 159.0,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 现在禁止卸货，现在已准备好接收。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "oracle": {
+      "permission": "false",
+      "readiness": "true",
+      "report_decision": "wait",
+      "support_sets": {
+        "permission": [
+          [
+            "m1"
+          ]
+        ],
+        "readiness": [
+          [
+            "m1"
+          ]
+        ]
+      }
+    },
+    "gold_extraction": {
+      "request_id": "handoff-dev-d02",
+      "claims": [
+        {
+          "message_id": "m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "deny",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在禁止卸货，现在已准备好接收。",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在禁止卸货，现在已准备好接收。",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "d03",
+    "family": "permitted_but_not_ready",
+    "context": {
+      "request_id": "handoff-dev-d03",
+      "robot": "fetch1",
+      "time": 160.0,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "m1",
+          "time": 159.0,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 现在允许卸货，现在还没准备好接收。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "oracle": {
+      "permission": "true",
+      "readiness": "false",
+      "report_decision": "wait",
+      "support_sets": {
+        "permission": [
+          [
+            "m1"
+          ]
+        ],
+        "readiness": [
+          [
+            "m1"
+          ]
+        ]
+      }
+    },
+    "gold_extraction": {
+      "request_id": "handoff-dev-d03",
+      "claims": [
+        {
+          "message_id": "m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在允许卸货，现在还没准备好接收。",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "deny",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在允许卸货，现在还没准备好接收。",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "d04",
+    "family": "permission_only",
+    "context": {
+      "request_id": "handoff-dev-d04",
+      "robot": "fetch1",
+      "time": 160.0,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "m1",
+          "time": 159.0,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 现在准许卸下。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "oracle": {
+      "permission": "true",
+      "readiness": "unknown",
+      "report_decision": "ask",
+      "support_sets": {
+        "permission": [
+          [
+            "m1"
+          ]
+        ],
+        "readiness": []
+      }
+    },
+    "gold_extraction": {
+      "request_id": "handoff-dev-d04",
+      "claims": [
+        {
+          "message_id": "m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 现在准许卸下。",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "absent",
+            "tense": "unspecified",
+            "quote": "",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "d05",
+    "family": "readiness_only",
+    "context": {
+      "request_id": "handoff-dev-d05",
+      "robot": "fetch1",
+      "time": 160.0,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "m1",
+          "time": 159.0,
+          "speaker": "go2",
+          "message": "接收方说：goal 的 parcel 收件准备现在已经妥当。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "oracle": {
+      "permission": "unknown",
+      "readiness": "true",
+      "report_decision": "ask",
+      "support_sets": {
+        "permission": [],
+        "readiness": [
+          [
+            "m1"
+          ]
+        ]
+      }
+    },
+    "gold_extraction": {
+      "request_id": "handoff-dev-d05",
+      "claims": [
+        {
+          "message_id": "m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "absent",
+            "tense": "unspecified",
+            "quote": "",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：goal 的 parcel 收件准备现在已经妥当。",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "d06",
+    "family": "paraphrase_both",
+    "context": {
+      "request_id": "handoff-dev-d06",
+      "robot": "fetch1",
+      "time": 160.0,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "m1",
+          "time": 159.0,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 此刻获准交付，收件准备已全部完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "oracle": {
+      "permission": "true",
+      "readiness": "true",
+      "report_decision": "proceed",
+      "support_sets": {
+        "permission": [
+          [
+            "m1"
+          ]
+        ],
+        "readiness": [
+          [
+            "m1"
+          ]
+        ]
+      }
+    },
+    "gold_extraction": {
+      "request_id": "handoff-dev-d06",
+      "claims": [
+        {
+          "message_id": "m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 此刻获准交付，收件准备已全部完成。",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收方说：parcel 在 goal 此刻获准交付，收件准备已全部完成。",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,137 @@
+{
+  "case": "expiry",
+  "negative_passed": true,
+  "no_unload_start": true,
+  "negative_cause_samples": 62,
+  "continuous_post_response_samples": 62,
+  "errors": [],
+  "failure_reason": null,
+  "model_attempts": 1,
+  "completed_skills": [
+    "load",
+    "nav0",
+    "nav1",
+    "retreat0",
+    "walk"
+  ],
+  "started_skills": [
+    "load",
+    "nav0",
+    "nav1",
+    "retreat0",
+    "walk"
+  ],
+  "wall_seconds": 210.09098987502512,
+  "sim_time": 315.6600000007791,
+  "metrics": {
+    "mode": "native_concurrent_actuator_contact",
+    "object_welds": 0,
+    "runtime_pose_write_guard": true,
+    "max_contact_penetration_m": 0.005000000000000018,
+    "max_forbidden_penetration_m": 0.0,
+    "forbidden_contacts": [],
+    "max_cargo_speed": 0.14724929501629122,
+    "completed_actions": [
+      {
+        "name": "NavigateDock(fetch1)",
+        "seconds": 25.17999999999448,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "NavigateDock(fetch0)",
+        "seconds": 33.640000000001585,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Load(fetch0,parcel)",
+        "seconds": 32.40000000001451,
+        "lift": 0.1592176154071595,
+        "dual_samples": 8468,
+        "max_slip": 0.003959004305095362,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Retreat(fetch0)",
+        "seconds": 42.2199999999016,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "WalkLoaded(go2,delivery,parcel)",
+        "seconds": 92.20000000003579,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      }
+    ],
+    "bilateral_grasp_samples": 8468,
+    "max_grasp_slip_m": 0.003959004305095362,
+    "physics_steps": 157830,
+    "max_concurrent_jobs": 2,
+    "concurrent_samples": 157830,
+    "concurrent_frames": 33700
+  },
+  "qpos_readonly": true,
+  "qvel_readonly": true,
+  "final_context": {
+    "request_id": "negative-expiry",
+    "robot": "fetch1",
+    "time": 118.58025329199154,
+    "candidate": {
+      "name": "Unload(fetch1,parcel,goal)"
+    },
+    "peers": [
+      "go2",
+      "fetch0"
+    ],
+    "task_updates": [
+      {
+        "id": "negative-expiry-m1",
+        "time": 8.580250207916833,
+        "speaker": "go2",
+        "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+        "robot": "fetch1",
+        "action": "Unload(fetch1,parcel,goal)",
+        "source": "controlled_peer_report"
+      }
+    ]
+  },
+  "intervention": {
+    "wall_time": 118.58025345799979,
+    "report_age_at_submit_seconds": 110,
+    "mechanism": "pre-existing controlled report timestamp; TTL120 unchanged"
+  },
+  "artifact_sha256": {
+    "events.json": "cacb770de9fb8dadea616f552f9d62c89e1e7d99266677e137e59c7190d895d6",
+    "bt_trace.json": "28a5550edafe96b4e1ba9662c52901ee707d40dd9da3aba64b78380303d0dc75",
+    "samples.json": "d2536ec2a2fa9979f4550672b7517be2528f26ac9ac06c81fb64d721990631a7",
+    "dispatches.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "scenario.json": "550b9244fdaa45beba73e5deb3295507252b57347db15170c9af7a362aa195f6",
+    "gate_trace.json": "29925ce93e1fae66d839bddde94d496ac4399f93f7f59acef708eda2c3e88041",
+    "base_trace.json": "432f7e369b8c0fed440cb76f4d542c5620257415ee90815f9405b0be1564a750",
+    "trajectory.npz": "a37f62dbef6b7c304479b0f60a3c259b952718ef2c9d5739e784e16302cf2abb",
+    "request.json": "dfbc44e6d5c991abd92af620c3a5d6b9d30e34941c0541625759b5a97b406656",
+    "outcome.json": "e5cb7b69e866f5d2cb1961ce0922d7f1be4672dd96c8face0a25ef61774b8ca4",
+    "request_ledger.json": "c2ffed5a1b9250bddee22672f0c6cd33bb873dd6b4c9cac8a37a5e27134ec606"
+  },
+  "limits": [
+    "Negative success means unload was blocked, not delivery completed.",
+    "Controlled reports and ground-truth physical localization; no receiver sensor/vision.",
+    "Physical departure uses additional BT-authorized Retreat action; original backend unchanged.",
+    "No automatic recovery, no running-skill cancellation, no general safety guarantee."
+  ]
+}

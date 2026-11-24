@@ -1,0 +1,221 @@
+{
+  "planner": "core.btp.MRBTP / MABTP",
+  "initial": [
+    "At(parcel,source)",
+    "AtBase(fetch0,initial)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch0,start)",
+    "AtBase(fetch1,initial)",
+    "AtBase(fetch1,retreat)",
+    "AtBase(fetch1,start)",
+    "Clear(goal)",
+    "Docked(drone,start)",
+    "HandEmpty(fetch0)",
+    "HandEmpty(fetch1)",
+    "Landed(drone,initial)",
+    "Landed(drone,start)",
+    "RotorsStopped(drone)",
+    "TrayEmpty(drone)"
+  ],
+  "physical_goal": [
+    "At(parcel,goal)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch1,retreat)",
+    "Landed(drone,retreat)",
+    "RotorsStopped(drone)",
+    "TrayEmpty(drone)"
+  ],
+  "planning_goal": [
+    "At(parcel,goal)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch1,retreat)",
+    "Completed(drone,FlyEmpty,-,-,retreat)",
+    "Completed(fetch0,Retreat,-,-,-)",
+    "Completed(fetch1,Retreat,-,-,-)",
+    "Landed(drone,retreat)",
+    "RotorsStopped(drone)",
+    "TrayEmpty(drone)"
+  ],
+  "actions": {
+    "fetch0": [
+      {
+        "name": "NavigateDock(fetch0)",
+        "pre": [
+          "AtBase(fetch0,start)",
+          "Completed(drone,FlyEmpty,-,-,pickup)",
+          "HandEmpty(fetch0)"
+        ],
+        "add": [
+          "Completed(fetch0,NavigateDock,-,-,-)",
+          "Docked(fetch0,work)"
+        ],
+        "del": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Load(fetch0,parcel)",
+        "pre": [
+          "At(parcel,source)",
+          "Completed(fetch0,NavigateDock,-,-,-)",
+          "Docked(drone,pickup)",
+          "Docked(fetch0,work)",
+          "HandEmpty(fetch0)",
+          "RotorsStopped(drone)",
+          "TrayEmpty(drone)"
+        ],
+        "add": [
+          "Clear(source)",
+          "Completed(fetch0,Load,-,-,-)",
+          "On(parcel,drone)"
+        ],
+        "del": [
+          "At(parcel,source)",
+          "TrayEmpty(drone)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Retreat(fetch0)",
+        "pre": [
+          "Completed(fetch0,Load,-,-,-)",
+          "Docked(fetch0,work)",
+          "HandEmpty(fetch0)"
+        ],
+        "add": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "Completed(fetch0,Retreat,-,-,-)"
+        ],
+        "del": [
+          "Docked(fetch0,work)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "drone": [
+      {
+        "name": "FlyEmpty(drone,pickup)",
+        "pre": [
+          "Landed(drone,start)",
+          "RotorsStopped(drone)",
+          "TrayEmpty(drone)"
+        ],
+        "add": [
+          "Completed(drone,FlyEmpty,-,-,pickup)",
+          "Docked(drone,pickup)",
+          "Landed(drone,work)"
+        ],
+        "del": [
+          "Landed(drone,start)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "FlyLoaded(drone,parcel,delivery)",
+        "pre": [
+          "Completed(fetch0,Load,-,-,-)",
+          "Docked(drone,pickup)",
+          "On(parcel,drone)",
+          "RotorsStopped(drone)"
+        ],
+        "add": [
+          "Completed(drone,FlyLoaded,-,-,delivery)",
+          "Docked(drone,delivery)"
+        ],
+        "del": [
+          "Docked(drone,pickup)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "FlyEmpty(drone,retreat)",
+        "pre": [
+          "Completed(fetch1,Unload,-,-,-)",
+          "Docked(drone,delivery)",
+          "RotorsStopped(drone)",
+          "TrayEmpty(drone)"
+        ],
+        "add": [
+          "Completed(drone,FlyEmpty,-,-,retreat)",
+          "Landed(drone,retreat)"
+        ],
+        "del": [
+          "Docked(drone,delivery)",
+          "Landed(drone,work)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "fetch1": [
+      {
+        "name": "NavigateDock(fetch1)",
+        "pre": [
+          "AtBase(fetch1,start)",
+          "Completed(drone,FlyLoaded,-,-,delivery)",
+          "Docked(drone,delivery)",
+          "HandEmpty(fetch1)",
+          "RotorsStopped(drone)"
+        ],
+        "add": [
+          "Completed(fetch1,NavigateDock,-,-,-)",
+          "Docked(fetch1,work)"
+        ],
+        "del": [
+          "AtBase(fetch1,initial)",
+          "AtBase(fetch1,retreat)",
+          "AtBase(fetch1,start)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Unload(fetch1,parcel,goal)",
+        "pre": [
+          "Clear(goal)",
+          "Completed(drone,FlyLoaded,-,-,delivery)",
+          "Completed(fetch1,NavigateDock,-,-,-)",
+          "Docked(drone,delivery)",
+          "Docked(fetch1,work)",
+          "HandEmpty(fetch1)",
+          "On(parcel,drone)",
+          "RotorsStopped(drone)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "Completed(fetch1,Unload,-,-,-)",
+          "TrayEmpty(drone)"
+        ],
+        "del": [
+          "Clear(goal)",
+          "On(parcel,drone)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Retreat(fetch1)",
+        "pre": [
+          "Completed(fetch1,Unload,-,-,-)",
+          "Docked(fetch1,work)",
+          "HandEmpty(fetch1)"
+        ],
+        "add": [
+          "AtBase(fetch1,initial)",
+          "AtBase(fetch1,retreat)",
+          "AtBase(fetch1,start)",
+          "Completed(fetch1,Retreat,-,-,-)"
+        ],
+        "del": [
+          "Docked(fetch1,work)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "expanded_conditions": 237,
+  "planning_seconds": 0.013458251953125,
+  "termination_reason": "start_reached"
+}

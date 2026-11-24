@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "tasks": [
+    {
+      "task": "warehouse_n4_p05_seed900",
+      "actions": 16,
+      "initial_plan": [
+        "OpenRoom_3(agent-0)",
+        "OpenRoom_2(agent-3)",
+        "OpenRoom_1(agent-0)",
+        "MovePackage_2(agent-3)",
+        "MovePackage_1(agent-3)",
+        "OpenRoom_0(agent-3)",
+        "MovePackage_0(agent-3)",
+        "MovePackage_3(agent-1)"
+      ],
+      "planning": {
+        "seconds": 0.06650741602061316,
+        "solved": true,
+        "timed_out": false,
+        "expanded": 163,
+        "nodes": 2106
+      },
+      "fd_boundaries": 32,
+      "native_boundaries": 28,
+      "fd_dag_status": {
+        "solved": 32
+      },
+      "fd_reorder_status": {
+        "solved": 32
+      },
+      "closure_status": {
+        "solved": 60
+      },
+      "full_status": {
+        "solved": 60
+      },
+      "native_mr_status": {
+        "goal": 28
+      },
+      "native_normal_success": true,
+      "different_signature_witnesses": [],
+      "occurrence_failure_but_template_reuse_suffices": []
+    },
+    {
+      "task": "vh_half_1",
+      "actions": 90,
+      "initial_plan": [
+        "Walk(agent-0,milk)",
+        "RightGrab(agent-0,milk)",
+        "Walk(agent-0,fridge)",
+        "Open(agent-0,fridge)",
+        "RightPutIn(agent-0,milk,fridge)"
+      ],
+      "planning": {
+        "seconds": 0.004832959035411477,
+        "solved": true,
+        "timed_out": false,
+        "expanded": 12,
+        "nodes": 171
+      },
+      "fd_boundaries": 10,
+      "native_boundaries": 10,
+      "fd_dag_status": {
+        "unreachable": 5,
+        "solved": 5
+      },
+      "fd_reorder_status": {
+        "unreachable": 5,
+        "solved": 5
+      },
+      "closure_status": {
+        "unreachable": 8,
+        "solved": 12
+      },
+      "full_status": {
+        "unreachable": 8,
+        "solved": 12
+      },
+      "native_mr_status": {
+        "horizon_unknown": 4,
+        "goal": 6
+      },
+      "native_normal_success": true,
+      "different_signature_witnesses": [],
+      "occurrence_failure_but_template_reuse_suffices": [
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,milk)",
+            "RightGrab(agent-0,milk)",
+            "Walk(agent-0,fridge)",
+            "Open(agent-0,fridge)"
+          ],
+          "prefix_length": 4,
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 9.374984074383974e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 2.5830231606960297e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,milk)",
+              "RightGrab(agent-1,milk)",
+              "Walk(agent-1,fridge)",
+              "RightPutIn(agent-1,milk,fridge)"
+            ],
+            "seconds": 0.6227470409939997,
+            "returncode": 0,
+            "expanded": 6,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0074"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,milk)",
+              "RightGrab(agent-1,milk)",
+              "Walk(agent-1,fridge)",
+              "RightPutIn(agent-1,milk,fridge)"
+            ],
+            "seconds": 2.1058912080479786,
+            "returncode": 0,
+            "expanded": 6,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0075"
+          },
+          "closure_action_count": 4,
+          "surviving_action_count": 43,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": []
+        }
+      ]
+    },
+    {
+      "task": "vh_homo_2",
+      "actions": 182,
+      "initial_plan": [
+        "Walk(agent-0,wine)",
+        "LeftGrab(agent-0,wine)",
+        "Walk(agent-0,cupcake)",
+        "RightGrab(agent-0,cupcake)",
+        "Walk(agent-0,kitchentable)",
+        "LeftPut(agent-0,wine,kitchentable)",
+        "RightPut(agent-0,cupcake,kitchentable)"
+      ],
+      "planning": {
+        "seconds": 0.08527504099765792,
+        "solved": true,
+        "timed_out": false,
+        "expanded": 163,
+        "nodes": 1804
+      },
+      "fd_boundaries": 14,
+      "native_boundaries": 22,
+      "fd_dag_status": {
+        "solved": 8,
+        "unreachable": 6
+      },
+      "fd_reorder_status": {
+        "solved": 8,
+        "unreachable": 6
+      },
+      "closure_status": {
+        "solved": 36
+      },
+      "full_status": {
+        "solved": 36
+      },
+      "native_mr_status": {
+        "horizon_unknown": 2,
+        "goal": 20
+      },
+      "native_normal_success": true,
+      "different_signature_witnesses": [],
+      "occurrence_failure_but_template_reuse_suffices": [
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,wine)"
+          ],
+          "prefix_length": 1,
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,wine)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 8.958973921835423e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 9,
+            "seconds": 2.212502295151353e-05,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,wine)",
+              "LeftGrab(agent-1,wine)",
+              "Walk(agent-1,kitchentable)",
+              "LeftPut(agent-1,wine,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 1.2375953329610638,
+            "returncode": 0,
+            "expanded": 10,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0083"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,wine)",
+              "RightGrab(agent-1,wine)",
+              "Walk(agent-1,cupcake)",
+              "LeftGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,wine,kitchentable)",
+              "LeftPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 2.3505981669877656,
+            "returncode": 0,
+            "expanded": 8,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0084"
+          },
+          "closure_action_count": 7,
+          "surviving_action_count": 91,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": [
+            "RightGrab(agent-1,wine)",
+            "LeftGrab(agent-1,cupcake)",
+            "RightPut(agent-1,wine,kitchentable)",
+            "LeftPut(agent-1,cupcake,kitchentable)"
+          ]
+        },
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,wine)",
+            "LeftGrab(agent-0,wine)"
+          ],
+          "prefix_length": 2,
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,wine)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 5,
+            "seconds": 2.2332998923957348e-05,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 9,
+            "seconds": 7.4579729698598385e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,wine)",
+              "LeftGrab(agent-1,wine)",
+              "Walk(agent-1,kitchentable)",
+              "LeftPut(agent-1,wine,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 1.1373345000320114,
+            "returncode": 0,
+            "expanded": 10,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0087"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,wine)",
+              "RightGrab(agent-1,wine)",
+              "Walk(agent-1,cupcake)",
+              "LeftGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,wine,kitchentable)",
+              "LeftPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 2.058883416990284,
+            "returncode": 0,
+            "expanded": 8,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0088"
+          },
+          "closure_action_count": 7,
+          "surviving_action_count": 91,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": [
+            "RightGrab(agent-1,wine)",
+            "LeftGrab(agent-1,cupcake)",
+            "RightPut(agent-1,wine,kitchentable)",
+            "LeftPut(agent-1,cupcake,kitchentable)"
+          ]
+        },
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,wine)",
+            "LeftGrab(agent-0,wine)",
+            "Walk(agent-0,cupcake)"
+          ],
+          "prefix_length": 3,
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 1.1167023330926895e-05,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 2,
+            "seconds": 4.04199818149209e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,wine)",
+              "LeftGrab(agent-1,wine)",
+              "Walk(agent-1,kitchentable)",
+              "LeftPut(agent-1,wine,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 0.8295121659757569,
+            "returncode": 0,
+            "expanded": 10,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0091"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,wine)",
+              "RightGrab(agent-1,wine)",
+              "Walk(agent-1,cupcake)",
+              "LeftGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,wine,kitchentable)",
+              "LeftPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 2.0986909170169383,
+            "returncode": 0,
+            "expanded": 8,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0092"
+          },
+          "closure_action_count": 7,
+          "surviving_action_count": 91,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": [
+            "RightGrab(agent-1,wine)",
+            "LeftGrab(agent-1,cupcake)",
+            "RightPut(agent-1,wine,kitchentable)",
+            "LeftPut(agent-1,cupcake,kitchentable)"
+          ]
+        },
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,wine)",
+            "LeftGrab(agent-0,wine)",
+            "Walk(agent-0,cupcake)",
+            "RightGrab(agent-0,cupcake)"
+          ],
+          "prefix_length": 4,
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 2,
+            "seconds": 1.937500201165676e-05,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 2,
+            "seconds": 2.333021257072687e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,wine)",
+              "LeftGrab(agent-1,wine)",
+              "Walk(agent-1,kitchentable)",
+              "LeftPut(agent-1,wine,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 0.8199466249789111,
+            "returncode": 0,
+            "expanded": 10,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0095"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,wine)",
+              "RightGrab(agent-1,wine)",
+              "Walk(agent-1,cupcake)",
+              "LeftGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,wine,kitchentable)",
+              "LeftPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 2.2792772919638082,
+            "returncode": 0,
+            "expanded": 8,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0096"
+          },
+          "closure_action_count": 7,
+          "surviving_action_count": 91,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": [
+            "RightGrab(agent-1,wine)",
+            "LeftGrab(agent-1,cupcake)",
+            "RightPut(agent-1,wine,kitchentable)",
+            "LeftPut(agent-1,cupcake,kitchentable)"
+          ]
+        },
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,wine)",
+            "LeftGrab(agent-0,wine)",
+            "Walk(agent-0,cupcake)",
+            "RightGrab(agent-0,cupcake)",
+            "Walk(agent-0,kitchentable)"
+          ],
+          "prefix_length": 5,
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 9.25001222640276e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 3.1249946914613247e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,wine)",
+              "LeftGrab(agent-1,wine)",
+              "Walk(agent-1,kitchentable)",
+              "LeftPut(agent-1,wine,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 1.1393863749690354,
+            "returncode": 0,
+            "expanded": 10,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0099"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,wine)",
+              "RightGrab(agent-1,wine)",
+              "Walk(agent-1,cupcake)",
+              "LeftGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,wine,kitchentable)",
+              "LeftPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 2.002112499962095,
+            "returncode": 0,
+            "expanded": 8,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0100"
+          },
+          "closure_action_count": 7,
+          "surviving_action_count": 91,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": [
+            "RightGrab(agent-1,wine)",
+            "LeftGrab(agent-1,cupcake)",
+            "RightPut(agent-1,wine,kitchentable)",
+            "LeftPut(agent-1,cupcake,kitchentable)"
+          ]
+        },
+        {
+          "family": "fd_prefix",
+          "prefix": [
+            "Walk(agent-0,wine)",
+            "LeftGrab(agent-0,wine)",
+            "Walk(agent-0,cupcake)",
+            "RightGrab(agent-0,cupcake)",
+            "Walk(agent-0,kitchentable)",
+            "LeftPut(agent-0,wine,kitchentable)"
+          ],
+          "prefix_length": 6,
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,kitchentable)",
+            "IsOn(wine,kitchentable)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "dag": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 7.374968845397234e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "reorder": {
+            "status": "unreachable",
+            "trace": [],
+            "states": 1,
+            "seconds": 3.958004526793957e-06,
+            "proof": "complete finite state/remaining-occurrence exploration"
+          },
+          "equivalent_action_closure": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 1.0333565829787403,
+            "returncode": 0,
+            "expanded": 5,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0103"
+          },
+          "full_domain": {
+            "status": "solved",
+            "plan": [
+              "Walk(agent-1,cupcake)",
+              "RightGrab(agent-1,cupcake)",
+              "Walk(agent-1,kitchentable)",
+              "RightPut(agent-1,cupcake,kitchentable)"
+            ],
+            "seconds": 2.065183500002604,
+            "returncode": 0,
+            "expanded": 5,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v1/oracle/call_0104"
+          },
+          "closure_action_count": 7,
+          "surviving_action_count": 91,
+          "requires_new_action_signature": false,
+          "outside_initial_plan_signatures": []
+        }
+      ]
+    }
+  ],
+  "oracle_calls": 147,
+  "sources_unchanged": true,
+  "selective_generation_started": false,
+  "strong_gap_count": 0,
+  "scope": "three existing paper task models and specified normal prefixes, not all tasks or all reachable states; no Unity or physical validation"
+}

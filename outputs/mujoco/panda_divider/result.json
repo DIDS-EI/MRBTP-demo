@@ -1,0 +1,390 @@
+{
+  "task": "panda_divider",
+  "title": "双臂越隔板接力",
+  "seed": 0,
+  "success": true,
+  "failure_reason": null,
+  "sim_time": 59.4600000000267,
+  "initial_settle_seconds": 0.6,
+  "wall_seconds": 290.1498543750495,
+  "robot_count": 2,
+  "planner": "core.btp.MRBTP / MABTP",
+  "bt_ticks": {
+    "arm0": 2943,
+    "arm1": 2943
+  },
+  "initial": [
+    "At(parcel,source)",
+    "Capable(arm0,source,handoff)",
+    "Capable(arm1,handoff,goal)",
+    "Clear(goal)",
+    "Clear(handoff)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "final": [
+    "At(parcel,goal)",
+    "Capable(arm0,source,handoff)",
+    "Capable(arm1,handoff,goal)",
+    "Clear(handoff)",
+    "Clear(source)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "metrics": {
+    "mode": "strict_actuator_contact",
+    "mujoco_version": "3.10.0",
+    "robot_gravcomp": 1.0,
+    "object_gravcomp": 0.0,
+    "object_welds": 0,
+    "execution_qpos_writes": 0,
+    "execution_qvel_writes": 0,
+    "substeps": 29730,
+    "transfers_started": 2,
+    "transfers_succeeded": 2,
+    "max_penetration": 6.795938652648793e-05,
+    "max_forbidden_penetration": 0.0,
+    "collision_counts": {},
+    "objects": {
+      "parcel": {
+        "max_speed": 0.1597014846974289,
+        "max_angular_speed": 0.18742844718782709,
+        "max_step_displacement": 0.00031940296939484694,
+        "path_length": 1.6982632825599606,
+        "max_lift": 0.18469372275810925,
+        "min_obstacle_clearance": 0.0
+      }
+    },
+    "transfers": [
+      {
+        "robot": "arm0",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "started": 0.6000000000000004,
+        "dual_contact_substeps": 6968,
+        "max_dual_normal_force": [
+          1.4993000591302372,
+          2.5040096699485215
+        ],
+        "max_lift": 0.18469851663690506,
+        "max_grasp_slip": 0.0008809549999172392,
+        "released_support_substeps": 3241,
+        "max_dual_force_gap_seconds": 0.0,
+        "finished": 28.439999999995116,
+        "final_position": [
+          4.361290028576793e-05,
+          -1.2289100753392341e-05,
+          0.7429952061212042
+        ]
+      },
+      {
+        "robot": "arm1",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "started": 28.459999999995105,
+        "dual_contact_substeps": 7006,
+        "max_dual_normal_force": [
+          1.8940821462714328,
+          1.9121772656035014
+        ],
+        "max_lift": 0.18466052761802576,
+        "max_grasp_slip": 0.0009480203033106246,
+        "released_support_substeps": 2926,
+        "max_dual_force_gap_seconds": 0.0,
+        "finished": 58.46000000002548,
+        "final_position": [
+          0.48000065219139937,
+          0.00010016489858545729,
+          0.7429952061212041
+        ]
+      }
+    ]
+  },
+  "qpos_numpy_readonly_during_execution": true,
+  "qvel_numpy_readonly_during_execution": true,
+  "limitations": [
+    "Fixed Panda arms only; old Fetch/Go2/Spot/drone tasks remain legacy kinematic demos",
+    "Explicit route capabilities; shared workcell mutual exclusion (no parallel arm motion)",
+    "Transfer is a durative pick-place-home primitive with an internal control FSM",
+    "No completeness claim for continuous control or failures outside the finite action model",
+    "Rigid-body contact model; robot gravity compensation enabled, not on objects"
+  ],
+  "code_sha256": {
+    "backends/mujoco/backend.py": "cf68e30677d8c89aba542acca0a95aa17e29c4b2490d9bcdb5fe7f2031421c13",
+    "backends/mujoco/controller.py": "2b88feb5ce0cd3b8ed09451559ea366f2847411114506f5e6caecf6c7f0fce1e",
+    "backends/mujoco/renderer.py": "7aa3cd2a0f3a92d76e8dcdefcb4e0d1b1f085800b4b0c58813b72c5a03f7a960",
+    "backends/mujoco/scene_builder.py": "7228044ff1ee1e1fb56b69feea49e7bc773a9653afc4e8109da39dacddd5d336",
+    "backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+    "backends/mujoco/physics.py": "789e3d1edd7e260c90825431e6874de88976b926af2235c5a05bbfd674f01bef",
+    "backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+    "core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+    "core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+    "core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+    "core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+    "core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+    "core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+    "core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e"
+  },
+  "video": {
+    "path": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/mujoco/panda_divider/video.mp4",
+    "frames": 1472,
+    "fps": 25,
+    "duration": 58.88,
+    "camera": {
+      "resolution": [
+        1600,
+        900
+      ],
+      "overview": {
+        "azimuth": 270.0,
+        "elevation": -55.0,
+        "distance": 3.2747113009352273,
+        "lookat": [
+          0.0,
+          -0.12,
+          0.935
+        ],
+        "fixed": true
+      },
+      "detail": {
+        "azimuth": 270.0,
+        "elevation": -55.0,
+        "distance": 1.255931952484858,
+        "lookat": [
+          -0.009999674597180042,
+          -0.017639706171163713,
+          1.0207567772597157
+        ],
+        "fixed": false
+      },
+      "hidden_geom_groups": [
+        3
+      ],
+      "visibility": "Only Panda collision proxies with same-body visuals are hidden",
+      "physics_modified": false
+    },
+    "keyframes": [
+      {
+        "frame_index": 0,
+        "sample_time": 0.6000000000000004,
+        "sim_time": 0.6000000000000004,
+        "robot": "all",
+        "phase": "initial",
+        "object": "-",
+        "src": "-",
+        "dst": "-",
+        "bt_status": "SEE_FRAME"
+      },
+      {
+        "frame_index": 3,
+        "sample_time": 0.7200000000000004,
+        "sim_time": 0.7200000000000005,
+        "robot": "arm0",
+        "phase": "open",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm0,parcel,source,handoff)",
+        "node_status": "RUNNING",
+        "ticks": 6
+      },
+      {
+        "frame_index": 196,
+        "sample_time": 8.44,
+        "sim_time": 8.439999999999488,
+        "robot": "arm0",
+        "phase": "close",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm0,parcel,source,handoff)",
+        "node_status": "RUNNING",
+        "ticks": 392
+      },
+      {
+        "frame_index": 269,
+        "sample_time": 11.36,
+        "sim_time": 11.360000000000463,
+        "robot": "arm0",
+        "phase": "lift",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm0,parcel,source,handoff)",
+        "node_status": "RUNNING",
+        "ticks": 538
+      },
+      {
+        "frame_index": 410,
+        "sample_time": 17.0,
+        "sim_time": 17.000000000001457,
+        "robot": "arm0",
+        "phase": "travel",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm0,parcel,source,handoff)",
+        "node_status": "RUNNING",
+        "ticks": 820
+      },
+      {
+        "frame_index": 547,
+        "sample_time": 22.48,
+        "sim_time": 22.47999999999842,
+        "robot": "arm0",
+        "phase": "open_release",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm0,parcel,source,handoff)",
+        "node_status": "RUNNING",
+        "ticks": 1094
+      },
+      {
+        "frame_index": 683,
+        "sample_time": 27.92,
+        "sim_time": 27.919999999995404,
+        "robot": "arm0",
+        "phase": "home",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm0,parcel,source,handoff)",
+        "node_status": "RUNNING",
+        "ticks": 1366
+      },
+      {
+        "frame_index": 700,
+        "sample_time": 28.6,
+        "sim_time": 28.599999999995028,
+        "robot": "arm1",
+        "phase": "open",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm1,parcel,handoff,goal)",
+        "node_status": "RUNNING",
+        "ticks": 1400
+      },
+      {
+        "frame_index": 962,
+        "sample_time": 39.08,
+        "sim_time": 39.080000000001796,
+        "robot": "arm1",
+        "phase": "close",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm1,parcel,handoff,goal)",
+        "node_status": "RUNNING",
+        "ticks": 1924
+      },
+      {
+        "frame_index": 1035,
+        "sample_time": 42.0,
+        "sim_time": 42.000000000005365,
+        "robot": "arm1",
+        "phase": "lift",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm1,parcel,handoff,goal)",
+        "node_status": "RUNNING",
+        "ticks": 2070
+      },
+      {
+        "frame_index": 1176,
+        "sample_time": 47.64,
+        "sim_time": 47.64000000001226,
+        "robot": "arm1",
+        "phase": "travel",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm1,parcel,handoff,goal)",
+        "node_status": "RUNNING",
+        "ticks": 2352
+      },
+      {
+        "frame_index": 1313,
+        "sample_time": 53.120000000000005,
+        "sim_time": 53.120000000018955,
+        "robot": "arm1",
+        "phase": "open_release",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm1,parcel,handoff,goal)",
+        "node_status": "RUNNING",
+        "ticks": 2626
+      },
+      {
+        "frame_index": 1434,
+        "sample_time": 57.96,
+        "sim_time": 57.96000000002487,
+        "robot": "arm1",
+        "phase": "home",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "job_status": "running",
+        "bt_status": "RUNNING",
+        "root": "Fallback",
+        "node": "Transfer(arm1,parcel,handoff,goal)",
+        "node_status": "RUNNING",
+        "ticks": 2868
+      },
+      {
+        "frame_index": 1471,
+        "sample_time": 59.440000000000005,
+        "sim_time": 59.44000000002668,
+        "robot": "all",
+        "phase": "final",
+        "object": "-",
+        "src": "-",
+        "dst": "-",
+        "bt_status": "SEE_FRAME"
+      }
+    ]
+  }
+}

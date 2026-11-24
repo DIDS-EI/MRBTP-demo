@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "question": "哪些恢复情形只需换执行者，哪些必须预生成具有不同前提、不同效果的完整替代续局？",
+  "completed_runs": ["seed0_v2", "seed7_v3"],
+  "excluded_runs": {
+    "seed0_v1": "历史事件对比在序列化前比较 tuple/list，导致假不匹配；单独保留，不作为最终版本；没有同轮MR成本。",
+    "seed7_v2": "调用因日志重定向造成空闲超时，在129/144格中止，无最终summary，不计入完成证据。"
+  },
+  "implementation": {
+    "controller": "examples/tro_unified_benchmark/rebinding.py",
+    "runner": "examples/tro_unified_benchmark/run_rebinding.py",
+    "execution_addition": "examples/tro_unified_benchmark/execution.py",
+    "tests": "examples/tro_unified_benchmark/test_rebinding.py",
+    "initial_plan": "同一轮Fast Downward release-24.06的初始计划工件，与FD转BT共享工件且双方都完整计费。",
+    "candidate_definition": "完整pre/add/delete完全相同，只允许自身available以及现有spent_chain_stage_owner编码中的自身owner换名。不同前提、不同效果、不同delete不归为同一候选节点。",
+    "dag": "初始计划的因果和threat依赖；支持不同机器人执行者和独立节点真实准入，不依赖预测事实。",
+    "occurrence_reservation": "准入即预约出现位置；取消只释放预约；完成标记该出现位置，防重复在飞与重复提交。",
+    "token": "实际Step/Release前提和效果保留占用者；故障不自动释放物理token、不回滚已提交效果。",
+    "replanning": "候选DAG的max_replans强制为0；运行时在候选中重绑定不调用任务规划器。",
+    "default_methods": "原四组默认METHODS不变，新方法仅由独立runner显式调用。",
+    "replay": "校验完整候选集合、初始计划合法性、DAG、非负整数出现位置、单一真实初态generation、真实准入、互斥、故障取消、真实目标。"
+  },
+  "evidence": {
+    "task_matrix": "原144格不变，两个哈希种子是同一矩阵的复核，不当作独立任务样本。",
+    "per_run_cohorts": {"no_fault": 48, "recoverable_fault": 24, "unreachable_fault": 72, "oracle_unknown": 0},
+    "successful_goals_both_runs": {
+      "fd_rebinding_dag": {"no_fault": 48, "recoverable_fault": 24, "unreachable_fault": 0},
+      "fd_plan_bt_no_replan": {"no_fault": 48, "recoverable_fault": 0, "unreachable_fault": 0},
+      "fd_plan_bt": {"no_fault": 48, "recoverable_fault": 24, "unreachable_fault": 0},
+      "fresh_mrbtp_no_is": {"no_fault": 42, "recoverable_fault": 18, "unreachable_fault": 0},
+      "fresh_mrbtp_atomic_is": {"no_fault": 42, "recoverable_fault": 18, "unreachable_fault": 0},
+      "historical_mr": {"no_fault": 44, "recoverable_fault": 20, "unreachable_fault": 0}
+    },
+    "fault_replanning_both_runs": {"fd_rebinding_dag": 0, "fd_plan_bt_no_replan": 0, "fd_plan_bt": 24, "fresh_mrbtp_no_is": 0, "fresh_mrbtp_atomic_is": 0},
+    "fresh_fd_event_matches_frozen_per_run": 144,
+    "historical_mr_reports_replayed_per_run": 288,
+    "all_rebinding_accounted_initial_plan_plus_construction_under5_seconds": true,
+    "same_initial_fd_artifact_charged_to_all_fd_variants": true,
+    "accounted_costs": {
+      "seed0_v2": {
+        "recoverable_fault_rebinding_offline_seconds_median": 1.0163783124589827,
+        "recoverable_fault_rebinding_construction_seconds_median": 0.00020287500228732824,
+        "recoverable_fault_fd_recovery_seconds_median": 1.0171725830296054,
+        "paired_fresh_common_success_cells": 18,
+        "paired_offline_delta_rebinding_minus_mr_seconds_median": -0.5054939590336289,
+        "paired_rebinding_initial_less_equal_more": [16, 0, 2]
+      },
+      "seed7_v3": {
+        "recoverable_fault_rebinding_offline_seconds_median": 0.8141962295339908,
+        "recoverable_fault_rebinding_construction_seconds_median": 0.00015958352014422417,
+        "recoverable_fault_fd_recovery_seconds_median": 0.8588856874848716,
+        "paired_fresh_common_success_cells": 18,
+        "paired_offline_delta_rebinding_minus_mr_seconds_median": -0.45280027147964574,
+        "paired_rebinding_initial_less_equal_more": [18, 0, 0]
+      }
+    },
+    "logical_finish_rebinding_vs_fd_faster_equal_slower_per_run": [10, 14, 0],
+    "contract_regressions": {"tests": 31, "hashseeds_passed": [0, 7]},
+    "lints": "no IDE diagnostics for edited/new files",
+    "git_diff_check": "passed",
+    "source_and_reference_preservation": "来源清单与原144个trial、manifest、summary指纹在每次完成实验结束重新校验；既有其他源码修改未覆盖。"
+  },
+  "limitations": [
+    "仅覆盖原固定边界1故障；不保证任意故障位置，也未建立恢复覆盖对离线预算的曲线。",
+    "使用原费用口径：证据回放、JSON IO和进程清理等未计入，不称完整端到端时间；逻辑tick不是物理延迟。",
+    "新MR使用当前源码，包括既有termination_reason、排序和种子改动；旧MR只回放，历史费用不作同轮排名。",
+    "新MR的18/24与旧20/24不同；初始工件硬预算/运行环境变化需单列unknown，不能解释为方法失去恢复能力。",
+    "同轮费用固定方法顺序、一个初始工件跨配置完整计费，不是独立重复计时或统计加速结论。",
+    "DAG由归一化后的已有计划产生，没有生成替代任务因果结构；这恰是本轮强简单基线边界。",
+    "已有minimal_domain_cases中的不同准备/服务分支只是仓库离散fixture，不冒充原论文实景或真实故障证据。"
+  ],
+  "distinction": {
+    "executor_only": "原固定矩阵全部24个可恢复故障格，实际实现的简单候选重绑定已覆盖。",
+    "alternative_continuation_required": "候选等价动作闭包中无可执行续局，但完整存活动作域仍有到真实目标的计划；必须改变动作前提、效果或任务因果链，而不仅是机器人标号。",
+    "such_cases_in_common_matrix": [],
+    "unrecoverable": "完整动作域无解的72格不是选择性备份缺口；token占用者退出且无法释放的晚故障也不得用额外分支伪装修复。"
+  },
+  "decision": {
+    "strong_baseline_implemented": true,
+    "common_matrix_gate_completed": true,
+    "selective_backup_generation_started": false,
+    "new_TRO_core_algorithm_claimed": false,
+    "conclusion": "当前144格中的免重规划恢复可由保留候选执行者解释；大量跨树替代续局不是这些配置的必要条件。",
+    "stop_here_for_matrix": "不再通过扩相同矩阵、禁用基线重绑定或包装候选算法制造新贡献。",
+    "next_condition_not_executed": "只有在原仓储/服务任务的既有真实动作模型及共同故障状态中找到：等价执行者闭包无法恢复、完整动作域仍可恢复的明确见证，才重新开启完整替代续局的选择性生成。",
+    "scope": "不因当前简单矩阵的否定结果宣称所有真实多机器人任务都不需要替代续局，也不据此混同MRBTP重复扩展优化或CABTO研究。"
+  }
+}

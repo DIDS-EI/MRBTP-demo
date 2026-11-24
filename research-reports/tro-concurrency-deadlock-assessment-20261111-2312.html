@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRBTP 并发、死锁与 T-RO 扩刊价值</title>
+<style>
+:root{--bg:#0d1117;--bg-2:#161b22;--bg-3:#1f242c;--border:#30363d;--text:#e6edf3;--dim:#9aa4b2;--accent:#58a6ff;--accent-2:#79c0ff;--orange:#d29922}*{box-sizing:border-box}html,body{background:var(--bg);color:var(--text)}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.8;font-size:15px}.layout{display:grid;grid-template-columns:240px 1fr;min-height:100vh}aside.toc{position:sticky;top:0;height:100vh;overflow-y:auto;background:var(--bg-2);border-right:1px solid var(--border);padding:28px 18px}aside h2{font-size:14px;color:var(--dim)}aside ol{padding-left:20px}aside li{margin:9px 0}main{max-width:1040px;margin:auto;padding:44px 44px 70px;min-width:0}header{padding-bottom:24px;border-bottom:1px solid var(--border)}h1{font-size:29px;line-height:1.4;margin-top:0}.subtitle,.meta{color:var(--dim)}.meta{font-size:13px;margin-top:15px}section{margin:36px 0;scroll-margin-top:20px}section h2{font-size:22px;border-left:4px solid var(--accent);padding-left:10px}h3{font-size:17px;color:var(--accent-2)}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}blockquote{background:var(--bg-2);border-left:3px solid var(--accent);padding:14px 18px;margin:18px 0}.warning{border-left-color:var(--orange)}code{background:#0b1020;color:var(--accent-2);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}table{width:100%;border-collapse:collapse;font-size:14px}th,td{border:1px solid var(--border);padding:10px;vertical-align:top;text-align:left}th{background:var(--bg-3);color:var(--accent-2)}tr:nth-child(even) td{background:var(--bg-2)}.table-wrap{overflow-x:auto}.references li{margin:10px 0;overflow-wrap:anywhere;color:var(--dim)}footer{border-top:1px solid var(--border);padding-top:16px;color:var(--dim);font-size:12px}@media(max-width:900px){.layout{grid-template-columns:1fr}aside.toc{position:static;height:auto}main{padding:28px 20px}h1{font-size:25px}}
+</style>
+</head>
+<body><div class="layout">
+<aside class="toc"><h2>目录</h2><ol><li><a href="#answer">结论</a></li><li><a href="#goal">研究目标与证据范围</a></li><li><a href="#failures">三类失效已有解法吗</a></li><li><a href="#existence">死锁与资源问题存在吗</a></li><li><a href="#prior">最接近的已有研究</a></li><li><a href="#tro">扩刊门槛</a></li><li><a href="#next">研究入口与停止条件</a></li><li><a href="#references">参考资料</a></li></ol></aside>
+<main>
+<header class="report-head"><h1>MRBTP 并发、死锁与 T-RO 扩刊价值</h1><div class="subtitle">把已证实的失效、尚未证实的死锁与可发表的新结果分开</div><div class="meta">2026-11-11 23:12 CST · academic · 只读代码核查＋公开文献对照 · 本轮未运行新实验</div></header>
+<section id="answer"><h2>一、直接结论</h2>
+<blockquote><strong>有方法解决这些实例；原系统的并发保证有边界；但“加上防死锁和资源锁”本身尚不足以构成独立的 T-RO 新结果。</strong></blockquote>
+<ol><li>此前三类条件关系的重建实例，固定串行、预测重 tick 后保持动作身份等基线均成功；“现有方法无法解决三类问题”的说法应撤回。普通动作读写保护在这些实例上确实不足。<a href="#r1">[1]</a></li><li>已经实证的是：错误并发把原本可解的任务带入无解状态。没有据此证明原执行器发生“仍可通过协调完成、却因循环等待而停住”的资源死锁，也没有证明普遍无死锁。<a href="#r1">[1]</a></li><li>资源同步、等待优先级增长、BT 同步的性质保持已经有直接相关研究。若把成熟机制接入 MRBTP，通常首先是工程补强；若获得超越这些方法的保证范围、计算代价或有普遍意义的机器人能力结果，才有继续投入价值。这是研究判断，不是录用承诺。<a href="#r3">[3]</a><a href="#r5">[5]</a></li></ol>
+</section>
+<section id="goal"><h2>二、研究目标与证据范围</h2>
+<p><strong>研究问题：</strong>三类 MRBTP 并发失效是否已有解决方法，当前实现是否已证实死锁、资源争用或抢占问题，解决它们需要新增什么结果才能支撑 T-RO？</p>
+<p>检索主查询：</p><ul><li><code>behavior trees parallel synchronization resource constraints deadlock starvation</code></li><li><code>multi robot task coordination Petri nets nonblocking supervisory control deadlock resource allocation</code></li><li><code>"behavior trees" AND (deadlock OR synchronization)</code>（arXiv API）</li><li><code>site.ieee-ras.org publications t-ro information authors conference extended journal significant contribution</code></li><li><code>robot behavior tree halt abort preemption resource safety ProSkill formal verification</code></li></ul>
+<p>证据层次：本地正式判别记录；当前代码静态语义；公开论文全文或摘要；研究判断。它们不互相替代。本次不改规划器、执行器或论文，不重启已归档实验。引用本地实验数字均为此前记录，并非本轮重新运行。<a href="#r1">[1]</a><a href="#r2">[2]</a></p>
+<p>通道说明：外网与 arXiv 并行检索；未发现可用 iWiki 专用接口，故未完成内网检索；学术专题未使用 HackerNews。ScienceDirect 期刊页面受验证页阻挡，未绕过，也不将摘要线索写成全文证据。RSS 的一个初始页码定位错误已排除，最终采用核实后的 p24 条目。定向检索不是穷尽综述，不能据“未发现”宣称新颖性。<a href="#r4">[4]</a><a href="#r9">[9]</a></p>
+</section>
+<section id="failures"><h2>三、三类并发失效已有解法吗？</h2>
+<p>同条件、包含条件、部分相交条件，是历史图示中的条件集合关系，不是按失效机制完备划分的三大问题，更不是三条“所有现有方法均无解”的定理。实验使用显式标注的符号重建实例，并非原图全部动作模型的逐字复现。<a href="#r1">[1]</a></p>
+<div class="table-wrap"><table><thead><tr><th>三类重建实例上的规则</th><th>实际结果</th><th>能得出什么</th></tr></thead><tbody>
+<tr><td>快照并发、普通动作读写保护</td><td>三例均进入无解固定点</td><td>局部动作合法、动作间可串行化仍不够。<a href="#r1">[1]</a></td></tr>
+<tr><td>已核验的固定串行规则</td><td>三例均成功，3 批</td><td>实例有简单解；不意味着任意串行策略都完成。<a href="#r1">[1]</a></td></tr>
+<tr><td>预测重 tick＋同节点／同动作检查</td><td>三例均成功，3 批</td><td>现有保守检查可以处理这些例子；不是一般异步完成性定理。<a href="#r1">[1]</a></td></tr>
+<tr><td>BT 读集保护、精确 V 下降参考</td><td>三例均成功，3 批</td><td>前者结果限于已测实例；后者依赖小状态图与已认证串行成功域。<a href="#r1">[1]</a></td></tr>
+</tbody></table></div>
+<p><strong>本质：</strong>两个动作分别改动不同变量，可以没有直接读写冲突；但两者一起执行会删除两条替代完成路径所需的条件。若中间重新 tick，后一个机器人本会改变选择。故“动作效果可串行化”不等于“等价于正确串行策略逐步重新决策”。<a href="#r1">[1]</a></p>
+<p>当前论文已经把并发保证限制为：不仅要可串行化，其串行次序还必须是参考策略可能产生的执行。不能删去后半句，再宣称原方法已保证任意并发正确。<a href="#r2">[2]</a></p>
+<p>第二轮虽找到两条“预测改选不同动作，但原批次仍保留进展”的证据，V 参考与同动作基线都用 2 批完成，前者反而多执行一个动作；严格收益证据为 0。已归档的是这个“更大批次”候选，不是整个并发研究方向。<a href="#r1">[1]</a></p>
+</section>
+<section id="existence"><h2>四、死锁、争用、抢占：分别回答</h2>
+<p>以下使用操作性区分：<strong>资源争用</strong>是多个执行者需要同一有限资源；<strong>资源死锁</strong>是资源持有与等待形成无法自行解除的闭合依赖；<strong>活锁</strong>是持续动作／切换却不进展；<strong>饥饿</strong>是某请求长期得不到服务；<strong>抢占</strong>是中断原持有者并重新分配，不等于两个机器人争抢。返回 <code>RUNNING</code>、超时或打印“deadlock”不能单独证明上述性质。</p>
+<table><thead><tr><th>问题</th><th>当前可支持的结论</th><th>证据边界</th></tr></thead><tbody>
+<tr><td>错误并发破坏可完成性</td><td><strong>已证实。</strong>完整小状态图显示执行后已无目标路径。</td><td>确定原子、完全观测、同步批次、空意图队列；不是有解等待死锁。<a href="#r1">[1]</a></td></tr>
+<tr><td>意图等待环／资源死锁</td><td><strong>尚未实证。</strong>复现原子动作在登记新意图前就可能返回等待。</td><td>不能把“等待动作都广播意图”作为事实构造循环；宏任务保留意图的语义需另行考虑。<a href="#r2">[2]</a><a href="#r6">[6]</a></td></tr>
+<tr><td>资源排他建模</td><td><strong>有具体缺口。</strong>VirtualHome 符号 Grab 模型只检查本人的空手与接近对象，没有在该动作前提中排除其他人持有对象。</td><td>是当前符号动作模型的静态证据，不是整个 VirtualHome 平台或原论文全部实验的碰撞实证；动作间也确有持续 Holding 状态，不能称“没有跨动作持有”。<a href="#r7">[7]</a></td></tr>
+<tr><td>物理资源争用控制</td><td>普通 MuJoCo Transfer 使用单一全局锁；运行期间排他，故障保留锁并冻结世界。</td><td>保守串行化与故障停机不是一般多资源死锁解决，也不是接替恢复成功。<a href="#r8">[8]</a></td></tr>
+<tr><td>抢占与安全移交</td><td>检查到的物理执行器以停止／失败处理动作被放弃，没有据此验证安全回收资源并交给另一机器人。</td><td>“停止 tick”不等于物体已放稳、资源已释放或下一执行者可以接手。缺少这项保证不自动证明其研究新颖性。<a href="#r8">[8]</a><a href="#r3">[3]</a></td></tr>
+<tr><td>活锁／饥饿</td><td>本轮没有发现足以证明其实际发生的轨迹。</td><td>意图变更的连锁反应或固定优先级只是检查线索；不能直接当作存在性证明。<a href="#r2">[2]</a><a href="#r6">[6]</a></td></tr>
+</tbody></table>
+<blockquote class="warning">因此不能简单回答“MRBTP 一定有死锁”，也不能回答“它没有死锁”。准确说法是：某些并发失效已被证实，资源管理有后端相关的缺口和保守限制；真正的循环等待、活锁和安全抢占仍需按实际执行语义验证。</blockquote>
+</section>
+<section id="prior"><h2>五、已有方法已做到哪里？</h2>
+<h3>1. 直接相关：Handling Concurrency in Behavior Trees</h3>
+<p>Colledanchise 与 Natale 的 2021 年公开稿定义进度与资源同步装饰节点：节点暴露进度、所需资源和优先级；资源同步检查所需资源是否可用或已分配给自身；等待时通过函数 <code>g</code> 增长优先级。第 VIII 节分别讨论有限时间成功性质保持，以及 Lemma 4 中以正优先级增量实现 aging 的无饥饿主张。原文并非只有互斥锁，还涉及组合行为性质。<a href="#r3">[3]</a></p>
+<blockquote>“The synchronization mechanism proposed in this paper may jeopardize the FTS property …” <a href="#r3">[3]</a></blockquote>
+<p>该文自己指出同步可能损害有限时间成功，性质分析针对其模型中的活动子树、原有有限时间成功等条件。我们不能把作者的资源调度结论直接移植为 MRBTP 动态重选、持续占有、任意中断条件下的全局完成保证；但也不能把“资源装饰器＋aging＋机器人实验”宣称成未研究方向。其异步动作量子与中断机制也已讨论，故仅加入异步时间或取消接口仍不是足够差异。<a href="#r3">[3]</a></p>
+<h3>2. Petri 网／离散事件监督控制</h3>
+<p>Lacerda 与 Lima 的 RSS 2011 工作把多机器人 Petri 网模型与 LTL 规范自动机组合，裁剪监督器，并以受限规范确保可容许性。这个原始来源足以否定“多机器人协调从未形式化综合”的泛化说法；页面摘要没有明确给出一般非阻塞保证，不能把可容许性等同于非阻塞或最终完成。此前读过的受限撤销计数模型也已映射到经典 GMEC，不能重新包装为新理论。<a href="#r4">[4]</a><a href="#r10">[10]</a></p>
+<blockquote>“…by restricting the LTL formulae to an appropriate subset, we can guarantee admissibility of the supervisor by construction.” <a href="#r4">[4]</a></blockquote>
+<h3>3. 按需求选强基线，而非堆方法名</h3>
+<table><thead><tr><th>待处理问题</th><th>合理对照</th><th>不能偷换的保证</th></tr></thead><tbody>
+<tr><td>已知三类重建失效</td><td>固定串行、同动作检查、BT 读集保护</td><td>实例成功不是普遍完成性。<a href="#r1">[1]</a></td></tr>
+<tr><td>排他资源冲突</td><td>BT 资源同步；统一资源顺序／一次申请全部所需资源作为经典设计对照</td><td>防止循环占有需要明确获取释放假设；不推出所有任务可完成。<a href="#r3">[3]</a></td></tr>
+<tr><td>等待公平性</td><td>显式队列、公平调度、aging</td><td>请求得到服务不等于分支最终成功；永久故障及无限新请求必须单列假设。<a href="#r3">[3]</a></td></tr>
+<tr><td>保持目标可达与完成</td><td>小状态图精确参考、任务层监督／规划器</td><td>“每个前缀存在成功延续”不等于所有执行必然最终完成；后者还需进展与调度约束。<a href="#r1">[1]</a><a href="#r4">[4]</a></td></tr>
+<tr><td>错误执行后恢复</td><td>监控＋从真实当前状态重规划</td><td>不可逆地耗尽所有完成路径后，重规划不能创造已不存在的解。<a href="#r1">[1]</a></td></tr>
+</tbody></table>
+</section>
+<section id="tro"><h2>六、解决后够不够 T-RO？</h2>
+<p><strong>当前证据不足以说够；这个问题族值得保留，但必须找到独立的新结果。</strong>这不是“已有通用方法，所以不能研究”，而是需要证明新方法相对强基线多提供了什么。</p>
+<p>T-RO 当前作者指南明确要求基于前作的稿件不能仅补证明细节、推论、实验或背景，必须有超越前作的实质研究意义与影响的新结果；未给固定新增百分比，也未要求每篇稿件同时包含新定理和实机实验。<a href="#r5">[5]</a></p>
+<blockquote>“…the new submission must contain new results of substantive research significance and impact beyond the previous papers.” <a href="#r5">[5]</a></blockquote>
+<table><thead><tr><th>拟新增内容</th><th>本次研究判断</th></tr></thead><tbody>
+<tr><td>整理三种失败、补全排他谓词</td><td>有必要，但首先是问题澄清和模型修正，通常不是独立主贡献。</td></tr>
+<tr><td>加锁、超时、优先级、循环等待检测或标准资源同步节点</td><td>可提高可靠性；直接应用成熟技术通常不足。</td></tr>
+<tr><td>使用全状态图证明一个小任务可完成</td><td>可作可信参考，尚缺可扩展性或一般性新结果。<a href="#r1">[1]</a></td></tr>
+<tr><td>利用 BT 结构自动提取协调信息，以更少计算获得可组合的安全与进展保证</td><td>可能成为主贡献；必须与已有组合验证、监督综合比较，不得仅把经典自动机方法换成 BT 术语。</td></tr>
+<tr><td>跨动作占有、动态分支切换及不可立即释放资源下，给出新的正确性边界或协调方法</td><td>有候选价值；增加建模复杂度本身不算贡献，须展示现有方法缺少的保证或明确代价优势。</td></tr>
+<tr><td>实证揭示可泛化的机器人执行规律或解决重要实际限制</td><td>不必强行造新定理，但不能只是多跑几个场景；需机制解释、强对照和可复核外推边界。</td></tr>
+</tbody></table>
+<p>这些是投入筛选条件，不是编辑部规定的充分条件。即使通用全局综合能解，小信息接口、结构性复杂度优势、可证明更宽的适用范围仍可能有研究价值；反之，仅让自己选定的弱基线失败不能构成贡献。</p>
+</section>
+<section id="next"><h2>七、建议的研究入口与停止条件</h2>
+<blockquote><strong>候选主问题：</strong>多个可反应式重选分支的 BT 共享会跨动作占用的资源时，如何以可承受的协调代价，同时避免不安全占用、不可逆地失去完成路径及无进展等待？</blockquote>
+<p>这是供下一次筛选的研究问题，不是已确认创新，也不要求现在同时开发三套算法。</p>
+<ol><li><strong>先找一个真实语义下的辨别实例。</strong>从现有任务提取资源需求和释放规则，不为制造死锁改写动作语义。记录世界状态、运行动作与进度、BT 内部状态、意图队列、资源所有者和等待依赖。若主张协调死锁，需给出闭合等待证据，并给出合法重新协调的完成见证；若已经无解，应归类为可达性破坏。</li><li><strong>先让成熟方案处理它。</strong>同动作检查、资源同步／有序获取、全局串行与小规模精确任务协调构成按需选取的基线。比较成功域、完成时间、协调计算和通信、是否依赖全状态展开；不只比较批次大小。</li><li><strong>只在差异明确时设计方法。</strong>若基线正确、成本低、机器人完成性能相当，则修复实现后归档；若需要大量任务特定人工协调，或保证覆盖／计算成本出现稳定且有解释的差距，再研究 BT 结构能否消除该差距。</li></ol>
+<p>尤其不重启已归档的“更大批次”小模型、不重做 GMEC 式撤销许可、不把重复扩展效率问题混入本方向；也不与 CABTO 技能契约研究混为一谈。<a href="#r1">[1]</a><a href="#r10">[10]</a></p>
+<p><strong>最终判断：</strong>并发正确性是 MRBTP 自然且重要的边界；值得投入的是“成熟方案之后仍留下什么可证明、可测量的缺口”，不是“死锁”这个名称本身。</p>
+</section>
+<section id="references"><h2>参考资料</h2><ol class="references">
+<li id="r1"><a href="../docs/cys/MRBTP_CONCURRENCY_DISCRIMINATION_20261109.md"><code>MRBTP_CONCURRENCY_DISCRIMINATION_20261109.md</code></a>，2026-11-09，本地两轮判别记录；含语义契约、规则、失败归类、53 项测试历史记录和停止决定。</li>
+<li id="r2"><a href="../../IEEE-TRO-MRBTP/New_IEEEtran_how-to.tex"><code>New_IEEEtran_how-to.tex</code></a>，当前 MRBTP 稿件；并发保证边界、意图广播、真实前件阻塞与子树运行语义。本轮只读。</li>
+<li id="r3">Michele Colledanchise, Lorenzo Natale. <em>Handling Concurrency in Behavior Trees.</em> <a href="https://ar5iv.labs.arxiv.org/html/2110.11813">公开正文，arXiv:2110.11813，2021</a>。重点：III-C、IV、VIII-C；本轮核对正文与短段理论提取，不把摘要宣传当普遍定理。</li>
+<li id="r4">Bruno Lacerda, Pedro Lima. <em>Designing Petri Net Supervisors from LTL Specifications.</em> RSS 2011. <a href="https://www.roboticsproceedings.org/rss07/p24.html">官方条目与摘要</a>，DOI: 10.15607/RSS.2011.VII.024。本轮使用摘要核对。</li>
+<li id="r5">IEEE Robotics and Automation Society. <a href="https://www.ieee-ras.org/?p=21471/">T-RO Information for Authors</a>。2026-11-11 访问；页面未标更新时间，相关分类政策注明自 2025-01 起。不编造新增比例或录用门槛。</li>
+<li id="r6">当前复现执行器：<a href="../examples/paper_reproduction/repro/legacy_runtime/nodes.py"><code>legacy_runtime/nodes.py</code></a>、<a href="../examples/paper_reproduction/repro/legacy_runtime/agent.py"><code>legacy_runtime/agent.py</code></a>。原子动作等待先于任务登记；宏任务与原子任务的维护语义不同。</li>
+<li id="r7">当前符号域：<a href="../core/envs/domains/virtualhome/model.py"><code>core/envs/domains/virtualhome/model.py</code></a>。Grab/Put 的前提效果与跨动作持有状态；静态代码证据，不是新运行结果。</li>
+<li id="r8">当前物理执行器：<a href="../backends/mujoco/physics.py"><code>backends/mujoco/physics.py</code></a>、<a href="../core/envs/mujoco/behavior_lib/Action/Transfer.py"><code>Transfer.py</code></a>。全局锁、故障留锁、冻结世界及请求中断处理；未删保护、未跑新物理实验。</li>
+<li id="r9"><a href="https://export.arxiv.org/api/query?search_query=all%3A%22behavior%20trees%22%20AND%20%28all%3Adeadlock%20OR%20all%3Asynchronization%29&amp;max_results=10&amp;sortBy=submittedDate&amp;sortOrder=descending">arXiv 定向 API 检索</a>，2026-11-11。本次命中还包括执行上下文形式化、异步 BT 与多机器人同步；只用于找线索，未把未读论文列成已解决问题。</li>
+<li id="r10"><a href="tro-withdrawal-theory-20261111-1929.html"><code>tro-withdrawal-theory-20261111-1929.html</code></a>，本地撤销许可理论对照与停止记录；受限模型对应 GMEC，不构成新的独立理论贡献。</li>
+</ol></section>
+<footer>按深度调研报告模板组织 · 单文件、离线可读 · 不含新实验或新算法主张</footer>
+</main></div></body></html>

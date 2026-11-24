@@ -1,0 +1,39 @@
+{
+  "results": [
+    {
+      "case": "withdrawal",
+      "recovery_success": true,
+      "physical_success": true,
+      "model_attempts": 2,
+      "errors": []
+    },
+    {
+      "case": "expiry",
+      "recovery_success": true,
+      "physical_success": true,
+      "model_attempts": 2,
+      "errors": []
+    },
+    {
+      "case": "physical_departure",
+      "recovery_success": true,
+      "physical_success": true,
+      "model_attempts": 2,
+      "errors": []
+    }
+  ],
+  "all_recoveries_passed": true,
+  "model_attempts": 6,
+  "sources_history_unchanged": true,
+  "result_sha256": {
+    "withdrawal": "2b583ad75baf6f81a39b093af597283f5a887892c1e33414eaf3b6da88ab0472",
+    "expiry": "620a5b5d3a540366f9e28b052e28cc99c1f56560710b44a667c4173d6786a448",
+    "physical_departure": "5d1f5fd7a72d8f8a3c97c6fcc1c084b2f913e054226065da4b6b7187d6901166"
+  },
+  "limits": [
+    "Three controlled recovery trials, not external validation or safety guarantee.",
+    "Failed old request/cause prevents renewal; failed new request remains failure, never retried.",
+    "Current-version binding invalidates old result even when physical position is restored.",
+    "Limited to unloading start; running-action revocation is not implemented."
+  ]
+}

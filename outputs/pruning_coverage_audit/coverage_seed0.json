@@ -1,0 +1,171 @@
+{
+  "focused": {
+    "paper_self_pruning": {
+      "start": [
+        "P(x)"
+      ],
+      "goal": [
+        "G(x)"
+      ],
+      "forward_solution": [
+        "Prepare(x)",
+        "Finish(x)"
+      ],
+      "paper_inclusive": {
+        "status": "unsolvable",
+        "trace": [
+          {
+            "condition": [
+              "G(x)"
+            ],
+            "ce": [],
+            "pruned": false,
+            "generated": [
+              [
+                "Q(x)"
+              ]
+            ]
+          },
+          {
+            "condition": [
+              "Q(x)"
+            ],
+            "ce": [
+              [
+                "Q(x)"
+              ]
+            ],
+            "pruned": true,
+            "witness": [
+              "Q(x)"
+            ],
+            "self_witness": true
+          }
+        ]
+      },
+      "paper_strict": {
+        "status": "solved",
+        "trace": [
+          {
+            "condition": [
+              "G(x)"
+            ],
+            "ce": [],
+            "pruned": false,
+            "generated": [
+              [
+                "Q(x)"
+              ]
+            ]
+          },
+          {
+            "condition": [
+              "Q(x)"
+            ],
+            "ce": [
+              [
+                "Q(x)"
+              ]
+            ],
+            "pruned": false,
+            "generated": [
+              [
+                "P(x)"
+              ],
+              [
+                "Q(x)"
+              ]
+            ]
+          }
+        ]
+      },
+      "current_retained": [
+        [
+          "G(x)"
+        ],
+        [
+          "P(x)"
+        ],
+        [
+          "Q(x)"
+        ]
+      ],
+      "current_expanded": 3
+    },
+    "branch_non_equivalence": {
+      "paper_alg1_actions": [
+        "ConsumeFinish(x)",
+        "KeepFinish(x)"
+      ],
+      "current_alg1_actions": [
+        "ConsumeFinish(x)"
+      ],
+      "equal_premise": [
+        "P(x)",
+        "Resource(x)"
+      ],
+      "reachable_goal_preserved": true,
+      "resource_outcomes": [
+        [
+          "G(x)",
+          "P(x)"
+        ],
+        [
+          "G(x)",
+          "P(x)",
+          "Resource(x)"
+        ]
+      ]
+    }
+  },
+  "exhaustive": {
+    "atoms": 2,
+    "action_specifications": 36,
+    "ordered_actions": 2,
+    "robot_assignments": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "goals": "all 3 nonempty positive goals",
+    "starts": "all 4 states",
+    "configurations": 7776,
+    "state_coverage_comparisons": 31104,
+    "subsumption_implications_checked": 27864,
+    "mismatches": 0,
+    "seconds": 0.12320141703821719,
+    "scope": "bounded exhaustive corroboration; not a universal proof or BT FTS test"
+  },
+  "proof": "Audit goal-reachability coverage, not arbitrary BT finite-time success.\n\nFor finite positive deterministic STRIPS with add disjoint from delete:\n1. R(c,a) = pre(a) | (c - add(a)) is a sufficient predecessor when\n   delete(a) & c is empty. Every retained condition has a serial suffix to goal.\n2. If e <= p, every state satisfying p satisfies e. The suffix for e can\n   replace the suffix for p; it need not establish p first.\n3. After exhaustive expansion, retained conditions are predecessor-closed up\n   to subsumption. Backwards induction along any successful forward plan\n   puts its start in this upward-closed cover. This requires every accepted\n   condition to be queued/processed, sound conflict checks and no truncation.\n\nThe current local generation rule meets this argument with structure sharing\nOFF. The proof does not identify its BT with the paper's BT, prove arbitrary\nexecution progress, or cover fault models, costs or bounded search.\n",
+  "assumptions": [
+    "finite grounded positive STRIPS",
+    "deterministic fully observed actions",
+    "add/delete disjoint",
+    "valid serial action suffixes",
+    "all accepted conditions queued and processed",
+    "structure_sharing=False",
+    "no false conflict pruning or budget cutoff"
+  ],
+  "conclusion": "not structurally equivalent; current subsumption preserves serial goal-reachability coverage under stated assumptions; literal paper inclusive generated-CE interpretation self-prunes and needs clarification",
+  "source_sha256": {
+    "core/btp/__init__.py": "c31375fef93eb1073b4600f8dcaf85ef10d4be2be868f19f19029afe367a72e0",
+    "core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+    "core/btp/base/planning_agent.py": "9ea2c7c033052fc9414dc11ae76803f1bac67c5e7cd3e42eccd958ad1f775d3e",
+    "core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+    "core/btp/composite_action.py": "f7462a4b759b6317548636909b4dc7ead3b6561318b618f2e04b31907c9cbc8c",
+    "core/btp/multi_robot.py": "9a7dc41d6a7d1b6b92e69a2bed46b095afe495361654756f6965f269bb6e8686",
+    "core/btp/multi_robot_basic.py": "3d939a7cfe5e6845e55eb3b27e2823692b2d6b0ee99ea2f74ade5b2b7dcafe82",
+    "core/btp/multi_robot_optimal.py": "4f5f243782064a880d456fcb09c6b16adcfa475cbfc95f4e642d2347fbdd9e38",
+    "core/btp/scheduler.py": "5054b50c01e55e0a8f320264de4951794f6f89a845b489a3c6f24073274f5acc",
+    "core/btp/structure_sharing.py": "29f4cd67070855070b98245318fbc64cc61e3f12e1c850a20e1b625f27ca89e9",
+    "core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+    "docs/cys/MRBTP.pdf": "eb56b00fd10573e6d328c07ef1f674e01e686755b34a136d3bf4735bd07b6803",
+    "examples/paper_reproduction/repro/btp_adapter.py": "c1754d8f8ef9fb8381c034b36e57a55ac4c06551fe12acba0641cd6e511a9acc",
+    "examples/pruning_coverage_audit/audit.py": "08d4940296aec0952770f5fe6a6fd0ab7caed402ef740822be973f9360d87465"
+  }
+}

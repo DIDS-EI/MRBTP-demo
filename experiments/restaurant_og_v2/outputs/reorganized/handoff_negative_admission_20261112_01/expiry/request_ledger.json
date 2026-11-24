@@ -1,0 +1,116 @@
+{
+  "request": {
+    "context": {
+      "request_id": "negative-expiry",
+      "robot": "fetch1",
+      "time": 118.58025329199154,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "negative-expiry-m1",
+          "time": 8.580250207916833,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "submitted_at": 118.58141300000716,
+    "submitted_sim_time": 163.30000000005163
+  },
+  "history": [
+    {
+      "event": "request_started",
+      "context": {
+        "request_id": "negative-expiry",
+        "robot": "fetch1",
+        "time": 118.58025329199154,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "negative-expiry-m1",
+            "time": 8.580250207916833,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 118.58141300000716,
+      "submitted_sim_time": 163.30000000005163
+    },
+    {
+      "event": "response_observed",
+      "status": "valid",
+      "extraction": {
+        "request_id": "negative-expiry",
+        "claims": [
+          {
+            "message_id": "negative-expiry-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "当前允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备当前已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 30.757519167033024,
+        "usage": {
+          "prompt_tokens": 467,
+          "completion_tokens": 2113,
+          "total_tokens": 2580
+        },
+        "semantic_input": {
+          "request_id": "negative-expiry",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "negative-expiry-m1",
+              "speaker": "go2",
+              "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 149.34362920792773,
+      "observed_at": 149.3527170829475,
+      "observed_sim_time": 218.64000000031587,
+      "submitted_at": 118.58141300000716,
+      "submitted_sim_time": 163.30000000005163
+    }
+  ],
+  "observed_during_loop": true
+}

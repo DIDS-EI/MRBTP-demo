@@ -1,0 +1,2155 @@
+{
+  "name": "garden_delivery",
+  "mode": "validate_only",
+  "passed": true,
+  "physics_steps": 0,
+  "controller_execution": false,
+  "new_run_success": null,
+  "backend": "native garden runner",
+  "dimensions": {
+    "nq": 64,
+    "nv": 62,
+    "nu": 44,
+    "nbody": 238,
+    "ngeom": 566,
+    "nmesh": 353,
+    "neq": 0
+  },
+  "assets_checked": 395,
+  "external_assets": 357,
+  "missing_assets": [],
+  "scene_manifest": {
+    "scene": "garden",
+    "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/expanded_garden.xml",
+    "source_sha256": "9a2f05a2af269669298db0c1dd7918b84a71ccc06718a2f95e6f2fb2dd0391b8",
+    "external_asset_dependency": "当前外部 rs_garden_mujoco 资产目录，未复制/迁移",
+    "removed_door_leaves": [
+      "door_ktydvs_0",
+      "door_lvgliq_0",
+      "gate_wvbxij_0"
+    ],
+    "original_spot_arm_restored": true,
+    "tray_pusher_and_elevator": false,
+    "r1_gripper_correction": [
+      {
+        "joint": "left_gripper_finger_joint1",
+        "old_range": "0 0.036",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "-0.030 0"
+      },
+      {
+        "joint": "left_gripper_finger_joint2",
+        "old_range": "-0.036 0",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "0 0.030"
+      },
+      {
+        "joint": "right_gripper_finger_joint1",
+        "old_range": "0 0.036",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "-0.030 0"
+      },
+      {
+        "joint": "right_gripper_finger_joint2",
+        "old_range": "-0.036 0",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "0 0.030"
+      }
+    ],
+    "solver": {
+      "cone": {
+        "old": null,
+        "new": "elliptic"
+      },
+      "impratio": {
+        "old": null,
+        "new": "100"
+      },
+      "iterations": {
+        "old": "60",
+        "new": "80"
+      }
+    },
+    "r1_servo_changes": [
+      {
+        "name": "servo_base_x",
+        "old_kp": "1200",
+        "old_kv": "500",
+        "kp": 6000,
+        "kv": 1200
+      },
+      {
+        "name": "servo_base_y",
+        "old_kp": "1200",
+        "old_kv": "500",
+        "kp": 6000,
+        "kv": 1200
+      },
+      {
+        "name": "servo_base_rz",
+        "old_kp": "800",
+        "old_kv": "100",
+        "kp": 12000,
+        "kv": 400
+      }
+    ],
+    "parcel_fixture": {
+      "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/scenes/garden/parcel_fixture.xml",
+      "sha256": "590f79e5f46218469ebcf636108026fa91438aad3c44b2de16aaf53b7275770e",
+      "extracted_from": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/scene.xml",
+      "source_sha256": "2384bdf0a558610c56cceee8fb49fbd0e7e8eea90b1bb92487eb88bd91982108"
+    },
+    "source_table": [
+      -1.58,
+      -14.0
+    ],
+    "door_table": [
+      -1.45,
+      -7.48
+    ],
+    "living_table": [
+      -0.52,
+      1.1
+    ],
+    "assistance": {
+      "weld": false,
+      "adhesion": false,
+      "cargo_gravcomp": false
+    },
+    "start_spot": [
+      -2.4,
+      -14.0
+    ],
+    "start_r1": [
+      -0.85,
+      0.75
+    ],
+    "physics_steps": 0,
+    "assets": [
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/armchair/thhqkc/usd/materials/armchair-thhqkc-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/bush/albnbz/usd/materials/bush-albnbz-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/bush/bqdskl/usd/materials/bush-bqdskl-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/bush/dsjegk/usd/materials/bush-dsjegk-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/bush/lcktfs/usd/materials/bush-lcktfs-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/bush/vxulvs/usd/materials/bush-vxulvs-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/dishwasher/xlmier/usd/materials/dishwasher-xlmier-link_1-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/pot_plant/cecdwu/usd/materials/pot_plant-cecdwu-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/pot_plant/udqjui/usd/materials/pot_plant-udqjui-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/rail_fence/ewgkos/usd/materials/rail_fence-ewgkos-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/shelf/njwsoa/usd/materials/shelf-njwsoa-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/window/ithrgo/usd/materials/window-ithrgo-base_link-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/window/ithrgo/usd/materials/window-ithrgo-link_0-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/data/OmniGibson/og_dataset/objects/window/ithrgo/usd/materials/window-ithrgo-link_1-albedo.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/armchair_thhqkc_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/background_eydaus_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bed_zrumze_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_bamfsz_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_bamfsz_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_bamfsz_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_bamfsz_3.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_bamfsz_4.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_dajebq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_dajebq_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_dajebq_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_dajebq_3.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_dajebq_4.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_3.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_4.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_5.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_jhymlr_6.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_slgzfc_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_slgzfc_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_slgzfc_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_slgzfc_3.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bottom_cabinet_slgzfc_4.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/breakfast_table_skczfi_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_albnbz_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_bqdskl_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_dsjegk_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_ebuvur_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_frqici_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_hnzfgt_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_knspbi_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_kyghri_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_lcktfs_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_lfyqkj_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_oedeqi_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_vxulvs_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_xsqlhv_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/bush_yhjhta_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/carpet_ctclvd_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/carpet_iepqvq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/ceilings_dokjhl_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/ceilings_nchffa_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/ceilings_nzmqsb_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/ceilings_tsfxuu_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/ceilings_xizeag_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/coffee_table_fqluyq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/coffee_table_puwazg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/countertop_tpuwys_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/dishwasher_xlmier_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/dishwasher_xlmier_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/dishwasher_xlmier_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/door_ktydvs_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/door_ktydvs_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/door_ktydvs_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/door_lvgliq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/door_lvgliq_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/door_lvgliq_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/driveway_nnhykp_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/electric_switch_wseglt_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/electric_switch_wseglt_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floor_lamp_vdxlda_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floor_lamp_vdxlda_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floors_hhxpyk_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floors_nchflg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floors_sqiwvx_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floors_tzonuv_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floors_vqsmpk_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/floors_zugbdc_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/fridge_xyejdx_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/fridge_xyejdx_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/fridge_xyejdx_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/gate_wvbxij_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/gate_wvbxij_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/gate_wvbxij_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/grill_dtfail_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/grill_dtfail_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/lawn_zijpqt_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/loudspeaker_bmpdyv_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/loudspeaker_bmpdyv_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/low_resolution_tree_clcozg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/low_resolution_tree_djpxqx_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/microwave_abzvij_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/microwave_abzvij_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/microwave_abzvij_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/mirror_pevdqu_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/ottoman_ycfbsd_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_3.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_4.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_5.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/oven_wuinhm_6.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pedestal_table_nyprvh_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/picture_etixod_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/picture_hhxttu_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/picture_jpfyrq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pillar_gqjdgx_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/plate_eozsdg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/plate_eozsdg_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pot_plant_cecdwu_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pot_plant_irffta_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pot_plant_jatssq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pot_plant_qwtwrx_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/pot_plant_udqjui_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/rail_fence_ewgkos_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/roof_cpxkyn_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/shelf_njwsoa_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/shelf_owvfik_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/shower_stall_invgma_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sink_ksecxq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sink_ksecxq_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sink_zexzrc_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sink_zexzrc_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sofa_ksabpq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sofa_mnfbbh_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/sofa_zslkbl_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/spotlight_odrdjb_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/spotlight_odrdjb_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/standing_tv_udotid_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/standing_tv_udotid_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/standing_tv_udotid_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/straight_chair_amgwaw_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/straight_chair_eospnr_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/swivel_chair_qtqitn_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/table_lamp_xbfgjc_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/table_lamp_xbfgjc_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/table_lamp_xbfgjc_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/toilet_vtqdev_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/toilet_vtqdev_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/toilet_vtqdev_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/top_cabinet_fqhdne_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/top_cabinet_fqhdne_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/top_cabinet_lsyzkh_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/top_cabinet_lsyzkh_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/towel_rack_kqrmrh_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/trash_can_zotrbg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/trash_can_zotrbg_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/tree_dyymaq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/tree_hvdcql_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/tree_stbfpu_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/tree_wtyipq_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/wall_nail_wlnail_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_aknoez_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_ankbvr_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_cdwbza_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_lpdzjx_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_nbdeaz_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_rmyocr_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_veyrhp_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/walls_zpqynm_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/window_ithrgo_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/window_ithrgo_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/window_ithrgo_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/window_ulnafj_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/window_ulnafj_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/meshes/window_ulnafj_2.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/background-eydaus-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bed-zrumze-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-bamfsz-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-bamfsz-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-bamfsz-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-bamfsz-link_3-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-bamfsz-link_4-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-dajebq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-dajebq-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-dajebq-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-dajebq-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-dajebq-link_3-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-link_3-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-link_4-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-jhymlr-link_5-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-slgzfc-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-slgzfc-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-slgzfc-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-slgzfc-link_3-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bottom_cabinet-slgzfc-link_4-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/breakfast_table-skczfi-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-ebuvur-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-frqici-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-hnzfgt-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-knspbi-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-kyghri-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-lfyqkj-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-oedeqi-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-xsqlhv-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/bush-yhjhta-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/carpet-ctclvd-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/carpet-iepqvq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/ceilings-dokjhl-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/ceilings-nchffa-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/ceilings-nzmqsb-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/ceilings-tsfxuu-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/ceilings-xizeag-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/coffee_table-fqluyq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/coffee_table-puwazg-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/countertop-tpuwys-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/dishwasher-xlmier-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/door-ktydvs-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/door-ktydvs-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/door-ktydvs-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/door-lvgliq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/door-lvgliq-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/door-lvgliq-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/driveway-nnhykp-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/electric_switch-wseglt-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floor_lamp-vdxlda-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floors-hhxpyk-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floors-nchflg-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floors-sqiwvx-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floors-tzonuv-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floors-vqsmpk-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/floors-zugbdc-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/fridge-xyejdx-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/fridge-xyejdx-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/fridge-xyejdx-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/gate-wvbxij-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/gate-wvbxij-leaf-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/grill-dtfail-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/lawn-zijpqt-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/loudspeaker-bmpdyv-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/low_resolution_tree-clcozg-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/low_resolution_tree-djpxqx-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/microwave-abzvij-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/microwave-abzvij-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/mirror-pevdqu-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/ottoman-ycfbsd-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/oven-wuinhm-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/oven-wuinhm-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/oven-wuinhm-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/oven-wuinhm-link_2-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/oven-wuinhm-link_3-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/oven-wuinhm-link_4-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/pedestal_table-nyprvh-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/picture-etixod-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/picture-hhxttu-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/picture-jpfyrq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/pillar-gqjdgx-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/plate-eozsdg-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/pot_plant-irffta-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/pot_plant-jatssq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/pot_plant-qwtwrx-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/roof-cpxkyn-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/shelf-owvfik-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/shower_stall-invgma-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/sink-ksecxq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/sink-zexzrc-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/sofa-ksabpq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/sofa-mnfbbh-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/sofa-zslkbl-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/spotlight-odrdjb-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/standing_tv-udotid-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/standing_tv-udotid-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/straight_chair-amgwaw-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/straight_chair-eospnr-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/swivel_chair-qtqitn-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/table_lamp-xbfgjc-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/table_lamp-xbfgjc-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/toilet-vtqdev-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/toilet-vtqdev-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/toilet-vtqdev-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/top_cabinet-fqhdne-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/top_cabinet-fqhdne-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/top_cabinet-lsyzkh-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/top_cabinet-lsyzkh-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/towel_rack-kqrmrh-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/trash_can-zotrbg-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/tree-dyymaq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/tree-hvdcql-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/tree-stbfpu-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/tree-wtyipq-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/wall_nail-wlnail-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-aknoez-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-ankbvr-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-cdwbza-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-lpdzjx-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-nbdeaz-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-rmyocr-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-veyrhp-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/walls-zpqynm-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/window-ulnafj-base_link-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/window-ulnafj-link_0-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/rs_garden_mujoco/assets/tex/window-ulnafj-link_1-albedo_fill.png",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_el0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_el0_coll.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_el1_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_el1_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_el1_lip.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_el1_main.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_fngr_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_fngr_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_hr0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_hr0_coll.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_sh0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_sh0_base.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_sh0_left_motor.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_sh0_right_motor.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_sh1_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_sh1_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_wr0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_wr0_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_wr0_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_wr1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_wr1_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/arm_link_wr1_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/body_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/body_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/body_collision.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_jaw.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_left_hip.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_left_lower_leg.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_left_upper_leg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_left_upper_leg_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_right_hip.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_right_lower_leg.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_right_upper_leg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/front_right_upper_leg_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/jaw_tooth.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/left_finger.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/left_hinge.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/left_lower_leg_collision.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/left_tooth.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/left_upper_leg_collision.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/middle_jaw.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_left_hip.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_left_lower_leg.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_left_upper_leg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_left_upper_leg_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_right_hip.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_right_lower_leg.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_right_upper_leg_0.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/rear_right_upper_leg_1.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/right_finger.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/right_hinge.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/right_lower_leg_collision.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/right_tooth.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/assets/right_upper_leg_collision.obj",
+        "exists": true,
+        "external": true
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/base_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/camera_head_left_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/camera_head_right_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/head_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/imu_chassis_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/imu_torso_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_base_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link1.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link2.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link3.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link4.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link5.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link6.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_arm_link7.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_d405_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_gmsl_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_gripper_finger_link1.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_gripper_finger_link2.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/left_gripper_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/lidar_chassis_left_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_base_link.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link1.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link2.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link3.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link4.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link5.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link6.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/right_arm_link7.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/steer_motor_link1.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/steer_motor_link2.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/steer_motor_link3.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/torso_link1.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/torso_link2.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/torso_link3.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/torso_link4.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/wheel_motor_link1.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/wheel_motor_link2.STL",
+        "exists": true,
+        "external": false
+      },
+      {
+        "path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_upstream/R1Pro/urdf_r1pro_g1z_2026/meshes/wheel_motor_link3.STL",
+        "exists": true,
+        "external": false
+      }
+    ],
+    "limitations": [
+      "R1 为位置伺服，不证明轮式动力学；旧轨迹不证明新入口端到端成功。"
+    ],
+    "parcel_mass_kg": 0.20000000000000007
+  },
+  "execution_scene": null,
+  "history": {
+    "name": "garden_delivery",
+    "passed": true,
+    "historical_only": true,
+    "physics_steps": 0,
+    "new_run_success": null,
+    "media_source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/video.mp4",
+    "files": {
+      "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/video.mp4",
+      "manifest": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/video_metadata.json",
+      "result": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/result.json",
+      "scene": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/scene.xml",
+      "trajectory": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/trajectory.npz",
+      "trace": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/bt_trace.json"
+    },
+    "sha256": {
+      "source": "5426533f37ac17cd87c214dedc59f5613e7d130e76e33ae572b13014e0bbfc51",
+      "manifest": "0ad1eaac3d2c76934b415a2e97cd508b020ca00db1391d2e613bf9257be374ba",
+      "result": "15a88e661007d3073aaf3eca322a8a1adf0209c0a0fff8a0f4314e2a11ba9700",
+      "scene": "2384bdf0a558610c56cceee8fb49fbd0e7e8eea90b1bb92487eb88bd91982108",
+      "trajectory": "567e0b0c953450fc174f7c3e356133d7c62106e39c555afff4c76a1714f0a18d",
+      "trace": "be6019bffac14aa1f96acbb19327c3c3ca7a477968234a5fd57a95f29692f8b9"
+    },
+    "historical_result_success": true,
+    "errors": [],
+    "historical_physics_source_drift": [
+      "armed_delivery_scene.py",
+      "armed_delivery.py",
+      "spot_mobile_controller.py",
+      "r1_mobile_controller.py"
+    ],
+    "note": "只读检查历史视频、结果及哈希；不执行物理，不证明新入口端到端成功。"
+  },
+  "demo_cli": null,
+  "source_sha256": {
+    "tasks/registry.py": "4c9a3d691b500e188f2bd405b090a20ce5e4458508c06a009f79d51041cd34a6",
+    "tasks/entrypoints.py": "91439d7d76ed20fa7340727788c155fe24693eb70fc53a0a9fac1a537f8bb041",
+    "tasks/__init__.py": "e27f096a128a247ec9defdd608043281d5d15ff57d24a09d29ca1825c8026bb4",
+    "tasks/garden_delivery/run.py": "b1edcaef5c33e8cce58d50b8081c1d15a0d16d5a81737a3b036d25cf5727b4f8",
+    "tasks/garden_delivery/render.py": "a5ac04b338a4a932b179be62af731a3308869b20fa93fcd3bf2754ca19c03475",
+    "tasks/garden_delivery/config.json": "405ccbe313913dc3101f6880ec53a9074bb4b690eeb372062339d769b4c68ebb",
+    "tasks/garden_delivery/runner.py": "93dabd3387b07e24cab4181d2e0e6f8e2325320187c617f3bf64977f0b702ead"
+  },
+  "contract": "仅编译模型、检查资产/registry/历史媒体及哈希，不初始化任务、不执行物理、不写输出。"
+}

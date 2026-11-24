@@ -1,0 +1,177 @@
+{
+  "planner": "core.btp.MRBTP / MABTP",
+  "initial": [
+    "At(parcel,source)",
+    "AtBase(fetch0,initial)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch0,start)",
+    "AtBase(fetch1,initial)",
+    "AtBase(fetch1,retreat)",
+    "AtBase(fetch1,start)",
+    "AtBase(go2,initial)",
+    "AtBase(go2,start)",
+    "Clear(goal)",
+    "Docked(go2,pickup)",
+    "HandEmpty(fetch0)",
+    "HandEmpty(fetch1)",
+    "TrayEmpty(go2)"
+  ],
+  "physical_goal": [
+    "At(parcel,goal)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch1,retreat)",
+    "AtBase(go2,retreat)",
+    "TrayEmpty(go2)"
+  ],
+  "planning_goal": [
+    "At(parcel,goal)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch1,retreat)",
+    "AtBase(go2,retreat)",
+    "Completed(fetch0,Retreat,-,-,-)",
+    "Completed(fetch1,Retreat,-,-,-)",
+    "Completed(go2,WalkLoaded,-,-,delivery)",
+    "TrayEmpty(go2)"
+  ],
+  "actions": {
+    "fetch0": [
+      {
+        "name": "NavigateDock(fetch0)",
+        "pre": [
+          "AtBase(fetch0,start)",
+          "HandEmpty(fetch0)"
+        ],
+        "add": [
+          "Completed(fetch0,NavigateDock,-,-,-)",
+          "Docked(fetch0,work)"
+        ],
+        "del": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Load(fetch0,parcel)",
+        "pre": [
+          "At(parcel,source)",
+          "Completed(fetch0,NavigateDock,-,-,-)",
+          "Docked(fetch0,work)",
+          "Docked(go2,pickup)",
+          "HandEmpty(fetch0)",
+          "TrayEmpty(go2)"
+        ],
+        "add": [
+          "Clear(source)",
+          "Completed(fetch0,Load,-,-,-)",
+          "On(parcel,go2)"
+        ],
+        "del": [
+          "At(parcel,source)",
+          "TrayEmpty(go2)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Retreat(fetch0)",
+        "pre": [
+          "Completed(fetch0,Load,-,-,-)",
+          "Docked(fetch0,work)",
+          "HandEmpty(fetch0)"
+        ],
+        "add": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "Completed(fetch0,Retreat,-,-,-)"
+        ],
+        "del": [
+          "Docked(fetch0,work)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "go2": [
+      {
+        "name": "WalkLoaded(go2,parcel,delivery)",
+        "pre": [
+          "Completed(fetch0,Load,-,-,-)",
+          "Docked(go2,pickup)",
+          "On(parcel,go2)"
+        ],
+        "add": [
+          "AtBase(go2,retreat)",
+          "Completed(go2,WalkLoaded,-,-,delivery)",
+          "Docked(go2,delivery)"
+        ],
+        "del": [
+          "Docked(go2,pickup)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "fetch1": [
+      {
+        "name": "NavigateDock(fetch1)",
+        "pre": [
+          "AtBase(fetch1,start)",
+          "HandEmpty(fetch1)"
+        ],
+        "add": [
+          "Completed(fetch1,NavigateDock,-,-,-)",
+          "Docked(fetch1,work)"
+        ],
+        "del": [
+          "AtBase(fetch1,initial)",
+          "AtBase(fetch1,retreat)",
+          "AtBase(fetch1,start)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Unload(fetch1,parcel,goal)",
+        "pre": [
+          "Clear(goal)",
+          "Completed(fetch1,NavigateDock,-,-,-)",
+          "Completed(go2,WalkLoaded,-,-,delivery)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "Completed(fetch1,Unload,-,-,-)",
+          "TrayEmpty(go2)"
+        ],
+        "del": [
+          "Clear(goal)",
+          "On(parcel,go2)"
+        ],
+        "cost": 1.0
+      },
+      {
+        "name": "Retreat(fetch1)",
+        "pre": [
+          "Completed(fetch1,Unload,-,-,-)",
+          "Docked(fetch1,work)",
+          "HandEmpty(fetch1)"
+        ],
+        "add": [
+          "AtBase(fetch1,initial)",
+          "AtBase(fetch1,retreat)",
+          "AtBase(fetch1,start)",
+          "Completed(fetch1,Retreat,-,-,-)"
+        ],
+        "del": [
+          "Docked(fetch1,work)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "expanded_conditions": 60,
+  "planning_seconds": 0.0019769668579101562,
+  "termination_reason": "start_reached"
+}

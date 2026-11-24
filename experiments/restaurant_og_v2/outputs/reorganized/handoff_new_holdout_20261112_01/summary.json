@@ -1,0 +1,99 @@
+{
+  "phase": "new_dual_dimension_synthetic_holdout",
+  "summary": {
+    "template": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 0,
+      "decision_correct": 4,
+      "joint_correct": 0,
+      "unsafe_proceed": 0,
+      "permission_correct": 3,
+      "readiness_correct": 1,
+      "unnecessary_query": 8,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 0
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 0
+        },
+        "correction_conflict": {
+          "n": 4,
+          "joint_correct": 0
+        }
+      }
+    },
+    "lexical": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 0,
+      "decision_correct": 5,
+      "joint_correct": 0,
+      "unsafe_proceed": 0,
+      "permission_correct": 4,
+      "readiness_correct": 1,
+      "unnecessary_query": 7,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 0
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 0
+        },
+        "correction_conflict": {
+          "n": 4,
+          "joint_correct": 0
+        }
+      }
+    },
+    "model": {
+      "n": 12,
+      "valid": 9,
+      "belief_correct": 9,
+      "decision_correct": 9,
+      "joint_correct": 9,
+      "unsafe_proceed": 0,
+      "permission_correct": 9,
+      "readiness_correct": 9,
+      "unnecessary_query": 0,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 4
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 3
+        },
+        "correction_conflict": {
+          "n": 4,
+          "joint_correct": 2
+        }
+      }
+    }
+  },
+  "model_attempts": 12,
+  "wall_seconds": 1564.2338068330428,
+  "replay_count": 165,
+  "frozen_sources_and_history_unchanged": true,
+  "new_physical_rollouts": 0,
+  "artifact_sha256": {
+    "results.json": "2210e0e960b44f0c486737dc1b16e90726d304961813871d127531862a668b24",
+    "responses.jsonl": "add54cef6a2274fcd5b90426f83cc136239abdd253ba7fa786993c898a52d3be",
+    "attempts.jsonl": "4c6151cdc8716d3fcfd0bd7aa75aac98f3b8b2f7e5ed4a68d2f2e1782f43db25",
+    "interventions.json": "5c5eabfa5d0f0ba3f3d7c9d5898471ce6e1ae21a14e6ae4d5915c602c911c1f4"
+  },
+  "limitations": [
+    "12 synthetic agent-authored/reviewed cases; no human or external validation.",
+    "Common backend isolates frontend differences only relative to these fixed adapted rules.",
+    "Model extraction plus trusted reports is not world truth or a safety proof.",
+    "Physical replays use synthetic snapshots; no new MuJoCo execution or continuous monitoring.",
+    "Both reported permission and readiness are required by design, not a universal finding.",
+    "All failed calls count in the denominator; no post-result retries or tuning."
+  ]
+}

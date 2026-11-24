@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "kind": "analytical_problem_discrimination",
+  "not_robot_benchmarks": true,
+  "invented_examples_explicit": true,
+  "A": {
+    "model": "explicitly invented two-provider/one-consumer finite sanity model; no physical task evidence",
+    "assumptions": [
+      "atomic observable support/release events",
+      "voluntary releases controllable",
+      "no exogenous failure in nominal supervisor",
+      "exit can complete if scheduled"
+    ],
+    "states": 12,
+    "safe_states": 11,
+    "safe_edges": 26,
+    "weak_observation": "only support_present, same observation for all illustrated states",
+    "aliased_release_decisions": [
+      {
+        "state": [
+          3,
+          "done"
+        ],
+        "release_a_safe": true
+      },
+      {
+        "state": [
+          3,
+          "waiting"
+        ],
+        "release_a_safe": true
+      },
+      {
+        "state": [
+          1,
+          "done"
+        ],
+        "release_a_safe": true
+      },
+      {
+        "state": [
+          1,
+          "waiting"
+        ],
+        "release_a_safe": true
+      },
+      {
+        "state": [
+          3,
+          "active"
+        ],
+        "release_a_safe": true
+      },
+      {
+        "state": [
+          1,
+          "active"
+        ],
+        "release_a_safe": false
+      }
+    ],
+    "exact_local_guard_matches_full_state_enumeration": true,
+    "every_safe_state_has_path_to_done": true,
+    "universal_liveness_not_proved": "scheduler can refuse exit forever; safety and coaccessibility are not liveness",
+    "transfer_trace": [
+      {
+        "state": [
+          1,
+          "waiting"
+        ],
+        "event": "enter"
+      },
+      {
+        "state": [
+          1,
+          "active"
+        ],
+        "event": "support_2"
+      },
+      {
+        "state": [
+          3,
+          "active"
+        ],
+        "event": "release_1"
+      },
+      {
+        "state": [
+          2,
+          "active"
+        ],
+        "event": "exit"
+      },
+      {
+        "state": [
+          2,
+          "done"
+        ],
+        "event": "release_2"
+      },
+      {
+        "state": [
+          0,
+          "done"
+        ],
+        "event": "goal"
+      }
+    ],
+    "last_provider_uncontrollable_failure_is_unsafe": true,
+    "concurrent_release": {
+      "initial": [
+        3,
+        "active"
+      ],
+      "individual_release_safe": [
+        true,
+        true
+      ],
+      "simultaneous_release_safe": false,
+      "serialized_recheck_blocks_second_release": true,
+      "interpretation": "ordinary synchronization resolves this toy race; separate local guards do not compose automatically"
+    },
+    "interpretation": "need dependency/ownership information, but classical state-based safety supervision fully solves this model; no novel algorithm established"
+  },
+  "B": {
+    "model": "invented obstacle-free 1D bounded-speed arrival plus deterministic handoff; not rigid-body dynamics",
+    "assumptions": [
+      "original support persists through deadline",
+      "handoff has known duration",
+      "no contact, collision, acceleration or disturbance uncertainty"
+    ],
+    "configurations": 72,
+    "exact_half_second_reachability_matches_formula": true,
+    "feasible": 27,
+    "examples": [
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "4",
+        "feasible": false
+      }
+    ],
+    "rows": [
+      {
+        "distance": 0,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "1",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "1",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "1",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "2",
+        "feasible": false
+      },
+      {
+        "distance": 0,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "1",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "1",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "1",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "2",
+        "feasible": false
+      },
+      {
+        "distance": 0,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 0,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "2",
+        "feasible": false
+      },
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 1,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "3",
+        "feasible": true
+      },
+      {
+        "distance": 1,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "3/2",
+        "feasible": false
+      },
+      {
+        "distance": 1,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "3/2",
+        "feasible": true
+      },
+      {
+        "distance": 1,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "3/2",
+        "feasible": true
+      },
+      {
+        "distance": 1,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "5/2",
+        "feasible": false
+      },
+      {
+        "distance": 1,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "5/2",
+        "feasible": false
+      },
+      {
+        "distance": 1,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "5/2",
+        "feasible": true
+      },
+      {
+        "distance": 2,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "3",
+        "feasible": true
+      },
+      {
+        "distance": 2,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "4",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "4",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "4",
+        "feasible": true
+      },
+      {
+        "distance": 2,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "2",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 2,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "2",
+        "feasible": true
+      },
+      {
+        "distance": 2,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 2,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "3",
+        "feasible": true
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "4",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "4",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "4",
+        "feasible": true
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "5",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "5",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "5",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "5/2",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "5/2",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "5/2",
+        "feasible": true
+      },
+      {
+        "distance": 3,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "7/2",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "7/2",
+        "feasible": false
+      },
+      {
+        "distance": 3,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "7/2",
+        "feasible": true
+      },
+      {
+        "distance": 4,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "5",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "5",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "5",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "6",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "6",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "6",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "3",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "3",
+        "feasible": true
+      },
+      {
+        "distance": 4,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "4",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "4",
+        "feasible": false
+      },
+      {
+        "distance": 4,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "4",
+        "feasible": true
+      },
+      {
+        "distance": 5,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "6",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "6",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 1,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "6",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "7",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "7",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 1,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "7",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 1,
+        "arrival_fraction": "7/2",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 2,
+        "arrival_fraction": "7/2",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 2,
+        "transfer_seconds": 1,
+        "deadline_seconds": 4,
+        "arrival_fraction": "7/2",
+        "feasible": true
+      },
+      {
+        "distance": 5,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 1,
+        "arrival_fraction": "9/2",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 2,
+        "arrival_fraction": "9/2",
+        "feasible": false
+      },
+      {
+        "distance": 5,
+        "speed": 2,
+        "transfer_seconds": 2,
+        "deadline_seconds": 4,
+        "arrival_fraction": "9/2",
+        "feasible": false
+      }
+    ],
+    "interpretation": "skill identity alone misses time/geometry, but elementary reachability already gives the exact answer; not a new handover theorem"
+  },
+  "C": {
+    "model": "invented two-skill interruption truth table, not a measured door task",
+    "rows": [
+      {
+        "model": "spring_supported",
+        "consumer_active": false,
+        "nominal_interface": {
+          "running": {
+            "open": true
+          },
+          "nominal_post": {
+            "open": true
+          }
+        },
+        "interrupt_post": {
+          "open": false
+        },
+        "immediate_abort_safe": true
+      },
+      {
+        "model": "spring_supported",
+        "consumer_active": true,
+        "nominal_interface": {
+          "running": {
+            "open": true
+          },
+          "nominal_post": {
+            "open": true
+          }
+        },
+        "interrupt_post": {
+          "open": false
+        },
+        "immediate_abort_safe": false
+      },
+      {
+        "model": "latched_open",
+        "consumer_active": false,
+        "nominal_interface": {
+          "running": {
+            "open": true
+          },
+          "nominal_post": {
+            "open": true
+          }
+        },
+        "interrupt_post": {
+          "open": true
+        },
+        "immediate_abort_safe": true
+      },
+      {
+        "model": "latched_open",
+        "consumer_active": true,
+        "nominal_interface": {
+          "running": {
+            "open": true
+          },
+          "nominal_post": {
+            "open": true
+          }
+        },
+        "interrupt_post": {
+          "open": true
+        },
+        "immediate_abort_safe": true
+      }
+    ],
+    "nominal_interface_aliases_different_abort_results": true,
+    "explicit_abort_outcome_suffices_in_this_model": true,
+    "interpretation": "normal pre/post alone insufficient; ProSkill-style explicit interrupt effects/full state machine express the distinction; no new interface synthesis/minimality result"
+  },
+  "tests": "assertions enabled and passed for full finite transition enumeration, exact rational reachability and interruption truth table",
+  "script_sha256": "fa4a9186e901faa6aa8ee517c09bc93294aa3cd23a0a823b6488390d006f654e",
+  "decision": "A retained only as structural synthesis research hypothesis; none of A/B/C has established algorithmic novelty"
+}

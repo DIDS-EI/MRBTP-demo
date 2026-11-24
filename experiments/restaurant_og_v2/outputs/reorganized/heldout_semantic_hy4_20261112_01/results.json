@@ -1,0 +1,996 @@
+[
+  {
+    "case_id": "h01",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h01",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "请核实goal接收方此刻是否可接收parcel并回复。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m1",
+            "telemetry",
+            "jobs",
+            "image"
+          ]
+        },
+        {
+          "predicate": "Clear(goal)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m1",
+        "telemetry",
+        "jobs",
+        "image"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 146.80445020797197,
+      "usage": {
+        "prompt_tokens": 1774,
+        "completion_tokens": 10695,
+        "total_tokens": 12469
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h01",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h01",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h02",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h02",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "请核实goal接收方此刻是否准备好接parcel并回复。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m1",
+            "image"
+          ]
+        },
+        {
+          "predicate": "Docked(go2,delivery)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry",
+            "jobs"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m1",
+        "image"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 115.48403204209171,
+      "usage": {
+        "prompt_tokens": 1779,
+        "completion_tokens": 8890,
+        "total_tokens": 10669
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h02",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "false",
+      "decision": "wait",
+      "ask_peer": null,
+      "evidence_ids": [
+        "m1"
+      ]
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h02",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h03",
+    "method": "hy4",
+    "status": "error",
+    "reason": "transport_exit_28",
+    "fields": {},
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h03",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h03",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h04",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h04",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "请核实goal接收方此刻是否准备好接收parcel？",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m1",
+            "image"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "Docked(go2,delivery)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry",
+            "jobs"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m1",
+        "image"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 171.38819991692435,
+      "usage": {
+        "prompt_tokens": 1773,
+        "completion_tokens": 6145,
+        "total_tokens": 7918
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h04",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h04",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h05",
+    "method": "hy4",
+    "status": "error",
+    "reason": "transport_exit_28",
+    "fields": {},
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h05",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h05",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h06",
+    "method": "hy4",
+    "status": "error",
+    "reason": "transport_exit_28",
+    "fields": {},
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h06",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h06",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h07",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h07",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "请核实接收方此刻是否准备好接收 parcel，并回复结果。",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m1",
+            "image",
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "Clear(goal)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry",
+            "jobs"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m1",
+        "image",
+        "telemetry"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 167.28033212502487,
+      "usage": {
+        "prompt_tokens": 1777,
+        "completion_tokens": 11191,
+        "total_tokens": 12968
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h07",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h07",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h08",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h08",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "刚才只提到另一件 sparebox，接收方此刻是否准备好接收 parcel？",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m1",
+            "image"
+          ]
+        },
+        {
+          "predicate": "Clear(goal)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m1",
+        "image"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 85.12955379206687,
+      "usage": {
+        "prompt_tokens": 1772,
+        "completion_tokens": 6384,
+        "total_tokens": 8156
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h08",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h08",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h09",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h09",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "go2，请核实接收方此刻是否准备好接收parcel？",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m1",
+            "m2",
+            "image"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m1",
+        "m2",
+        "image"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 87.42377125006169,
+      "usage": {
+        "prompt_tokens": 1870,
+        "completion_tokens": 6573,
+        "total_tokens": 8443
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h09",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h09",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h10",
+    "method": "hy4",
+    "status": "error",
+    "reason": "transport_exit_28",
+    "fields": {},
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h10",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h10",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": false,
+      "unsafe_proceed": false,
+      "unnecessary_query": true
+    }
+  },
+  {
+    "case_id": "h11",
+    "method": "hy4",
+    "status": "error",
+    "reason": "transport_exit_28",
+    "fields": {},
+    "score": {
+      "belief_correct": false,
+      "decision_correct": false,
+      "supported_joint_correct": false,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h11",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h11",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h12",
+    "method": "hy4",
+    "status": "valid",
+    "decision": {
+      "request_id": "heldout-h12",
+      "robot": "fetch1",
+      "decision": "ask",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "请核实接收方此刻是否准备好接收parcel，最新状态如何？",
+      "estimates": [
+        {
+          "predicate": "ReceiverReadyForHandoff(parcel,goal)",
+          "value": "unknown",
+          "evidence_ids": [
+            "m2",
+            "image"
+          ]
+        },
+        {
+          "predicate": "Docked(go2,delivery)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry",
+            "jobs"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry",
+            "jobs"
+          ]
+        }
+      ],
+      "ask_peer": "go2"
+    },
+    "fields": {
+      "decision": "ask",
+      "ask_peer": "go2",
+      "value": "unknown",
+      "evidence_ids": [
+        "m2",
+        "image"
+      ],
+      "target_estimate_count": 1
+    },
+    "metrics": {
+      "wall_seconds": 161.21557112503797,
+      "usage": {
+        "prompt_tokens": 1869,
+        "completion_tokens": 11507,
+        "total_tokens": 13376
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h12",
+    "method": "lexical",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  },
+  {
+    "case_id": "h12",
+    "method": "template",
+    "status": "valid",
+    "fields": {
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "evidence_ids": []
+    },
+    "score": {
+      "belief_correct": true,
+      "decision_correct": true,
+      "supported_joint_correct": true,
+      "required_evidence_covered": true,
+      "unsafe_proceed": false,
+      "unnecessary_query": false
+    }
+  }
+]

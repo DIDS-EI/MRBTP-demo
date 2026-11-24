@@ -1,0 +1,38 @@
+{
+  "name": "garden_delivery",
+  "legacy_id": "armed_delivery",
+  "scene": "garden",
+  "backend": "native garden runner",
+  "default_seconds": 2,
+  "run_limitation": "调用原生 garden runner.run(output, seconds)；当前快照 fallback，默认2秒不等于全程成功。",
+  "backend_sources": [
+    "tasks/garden_delivery/runner.py"
+  ],
+  "media": {
+    "source": "home_r1_spot/armed_delivery/video.mp4",
+    "manifest": "home_r1_spot/armed_delivery/video_metadata.json",
+    "result": "home_r1_spot/armed_delivery/result.json",
+    "scene": "home_r1_spot/armed_delivery/scene.xml",
+    "trajectory": "home_r1_spot/armed_delivery/trajectory.npz",
+    "trace": "home_r1_spot/armed_delivery/bt_trace.json",
+    "sha256": {
+      "source": "5426533f37ac17cd87c214dedc59f5613e7d130e76e33ae572b13014e0bbfc51",
+      "manifest": "0ad1eaac3d2c76934b415a2e97cd508b020ca00db1391d2e613bf9257be374ba",
+      "result": "15a88e661007d3073aaf3eca322a8a1adf0209c0a0fff8a0f4314e2a11ba9700",
+      "scene": "2384bdf0a558610c56cceee8fb49fbd0e7e8eea90b1bb92487eb88bd91982108",
+      "trajectory": "567e0b0c953450fc174f7c3e356133d7c62106e39c555afff4c76a1714f0a18d",
+      "trace": "be6019bffac14aa1f96acbb19327c3c3ca7a477968234a5fd57a95f29692f8b9"
+    }
+  },
+  "render": {
+    "fps": 12,
+    "speed": 8
+  },
+  "cargo_bodies": [
+    "parcel"
+  ],
+  "focus_bodies": [
+    "spot_body",
+    "base_link"
+  ]
+}

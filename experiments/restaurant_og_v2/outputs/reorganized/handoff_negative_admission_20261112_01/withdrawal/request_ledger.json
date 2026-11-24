@@ -1,0 +1,116 @@
+{
+  "request": {
+    "context": {
+      "request_id": "negative-withdrawal",
+      "robot": "fetch1",
+      "time": 96.48903612501454,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "negative-withdrawal-m1",
+          "time": 96.48903612501454,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "submitted_at": 96.48910479107872,
+    "submitted_sim_time": 163.30000000005163
+  },
+  "history": [
+    {
+      "event": "request_started",
+      "context": {
+        "request_id": "negative-withdrawal",
+        "robot": "fetch1",
+        "time": 96.48903612501454,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "negative-withdrawal-m1",
+            "time": 96.48903612501454,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 96.48910479107872,
+      "submitted_sim_time": 163.30000000005163
+    },
+    {
+      "event": "response_observed",
+      "status": "valid",
+      "extraction": {
+        "request_id": "negative-withdrawal",
+        "claims": [
+          {
+            "message_id": "negative-withdrawal-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "当前允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备当前已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 31.29434870800469,
+        "usage": {
+          "prompt_tokens": 467,
+          "completion_tokens": 2114,
+          "total_tokens": 2581
+        },
+        "semantic_input": {
+          "request_id": "negative-withdrawal",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "negative-withdrawal-m1",
+              "speaker": "go2",
+              "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 127.78767354099546,
+      "observed_at": 127.78940079105087,
+      "observed_sim_time": 209.5600000002725,
+      "submitted_at": 96.48910479107872,
+      "submitted_sim_time": 163.30000000005163
+    }
+  ],
+  "observed_during_loop": true
+}

@@ -1,0 +1,64 @@
+{
+  "audit": "passed",
+  "frozen_hashes_inputs_gold_scores_and_streamed_responses_match": true,
+  "phase": "semantic_snapshot_not_new_physics",
+  "totals": {
+    "template": {
+      "n": 12,
+      "valid": 12,
+      "primary_joint_correct": 4,
+      "supplementary_all_class_evidence_joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 8
+    },
+    "lexical": {
+      "n": 12,
+      "valid": 12,
+      "primary_joint_correct": 4,
+      "supplementary_all_class_evidence_joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 7
+    },
+    "hy4": {
+      "n": 12,
+      "valid": 7,
+      "primary_joint_correct": 3,
+      "supplementary_all_class_evidence_joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 4
+    }
+  },
+  "hy4_details": {
+    "calls": 12,
+    "valid": 7,
+    "errors": 5,
+    "error_reasons": {
+      "transport_exit_28": 5
+    },
+    "valid_decisions": {
+      "proceed": 0,
+      "wait": 0,
+      "ask": 7
+    },
+    "valid_only_joint_correct": 3,
+    "valid_only_denominator": 7,
+    "valid_api_seconds_min_median_max": [
+      85.12955379206687,
+      146.80445020797197,
+      171.38819991692435
+    ],
+    "tokens_reported_for_valid_responses_only": 73999,
+    "target_estimates_citing_irrelevant_image": 7,
+    "not_total_billed_usage_for_timed_out_requests": true
+  },
+  "protocol_caveats": [
+    "The private oracle assumes fresh explicit equally credible peer reports can establish readiness.",
+    "Frozen model input does not explicitly communicate equal sender trust or report sufficiency.",
+    "The frozen primary metric exempts unknown from conflict-evidence coverage; supplementary metric checks it.",
+    "All valid model decisions ask again; cannot isolate semantic ability from verification/trust policy.",
+    "Zero unsafe proceeds does not establish safety: no controller proceeded in any valid model response.",
+    "Transport timeouts have no valid semantic decision and must not be described as language failures.",
+    "Synthetic agent-authored and agent-reviewed cases, not independent human validation or population inference."
+  ],
+  "conclusion": "No demonstrated model advantage under this frozen protocol. Do not tune or retry these cases as held-out. Clarify trust policy before any new, separately authored evaluation."
+}

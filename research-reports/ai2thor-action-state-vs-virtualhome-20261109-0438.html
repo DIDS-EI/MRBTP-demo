@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI2-THOR vs VirtualHome：动作与状态设计差异，以及对动作关系的启发 · Deep Research Report</title>
+<style>
+  :root { --bg:#0d1117; --bg-2:#161b22; --bg-3:#1f242c; --border:#30363d; --text:#e6edf3; --text-dim:#9aa4b2; --accent:#58a6ff; --accent-2:#79c0ff; --green:#3fb950; --orange:#d29922; --red:#f85149; --code-bg:#0b1020; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  html, body { background:var(--bg); color:var(--text); }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; line-height:1.7; font-size:15.5px; }
+  .layout { display:grid; grid-template-columns:270px 1fr; min-height:100vh; }
+  aside.toc { position:sticky; top:0; height:100vh; overflow-y:auto; background:var(--bg-2); border-right:1px solid var(--border); padding:28px 18px; }
+  aside.toc h2 { font-size:13px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin:0 0 12px; }
+  aside.toc ol { margin:0; padding:0 0 0 18px; }
+  aside.toc li { margin:6px 0; }
+  aside.toc a { color:var(--text); text-decoration:none; font-size:14px; }
+  aside.toc a:hover { color:var(--accent-2); }
+  main { max-width:980px; margin:0 auto; padding:48px 56px 80px; }
+  header.report-head { margin-bottom:36px; padding-bottom:24px; border-bottom:1px solid var(--border); }
+  header.report-head h1 { font-size:29px; margin:0 0 10px; line-height:1.3; }
+  header.report-head .subtitle { color:var(--text-dim); font-size:16px; }
+  header.report-head .meta { margin-top:18px; display:flex; flex-wrap:wrap; gap:8px; }
+  header.report-head .meta span { background:var(--bg-3); border:1px solid var(--border); color:var(--text-dim); padding:4px 10px; border-radius:6px; font-size:12px; }
+  section { margin:36px 0; scroll-margin-top:24px; }
+  section h2 { font-size:22px; margin:0 0 14px; padding-left:10px; border-left:4px solid var(--accent); }
+  section h3 { font-size:17px; margin-top:24px; color:var(--accent-2); }
+  p, li { color:var(--text); }
+  a { color:var(--accent); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  blockquote { border-left:3px solid var(--accent); background:var(--bg-2); margin:14px 0; padding:10px 16px; color:var(--text-dim); border-radius:0 6px 6px 0; }
+  code { background:var(--code-bg); padding:2px 6px; border-radius:4px; font-family:"JetBrains Mono","SF Mono",Menlo,Consolas,monospace; font-size:13.5px; color:var(--accent-2); }
+  pre { background:var(--code-bg); border:1px solid var(--border); border-radius:8px; padding:14px 16px; overflow-x:auto; font-size:13.5px; line-height:1.55; }
+  pre code { background:none; padding:0; color:var(--text); }
+  table { width:100%; border-collapse:collapse; margin:14px 0; font-size:14.5px; }
+  th, td { border:1px solid var(--border); padding:9px 12px; text-align:left; vertical-align:top; }
+  th { background:var(--bg-3); color:var(--accent-2); font-weight:600; }
+  tr:nth-child(even) td { background:var(--bg-2); }
+  .timeline { list-style:none; padding-left:16px; border-left:2px solid var(--border); }
+  .timeline li { position:relative; padding:8px 0 8px 18px; }
+  .timeline li::before { content:""; position:absolute; left:-7px; top:16px; width:10px; height:10px; border-radius:50%; background:var(--accent); }
+  sup.cite a { background:var(--bg-3); border:1px solid var(--border); padding:1px 6px; border-radius:4px; font-size:11px; margin-left:2px; }
+  ol.references { padding-left:22px; }
+  ol.references li { margin:8px 0; font-size:14px; color:var(--text-dim); word-break:break-all; }
+  ol.references li a { color:var(--accent-2); }
+  .badge { display:inline-block; padding:2px 8px; border-radius:4px; font-size:12px; margin-right:6px; }
+  .badge.web { background:rgba(88,166,255,.15); color:var(--accent); }
+  .badge.local { background:rgba(154,164,178,.15); color:var(--text-dim); }
+  .callout { border:1px solid var(--border); border-left:4px solid var(--green); background:var(--bg-2); border-radius:0 8px 8px 0; padding:14px 18px; margin:16px 0; }
+  .callout.warn { border-left-color:var(--orange); }
+  .callout.danger { border-left-color:var(--red); }
+  .tag { display:inline-block; font-size:12px; padding:1px 7px; border:1px solid var(--border); border-radius:4px; color:var(--text-dim); margin-right:4px; }
+  .tag.ok { color:var(--green); border-color:rgba(63,185,80,.4); }
+  .tag.no { color:var(--red); border-color:rgba(248,81,73,.4); }
+  .tag.mid { color:var(--orange); border-color:rgba(210,153,34,.4); }
+  .small { font-size:13px; color:var(--text-dim); }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } aside.toc { position:static; height:auto; } main { padding:32px 20px; } }
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#summary">1 · 一句话结论与数字</a></li>
+      <li><a href="#baseline">2 · 两侧设计基线</a></li>
+      <li><a href="#actions">3 · 多出来的动作</a></li>
+      <li><a href="#states">4 · 多出来的状态</a></li>
+      <li><a href="#relations">5 · 动作之间的关系：八类边</a></li>
+      <li><a href="#insights">6 · 六条启发（可落地）</a></li>
+      <li><a href="#roadmap">7 · 三步落地路线</a></li>
+      <li><a href="#risks">8 · 风险与反方</a></li>
+      <li><a href="#appendix">附录 · 源码落点速查</a></li>
+      <li><a href="#references">参考资料</a></li>
+    </ol>
+  </aside>
+  <main>
+    <header class="report-head">
+      <h1>AI2-THOR vs VirtualHome：动作与状态设计差异，以及对动作关系的启发</h1>
+      <div class="subtitle">对比对象 = 本工作区 <code>core/envs/domains/virtualhome/</code> 的符号动作模型 vs AI2-THOR Unity 仿真器</div>
+      <div class="meta">
+        <span>生成时间 2026-11-09 04:38</span>
+        <span>类型 general / tech-selection（A vs B）</span>
+        <span>源码实读 · 官方文档交叉验证</span>
+        <span>承接 ai2thor-modules-mrbtp 报告</span>
+      </div>
+    </header>
+
+    <section id="summary">
+      <h2>1 · 一句话结论与数字</h2>
+      <div class="callout">
+        <p><strong>有启发，而且启发不在「动作数量多」，而在「状态与动作的组织方式」。</strong>AI2-THOR 把<strong>能力（capability）与状态（state）拆成正交两轴</strong>、把<strong>对象间的包含/控制关系</strong>显式化、并允许<strong>环境侧触发器自主改变状态</strong>；这三点恰好是 MRBTP/VirtualHome 当前「11 个动作模板 + 13 种布尔谓词 + 纯 STRIPS 集合转移」最缺的东西。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></p>
+      </div>
+      <table>
+        <tr><th>维度</th><th>VirtualHome 域（MRBTP 内）</th><th>AI2-THOR（Unity C# 侧）</th><th>量级差</th></tr>
+        <tr><td>动作模板 / 可调用动作</td><td><code>EXPANDABLE_ACTIONS</code> = <strong>11</strong> 个（文档口径写 13，代码实际 11）；默认任务 grounding 后每人 14 个、2 人共 28 个<sup class="cite"><a href="#ref-1">[1]</a></sup></td><td>动作名 = C# public 方法名，反射分派；方法定义约 570，去重后动作名<strong>约 300 量级</strong>，常用核心 60–80<sup class="cite"><a href="#ref-6">[6]</a></sup></td><td>约 1 个数量级</td></tr>
+        <tr><td>状态类型</td><td>13 种<strong>一元布尔谓词字符串</strong>，无数值、无坐标<sup class="cite"><a href="#ref-1">[1]</a></sup></td><td>布尔能力/状态成对 15+ 组、枚举/连续量、关系型字段、对象身份与派生类型<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-8">[8]</a></sup></td><td>从 1 类到 4 类</td></tr>
+        <tr><td>动作效果</td><td>确定 STRIPS：<code>(state | add) - del</code>，全部对称可逆<sup class="cite"><a href="#ref-1">[1]</a></sup></td><td>含<strong>单向不可逆</strong>（Slice/Break/Cook/UseUp）、<strong>对象类型派生</strong>、<strong>环境触发器自发转移</strong><sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td><td>性质不同，非量变</td></tr>
+        <tr><td>动作间关系</td><td>pre/add/del 隐式回归 + 字面量互斥 + 有序宏 list；<strong>无显式依赖图</strong><sup class="cite"><a href="#ref-3">[3]</a></sup></td><td>使能/禁止/触发/联动/消费/类型兼容/失败反馈/时间同步等多类关系，散落在属性与触发器里<sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td><td>最值得借鉴处</td></tr>
+        <tr><td>失败反馈</td><td><code>lastActionSuccess</code> 布尔 + 重试<sup class="cite"><a href="#ref-2">[2]</a></sup></td><td><code>errorCode</code> 枚举（ReceptacleNotOpen / ReceptacleFull / ObjectNotPickupable / InventoryFull…）+ <code>errorMessage</code> + <code>actionReturn</code><sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-12">[12]</a></sup></td><td>可结构化利用</td></tr>
+      </table>
+      <p class="small">对照点：MRBTP 的 MiniGrid 域更小——7 个底层原语、6 个行为库动作、8 种谓词。<sup class="cite"><a href="#ref-5">[5]</a></sup> 也就是说，三个环境的「动作/状态丰富度」是 网格 ≪ VirtualHome 符号域 ≪ AI2-THOR。</p>
+    </section>
+
+    <section id="baseline">
+      <h2>2 · 两侧设计基线</h2>
+      <h3>2.1 VirtualHome 域：全部动作与谓词</h3>
+      <p>11 个可展开模板：<code>Walk</code>、<code>RightGrab/LeftGrab</code>、<code>RightPut/LeftPut</code>、<code>RightPutIn/LeftPutIn</code>、<code>Open</code>、<code>Close</code>、<code>SwitchOn</code>、<code>SwitchOff</code>；每个动作是 <code>VHAction(name, pre, add, del_set, cost, real_cost, priority, duration)</code>，<code>pre/add/del</code> 都是 <code>frozenset[str]</code>。<sup class="cite"><a href="#ref-1">[1]</a></sup> 13 种谓词：<code>IsNear / IsOpen / IsClose / IsIn / IsOn / IsSwitchedOn / IsSwitchedOff / IsLeftHandEmpty / IsRightHandEmpty / IsLeftHolding / IsRightHolding / IsLeftHandFull / IsRightHandFull</code>（另有结构性 <code>IsSelfTask</code>）。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+      <p>关系表达只有三件工具：<code>pre/add/del</code> 回归、<code>make_conflict_fn</code> 的字面量互斥（且「一个前提集合最多一个 <code>IsNear</code>」是全局限制）、以及有序宏列表 <code>{宏名: [动作…]}</code>。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup> <code>cost</code> 恒为 1，<code>duration</code> 只是元数据、符号执行一拍完成；<code>real_cost/priority</code> 字段存在但未参与语义。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+      <p>项目里其实已经有人试过更丰富的动作关系：<code>examples/joint_actions_reference/</code> 原型定义了 <code>PlanStep.predecessors</code> 偏序依赖边、<code>resources</code>、<code>locks</code>、<code>duration</code>、全员就绪屏障与原子预约。<sup class="cite"><a href="#ref-4">[4]</a></sup> 但它被 <code>.gitignore</code> 排除、README 明确「不导入 core、不是 MRBTP 新算法」，因此<strong>不能算当前框架能力，却是最省事的复用起点</strong>。<sup class="cite"><a href="#ref-4">[4]</a></sup></p>
+
+      <div class="callout warn">
+        <p><strong>口径辨析（影响结论）：</strong>本文的「VirtualHome」指 MRBTP 内被简化过的<strong>符号域</strong>，不是完整的 VirtualHome 仿真器。后者官方动作原语还包括 <code>Run / WalkTowards / TurnLeft / TurnRight / Sit / StandUp / Drink / TurnTo / LookAt</code> 等<sup class="cite"><a href="#ref-16">[16]</a></sup>；同样，AI2-THOR 官方示例把「拿杯子→开微波炉→放入→关门」当作一个任务级组合来演示<sup class="cite"><a href="#ref-15">[15]</a></sup>。所以本文看到的差距包含两部分：<strong>一部分是 MRBTP 主动做的符号简化</strong>（可以自己补回来），<strong>另一部分才是两个仿真器在状态组织与动作关系上的结构性差异</strong>（第 4–6 章的启发只针对后者）。</p>
+      </div>
+
+      <h3>2.2 AI2-THOR：动作名即方法名</h3>
+      <p>没有硬编码 action→方法字典。<code>ServerAction.action</code> 是字符串，Unity 的 <code>ActionDispatcher.getMethods</code> 收集 public 实例方法（返回 <code>void/ActionFinished/IEnumerator</code>），按方法名匹配、按参数名匹配重载，找不到抛 <code>InvalidActionException</code>。<sup class="cite"><a href="#ref-6">[6]</a></sup> 唯一硬编码的是 9 个 <code>agentManagerActions</code>。<sup class="cite"><a href="#ref-7">[7]</a></sup> Python 侧 <code>step()</code> 只是把 <code>str/dict</code> 规整后透传，连动作名常量表都没有（只有 <code>interact.py</code> 里 7–8 个键位枚举）。<sup class="cite"><a href="#ref-12">[12]</a></sup></p>
+      <div class="callout warn">
+        <p><strong>口径提醒：</strong>「数百个动作」里混着大量调试、场景编辑、领域随机化接口（<code>MakeAllObjectsUnbreakable</code>、<code>SetAllObjectsToBlueStandard</code>、<code>BakeNavMesh</code>、<code>CreateHouse</code> 等），它们不是 agent 的「技能」。<sup class="cite"><a href="#ref-10">[10]</a></sup> 若要做技能契约，必须先区分「agent 可执行动作」与「环境控制/数据生成 API」，否则动作集会虚胖。</p>
+      </div>
+    </section>
+
+    <section id="actions">
+      <h2>3 · 多出来的动作</h2>
+      <p>下表按类别列出 VirtualHome 域<strong>完全没有对应物</strong>的动作族，均为源码中已验证的 public 方法名。<sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-10">[10]</a></sup></p>
+      <table>
+        <tr><th>类别</th><th>代表动作</th><th>为什么是新的一类</th></tr>
+        <tr><td>物理操控</td><td><code>PushObject / PullObject / DirectionalPush / ApplyForceObject / ThrowObject / MoveLiftedObject* / MoveAgents*WithObject</code></td><td>不是「拿起/放下」，而是施加力；结果依赖 <code>mass</code> 与碰撞，天然非确定<sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td>物体状态改变</td><td><code>BreakObject / SliceObject / CookObject / DirtyObject / CleanObject / FillObjectWithLiquid / EmptyLiquidFromObject / UseUpObject / SetObjectStates</code></td><td>VH 只有 Open/Close/SwitchOn/Off 四组可逆切换；这里新增 8 种<strong>单向</strong>状态迁移<sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>批量 / 元动作</td><td><code>OpenVisibleObjects / CloseVisibleObjects / MakeObjectsOfTypeUnbreakable / MakeReceptacleDirty / RandomlyOpenCloseObjects</code></td><td>一次动作作用于一组对象，规划里对应「集合级效果」而非单对象<sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>查询 / 可达性推理</td><td><code>GetReachablePositions / GetShortestPath* / GetInteractablePoses / GetReachablePositionsForObject / GetPositionsObjectVisibleFrom / DistanceToObject / CheckWhatObjectOn / GetObjectMetadata / GetScenesInBuild</code></td><td>把「感知/查询」本身建模成动作，动作返回 <code>actionReturn</code> 供后续决策；VH 无查询动作<sup class="cite"><a href="#ref-10">[10]</a></sup><sup class="cite"><a href="#ref-12">[12]</a></sup></td></tr>
+        <tr><td>物理时间控制</td><td><code>Pass / Done / Sleep / PausePhysicsAutoSim / UnpausePhysicsAutoSim / AdvancePhysicsStep / SimulatePhysics / PhysicsSyncTransforms</code></td><td>显式推进仿真时间、暂停/同步；是「持续动作、时长、同步屏障」的原生支点<sup class="cite"><a href="#ref-10">[10]</a></sup></td></tr>
+        <tr><td>相机 / 视角</td><td><code>AddThirdPartyCamera / UpdateThirdPartyCamera / ChangeFOV / LookAtObjectCenter / HighlightObject / VisualizePath / CameraCrack</code></td><td>观测本身可配置；多机器人多视角同步<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-10">[10]</a></sup></td></tr>
+        <tr><td>机械臂 / 无人机特化</td><td><code>MoveArm / MoveArmRelative / SetGripperOpenness / TeleportArm / RotateWrist* / RotateElbow* / FlyTo / FlyUp / FlyDown / Launch</code></td><td>异构 agent 的专属动作空间，对应 MRBTP 的「能力异构」但粒度细得多<sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+        <tr><td>程序化场景 / 领域随机化</td><td><code>RandomizeMaterials / RandomizeLighting / CreateHouse / SpawnAsset / SpawnObjectInReceptacle / SetObjectFilter / BakeNavMesh</code></td><td>环境本身可被动作改写（生成对象、改材质、重建导航网格）<sup class="cite"><a href="#ref-10">[10]</a></sup></td></tr>
+        <tr><td>多 agent 协同</td><td><code>MoveAgentsAhead/Left/Right/BackWithObject</code>、<code>ChangeAgentFaceTo*</code>、<code>allowAgentsToIntersect / maxAgentsDistance / makeAgentsVisible / sequenceId</code></td><td>存在「一次动作涉及多个 agent」的联合动作雏形（注意仍受单 step 单动作约束）<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></td></tr>
+      </table>
+      <p>官方导航文档另确认了参数化动作：<code>moveMagnitude</code> 覆盖 <code>gridSize</code>、<code>degrees</code> 覆盖旋转步长、<code>Teleport/TeleportFull</code> 指定位姿。<sup class="cite"><a href="#ref-14">[14]</a></sup> 即动作是<strong>带连续参数的模板</strong>，而 VH 的动作是纯字符串 grounding。</p>
+    </section>
+
+    <section id="states">
+      <h2>4 · 多出来的状态</h2>
+      <h3>4.1 最关键：能力 flag 与状态值成对</h3>
+      <p>官方 <em>Actionable Properties</em> 与 <code>ObjectMetadata</code> 都采用「能不能」与「现在是不是」分离的双字段设计。<sup class="cite"><a href="#ref-13">[13]</a></sup><sup class="cite"><a href="#ref-7">[7]</a></sup> 这直接对应一组动作签名：</p>
+      <table>
+        <tr><th>能力 flag</th><th>当前状态</th><th>对应动作</th><th>可逆性</th></tr>
+        <tr><td><code>openable</code></td><td><code>isOpen</code>、<code>openness∈[0,1]</code></td><td><code>OpenObject / CloseObject</code></td><td>可逆；<code>openness</code> 还能<strong>部分开</strong></td></tr>
+        <tr><td><code>toggleable</code></td><td><code>isToggled</code></td><td><code>ToggleObjectOn/Off</code></td><td>可逆，但破损后禁止</td></tr>
+        <tr><td><code>pickupable</code></td><td><code>isPickedUp</code></td><td><code>PickupObject / PutObject / DropHandObject</code></td><td>可逆</td></tr>
+        <tr><td><code>receptacle</code></td><td><code>receptacleObjectIds</code></td><td><code>PutObject / PlaceHeldObject</code></td><td>关系型状态</td></tr>
+        <tr><td><code>canFillWithLiquid</code></td><td><code>isFilledWithLiquid</code>、<code>fillLiquid</code></td><td><code>FillObjectWithLiquid / EmptyLiquidFromObject</code></td><td>可逆 + 液体类型</td></tr>
+        <tr><td><code>dirtyable</code></td><td><code>isDirty</code></td><td><code>DirtyObject / CleanObject</code></td><td>可逆</td></tr>
+        <tr><td><code>sliceable</code></td><td><code>isSliced</code></td><td><code>SliceObject</code></td><td><strong>单向</strong>，且生成新对象</td></tr>
+        <tr><td><code>cookable</code></td><td><code>isCooked</code></td><td><code>CookObject</code></td><td><strong>单向</strong></td></tr>
+        <tr><td><code>breakable</code></td><td><code>isBroken</code></td><td><code>BreakObject</code>、碰撞自动破碎</td><td><strong>单向</strong>，且禁用其它动作</td></tr>
+        <tr><td><code>canBeUsedUp</code></td><td><code>isUsedUp</code></td><td><code>UseUpObject</code></td><td><strong>单向</strong></td></tr>
+        <tr><td><code>moveable</code></td><td><code>isMoving</code></td><td><code>Push/Pull/Throw</code></td><td>连续/瞬时</td></tr>
+        <tr><td>其它</td><td><code>visible / isInteractable / isHeatSource / isColdSource</code></td><td>交互前置 / 热区冷区联动</td><td>感知与能力边界</td></tr>
+      </table>
+      <p class="small">注意 <code>toggleable</code> 与 <code>isToggled</code> 可分离：灶眼不能直接 toggle，却会报告 <code>isToggled</code>（由旋钮联动控制）。<sup class="cite"><a href="#ref-8">[8]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup> 这说明「能力」不是「状态」的同义词，两者必须独立建模。</p>
+
+      <h3>4.2 另外三类 VH 完全没有的状态</h3>
+      <table>
+        <tr><th>类别</th><th>字段</th><th>对规划的意义</th></tr>
+        <tr><td>枚举 / 连续量</td><td><code>temperature</code>(RoomTemp/Hot/Cold)、<code>mass</code>(kg)、<code>openness</code>[0,1]、<code>distance</code>、<code>position/rotation</code>、包围盒</td><td>数值 fluents；<code>mass</code> 影响 Throw 结果、温度随时间衰减回室温<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td>关系型 / 图结构</td><td><code>receptacleObjectIds</code>(容器→内容)、<code>parentReceptacles</code>(物体→容器)、<code>controlledObjects</code>(旋钮→灶眼)、<code>fillLiquid</code>、<code>salientMaterials</code></td><td>包含关系是可推理的图，不是扁平 <code>IsIn</code>；官方文档明确「拿起带苹果的盘子会一起移动」<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td>身份 / 类型 / 派生类型</td><td><code>objectId</code>、<code>objectType</code>、<code>assetId</code>；<code>Apple→AppleSliced</code>、<code>Egg→EggCracked</code>、<code>Potato→PotatoSliced</code>、<code>Bread→BreadSliced</code>（带 <code>Inherited</code> 关系）</td><td><strong>动作会改变对象类型，进而改变可执行的动作集合</strong>；如 <code>BreadSliced</code> 才 Cookable<sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+      </table>
+      <p>此外还有 agent 状态（<code>position/rotation/cameraHorizon/isStanding/inventoryObjects/heldObjectPose/collided/collidedObjects/fov</code>）与全局状态（<code>sceneName/isSceneAtRest/currentTime/sceneBounds/lastAction/lastActionSuccess/errorMessage/errorCode/actionReturn/agentId/agents/activeAgentId/sequenceId/thirdPartyCameras</code>）。<sup class="cite"><a href="#ref-7">[7]</a></sup> 其中 <code>errorCode</code> 枚举（<code>ReceptacleNotVisible / ReceptacleNotOpen / ObjectNotInInventory / ReceptacleFull / ObjectNotPickupable / InventoryFull / InvalidAction / MissingArguments / AmbiguousAction / InvalidArgument</code>）是<strong>类型化的失败原因</strong>。<sup class="cite"><a href="#ref-7">[7]</a></sup></p>
+    </section>
+
+    <section id="relations">
+      <h2>5 · 动作之间的关系：八类边</h2>
+      <p>这是本次对比最有价值的部分。把 AI2-THOR 里散落在属性、前置检查、触发器中的关系归纳成「边」，再看 MRBTP 当前能否表达：<sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup><sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup></p>
+      <table>
+        <tr><th>#</th><th>关系类型</th><th>AI2-THOR 中的实例</th><th>MRBTP/VH 现状</th></tr>
+        <tr><td>1</td><td><strong>使能边</strong>（A 使 B 可执行）</td><td><code>OpenObject(fridge)</code> 后 <code>PutObject</code> 才能放进可开容器；<code>MustBeOpenToPlaceObjectsIn</code> 检查<sup class="cite"><a href="#ref-9">[9]</a></sup></td><td><span class="tag ok">已表达</span> 靠 <code>pre</code> 里的 <code>IsOpen(place)</code> 隐式回归</td></tr>
+        <tr><td>2</td><td><strong>禁止边</strong>（状态使动作失效）</td><td>微波炉 <code>isToggled</code> 时不能 <code>OpenObject</code>；<code>isBroken</code> 后不能 <code>ToggleObjectOn</code>；手中物不能被 <code>Slice</code><sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td><td><span class="tag no">未表达</span> 只有 <code>IsOpen↔IsClose</code> 等<strong>字面量互斥</strong>，没有「状态 → 禁用动作」</td></tr>
+        <tr><td>3</td><td><strong>触发边</strong>（环境自发改状态，不经过 step）</td><td><code>Fill.OnTriggerStay</code> 水流下自动灌水、咖啡机自动灌咖啡并设 Hot；<code>Dirty.OnTriggerStay</code> 冲水自动变干净；<code>HeatZone</code> 自动 Cook + 升温；<code>ColdZone</code> 自动降温；温度衰减回室温<sup class="cite"><a href="#ref-11">[11]</a></sup></td><td><span class="tag no">未表达</span> 状态只在动作执行后由 <code>(state|add)-del</code> 改变，封闭世界假设</td></tr>
+        <tr><td>4</td><td><strong>联动边</strong>（一个动作改多个对象）</td><td><code>StoveKnob</code> 通过 <code>controlledObjects</code> 控制 <code>StoveBurner</code>；打破 Laptop 自动 <code>isToggled=Off</code><sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td><td><span class="tag no">未表达</span> 一个 <code>PlanningAction</code> 只绑定一个 <code>aid</code>，效果是本地谓词集合</td></tr>
+        <tr><td>5</td><td><strong>消费 / 不可逆边</strong></td><td><code>Slice/Break/Cook/UseUp</code> 单向，只能 <code>reset</code> 恢复；<code>Slice</code> 销毁源对象并生成 N 个派生对象<sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td><td><span class="tag no">未表达</span> 所有动作对称可逆；<code>del</code> 只是删谓词，不表达不可逆资源</td></tr>
+        <tr><td>6</td><td><strong>类型兼容边</strong>（参数合法性）</td><td><code>ObjectSpecificReceptacle</code>：Toaster 只收 <code>BreadSliced</code>、CoffeeMachine 只收 Mug、StoveBurner 只收 Pot/Pan/Kettle、ToiletPaperHanger 只收 ToiletPaper；每类对象有 <em>Default Compatible Receptacles</em><sup class="cite"><a href="#ref-13">[13]</a></sup></td><td><span class="tag mid">很弱</span> 只靠 <code>CATEGORIES</code> 的 5 类交集做 grounding，无细粒度参数约束</td></tr>
+        <tr><td>7</td><td><strong>失败反馈边</strong>（失败→诊断→重规划）</td><td><code>errorCode</code> 精确指出哪个前提没满足；<code>raise_for_failure</code> 把失败转成异常<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-12">[12]</a></sup></td><td><span class="tag no">未表达</span> 只有布尔成功 + 随机重试</td></tr>
+        <tr><td>8</td><td><strong>时间 / 同步边</strong></td><td><code>PausePhysicsAutoSim / AdvancePhysicsStep / SimulatePhysics / PhysicsSyncTransforms</code>、<code>sequenceId</code>、温度衰减计时<sup class="cite"><a href="#ref-10">[10]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td><td><span class="tag mid">原型里有</span> <code>duration/resources/locks/predecessors</code> 只在 <code>examples/joint_actions_reference</code>，未进主框架<sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+      </table>
+      <div class="callout danger">
+        <p><strong>最深刻的一条：第 3 类「触发边」直接冲击回链规划的正确性前提。</strong>MRBTP 的 <code>PlanningCondition</code> 回归式 <code>pre | (condition - add)</code> 隐含「世界状态只在动作执行时改变」。<sup class="cite"><a href="#ref-3">[3]</a></sup> 而 AI2-THOR 里，把脏碗放到开着的水龙头下，<strong>不执行任何动作</strong>，<code>isDirty</code> 也会自动变 False。<sup class="cite"><a href="#ref-11">[11]</a></sup> 若照搬这套状态到符号规划器而不显式建模触发器，规划出的行为树会在执行时遇到「计划外的状态跳变」——这既是最大的工程风险，也恰恰是「创造更丰富的动作关系」最有价值的研究切口。</p>
+      </div>
+    </section>
+
+    <section id="insights">
+      <h2>6 · 六条启发（可落地）</h2>
+
+      <h3>启发 1 · 用「能力签名」自动生成动作，而不是手写动作模板</h3>
+      <p>AI2-THOR 的每个 capability flag 都直接给出一组动作与一个状态字段。<sup class="cite"><a href="#ref-13">[13]</a></sup> 于是动作模型可以从对象元数据自动 grounding：</p>
+      <pre><code>CAPABILITY_SCHEMA = {
+  "openable": (["Open", "Close"], "isOpen"),
+  "sliceable": (["Slice"], "isSliced"),
+  "cookable": (["Cook"], "isCooked"),
+  "canFillWithLiquid": (["Fill", "EmptyLiquid"], "isFilledWithLiquid"),
+  ...
+}
+for obj in metadata["objects"]:
+    for cap, (acts, state) in CAPABILITY_SCHEMA.items():
+        if obj[cap]: ground(acts, obj)   # 只对具备能力的对象生成动作</code></pre>
+      <p>这比 VH 手写 11 个模板 + 5 类 <code>CATEGORIES</code> 强在两点：新增状态维度只需加一条 schema；且<strong>天然剪枝</strong>——不可开的对象不会产生 <code>Open</code> 分支，能缓解动作数从 11 涨到 60+ 带来的分支因子爆炸。<sup class="cite"><a href="#ref-1">[1]</a></sup></p>
+
+      <h3>启发 2 · 把技能契约从 <code>pre/add/del</code> 扩成一组显式字段</h3>
+      <p>既然目标是「更丰富的动作和动作之间的关系」，动作数据结构本身要能承载第 5 章那些边。建议在 <code>VHAction</code>/<code>PlanningAction</code> 上补：</p>
+      <table>
+        <tr><th>建议字段</th><th>承载哪类边</th><th>例子</th></tr>
+        <tr><td><code>requires_capability</code> / <code>typed_params</code></td><td>能力签名、类型兼容边</td><td><code>Slice</code> 要求 <code>sliceable=True</code>；<code>PutObject</code> 的目标须在兼容表里</td></tr>
+        <tr><td><code>disables_when</code> / <code>enabled_when</code></td><td>禁止边</td><td><code>isBroken(o)</code> → 禁用 <code>ToggleOn(o)</code>；<code>isToggled(m)</code> → 禁用 <code>Open(m)</code></td></tr>
+        <tr><td><code>irreversible</code> / <code>consumes</code></td><td>消费边</td><td><code>Slice/Break/Cook/UseUp</code> 标记不可逆，规划器不得假设可回退</td></tr>
+        <tr><td><code>produces_type</code> / <code>spawns</code></td><td>类型派生边</td><td><code>Slice(Apple) → N×AppleSliced</code>，并继承 <code>objectId</code> 前缀</td></tr>
+        <tr><td><code>coupled_effects</code></td><td>联动边</td><td><code>ToggleOn(knob) → isToggled(burner)=True</code> via <code>controlledObjects</code></td></tr>
+        <tr><td><code>trigger_rules</code></td><td>触发边</td><td><code>OnEnter(UnderWater(o)) ∧ isDirty(o) → ¬isDirty(o)</code></td></tr>
+        <tr><td><code>resources / locks / duration / predecessors</code></td><td>时间／并发边</td><td>直接复用 <code>joint_actions_reference</code> 原型已有实现<sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+        <tr><td><code>failure_codes</code></td><td>失败反馈边</td><td><code>ReceptacleNotOpen → 插 Open 前置</code>、<code>InventoryFull → 加手容量资源</code></td></tr>
+      </table>
+
+      <h3>启发 3 · 状态更新要拆成三段，而不是一次 <code>(state|add)-del</code></h3>
+      <pre><code>def settle(state, actions, env):
+    s = apply_actions(state, actions)      # 显式动作效果（pre/add/del）
+    s = apply_triggers(s, env)             # 环境触发规则：水流/热区/冷区/联动
+    s = advance_time(s)                    # 温度衰减、持续动作推进、isMoving
+    return s</code></pre>
+      <p>只有把「环境隐式策略」显式化成 <code>trigger_rules</code>，回链规划才能把它纳入回归；否则规划器看到的状态与执行器不一致。<sup class="cite"><a href="#ref-11">[11]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup> 这也是「契约—策略精化」思路的一个具体落点：契约声明能力边界与不可逆约束，策略在触发器造成的偏差上做精化。</p>
+
+      <h3>启发 4 · 让「动作可用性」随状态动态变化</h3>
+      <p>AI2-THOR 中 <code>Slice</code> 把 Apple 变成 AppleSliced、<code>Break</code> 让设备不能再 ToggleOn——<strong>动作不仅改变状态，还改变后续可执行的动作集合</strong>。<sup class="cite"><a href="#ref-13">[13]</a></sup> VH 的动作集是一次性 grounding 的静态列表。<sup class="cite"><a href="#ref-1">[1]</a></sup> 启发：契约不该是静态前/后条件表，而应带「状态迁移后的能力边界」；规划器每扩展一步需重新评估可用动作集（或至少用 <code>disables_when</code> 做惰性过滤）。</p>
+
+      <h3>启发 5 · 把失败码当一阶信号，而不是布尔</h3>
+      <p><code>ReceptacleNotOpen / ReceptacleFull / ObjectNotPickupable / InventoryFull</code> 等 <code>errorCode</code> 精确对应「哪个前提未被满足」。<sup class="cite"><a href="#ref-7">[7]</a></sup> 在有限交互场景下，这可以直接驱动<strong>局部重规划或契约收紧</strong>：失败一次就把缺失的 capability/pre 补进契约，比 MRBTP 当前的布尔失败 + 随机重试信息量大得多。<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+
+      <h3>启发 6 · 用关系型状态表达组合任务，别用扁平谓词</h3>
+      <p><code>receptacleObjectIds</code> / <code>parentReceptacles</code> 构成可推理的包含图，官方文档因此支持「把苹果放盘子上，再连盘带苹果端到水槽」。<sup class="cite"><a href="#ref-13">[13]</a></sup> VH 的 <code>IsOn/IsIn</code> 是扁平一元/二元谓词，无法推出传递包含。<sup class="cite"><a href="#ref-1">[1]</a></sup> 启发：把「位置」类状态升级为<strong>关系图 + 闭包规则</strong>，能让复合宏动作（组合技能）自然获得「移动容器 = 移动其所有内容」这类派生效果，而不必为每个组合手写宏。</p>
+    </section>
+
+    <section id="roadmap">
+      <h2>7 · 三步落地路线</h2>
+      <ol class="timeline">
+        <li><strong>第 1 步 · 只扩动作与状态，不动内核</strong>：把 11 组 capability/state 对映射成 VH 风格谓词与动作模板（Cook/Slice/Break/Fill/Clean/Dirty/UseUp/EmptyLiquid/ToggleOn/Off/Throw/Push/Pull），用能力签名 grounding 控制分支数；验证 <code>plan_behavior_trees()</code> 在扩展动作空间下的可解性与耗时。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-3">[3]</a></sup></li>
+        <li><strong>第 2 步 · 加两类最便宜的新语义</strong>：<code>irreversible</code>（不可回退，影响回链剪枝）与 <code>produces_type</code>（派生类型，影响后续可用动作）；同时把 <code>make_conflict_fn</code> 从字面量互斥扩到「状态禁用动作」。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-9">[9]</a></sup></li>
+        <li><strong>第 3 步 · 触发器与时间</strong>：实现 <code>settle()</code> 三段式状态更新，引入 <code>trigger_rules</code>；再把 <code>examples/joint_actions_reference/</code> 的 <code>predecessors / resources / locks / duration / 屏障</code> 搬进主框架（原型已验证，不必从零设计）。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></li>
+      </ol>
+      <p>每步都可用现有的 <code>python -m backends.virtualhome.check</code> 端到端自检做验收。<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
+    </section>
+
+    <section id="risks">
+      <h2>8 · 风险与反方</h2>
+      <table>
+        <tr><th>风险</th><th>说明</th></tr>
+        <tr><td><strong>封闭世界假设被破坏</strong></td><td>触发器让状态在「不执行动作」时变化，回链回归式 <code>pre | (condition - add)</code> 的前提不再成立；必须先显式建模触发器，否则规划失准。<sup class="cite"><a href="#ref-3">[3]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+        <tr><td><strong>动作虚胖</strong></td><td>AI2-THOR 数百个动作里大量是调试/场景编辑/领域随机化 API，不是 agent 技能；直接照搬会污染契约集。<sup class="cite"><a href="#ref-10">[10]</a></sup></td></tr>
+        <tr><td><strong>分支因子爆炸</strong></td><td>从 11 个模板到 60+ 个，grounded 动作数随对象数增长；能力签名 + 类型兼容表是必须的剪枝，不是可选项。<sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td><strong>数值／物理状态难以符号化</strong></td><td><code>mass</code>、<code>openness∈[0,1]</code>、温度衰减、碰撞结果都是连续或非确定的；建议先离散成枚举（Hot/Cold/RoomTemp、Empty/Filled）再逐步引入，别一步到位。<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-13">[13]</a></sup></td></tr>
+        <tr><td><strong>项目内已有「过时/未接入」的两套说法</strong></td><td>研究笔记把「显式持续动作、共享资源、中断语义」列为未来工作，而 joint-actions 原型已实现却被 gitignore；动手前要先确定以哪份为准。<sup class="cite"><a href="#ref-4">[4]</a></sup><sup class="cite"><a href="#ref-17">[17]</a></sup></td></tr>
+        <tr><td><strong>数量差不等于研究价值</strong></td><td>真正值得迁移的是「能力/状态正交」「关系型状态」「触发边」「不可逆/类型派生」这四类结构性设计，而非把动作表抄长。<sup class="cite"><a href="#ref-7">[7]</a></sup><sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+      </table>
+      <blockquote>一句话：AI2-THOR 给的不是一张更长的动作清单，而是一个「能力—状态—关系—触发器」四层模型；把后两层补进 MRBTP，才有更丰富的动作组合与动作间关系。</blockquote>
+    </section>
+
+    <section id="appendix">
+      <h2>附录 · 源码落点速查</h2>
+      <table>
+        <tr><th>想看什么</th><th>文件</th></tr>
+        <tr><td>VH 11 个动作模板与 pre/add/del</td><td><code>core/envs/domains/virtualhome/model.py</code> <code>build_action_lists()</code><sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+        <tr><td>VH 13 种谓词的行为库节点</td><td><code>core/envs/domains/virtualhome/behavior_lib/Condition/</code><sup class="cite"><a href="#ref-1">[1]</a></sup></td></tr>
+        <tr><td>VH 冲突函数 / 符号执行</td><td><code>model.py::make_conflict_fn</code>、<code>backends/virtualhome/__init__.py</code>、<code>core/envs/domains/virtualhome/nodes.py</code><sup class="cite"><a href="#ref-1">[1]</a></sup><sup class="cite"><a href="#ref-2">[2]</a></sup></td></tr>
+        <tr><td>回链回归式 / 规划图节点</td><td><code>core/btp/base/planning_agent.py</code>、<code>core/btp/base/planning_condition.py</code><sup class="cite"><a href="#ref-3">[3]</a></sup></td></tr>
+        <tr><td>已有的动作依赖边 / 资源 / 锁原型</td><td><code>examples/joint_actions_reference/{model,planner,runtime,validation}.py</code><sup class="cite"><a href="#ref-4">[4]</a></sup></td></tr>
+        <tr><td>AI2-THOR 动作反射分派</td><td><code>unity/Assets/Scripts/ActionDispatcher.cs</code><sup class="cite"><a href="#ref-6">[6]</a></sup></td></tr>
+        <tr><td>对象状态字段 / 失败码 / 全局 metadata</td><td><code>unity/Assets/Scripts/AgentManager.cs</code>（<code>ObjectMetadata</code>、<code>MetadataWrapper</code>、<code>ServerActionErrorCode</code>）<sup class="cite"><a href="#ref-7">[7]</a></sup></td></tr>
+        <tr><td>能力 flag 与状态 getter</td><td><code>unity/Assets/Scripts/SimObjPhysics.cs</code><sup class="cite"><a href="#ref-8">[8]</a></sup></td></tr>
+        <tr><td>动作前置条件与状态写入</td><td><code>PhysicsRemoteFPSAgentController.cs</code>、<code>BaseFPSAgentController.cs</code><sup class="cite"><a href="#ref-9">[9]</a></sup><sup class="cite"><a href="#ref-10">[10]</a></sup></td></tr>
+        <tr><td>环境触发器（自动清洗/灌水/加热/冷却）</td><td><code>unity/Assets/Scripts/{Fill,Dirty,HeatZone,ColdZone,SliceObject,CookObject}.cs</code><sup class="cite"><a href="#ref-11">[11]</a></sup></td></tr>
+        <tr><td>Python 透传与失败处理</td><td><code>ai2thor/controller.py::step</code>、<code>ai2thor/server.py::Event</code>、<code>ai2thor/interact.py::DefaultActions</code><sup class="cite"><a href="#ref-12">[12]</a></sup></td></tr>
+      </table>
+      <p class="small">本轮沿用上一份报告 <a href="ai2thor-modules-mrbtp-20261109-0418.html">ai2thor-modules-mrbtp-20261109-0418.html</a> 的模块与环境结论；司内 iWiki 通道在当前环境仍不可用，未做推断。<sup class="cite"><a href="#ref-18">[18]</a></sup></p>
+    </section>
+
+    <section id="references">
+      <h2>📚 参考资料</h2>
+      <ol class="references">
+        <li id="ref-1"><span class="badge local">本地源码</span><strong>core/envs/domains/virtualhome/model.py + behavior_lib/</strong> — <code>/Users/yishuaicai/mywork/mrbtp-demo/core/envs/domains/virtualhome/</code>（11 个动作模板、13 种谓词、CATEGORIES、make_conflict_fn、VH_DURATION）</li>
+        <li id="ref-2"><span class="badge local">本地源码</span><strong>backends/virtualhome/</strong> — <code>…/backends/virtualhome/{__init__.py,check.py}</code>（符号后端、check_conflict、端到端自检）</li>
+        <li id="ref-3"><span class="badge local">本地源码</span><strong>core/btp/ + core/utils/composite_action_tools.py</strong> — <code>…/core/btp/base/{planning_agent,planning_condition}.py</code>、<code>…/core/utils/composite_action_tools.py</code>（回归式、冲突、复合宏）</li>
+        <li id="ref-4"><span class="badge local">本地原型</span><strong>examples/joint_actions_reference/</strong> — <code>…/examples/joint_actions_reference/{model,planner,runtime,validation,README}.py/md</code>（predecessors / resources / locks / duration / 屏障；被 .gitignore 排除，未接入主框架）</li>
+        <li id="ref-5"><span class="badge local">本地源码</span><strong>core/envs/gridenv/minigrid/</strong> — <code>…/magrid_env.py</code>、<code>…/behavior_lib/</code>（7 原语 / 6 动作 / 8 谓词，第二参照点）</li>
+        <li id="ref-6"><span class="badge local">本地源码</span><strong>unity/Assets/Scripts/ActionDispatcher.cs</strong> — <code>…/third_party/ai2thor/unity/Assets/Scripts/ActionDispatcher.cs</code>（反射分派、重载匹配、InvalidActionException）</li>
+        <li id="ref-7"><span class="badge local">本地源码</span><strong>unity/Assets/Scripts/AgentManager.cs</strong> — <code>…/AgentManager.cs</code>（ServerAction、ObjectMetadata、MetadataWrapper、MultiAgentMetadata、ServerActionErrorCode、agentManagerActions）</li>
+        <li id="ref-8"><span class="badge local">本地源码</span><strong>unity/Assets/Scripts/SimObjPhysics.cs</strong> — <code>…/SimObjPhysics.cs</code>（能力 flag、状态 getter、metadata 序列化、toggleable 与 isToggled 可分离）</li>
+        <li id="ref-9"><span class="badge local">本地源码</span><strong>PhysicsRemoteFPSAgentController.cs</strong> — <code>…/PhysicsRemoteFPSAgentController.cs</code>（Pickup/Put/Open/Toggle/Slice/Cook/Fill/Break 前置条件与状态写入；物理操控动作）</li>
+        <li id="ref-10"><span class="badge local">本地源码</span><strong>BaseFPSAgentController.cs 等控制器</strong> — <code>…/BaseFPSAgentController.cs</code>、<code>ArmAgentController.cs</code>、<code>DroneFPSAgentController.cs</code>、<code>StretchAgentController.cs</code>（查询动作、相机、物理时间、程序化场景、机械臂/无人机特化）</li>
+        <li id="ref-11"><span class="badge local">本地源码</span><strong>Unity 触发器</strong> — <code>…/unity/Assets/Scripts/{Fill,Dirty,HeatZone,ColdZone,SliceObject,CookObject,Contains}.cs</code>（上下文敏感自动状态转移与温度衰减）</li>
+        <li id="ref-12"><span class="badge local">本地源码</span><strong>ai2thor Python 客户端</strong> — <code>…/ai2thor/{controller,server,interact}.py</code>（step 透传、raise_for_failure、Event/MetadataWrapper、DefaultActions、actionReturn）</li>
+        <li id="ref-13"><span class="badge web">Web</span><strong>AI2-THOR 官方 iTHOR Object Types 文档</strong> — Actionable Properties 定义、Material Properties、Contextual Interactions、Default Compatible Receptacles、派生类型与 Inherited · <a href="https://ai2thor.allenai.org/ithor/documentation/objects/object-types">https://ai2thor.allenai.org/ithor/documentation/objects/object-types</a></li>
+        <li id="ref-14"><span class="badge web">Web</span><strong>AI2-THOR 官方 Navigation 文档</strong> — 移动/旋转/俯仰/Teleport/GetReachablePositions 与参数 · <a href="https://ai2thor.allenai.org/ithor/documentation/navigation">https://ai2thor.allenai.org/ithor/documentation/navigation</a></li>
+        <li id="ref-15"><span class="badge web">Web</span><strong>AI2-THOR v2.1.0 Examples</strong> — 物体操作序列与多智能体示例 · <a href="https://allenai.github.io/ai2thor-v2.1.0-documentation/examples">https://allenai.github.io/ai2thor-v2.1.0-documentation/examples</a></li>
+        <li id="ref-16"><span class="badge web">Web</span><strong>VirtualHome 官方/第三方动作清单（交叉验证）</strong> — 动作原语与对象属性类别（CAN_OPEN / GRABBABLE / RECIPIENT / HAS_SWITCH 等）· <a href="https://github.com/glucoseinc/virtualhome_aist/tree/main/simulation">https://github.com/glucoseinc/virtualhome_aist/tree/main/simulation</a>、<a href="https://deepwiki.com/wuyike2000/MLDT/2.2-virtualhome-setup">https://deepwiki.com/wuyike2000/MLDT/2.2-virtualhome-setup</a></li>
+        <li id="ref-17"><span class="badge local">本地文档</span><strong>docs/cys/ 研究笔记</strong> — <code>…/docs/cys/{TRO_EXTENSION_IDEAS.md,MRBTP_ALGORITHM_NOTES.md,JOINT_ACTION_REFERENCE_STAGE1.md}</code>（持续动作/共享资源/中断语义列为未来工作；并行化未显式调度）</li>
+        <li id="ref-18"><span class="badge local">前置报告</span><strong>AI2-THOR 模块全景与 MRBTP 可行性</strong> — <code>research-reports/ai2thor-modules-mrbtp-20261109-0418.html</code>（模块分层、多智能体限制、适配层清单）</li>
+      </ol>
+    </section>
+
+    <footer style="margin-top:60px; color:var(--text-dim); font-size:12px; text-align:center; border-top:1px solid var(--border); padding-top:18px;">
+      Generated by <code>deep-research-agent</code> skill · 2026-11-09 04:38 · 源码实读 + 官方文档交叉验证
+    </footer>
+  </main>
+</div>
+</body>
+</html>

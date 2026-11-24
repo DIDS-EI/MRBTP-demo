@@ -1,0 +1,87 @@
+{
+  "id": "og_dual_franka",
+  "title": "双臂 Franka 分站备餐接力",
+  "kind": "panda",
+  "baseline": "panda_relay",
+  "robots": [
+    {
+      "id": "arm0",
+      "kind": "panda",
+      "initial": [
+        -0.5,
+        -0.48,
+        0.72
+      ],
+      "work": [
+        -0.5,
+        -0.48,
+        0.72
+      ],
+      "yaw": 1.5707963268
+    },
+    {
+      "id": "arm1",
+      "kind": "panda",
+      "initial": [
+        0.5,
+        -0.48,
+        0.72
+      ],
+      "work": [
+        0.5,
+        -0.48,
+        0.72
+      ],
+      "yaw": 1.5707963268
+    }
+  ],
+  "stations": {
+    "source": [
+      -0.55,
+      0,
+      0.72
+    ],
+    "handoff": [
+      0,
+      0,
+      0.72
+    ],
+    "goal": [
+      0.55,
+      0,
+      0.72
+    ]
+  },
+  "initial": [
+    "At(parcel,source)",
+    "HandEmpty(arm0)",
+    "HandEmpty(arm1)",
+    "Clear(handoff)",
+    "Clear(goal)",
+    "ZoneFree(handoff)",
+    "Home(arm0)",
+    "Home(arm1)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Home(arm0)",
+    "Home(arm1)",
+    "HandEmpty(arm0)",
+    "HandEmpty(arm1)"
+  ],
+  "concurrent_windows": [
+    [
+      "arm0.PickPlace(source,handoff)",
+      "arm1.PrepareReceive"
+    ],
+    [
+      "arm0.ReturnHomeOutsideHandoff",
+      "arm1.PickPlace(handoff,goal)"
+    ]
+  ],
+  "pending": [
+    "handoff释放且前臂离开后才允许右臂进入",
+    "双臂同时运动的扫掠体检查",
+    "双臂基座固定，初态差异是关节home与各自台面工位距离，不虚构底座导航"
+  ]
+}

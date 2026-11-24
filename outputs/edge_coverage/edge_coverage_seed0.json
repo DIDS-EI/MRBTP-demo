@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "python": "3.11.9",
+  "py_trees": "2.2.3",
+  "pythonhashseed": "0",
+  "contract": "finite deterministic fully-observed STRIPS, single-step actions, real py_trees tick with memory=False control nodes; no intentions, faults or exogenous events",
+  "results": [
+    {
+      "edge": "baseline_mutex",
+      "status": "solved",
+      "rounds": 1,
+      "actions": [
+        "Step(agent-0,OpenDoor)"
+      ],
+      "plan_seconds": 2.1332991309463978e-05,
+      "expanded": 2,
+      "note": "字面量互斥 IsOpen<->IsClose，由 add/del 维护；MRBTP 应解到 IsOpen(door)",
+      "start": [
+        "IsClose(door)"
+      ],
+      "goal": [
+        "IsOpen(door)"
+      ]
+    },
+    {
+      "edge": "prohibition_solvable",
+      "status": "solved",
+      "rounds": 2,
+      "actions": [
+        "Step(agent-0,ToggleOff)",
+        "Step(agent-0,OpenMicrowave)"
+      ],
+      "plan_seconds": 2.13750172406435e-05,
+      "expanded": 3,
+      "note": "通电且完好：先断电再开，禁止边作为互补前提可解",
+      "start": [
+        "IsClose(microwave)",
+        "IsIntact(microwave)",
+        "IsToggled(microwave)"
+      ],
+      "goal": [
+        "IsOpen(microwave)"
+      ]
+    },
+    {
+      "edge": "prohibition_blocked",
+      "status": "unsolved",
+      "rounds": 2,
+      "actions": [],
+      "plan_seconds": 1.695798709988594e-05,
+      "expanded": 2,
+      "note": "已损坏且无恢复动作：ToggleOff 需要 IsIntact 永不可满足，规划应无解",
+      "start": [
+        "IsBroken(microwave)",
+        "IsClose(microwave)",
+        "IsToggled(microwave)"
+      ],
+      "goal": [
+        "IsSwitchedOff(microwave)"
+      ]
+    },
+    {
+      "edge": "trigger_manual_fill",
+      "status": "solved",
+      "rounds": 3,
+      "actions": [
+        "Step(agent-0,PutMug)",
+        "Step(agent-0,OpenFaucet)",
+        "Step(agent-0,FillMug)"
+      ],
+      "plan_seconds": 2.358399797230959e-05,
+      "expanded": 5,
+      "note": "把自动变化显式写成 Fill 动作：MRBTP 可规划 Open->Put->Fill",
+      "start": [
+        "HandEmpty(agent-0)",
+        "IsClosed(faucet)",
+        "IsEmpty(mug)"
+      ],
+      "goal": [
+        "IsFilled(mug)"
+      ]
+    },
+    {
+      "edge": "trigger_no_auto_fill",
+      "status": "unsolved",
+      "rounds": 2,
+      "actions": [],
+      "plan_seconds": 5.708017852157354e-06,
+      "expanded": 1,
+      "note": "无 Fill 动作、无触发机制：IsFilled 只能由环境自动产生，当前主链路无规则闭包，规划应无解",
+      "start": [
+        "HandEmpty(agent-0)",
+        "IsClosed(faucet)",
+        "IsEmpty(mug)"
+      ],
+      "goal": [
+        "IsFilled(mug)"
+      ]
+    },
+    {
+      "edge": "coupling",
+      "status": "solved",
+      "rounds": 1,
+      "actions": [
+        "Step(agent-0,TurnKnob)"
+      ],
+      "plan_seconds": 8.124974556267262e-06,
+      "expanded": 2,
+      "note": "一个动作 add/del 同时改两个对象，回归应直接命中 BurnerOn",
+      "start": [
+        "BurnerOff(burner)",
+        "HandEmpty(agent-0)",
+        "KnobOff(knob)"
+      ],
+      "goal": [
+        "BurnerOn(burner)"
+      ]
+    },
+    {
+      "edge": "consumption_single",
+      "status": "solved",
+      "rounds": 1,
+      "actions": [
+        "Step(agent-0,UseUp)"
+      ],
+      "plan_seconds": 1.7000013031065464e-05,
+      "expanded": 2,
+      "note": "单个消费：删除 Available、无恢复动作，可解到 Result(x)",
+      "start": [
+        "Available(x)"
+      ],
+      "goal": [
+        "Result(x)"
+      ]
+    },
+    {
+      "edge": "consumption_double",
+      "status": "unsolved",
+      "rounds": 2,
+      "actions": [],
+      "plan_seconds": 1.395796425640583e-05,
+      "expanded": 3,
+      "note": "两份目标争用同一份不可恢复资源：规划应无解（正确揭示资源不足）",
+      "start": [
+        "Available(x)"
+      ],
+      "goal": [
+        "ResultA",
+        "ResultB"
+      ]
+    },
+    {
+      "edge": "compatibility_solvable",
+      "status": "solved",
+      "rounds": 2,
+      "actions": [
+        "Step(agent-0,SliceBread)",
+        "Step(agent-0,PutInToaster)"
+      ],
+      "plan_seconds": 1.2208009138703346e-05,
+      "expanded": 3,
+      "note": "先切片再放入，兼容前提可满足",
+      "start": [
+        "Available(bread)",
+        "Compatible(bread,toaster)",
+        "HandEmpty(agent-0)"
+      ],
+      "goal": [
+        "IsIn(bread,toaster)"
+      ]
+    },
+    {
+      "edge": "compatibility_blocked",
+      "status": "unsolved",
+      "rounds": 2,
+      "actions": [],
+      "plan_seconds": 7.292022928595543e-06,
+      "expanded": 2,
+      "note": "无 Slice 动作：IsSliced 永不可满足，规划应无解（正确拒绝未切片）",
+      "start": [
+        "Compatible(bread,toaster)",
+        "HandEmpty(agent-0)"
+      ],
+      "goal": [
+        "IsIn(bread,toaster)"
+      ]
+    }
+  ],
+  "mechanism_gaps": {
+    "failure_feedback": {
+      "verdict": "needs_executor",
+      "summary": "当前符号动作是确定成功的：pre 满足即提交 add/del，返回 RUNNING，没有失败分支；非确定执行失败、失败观测、原因解析与反馈重规划不属于 pre/add/del 能编码的范畴。",
+      "evidence": [
+        "backends/virtualhome/nodes.py: SymbolicAction.update 只做 pre 检查 + 状态提交，无失败路径",
+        "core/envs/domains/virtualhome/model.py: VHAction 无 failure / feedback / error 字段"
+      ]
+    },
+    "temporal": {
+      "verdict": "needs_scheduler",
+      "summary": "duration 仅是上游元数据，符号后端把每个动作压成「一拍完成」；没有持续动作、资源占用、同步屏障或按持续时间调度，无法表达「同时/顺序/占用」语义。",
+      "evidence": [
+        "core/envs/domains/virtualhome/model.py: VH_DURATION 注释「符号后端默认一拍完成」",
+        "backends/virtualhome/__init__.py: tick_step 逐 agent 顺序 tick，无同步屏障"
+      ]
+    }
+  },
+  "source_sha256": {
+    "examples/edge_coverage/model.py": "c99a2194b3d2f86fe02f1823b98bd8ebf87a71d3402b7d6fbcec12eea137f468",
+    "examples/edge_coverage/run.py": "187abaa5eec92c06c63a6b276d001eead4ca6830c2f8fdb3ae6ff237c00de3c5",
+    "examples/edge_coverage/solve.py": "b21cd5886f4ce018d33109be1ffd78dfcb65477607f83317592817508d0b27cc",
+    "examples/edge_coverage/test_edge_coverage.py": "1b4e0f15b4a40e560b5aa65cc061ba360308c3da61165e440ad703cdc5acedfd",
+    "core/btp/__init__.py": "f67f4e5d7a93c71aae7752444583962d5fa873d6f6088577f90c964b4fad948e",
+    "core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+    "core/btp/base/planning_agent.py": "2d8c3c008ab43db45d936aeaad3e0ccc5af2cf237f8245de54df141809057c65",
+    "core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+    "core/btp/composite_action.py": "f7462a4b759b6317548636909b4dc7ead3b6561318b618f2e04b31907c9cbc8c",
+    "core/btp/multi_robot.py": "891a8415d5f0f1d045541340dd1db6eb83ec7d887dd7c14ca93b14042f935f3e",
+    "core/btp/multi_robot_basic.py": "ae9100a0a4c614ad91ea0326b6f01ffdce4084c0ea8980603b5641fca28cfc20",
+    "core/btp/multi_robot_optimal.py": "0bd5e3e274e6fca903bc69619b3f33605c86c2d446fdb6aa5bd0585bc20b0d3a",
+    "core/btp/structure_sharing.py": "29f4cd67070855070b98245318fbc64cc61e3f12e1c850a20e1b625f27ca89e9",
+    "core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+    "core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+    "core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+    "core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+    "core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+    "core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+    "core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+    "core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+    "core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+    "core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+    "core/behavior_tree/behavior_library.py": "37b7aeb8666e2f6056df599f37f1e346de21c7ece731271d33af09695b529b47",
+    "core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+    "core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+    "core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+    "core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+    "core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+    "core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+    "core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+    "core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+    "core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+    "core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+    "core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+    "core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+    "core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+    "core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+    "core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270"
+  }
+}

@@ -1,0 +1,810 @@
+{
+  "episode": {
+    "case": {
+      "name": "takeover_3",
+      "actions": [
+        {
+          "name": "Step(r0,Setup)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(seed)"
+          ],
+          "add": [
+            "P(free)",
+            "P(ready)"
+          ],
+          "delete": [
+            "P(seed)"
+          ]
+        },
+        {
+          "name": "Step(r0,Provide)",
+          "robot": 0,
+          "pre": [
+            "P(available0)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(provided)"
+          ],
+          "delete": []
+        },
+        {
+          "name": "Step(r1,Consume)",
+          "robot": 1,
+          "pre": [
+            "P(available1)",
+            "P(provided)"
+          ],
+          "add": [
+            "P(goal)"
+          ],
+          "delete": []
+        },
+        {
+          "name": "Step(r2,Provide)",
+          "robot": 2,
+          "pre": [
+            "P(available2)",
+            "P(ready)"
+          ],
+          "add": [
+            "P(provided)"
+          ],
+          "delete": []
+        }
+      ],
+      "start": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(seed)"
+      ],
+      "goal": [
+        "P(goal)"
+      ],
+      "witness": [
+        "Step(r0,Setup)",
+        "Step(r0,Provide)",
+        "Step(r1,Consume)"
+      ],
+      "focus": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(free)",
+        "P(ready)"
+      ],
+      "source": "TRO baseline pilot, explicit symbolic model; not original paper benchmark"
+    },
+    "family": "takeover",
+    "disturbance": {
+      "tick": 1,
+      "add": [],
+      "delete": [
+        "P(available0)"
+      ]
+    }
+  },
+  "independent_bfs_witness": [
+    "Step(r0,Setup)",
+    "Step(r0,Provide)",
+    "Step(r1,Consume)"
+  ],
+  "external_initial": {
+    "status": "solved",
+    "plan": [
+      "Step(r0,Setup)",
+      "Step(r0,Provide)",
+      "Step(r1,Consume)"
+    ],
+    "seconds": 0.12702962500043213,
+    "returncode": 0,
+    "expanded": 4,
+    "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_extension_stage1/pilot_seed0_final_v2/takeover_3/initial_fd"
+  },
+  "results": {
+    "mrbtp_core_real_state": {
+      "method": "mrbtp_core_real_state",
+      "status": "goal",
+      "final_state": [
+        "P(available1)",
+        "P(available2)",
+        "P(free)",
+        "P(goal)",
+        "P(provided)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              "root/1/1/0/1/1",
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              "root/1/1/0/1/1",
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": {
+            "tick": 1,
+            "before": [
+              "P(available0)",
+              "P(available1)",
+              "P(available2)",
+              "P(free)",
+              "P(ready)"
+            ],
+            "add": [],
+            "delete": [
+              "P(available0)"
+            ],
+            "after": [
+              "P(available1)",
+              "P(available2)",
+              "P(free)",
+              "P(ready)"
+            ],
+            "remaining_witness": [
+              "Step(r2,Provide)",
+              "Step(r1,Consume)"
+            ]
+          },
+          "state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              "root/1/1/1",
+              "Step(r2,Provide)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              "root/1/1/1",
+              "Step(r2,Provide)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Provide)"
+          ],
+          "committed": [
+            "Step(r2,Provide)"
+          ],
+          "next_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 2,
+          "finish_tick": 3,
+          "external": null,
+          "state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              "root/1/1",
+              "Step(r1,Consume)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              "root/1/1",
+              "Step(r1,Consume)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Consume)"
+          ],
+          "committed": [
+            "Step(r1,Consume)"
+          ],
+          "next_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(goal)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "settings": {
+            "planner": "core.btp.multi_robot_basic.MABTP",
+            "queue_dedup": true,
+            "structure_sharing": false,
+            "action_cost": 1,
+            "intention_sharing": false
+          },
+          "trees": [
+            "[o] Fallback\n    --> P(goal)\n    [o] Fallback\n        --> P(available1) & P(provided)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(ready)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(seed)\n                    --> Step(r0,Setup)\n            --> Step(r0,Provide)\n",
+            "[o] Fallback\n    --> P(goal)\n    [-] Sequence\n        --> P(available1) & P(provided)\n        --> Step(r1,Consume)\n",
+            "[o] Fallback\n    --> P(goal)\n    [o] Fallback\n        --> P(available1) & P(provided)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(ready)\n            --> Step(r2,Provide)\n"
+          ],
+          "expanded": 5,
+          "node_count": 23,
+          "note": "no intention sharing; fresh memoryless queries; normalized executor, not original runtime"
+        }
+      ],
+      "replans": 0,
+      "successful_replans": 0,
+      "rounds": 3,
+      "actions": 3,
+      "peak_batch": 1,
+      "recovery": {
+        "event_tick": 1,
+        "first_completion_tick": 2,
+        "goal_tick": 3
+      },
+      "costs": {
+        "initial_planning_seconds": 0.000376833020709455,
+        "initial_construction_seconds": 0.0008307500393129885,
+        "recovery_including_construction_seconds": 0.0,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    },
+    "fd_native_dag": {
+      "method": "fd_native_dag",
+      "status": "goal",
+      "final_state": [
+        "P(available1)",
+        "P(available2)",
+        "P(free)",
+        "P(goal)",
+        "P(provided)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": {
+            "tick": 1,
+            "before": [
+              "P(available0)",
+              "P(available1)",
+              "P(available2)",
+              "P(free)",
+              "P(ready)"
+            ],
+            "add": [],
+            "delete": [
+              "P(available0)"
+            ],
+            "after": [
+              "P(available1)",
+              "P(available2)",
+              "P(free)",
+              "P(ready)"
+            ],
+            "remaining_witness": [
+              "Step(r2,Provide)",
+              "Step(r1,Consume)"
+            ]
+          },
+          "state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              0,
+              "Step(r2,Provide)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              0,
+              "Step(r2,Provide)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Provide)"
+          ],
+          "committed": [
+            "Step(r2,Provide)"
+          ],
+          "next_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "repair": {
+            "reason": "no_safe_batch_or_repeated_configuration",
+            "seconds": 0.14200875000096858,
+            "old_generation": {
+              "plan": [
+                "Step(r0,Setup)",
+                "Step(r0,Provide)",
+                "Step(r1,Consume)"
+              ],
+              "predecessors": [
+                [],
+                [
+                  0
+                ],
+                []
+              ],
+              "bt": {},
+              "node_count": 0
+            },
+            "new_generation": {
+              "plan": [
+                "Step(r2,Provide)",
+                "Step(r1,Consume)"
+              ],
+              "predecessors": [
+                [],
+                []
+              ],
+              "bt": {},
+              "node_count": 0
+            }
+          },
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 2,
+          "finish_tick": 3,
+          "external": null,
+          "state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              1,
+              "Step(r1,Consume)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              1,
+              "Step(r1,Consume)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Consume)"
+          ],
+          "committed": [
+            "Step(r1,Consume)"
+          ],
+          "next_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(goal)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "plan": [
+            "Step(r0,Setup)",
+            "Step(r0,Provide)",
+            "Step(r1,Consume)"
+          ],
+          "predecessors": [
+            [],
+            [
+              0
+            ],
+            []
+          ],
+          "bt": {},
+          "node_count": 0
+        },
+        {
+          "plan": [
+            "Step(r2,Provide)",
+            "Step(r1,Consume)"
+          ],
+          "predecessors": [
+            [],
+            []
+          ],
+          "bt": {},
+          "node_count": 0
+        }
+      ],
+      "replans": 1,
+      "successful_replans": 1,
+      "rounds": 3,
+      "actions": 3,
+      "peak_batch": 1,
+      "recovery": {
+        "event_tick": 1,
+        "first_completion_tick": 2,
+        "goal_tick": 3
+      },
+      "costs": {
+        "initial_planning_seconds": 0.12702962500043213,
+        "initial_construction_seconds": 0.00015183299547061324,
+        "recovery_including_construction_seconds": 0.14200875000096858,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    },
+    "fd_plan_bt": {
+      "method": "fd_plan_bt",
+      "status": "goal",
+      "final_state": [
+        "P(available1)",
+        "P(available2)",
+        "P(free)",
+        "P(goal)",
+        "P(provided)",
+        "P(ready)"
+      ],
+      "trace": [
+        {
+          "kind": "batch",
+          "tick": 0,
+          "finish_tick": 1,
+          "external": null,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(seed)"
+          ],
+          "proposed": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "admitted": {
+            "0": [
+              0,
+              "Step(r0,Setup)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r0,Setup)"
+          ],
+          "committed": [
+            "Step(r0,Setup)"
+          ],
+          "next_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 1,
+          "finish_tick": 2,
+          "external": {
+            "tick": 1,
+            "before": [
+              "P(available0)",
+              "P(available1)",
+              "P(available2)",
+              "P(free)",
+              "P(ready)"
+            ],
+            "add": [],
+            "delete": [
+              "P(available0)"
+            ],
+            "after": [
+              "P(available1)",
+              "P(available2)",
+              "P(free)",
+              "P(ready)"
+            ],
+            "remaining_witness": [
+              "Step(r2,Provide)",
+              "Step(r1,Consume)"
+            ]
+          },
+          "state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "2": [
+              0,
+              "Step(r2,Provide)"
+            ]
+          },
+          "admitted": {
+            "2": [
+              0,
+              "Step(r2,Provide)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r2,Provide)"
+          ],
+          "committed": [
+            "Step(r2,Provide)"
+          ],
+          "next_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "repair": {
+            "reason": "no_safe_batch_or_repeated_configuration",
+            "seconds": 0.1326044580200687,
+            "old_generation": {
+              "plan": [
+                "Step(r0,Setup)",
+                "Step(r0,Provide)",
+                "Step(r1,Consume)"
+              ],
+              "predecessors": [
+                [],
+                [
+                  0
+                ],
+                []
+              ],
+              "bt": {
+                "0": "{-} robot0\n    --> 0:Step(r0,Setup)\n    --> 1:Step(r0,Provide)\n",
+                "1": "{-} robot1\n    --> 2:Step(r1,Consume)\n",
+                "2": "{-} robot2\n"
+              },
+              "node_count": 6
+            },
+            "new_generation": {
+              "plan": [
+                "Step(r2,Provide)",
+                "Step(r1,Consume)"
+              ],
+              "predecessors": [
+                [],
+                []
+              ],
+              "bt": {
+                "0": "{-} robot0\n",
+                "1": "{-} robot1\n    --> 1:Step(r1,Consume)\n",
+                "2": "{-} robot2\n    --> 0:Step(r2,Provide)\n"
+              },
+              "node_count": 5
+            }
+          },
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        },
+        {
+          "kind": "batch",
+          "tick": 2,
+          "finish_tick": 3,
+          "external": null,
+          "state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "proposed": {
+            "1": [
+              1,
+              "Step(r1,Consume)"
+            ]
+          },
+          "admitted": {
+            "1": [
+              1,
+              "Step(r1,Consume)"
+            ]
+          },
+          "reasons": [],
+          "started": [
+            "Step(r1,Consume)"
+          ],
+          "committed": [
+            "Step(r1,Consume)"
+          ],
+          "next_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(goal)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "repair": null,
+          "intention_queue": [],
+          "progress_before": 0,
+          "progress_after": 1
+        }
+      ],
+      "generations": [
+        {
+          "plan": [
+            "Step(r0,Setup)",
+            "Step(r0,Provide)",
+            "Step(r1,Consume)"
+          ],
+          "predecessors": [
+            [],
+            [
+              0
+            ],
+            []
+          ],
+          "bt": {
+            "0": "{-} robot0\n    --> 0:Step(r0,Setup)\n    --> 1:Step(r0,Provide)\n",
+            "1": "{-} robot1\n    --> 2:Step(r1,Consume)\n",
+            "2": "{-} robot2\n"
+          },
+          "node_count": 6
+        },
+        {
+          "plan": [
+            "Step(r2,Provide)",
+            "Step(r1,Consume)"
+          ],
+          "predecessors": [
+            [],
+            []
+          ],
+          "bt": {
+            "0": "{-} robot0\n",
+            "1": "{-} robot1\n    --> 1:Step(r1,Consume)\n",
+            "2": "{-} robot2\n    --> 0:Step(r2,Provide)\n"
+          },
+          "node_count": 5
+        }
+      ],
+      "replans": 1,
+      "successful_replans": 1,
+      "rounds": 3,
+      "actions": 3,
+      "peak_batch": 1,
+      "recovery": {
+        "event_tick": 1,
+        "first_completion_tick": 2,
+        "goal_tick": 3
+      },
+      "costs": {
+        "initial_planning_seconds": 0.12702962500043213,
+        "initial_construction_seconds": 0.0001230830093845725,
+        "recovery_including_construction_seconds": 0.1326044580200687,
+        "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+      }
+    }
+  },
+  "native_bt_observable_equal": true
+}

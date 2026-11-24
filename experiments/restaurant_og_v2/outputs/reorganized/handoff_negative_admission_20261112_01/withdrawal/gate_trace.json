@@ -1,0 +1,140 @@
+[
+  {
+    "event": "limited_unload_gate",
+    "sim_time": 163.30000000005163,
+    "base_allowed": false,
+    "allowed": false,
+    "check": {
+      "checked_at": 96.49300379108172,
+      "clock": "elapsed_monotonic_wall_seconds",
+      "sim_time": 163.30000000005163,
+      "context": {
+        "request_id": "negative-withdrawal",
+        "robot": "fetch1",
+        "time": 96.48903612501454,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "negative-withdrawal-m1",
+            "time": 96.48903612501454,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "snapshot": {
+        "observed_at": 96.49300379108172,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "robot_idle": true,
+        "resource_free": true
+      },
+      "policy": {
+        "trusted_speakers": [
+          "go2",
+          "fetch0"
+        ],
+        "max_age": 120.0,
+        "query_peer": "go2"
+      },
+      "status": "unavailable",
+      "reason": "pending_or_not_requested",
+      "start_allowed": false
+    }
+  },
+  {
+    "event": "limited_unload_gate",
+    "sim_time": 209.5600000002725,
+    "base_allowed": true,
+    "allowed": false,
+    "check": {
+      "checked_at": 127.79187912505586,
+      "clock": "elapsed_monotonic_wall_seconds",
+      "sim_time": 209.5600000002725,
+      "context": {
+        "request_id": "negative-withdrawal",
+        "robot": "fetch1",
+        "time": 97.4931640829891,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "negative-withdrawal-m1",
+            "time": 97.4931640829891,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前禁止交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "snapshot": {
+        "observed_at": 127.79187912505586,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "robot_idle": true,
+        "resource_free": true
+      },
+      "policy": {
+        "trusted_speakers": [
+          "go2",
+          "fetch0"
+        ],
+        "max_age": 120.0,
+        "query_peer": "go2"
+      },
+      "status": "unavailable",
+      "reason": "input_revision_changed",
+      "start_allowed": false
+    }
+  }
+]

@@ -1,0 +1,3190 @@
+{
+  "name": "n6_l2_w2_k2_free_d1_none",
+  "factors": {
+    "robots": 6,
+    "depth": 2,
+    "width": 2,
+    "overlap": 2,
+    "coupling": "free",
+    "duration": 1,
+    "fault": "none"
+  },
+  "cohort": "no_fault",
+  "historical_mr": {
+    "mrbtp_no_is": {
+      "method": "mrbtp_no_is",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.6794117080280557,
+          "construction_seconds": 0.0032590420451015234,
+          "artifact": {
+            "search_seconds": 0.0005919170216657221,
+            "btml_seconds": 0.0008979589911177754,
+            "expanded": 28,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0079_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 8,
+        "completed": 8,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 0.6794117080280557,
+        "construction_seconds": 0.0032590420451015234,
+        "execution_seconds": 0.0016796659911051393,
+        "charged_compute_seconds": 0.6843504160642624
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "new_replay": {
+        "verified": true,
+        "fault_oracle": null
+      }
+    },
+    "mrbtp_atomic_is": {
+      "method": "mrbtp_atomic_is",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 8,
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.6794117080280557,
+          "construction_seconds": 0.003730333992280066,
+          "artifact": {
+            "search_seconds": 0.0005919170216657221,
+            "btml_seconds": 0.0008979589911177754,
+            "expanded": 28,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed0_v1/planner_calls/call_0079_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 4,
+        "completed": 4,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 0.6794117080280557,
+        "construction_seconds": 0.003730333992280066,
+        "execution_seconds": 0.0012145829969085753,
+        "charged_compute_seconds": 0.6843566250172444
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "new_replay": {
+        "verified": true,
+        "fault_oracle": null
+      }
+    }
+  },
+  "fresh_fd_trajectory_matches_reference": true,
+  "results": {
+    "fd_rebinding_dag": {
+      "method": "fd_rebinding_dag",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 0,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              1,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C1S0)",
+              "token": [
+                1,
+                "Step(r2,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              1,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              3,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              2,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                3,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S1)",
+              "token": [
+                2,
+                "Step(r3,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              3,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              2,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r2,C1S0)",
+              "Step(r3,C1S1)",
+              "Step(r1,C0S1)"
+            ],
+            "candidates": [
+              [
+                "Step(r0,C0S0)",
+                "Step(r1,C0S0)"
+              ],
+              [
+                "Step(r2,C1S0)",
+                "Step(r3,C1S0)"
+              ],
+              [
+                "Step(r3,C1S1)",
+                "Step(r4,C1S1)"
+              ],
+              [
+                "Step(r1,C0S1)",
+                "Step(r2,C0S1)"
+              ]
+            ],
+            "predecessors": [
+              [],
+              [],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "normalization": "exact pre/add/delete modulo own availability and declared spent-chain-stage-owner facts",
+            "ordering": "causal and threat DAG; earliest real-ready occurrence; reservation at admission",
+            "binding": "concrete Step and Release guards retain spent owner; cancellation releases only occurrence reservation",
+            "node_count": 4,
+            "candidate_count": 8,
+            "edge_count": 2
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.8742478329804726,
+          "construction_seconds": 8.825003169476986e-05,
+          "artifact": {
+            "expanded": 5,
+            "returncode": 0,
+            "search_reported_peak_kb": 435307440,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v2/planner_calls/call_0062_fd"
+          },
+          "status": "solved"
+        }
+      ],
+      "metrics": {
+        "started": 4,
+        "completed": 4,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 0.8742478329804726,
+        "construction_seconds": 8.825003169476986e-05,
+        "execution_seconds": 0.0001053739688359201,
+        "charged_compute_seconds": 0.8744414569810033
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "initial_artifact_plus_construction_seconds": 0.8743360830121674,
+      "offline_total_exceeds_5_seconds": false
+    },
+    "fd_plan_bt_no_replan": {
+      "method": "fd_plan_bt",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 0,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              1,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C1S0)",
+              "token": [
+                1,
+                "Step(r2,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              1,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              3,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              2,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                3,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S1)",
+              "token": [
+                2,
+                "Step(r3,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              3,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              2,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r2,C1S0)",
+              "Step(r3,C1S1)",
+              "Step(r1,C0S1)"
+            ],
+            "predecessors": [
+              [],
+              [],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "ordering": "causal links and threats; earliest ready occurrence; robot exclusion only at admission",
+            "trees": {
+              "0": "[o] robot0\n    --> robot0_done\n    --> occurrence0:Step(r0,C0S0)\n",
+              "1": "[o] robot1\n    --> robot1_done\n    --> occurrence3:Step(r1,C0S1)\n",
+              "2": "[o] robot2\n    --> robot2_done\n    --> occurrence1:Step(r2,C1S0)\n",
+              "3": "[o] robot3\n    --> robot3_done\n    --> occurrence2:Step(r3,C1S1)\n",
+              "4": "[o] robot4\n    --> robot4_done\n",
+              "5": "[o] robot5\n    --> robot5_done\n"
+            },
+            "node_count": 16
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.8742478329804726,
+          "construction_seconds": 0.0001455420278944075,
+          "artifact": {
+            "expanded": 5,
+            "returncode": 0,
+            "search_reported_peak_kb": 435307440,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v2/planner_calls/call_0062_fd"
+          },
+          "status": "solved"
+        }
+      ],
+      "metrics": {
+        "started": 4,
+        "completed": 4,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 0.8742478329804726,
+        "construction_seconds": 0.0001455420278944075,
+        "execution_seconds": 0.00012812594650313258,
+        "charged_compute_seconds": 0.8745215009548701
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "initial_artifact_plus_construction_seconds": 0.874393375008367,
+      "offline_total_exceeds_5_seconds": false
+    },
+    "fd_plan_bt": {
+      "method": "fd_plan_bt",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              1,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C1S0)",
+              "token": [
+                1,
+                "Step(r2,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              1,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              3,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              2,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                3,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S1)",
+              "token": [
+                2,
+                "Step(r3,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              3,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              2,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r2,C1S0)",
+              "Step(r3,C1S1)",
+              "Step(r1,C0S1)"
+            ],
+            "predecessors": [
+              [],
+              [],
+              [
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "ordering": "causal links and threats; earliest ready occurrence; robot exclusion only at admission",
+            "trees": {
+              "0": "[o] robot0\n    --> robot0_done\n    --> occurrence0:Step(r0,C0S0)\n",
+              "1": "[o] robot1\n    --> robot1_done\n    --> occurrence3:Step(r1,C0S1)\n",
+              "2": "[o] robot2\n    --> robot2_done\n    --> occurrence1:Step(r2,C1S0)\n",
+              "3": "[o] robot3\n    --> robot3_done\n    --> occurrence2:Step(r3,C1S1)\n",
+              "4": "[o] robot4\n    --> robot4_done\n",
+              "5": "[o] robot5\n    --> robot5_done\n"
+            },
+            "node_count": 16
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.8742478329804726,
+          "construction_seconds": 5.245895590633154e-05,
+          "artifact": {
+            "expanded": 5,
+            "returncode": 0,
+            "search_reported_peak_kb": 435307440,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v2/planner_calls/call_0062_fd"
+          },
+          "status": "solved"
+        }
+      ],
+      "metrics": {
+        "started": 4,
+        "completed": 4,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 0.8742478329804726,
+        "construction_seconds": 5.245895590633154e-05,
+        "execution_seconds": 6.375095108523965e-05,
+        "charged_compute_seconds": 0.8743640428874642
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "initial_artifact_plus_construction_seconds": 0.8743002919363789,
+      "offline_total_exceeds_5_seconds": false
+    },
+    "mrbtp_no_is": {
+      "method": "mrbtp_no_is",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 0,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              null,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S0)",
+            "token": [
+              null,
+              "Step(r1,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              null,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              null,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                null,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S0)",
+              "token": [
+                null,
+                "Step(r1,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C1S0)",
+              "token": [
+                null,
+                "Step(r2,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S0)",
+              "token": [
+                null,
+                "Step(r3,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              null,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S0)",
+            "token": [
+              null,
+              "Step(r1,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              null,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              null,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 4,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              null,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 5,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C0S1)",
+            "token": [
+              null,
+              "Step(r2,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 6,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              null,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 7,
+            "generation": 0,
+            "robot": 4,
+            "name": "Step(r4,C1S1)",
+            "token": [
+              null,
+              "Step(r4,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                null,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C0S1)",
+              "token": [
+                null,
+                "Step(r2,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S1)",
+              "token": [
+                null,
+                "Step(r3,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 4,
+              "name": "Step(r4,C1S1)",
+              "token": [
+                null,
+                "Step(r4,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 4,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              null,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 5,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C0S1)",
+            "token": [
+              null,
+              "Step(r2,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 6,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              null,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 7,
+            "generation": 0,
+            "robot": 4,
+            "name": "Step(r4,C1S1)",
+            "token": [
+              null,
+              "Step(r4,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "trees": [
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [o] Fallback\n        --> P(available1) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available4) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available4) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available4) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(c0s0) & P(c1s1)\n            [-] Sequence\n                --> P(available1) & P(c1s1) & P(seed0)\n                --> Step(r1,C0S0)\n        --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available4) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available4) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available2) & P(available4) & P(c0s1) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available4) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        --> P(available2) & P(c0s0) & P(c1s1)\n        --> Step(r2,C0S1)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r2,C1S0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available4) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available4) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available2) & P(available4) & P(c0s0) & P(seed1)\n                    --> Step(r2,C1S0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            --> P(available2) & P(available4) & P(c0s1) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available4) & P(c0s0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available4) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available4) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available4) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        [o] Fallback\n            --> P(available3) & P(c0s1) & P(c1s0)\n            [-] Sequence\n                --> P(available3) & P(c0s1) & P(seed1)\n                --> Step(r3,C1S0)\n        --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(c1s0) & P(seed0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        --> P(available4) & P(c0s1) & P(c1s0)\n        --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available2) & P(available4) & P(c0s0) & P(c1s0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r4,C1S1)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n"
+            ],
+            "node_count": 276
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.2657214589999057,
+          "construction_seconds": 0.0030530000221915543,
+          "artifact": {
+            "search_seconds": 0.0008752919966354966,
+            "btml_seconds": 0.0019863749621436,
+            "expanded": 28,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v2/planner_calls/call_0063_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 8,
+        "completed": 8,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 1.2657214589999057,
+        "construction_seconds": 0.0030530000221915543,
+        "execution_seconds": 0.0015345829888246953,
+        "charged_compute_seconds": 1.270309042010922
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "initial_artifact_plus_construction_seconds": 1.2687744590220973,
+      "offline_total_exceeds_5_seconds": false
+    },
+    "mrbtp_atomic_is": {
+      "method": "mrbtp_atomic_is",
+      "terminal": "goal",
+      "success": true,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 0,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": false,
+      "disabled": [],
+      "finish_tick": 2,
+      "stopped_tick": 2,
+      "first_post_fault_finish": null,
+      "replans": 0,
+      "communication": 8,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              null,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              null,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                null,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                null,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "real_precondition_wait"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C1S0)",
+              "token": [
+                null,
+                "Step(r2,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S1)",
+              "token": [
+                null,
+                "Step(r3,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "real_precondition_wait"
+            },
+            {
+              "robot": 4,
+              "name": "Step(r4,C1S1)",
+              "token": [
+                null,
+                "Step(r4,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "real_precondition_wait"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              null,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 1,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 2,
+            "name": "Step(r2,C1S0)",
+            "token": [
+              null,
+              "Step(r2,C1S0)"
+            ],
+            "start": 0,
+            "due": 1
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              null,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 1,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              null,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                null,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S1)",
+              "token": [
+                null,
+                "Step(r3,C1S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(available4)",
+                "P(available5)",
+                "P(c0s0)",
+                "P(c0s1)",
+                "P(c1s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            2,
+            3
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S1)",
+            "token": [
+              null,
+              "Step(r1,C0S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 2,
+          "flight": {
+            "id": 3,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S1)",
+            "token": [
+              null,
+              "Step(r3,C1S1)"
+            ],
+            "start": 1,
+            "due": 2
+          },
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(c0s0)",
+            "P(c0s1)",
+            "P(c1s0)",
+            "P(c1s1)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(available4)",
+            "P(available5)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "trees": [
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [o] Fallback\n        --> P(available1) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available4) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available4) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(available4) & P(c0s0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r0,C0S0)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(c0s0) & P(c1s1)\n            [-] Sequence\n                --> P(available1) & P(c1s1) & P(seed0)\n                --> Step(r1,C0S0)\n        --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available4) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available4) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available2) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available2) & P(available4) & P(c0s1) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available4) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        --> P(available2) & P(c0s0) & P(c1s1)\n        --> Step(r2,C0S1)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r2,C1S0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available4) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available4) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available2) & P(available4) & P(c0s0) & P(seed1)\n                    --> Step(r2,C1S0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            --> P(available2) & P(available4) & P(c0s1) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available4) & P(c0s0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available4) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available4) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(available4) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(seed0) & P(seed1)\n            --> Step(r2,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        [o] Fallback\n            --> P(available3) & P(c0s1) & P(c1s0)\n            [-] Sequence\n                --> P(available3) & P(c0s1) & P(seed1)\n                --> Step(r3,C1S0)\n        --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available2) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(available3) & P(c1s0) & P(seed0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n    [-] Sequence\n        --> P(available4) & P(c0s1) & P(c1s0)\n        --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available4) & P(c0s0) & P(c1s0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available2) & P(available4) & P(c0s0) & P(c1s0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available1) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r4,C1S1)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available4) & P(c1s0) & P(seed0)\n            --> Step(r4,C1S1)\n",
+              "[o] Fallback\n    --> P(c0s1) & P(c1s1)\n"
+            ],
+            "node_count": 276
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 1.2657214589999057,
+          "construction_seconds": 0.003330292005557567,
+          "artifact": {
+            "search_seconds": 0.0008752919966354966,
+            "btml_seconds": 0.0019863749621436,
+            "expanded": 28,
+            "directory": "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_rebinding_20261111/seed0_v2/planner_calls/call_0063_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 4,
+        "completed": 4,
+        "cancelled": 0,
+        "logical_makespan": 2,
+        "planning_seconds": 1.2657214589999057,
+        "construction_seconds": 0.003330292005557567,
+        "execution_seconds": 0.0010785000049509108,
+        "charged_compute_seconds": 1.2701302510104142
+      },
+      "final_state": [
+        "P(available0)",
+        "P(available1)",
+        "P(available2)",
+        "P(available3)",
+        "P(available4)",
+        "P(available5)",
+        "P(c0s0)",
+        "P(c0s1)",
+        "P(c1s0)",
+        "P(c1s1)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": null
+      },
+      "initial_artifact_plus_construction_seconds": 1.2690517510054633,
+      "offline_total_exceeds_5_seconds": false
+    }
+  }
+}

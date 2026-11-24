@@ -1,0 +1,73 @@
+{
+  "robot": "arm1",
+  "type": "ReactiveFallback",
+  "status": "DESIGN_NOT_RUNNING",
+  "children": [
+    {
+      "type": "GoalCondition",
+      "conditions": [
+        "At(parcel,goal)",
+        "Home(arm0)",
+        "Home(arm1)",
+        "HandEmpty(arm0)",
+        "HandEmpty(arm1)"
+      ]
+    },
+    {
+      "type": "LocalSequence",
+      "children": [
+        {
+          "type": "GuardedPrimitive",
+          "action": "PrepareReceive(arm1)",
+          "wait_for": [
+            "HandEmpty(arm1)"
+          ],
+          "acquire": [
+            "arm1_local"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "PickPlace(arm1,parcel,handoff,goal)",
+          "wait_for": [
+            "ArmClear(arm0,handoff)",
+            "At(parcel,handoff)",
+            "Clear(goal)",
+            "Prepared(arm1)"
+          ],
+          "acquire": [
+            "handoff"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "ReturnHome(arm1)",
+          "wait_for": [
+            "At(parcel,goal)"
+          ],
+          "acquire": [
+            "arm1_local"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        }
+      ]
+    }
+  ]
+}

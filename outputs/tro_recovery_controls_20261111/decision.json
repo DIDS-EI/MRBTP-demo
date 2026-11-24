@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "primary_run": "run_v2",
+  "previous_run": "run_v1 is retained; suffix-only plan library was too restrictive on independent completed steps, so run_v2 adds a subsequence-closed control",
+  "scope": "Three archived original-task symbolic models; no new task capabilities or physics; generic implemented controls, not reproductions of a named published competing algorithm",
+  "root_cause": {
+    "task": "vh_homo_2",
+    "observed_native_misses": [{"failed_robot": 0, "nominal_tick": 0}, {"failed_robot": 0, "nominal_tick": 30}],
+    "observed_condition": "robot 1 tree returns FAILURE without dispatching an action; executable robot-1 primitives exist, but no full generated branch guard is true",
+    "guard_dependency": "generated paths retain unsatisfied task conditions including robot-0 holding predicates; availability of Walk and generic robot-1 capabilities does not establish a true entry guard",
+    "construction_boundary": "global initial-state grounding/termination and condition-subset pruning target original reachability, not uniform coverage of every local takeover state; this is not an FNode RUNNING scheduling deadlock",
+    "ordering_control": "with only robot 1 alive, changing inter-robot order cannot create a true guard; first diagnostic tick contains no RUNNING action",
+    "source_evidence": ["examples/paper_reproduction/repro/btp_adapter.py", "examples/paper_reproduction/repro/legacy_runtime/runtime.py", "core/btp/multi_robot_basic.py"],
+    "saved_tree_evidence": "run_v2/vh_homo_2/original_mr_trees.json",
+    "reproduction_test": "test_recovery_baselines.RecoveryControls.test_original_failure_is_guard_entry_not_robot_order",
+    "limits": "This identifies the blocked entry and construction objective mismatch, not a proved single-line fault or a general completeness counterexample. No original planner, pruning rule, or failure runtime was silently modified."
+  },
+  "comparison_protocol": {
+    "inputs": "100 unique task-state-failed-robot tuples from the frozen audit, split BEFORE controller construction into 30 construction tuples and 70 held-out tuples",
+    "split": "even-index FD nominal prefixes used for library construction; exact matching state/failure tuples are removed from held-out set; same three tasks, not unseen-task generalization",
+    "common_executor": "quiescent serialized real-state recovery for ALL controls, action duration retained and every trace independently replayed; source native states are NOT claims of preserved in-flight progress",
+    "original_mr_control": "once-generated original BTML compiled to guarded proposal leaves, no online replan; distinct from earlier native 500-step continuation audit",
+    "regression_bt": "generic conjunctive backward precondition regression with rank-ordered guarded py_trees BT, no initial-state early stop, budgets 32/128/512 expanded conditions per possible failed identity plus 5-second graph-search cap",
+    "plan_library": "FD recovery plans from construction states plus initial plan; executor rebinding, regressed suffix guards; global-only actions may rebind individually while local-state roles remain consistent",
+    "strong_plan_library": "same input plans plus offline subsequence closure, permitting independent already-completed steps to be skipped without online planning",
+    "online_reference": "fresh FD call at each common state, same real domain minus failed robot actions, 5-second call timeout; one timeout remains unknown",
+    "no_online_search": "all pre-generated controls only tick fixed guards/actions; no world-state lookup table and no calls to task planners",
+    "adaptive_exploration_warning": "subsequence closure was strengthened after seeing run_v1 failures; run_v2 held-out-state coverage is exploratory and is NOT an independent untouched test or evidence of generalization"
+  },
+  "coverage": {
+    "held_out_tuples": 70,
+    "known_solvable_held_out": 68,
+    "known_unreachable_held_out": 2,
+    "known_status_source": "frozen full-domain certificates plus independently validated successful controller traces; not relabelling the new FD timeout as failure or success",
+    "held_out_success": {
+      "regression_bt_32": 34,
+      "regression_bt_128": 47,
+      "regression_bt_512": 59,
+      "plan_library_suffix_only": 40,
+      "plan_library_subsequences": 68,
+      "original_mr_common_quiescent_control": 65,
+      "online_fd": 67
+    },
+    "online_fd_unknown": 1,
+    "online_fd_unreachable": 2,
+    "construction_success": {
+      "regression_bt_32": 14,
+      "regression_bt_128": 15,
+      "regression_bt_512": 24,
+      "plan_library_suffix_only": 28,
+      "plan_library_subsequences": 28,
+      "original_mr_common_quiescent_control": 26,
+      "online_fd": 28
+    },
+    "per_task_held_out": [
+      {"task": "warehouse_n4_p05_seed900", "tuples": 40, "solvable": 40, "regression512": 40, "subsequence_library": 40, "original_mr": 40, "online_fd": 40},
+      {"task": "vh_half_1", "tuples": 4, "solvable": 2, "unreachable": 2, "regression512": 2, "subsequence_library": 2, "original_mr": 2, "online_fd": 2},
+      {"task": "vh_homo_2", "tuples": 26, "solvable": 26, "regression512": 17, "subsequence_library": 26, "original_mr": 23, "online_fd": 25, "online_fd_timeout_unknown": 1}
+    ]
+  },
+  "offline_recorded_costs": {
+    "scope": "per task, sum of controllers for every possible single failed identity; planning and actual compilation recorded, verification/JSON/zip IO excluded; independent samples and equal total budgets not available",
+    "per_task": [
+      {
+        "task": "warehouse_n4_p05_seed900",
+        "regression512_total_seconds": 0.072813960025087,
+        "regression512_nodes_all_failure_ids": 15560,
+        "regression512_expanded_all_failure_ids": 1296,
+        "library_fd_generation_seconds": 7.591851082164794,
+        "subsequence_compile_seconds": 0.0849199999938719,
+        "subsequence_nodes_all_failure_ids": 3032,
+        "original_native_build_seconds": 0.07247075001941994,
+        "original_native_nodes": 2106,
+        "original_probe_adapters_seconds_all_failure_ids": 0.4292477499693632,
+        "original_probe_adapter_nodes_all_failure_ids": 8424
+      },
+      {
+        "task": "vh_half_1",
+        "regression512_total_seconds": 0.15939845703542233,
+        "regression512_nodes_all_failure_ids": 16705,
+        "regression512_expanded_all_failure_ids": 1024,
+        "library_fd_generation_seconds": 11.164808460162021,
+        "subsequence_compile_seconds": 0.012501999968662858,
+        "subsequence_nodes_all_failure_ids": 49,
+        "original_native_build_seconds": 0.004202999989502132,
+        "original_native_nodes": 171,
+        "original_probe_adapters_seconds_all_failure_ids": 0.008300833054818213,
+        "original_probe_adapter_nodes_all_failure_ids": 342
+      },
+      {
+        "task": "vh_homo_2",
+        "regression512_total_seconds": 0.28744287602603436,
+        "regression512_nodes_all_failure_ids": 25258,
+        "regression512_expanded_all_failure_ids": 1024,
+        "library_fd_generation_seconds": 20.583132084051613,
+        "subsequence_compile_seconds": 0.06605208292603493,
+        "subsequence_nodes_all_failure_ids": 268,
+        "original_native_build_seconds": 0.09395612496882677,
+        "original_native_nodes": 1804,
+        "original_probe_adapters_seconds_all_failure_ids": 0.13166158396052197,
+        "original_probe_adapter_nodes_all_failure_ids": 3608
+      }
+    ],
+    "warnings": [
+      "Library charges all FD generation, including unreachable and timed-out construction calls; both library variants pay the full recorded shared-generation cost independently.",
+      "Original adapter replication is harness cost, not an intrinsic requirement of MRBTP; do not compare multiplied node counts to a single native team tree as algorithmic inefficiency.",
+      "Non-pruned regression enumerates contradictory or irrelevant condition sets too; these controls are not an optimized state-of-the-art regression solver.",
+      "All limits and selected failure identities are exposed. Unequal offline budgets and fixed run order mean these are pilot measurements, not a matched-budget Pareto frontier or speedup claim.",
+      "Symbolic action durations and Python tick CPU do not measure physical takeover latency."
+    ]
+  },
+  "manuscript": {
+    "path": "/Users/yishuaicai/mywork/IEEE-TRO-MRBTP/New_IEEEtran_how-to.tex",
+    "backup": "manuscript_before.tex",
+    "changes": ["Executor-rebinding control paragraph, separate historical and contemporaneous MR counts", "Recovery Requires Executable Preconditions subsection, concrete original-task example, symbolic and runtime boundaries"],
+    "not_added": "new exploratory strong-control numbers, a new algorithm claim, or a submission-ready novelty claim",
+    "compile": "latexmk successful, 17-page PDF",
+    "pdf": "latex_build/New_IEEEtran_how-to.pdf",
+    "remaining_warnings": "No author configured and two small overfull vboxes; no undefined references or LaTeX errors reported"
+  },
+  "validation": {
+    "tests_passed": 45,
+    "new_tests": 7,
+    "independent_trace_replay": true,
+    "runtime_planner_calls_for_precomputed_controls": 0,
+    "source_and_reference_hashes_verified": true,
+    "git_diff_check": "passed",
+    "ide_lints": "none reported",
+    "original_planner_modified": false,
+    "selective_generation_implemented": false
+  },
+  "research_decision": {
+    "positive_finding": "A stronger ordinary plan library can supply every known-solvable held-out-state recovery in this small exploratory set without online planning, including failures missed by the original tree.",
+    "negative_finding": "Neither repeating preparation nor covering these original-task states is by itself a new method-level contribution; ordinary controls already provide the needed behavior.",
+    "cost_tradeoff": "Generation effort, guard/tree size and coverage do differ. This is useful design evidence but not yet an unexplained scientific gap or an MRBTP-specific advantage.",
+    "decision": "Do not begin a new selective-synthesis algorithm merely because bounded naive regression loses coverage or the multi-plan wrapper costs seconds. The current pilot establishes strong controls and narrows robustness claims, not a TRO core contribution.",
+    "next_deliverable_not_executed": "Before any new algorithm work, formulate one precise incremental result against these controls: for example a coverage guarantee or justified minimal recovery-interface construction exploiting MRBTP regression structure. It must survive literature comparison and account for existing partial-plan/subsequence sharing; otherwise close this method route rather than expanding the same benchmark.",
+    "submission_readiness": "The manuscript is more accurate, but substantial new TRO results remain unestablished; no acceptance or novelty guarantee."
+  }
+}

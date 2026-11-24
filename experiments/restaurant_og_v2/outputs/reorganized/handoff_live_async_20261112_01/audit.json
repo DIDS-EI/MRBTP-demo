@@ -1,0 +1,83 @@
+{
+  "audit": "passed",
+  "gate": {
+    "passed": true,
+    "reasons": [],
+    "scope": "controlled engineering gate, not general safety certification"
+  },
+  "runs": {
+    "shadow": {
+      "physical_success": true,
+      "errors": [],
+      "model_attempts": 3,
+      "checks": 191,
+      "responses": [
+        {
+          "phase": "expiry_stress",
+          "status": "valid",
+          "reason": null,
+          "api_wall_seconds": 21.48836670804303,
+          "simulation_advanced_seconds": 43.0800000002057,
+          "observed_after_loop": false,
+          "primary_status": "evaluated",
+          "primary_reason": null,
+          "primary_report_decision": "proceed"
+        },
+        {
+          "phase": "revision_change",
+          "status": "valid",
+          "reason": null,
+          "api_wall_seconds": 24.704144667019136,
+          "simulation_advanced_seconds": 49.42000000023597,
+          "observed_after_loop": false,
+          "primary_status": "unavailable",
+          "primary_reason": "input_revision_changed",
+          "primary_report_decision": null
+        },
+        {
+          "phase": "stable_current",
+          "status": "valid",
+          "reason": null,
+          "api_wall_seconds": 49.30178879201412,
+          "simulation_advanced_seconds": 98.6200000004709,
+          "observed_after_loop": false,
+          "primary_status": "evaluated",
+          "primary_reason": null,
+          "primary_report_decision": "proceed"
+        }
+      ]
+    },
+    "limited": {
+      "physical_success": true,
+      "errors": [],
+      "model_attempts": 1,
+      "checks": 66,
+      "responses": [
+        {
+          "phase": "limited_fresh",
+          "status": "valid",
+          "reason": null,
+          "api_wall_seconds": 25.89795833302196,
+          "simulation_advanced_seconds": 51.80000000024734,
+          "observed_after_loop": false,
+          "primary_status": "evaluated",
+          "primary_reason": null,
+          "primary_report_decision": "proceed"
+        }
+      ]
+    }
+  },
+  "model_attempts": 4,
+  "model_policy_runner_history_and_results_unchanged": true,
+  "offline_audit_event_name_repaired": true,
+  "all_original_sources_unchanged": false,
+  "simulation_advanced_during_real_requests": true,
+  "wall_clock_ttl_replay_verified": true,
+  "limits": [
+    "Four distinct controlled requests at most, no response retries.",
+    "API is real and asynchronous; peer report content is controlled synthetic input.",
+    "Expiry stress TTL5 is explicit fault injection; primary TTL120 is unchanged.",
+    "Shadow rollout is non-authorizing; limited rollout runs only if predeclared gates pass.",
+    "No vision, no real robot, no running-skill interruption or general safety guarantee."
+  ]
+}

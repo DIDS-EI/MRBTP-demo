@@ -1,0 +1,1135 @@
+{
+  "schema_version": 1,
+  "method": "explicit_bfs_partial_order_bt_central_barrier",
+  "python": "3.11.9",
+  "py_trees": "2.2.3",
+  "scope": "small symbolic correctness reference, not MRBTP or a SOTA benchmark",
+  "status": "passed",
+  "cases": [
+    {
+      "name": "single_joint",
+      "status": "passed",
+      "problem": {
+        "robots": [
+          {
+            "name": "A",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "B",
+            "skills": [
+              "carry"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "name": "carry:box:A+B",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "A",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "B",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:A:source",
+              "at:B:source",
+              "at:box:source",
+              "available:A",
+              "available:B"
+            ],
+            "add": [
+              "at:box:target"
+            ],
+            "delete": [
+              "at:box:source"
+            ],
+            "resources": [
+              "box"
+            ],
+            "duration": 3
+          }
+        ],
+        "start": [
+          "at:A:source",
+          "at:B:source",
+          "at:box:source",
+          "available:A",
+          "available:B"
+        ],
+        "goal": [
+          "at:box:target"
+        ]
+      },
+      "witness": [
+        "carry:box:A+B"
+      ],
+      "illegal_probe": "Only A is ready; the joint action must not start.",
+      "search_status": "solved",
+      "explored_states": 2,
+      "initial_plan": [
+        "carry:box:A+B"
+      ],
+      "current_plan": [
+        "carry:box:A+B"
+      ],
+      "predecessors": {
+        "1:0": []
+      },
+      "replan_status": null,
+      "replans": 0,
+      "cancelled_attempt": null,
+      "tick_order": [
+        "B",
+        "A"
+      ],
+      "ticks": 5,
+      "real_goal_satisfied": true,
+      "peak_running": 1,
+      "commits": 1,
+      "trees": {
+        "A": "{-} A\n    --> 1:0 carry:box:A+B [A]\n",
+        "B": "{-} B\n    --> 1:0 carry:box:A+B [B]\n"
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "reserve",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 2,
+          "event": "start",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "ready": [
+            "A",
+            "B"
+          ],
+          "finish_at": 5,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:box:source",
+            "available:A",
+            "available:B"
+          ]
+        },
+        {
+          "tick": 5,
+          "event": "commit",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:box:target",
+            "available:A",
+            "available:B"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "ordinary_support",
+      "status": "passed",
+      "problem": {
+        "robots": [
+          {
+            "name": "A",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "B",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "C",
+            "skills": [
+              "open"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "name": "carry:box:A+B",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "A",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "B",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:A:source",
+              "at:B:source",
+              "at:box:source",
+              "available:A",
+              "available:B",
+              "door:open"
+            ],
+            "add": [
+              "at:box:target"
+            ],
+            "delete": [
+              "at:box:source"
+            ],
+            "resources": [
+              "box"
+            ],
+            "duration": 3
+          },
+          {
+            "name": "open:C",
+            "roles": [
+              {
+                "name": "opener",
+                "robot": "C",
+                "skill": "open"
+              }
+            ],
+            "pre": [
+              "available:C",
+              "door:closed"
+            ],
+            "add": [
+              "door:open"
+            ],
+            "delete": [
+              "door:closed"
+            ],
+            "resources": [
+              "door"
+            ],
+            "duration": 2
+          }
+        ],
+        "start": [
+          "at:A:source",
+          "at:B:source",
+          "at:C:source",
+          "at:box:source",
+          "available:A",
+          "available:B",
+          "available:C",
+          "door:closed"
+        ],
+        "goal": [
+          "at:box:target"
+        ]
+      },
+      "witness": [
+        "open:C",
+        "carry:box:A+B"
+      ],
+      "illegal_probe": "Carry before the door opens must be rejected.",
+      "search_status": "solved",
+      "explored_states": 3,
+      "initial_plan": [
+        "open:C",
+        "carry:box:A+B"
+      ],
+      "current_plan": [
+        "open:C",
+        "carry:box:A+B"
+      ],
+      "predecessors": {
+        "1:0": [],
+        "1:1": [
+          "1:0"
+        ]
+      },
+      "replan_status": null,
+      "replans": 0,
+      "cancelled_attempt": null,
+      "tick_order": [
+        "C",
+        "B",
+        "A"
+      ],
+      "ticks": 8,
+      "real_goal_satisfied": true,
+      "peak_running": 1,
+      "commits": 2,
+      "trees": {
+        "A": "{-} A\n    --> 1:1 carry:box:A+B [A]\n",
+        "B": "{-} B\n    --> 1:1 carry:box:A+B [B]\n",
+        "C": "{-} C\n    --> 1:0 open:C [C]\n"
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:0",
+          "action": "open:C",
+          "participants": [
+            "C"
+          ]
+        },
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:1",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "reserve",
+          "attempt": "1:0",
+          "action": "open:C",
+          "participants": [
+            "C"
+          ]
+        },
+        {
+          "tick": 2,
+          "event": "start",
+          "attempt": "1:0",
+          "action": "open:C",
+          "participants": [
+            "C"
+          ],
+          "ready": [
+            "C"
+          ],
+          "finish_at": 4,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:source",
+            "available:A",
+            "available:B",
+            "available:C",
+            "door:closed"
+          ]
+        },
+        {
+          "tick": 4,
+          "event": "commit",
+          "attempt": "1:0",
+          "action": "open:C",
+          "participants": [
+            "C"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:source",
+            "available:A",
+            "available:B",
+            "available:C",
+            "door:open"
+          ]
+        },
+        {
+          "tick": 4,
+          "event": "reserve",
+          "attempt": "1:1",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 5,
+          "event": "start",
+          "attempt": "1:1",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "ready": [
+            "A",
+            "B"
+          ],
+          "finish_at": 8,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:source",
+            "available:A",
+            "available:B",
+            "available:C",
+            "door:open"
+          ]
+        },
+        {
+          "tick": 8,
+          "event": "commit",
+          "attempt": "1:1",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:target",
+            "available:A",
+            "available:B",
+            "available:C",
+            "door:open"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "participant_contention",
+      "status": "passed",
+      "problem": {
+        "robots": [
+          {
+            "name": "A",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "B",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "C",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "D",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "E",
+            "skills": [
+              "carry"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "name": "carry:box1:A+B",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "A",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "B",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:A:source",
+              "at:B:source",
+              "at:box1:source",
+              "available:A",
+              "available:B"
+            ],
+            "add": [
+              "at:box1:target"
+            ],
+            "delete": [
+              "at:box1:source"
+            ],
+            "resources": [
+              "box1"
+            ],
+            "duration": 3
+          },
+          {
+            "name": "carry:box2:B+C",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "B",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "C",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:B:source",
+              "at:C:source",
+              "at:box2:source",
+              "available:B",
+              "available:C"
+            ],
+            "add": [
+              "at:box2:target"
+            ],
+            "delete": [
+              "at:box2:source"
+            ],
+            "resources": [
+              "box2"
+            ],
+            "duration": 3
+          },
+          {
+            "name": "carry:box3:D+E",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "D",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "E",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:D:source",
+              "at:E:source",
+              "at:box3:source",
+              "available:D",
+              "available:E"
+            ],
+            "add": [
+              "at:box3:target"
+            ],
+            "delete": [
+              "at:box3:source"
+            ],
+            "resources": [
+              "box3"
+            ],
+            "duration": 3
+          }
+        ],
+        "start": [
+          "at:A:source",
+          "at:B:source",
+          "at:C:source",
+          "at:D:source",
+          "at:E:source",
+          "at:box1:source",
+          "at:box2:source",
+          "at:box3:source",
+          "available:A",
+          "available:B",
+          "available:C",
+          "available:D",
+          "available:E"
+        ],
+        "goal": [
+          "at:box1:target",
+          "at:box2:target",
+          "at:box3:target"
+        ]
+      },
+      "witness": [
+        "carry:box1:A+B",
+        "carry:box2:B+C",
+        "carry:box3:D+E"
+      ],
+      "illegal_probe": "AB and BC must not overlap; the independent DE action should overlap.",
+      "search_status": "solved",
+      "explored_states": 8,
+      "initial_plan": [
+        "carry:box1:A+B",
+        "carry:box2:B+C",
+        "carry:box3:D+E"
+      ],
+      "current_plan": [
+        "carry:box1:A+B",
+        "carry:box2:B+C",
+        "carry:box3:D+E"
+      ],
+      "predecessors": {
+        "1:0": [],
+        "1:1": [
+          "1:0"
+        ],
+        "1:2": []
+      },
+      "replan_status": null,
+      "replans": 0,
+      "cancelled_attempt": null,
+      "tick_order": [
+        "E",
+        "D",
+        "C",
+        "B",
+        "A"
+      ],
+      "ticks": 9,
+      "real_goal_satisfied": true,
+      "peak_running": 2,
+      "commits": 3,
+      "trees": {
+        "A": "{-} A\n    --> 1:0 carry:box1:A+B [A]\n",
+        "B": "{-} B\n    --> 1:0 carry:box1:A+B [B]\n    --> 1:1 carry:box2:B+C [B]\n",
+        "C": "{-} C\n    --> 1:1 carry:box2:B+C [C]\n",
+        "D": "{-} D\n    --> 1:2 carry:box3:D+E [D]\n",
+        "E": "{-} E\n    --> 1:2 carry:box3:D+E [E]\n"
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:0",
+          "action": "carry:box1:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:1",
+          "action": "carry:box2:B+C",
+          "participants": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:2",
+          "action": "carry:box3:D+E",
+          "participants": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "reserve",
+          "attempt": "1:0",
+          "action": "carry:box1:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "reserve",
+          "attempt": "1:2",
+          "action": "carry:box3:D+E",
+          "participants": [
+            "D",
+            "E"
+          ]
+        },
+        {
+          "tick": 2,
+          "event": "start",
+          "attempt": "1:0",
+          "action": "carry:box1:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "ready": [
+            "A",
+            "B"
+          ],
+          "finish_at": 5,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:D:source",
+            "at:E:source",
+            "at:box1:source",
+            "at:box2:source",
+            "at:box3:source",
+            "available:A",
+            "available:B",
+            "available:C",
+            "available:D",
+            "available:E"
+          ]
+        },
+        {
+          "tick": 2,
+          "event": "start",
+          "attempt": "1:2",
+          "action": "carry:box3:D+E",
+          "participants": [
+            "D",
+            "E"
+          ],
+          "ready": [
+            "D",
+            "E"
+          ],
+          "finish_at": 5,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:D:source",
+            "at:E:source",
+            "at:box1:source",
+            "at:box2:source",
+            "at:box3:source",
+            "available:A",
+            "available:B",
+            "available:C",
+            "available:D",
+            "available:E"
+          ]
+        },
+        {
+          "tick": 5,
+          "event": "commit",
+          "attempt": "1:0",
+          "action": "carry:box1:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:D:source",
+            "at:E:source",
+            "at:box1:target",
+            "at:box2:source",
+            "at:box3:source",
+            "available:A",
+            "available:B",
+            "available:C",
+            "available:D",
+            "available:E"
+          ]
+        },
+        {
+          "tick": 5,
+          "event": "commit",
+          "attempt": "1:2",
+          "action": "carry:box3:D+E",
+          "participants": [
+            "D",
+            "E"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:D:source",
+            "at:E:source",
+            "at:box1:target",
+            "at:box2:source",
+            "at:box3:target",
+            "available:A",
+            "available:B",
+            "available:C",
+            "available:D",
+            "available:E"
+          ]
+        },
+        {
+          "tick": 5,
+          "event": "reserve",
+          "attempt": "1:1",
+          "action": "carry:box2:B+C",
+          "participants": [
+            "B",
+            "C"
+          ]
+        },
+        {
+          "tick": 6,
+          "event": "start",
+          "attempt": "1:1",
+          "action": "carry:box2:B+C",
+          "participants": [
+            "B",
+            "C"
+          ],
+          "ready": [
+            "B",
+            "C"
+          ],
+          "finish_at": 9,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:D:source",
+            "at:E:source",
+            "at:box1:target",
+            "at:box2:source",
+            "at:box3:target",
+            "available:A",
+            "available:B",
+            "available:C",
+            "available:D",
+            "available:E"
+          ]
+        },
+        {
+          "tick": 9,
+          "event": "commit",
+          "attempt": "1:1",
+          "action": "carry:box2:B+C",
+          "participants": [
+            "B",
+            "C"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:D:source",
+            "at:E:source",
+            "at:box1:target",
+            "at:box2:target",
+            "at:box3:target",
+            "available:A",
+            "available:B",
+            "available:C",
+            "available:D",
+            "available:E"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cancel_and_replace",
+      "status": "passed",
+      "problem": {
+        "robots": [
+          {
+            "name": "A",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "B",
+            "skills": [
+              "carry"
+            ]
+          },
+          {
+            "name": "C",
+            "skills": [
+              "carry"
+            ]
+          }
+        ],
+        "actions": [
+          {
+            "name": "carry:box:A+B",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "A",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "B",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:A:source",
+              "at:B:source",
+              "at:box:source",
+              "available:A",
+              "available:B"
+            ],
+            "add": [
+              "at:box:target"
+            ],
+            "delete": [
+              "at:box:source"
+            ],
+            "resources": [
+              "box"
+            ],
+            "duration": 3
+          },
+          {
+            "name": "carry:box:A+C",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "A",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "C",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:A:source",
+              "at:C:source",
+              "at:box:source",
+              "available:A",
+              "available:C"
+            ],
+            "add": [
+              "at:box:target"
+            ],
+            "delete": [
+              "at:box:source"
+            ],
+            "resources": [
+              "box"
+            ],
+            "duration": 3
+          },
+          {
+            "name": "carry:box:B+C",
+            "roles": [
+              {
+                "name": "left",
+                "robot": "B",
+                "skill": "carry"
+              },
+              {
+                "name": "right",
+                "robot": "C",
+                "skill": "carry"
+              }
+            ],
+            "pre": [
+              "at:B:source",
+              "at:C:source",
+              "at:box:source",
+              "available:B",
+              "available:C"
+            ],
+            "add": [
+              "at:box:target"
+            ],
+            "delete": [
+              "at:box:source"
+            ],
+            "resources": [
+              "box"
+            ],
+            "duration": 3
+          }
+        ],
+        "start": [
+          "at:A:source",
+          "at:B:source",
+          "at:C:source",
+          "at:box:source",
+          "available:A",
+          "available:B",
+          "available:C"
+        ],
+        "goal": [
+          "at:box:target"
+        ]
+      },
+      "witness": [
+        "carry:box:A+B"
+      ],
+      "illegal_probe": "Cancel AB before start, remove available:B, reject stale AB ready, then use AC.",
+      "search_status": "solved",
+      "explored_states": 2,
+      "initial_plan": [
+        "carry:box:A+B"
+      ],
+      "current_plan": [
+        "carry:box:A+C"
+      ],
+      "predecessors": {
+        "2:0": []
+      },
+      "replan_status": "solved",
+      "replans": 1,
+      "cancelled_attempt": "1:0",
+      "tick_order": [
+        "C",
+        "B",
+        "A"
+      ],
+      "ticks": 7,
+      "real_goal_satisfied": true,
+      "peak_running": 1,
+      "commits": 1,
+      "trees": {
+        "A": "{-} A\n    --> 2:0 carry:box:A+C [A]\n",
+        "B": "{-} B\n",
+        "C": "{-} C\n    --> 2:0 carry:box:A+C [C]\n"
+      },
+      "trace": [
+        {
+          "tick": 0,
+          "event": "propose",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "reserve",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "cancel",
+          "attempt": "1:0",
+          "action": "carry:box:A+B",
+          "participants": [
+            "A",
+            "B"
+          ],
+          "reason": "prestart_branch_switch"
+        },
+        {
+          "tick": 1,
+          "event": "external_state",
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:source",
+            "available:A",
+            "available:C"
+          ],
+          "add": [],
+          "delete": [
+            "available:B"
+          ]
+        },
+        {
+          "tick": 1,
+          "event": "propose",
+          "attempt": "2:0",
+          "action": "carry:box:A+C",
+          "participants": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "tick": 3,
+          "event": "reserve",
+          "attempt": "2:0",
+          "action": "carry:box:A+C",
+          "participants": [
+            "A",
+            "C"
+          ]
+        },
+        {
+          "tick": 4,
+          "event": "start",
+          "attempt": "2:0",
+          "action": "carry:box:A+C",
+          "participants": [
+            "A",
+            "C"
+          ],
+          "ready": [
+            "A",
+            "C"
+          ],
+          "finish_at": 7,
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:source",
+            "available:A",
+            "available:C"
+          ]
+        },
+        {
+          "tick": 7,
+          "event": "commit",
+          "attempt": "2:0",
+          "action": "carry:box:A+C",
+          "participants": [
+            "A",
+            "C"
+          ],
+          "state": [
+            "at:A:source",
+            "at:B:source",
+            "at:C:source",
+            "at:box:target",
+            "available:A",
+            "available:C"
+          ]
+        }
+      ]
+    }
+  ]
+}

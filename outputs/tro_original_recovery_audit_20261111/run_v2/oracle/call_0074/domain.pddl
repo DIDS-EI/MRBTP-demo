@@ -1,0 +1,8 @@
+(define (domain team)
+(:requirements :strips)
+(:predicates (p0) (p1) (p2) (p3) (p4) (p5) (p6) (p7) (p8) (p9) (p10) (p11) (p12) (p13) (p14) (p15) (p16) (p17) (p18) (p19) (p20) (p21) (p22) (p23) (p24))
+(:action a0 :parameters () :precondition (and ) :effect (and (p11) (not (p7)) (not (p8)) (not (p9)) (not (p10)) (not (p12)) (not (p13)) (not (p14)) (not (p15)) (not (p16)) (not (p17))))
+(:action a1 :parameters () :precondition (and ) :effect (and (p13) (not (p7)) (not (p8)) (not (p9)) (not (p10)) (not (p11)) (not (p12)) (not (p14)) (not (p15)) (not (p16)) (not (p17))))
+(:action a2 :parameters () :precondition (and (p13) (p20)) :effect (and (p22) (p24) (not (p0)) (not (p1)) (not (p2)) (not (p3)) (not (p18)) (not (p20))))
+(:action a3 :parameters () :precondition (and (p11) (p19) (p24)) :effect (and (p1) (p20) (not (p22)) (not (p24))))
+)

@@ -1,0 +1,151 @@
+{
+  "id": "og_fetch_x2",
+  "title": "双 Fetch + X2 隔离后厨空运",
+  "kind": "drone",
+  "carrier": "drone",
+  "baseline": "drone_airlift",
+  "robots": [
+    {
+      "id": "fetch0",
+      "kind": "fetch",
+      "initial": [
+        -2.4,
+        -2.4,
+        0
+      ],
+      "work": [
+        -1.7,
+        -0.72,
+        0
+      ],
+      "retreat": [
+        -2.4,
+        -2.4,
+        0
+      ],
+      "yaw": 1.5707963268
+    },
+    {
+      "id": "drone",
+      "kind": "drone",
+      "initial": [
+        -1.5,
+        1.45,
+        0.361
+      ],
+      "work": [
+        -1.4,
+        0,
+        0.361
+      ],
+      "retreat": [
+        1.8,
+        1.45,
+        0.361
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "fetch1",
+      "kind": "fetch",
+      "initial": [
+        2.4,
+        -2.4,
+        0
+      ],
+      "work": [
+        1.7,
+        -0.72,
+        0
+      ],
+      "retreat": [
+        2.4,
+        -2.4,
+        0
+      ],
+      "yaw": 1.5707963268
+    }
+  ],
+  "stations": {
+    "source": [
+      -2.12,
+      -0.1,
+      0.55
+    ],
+    "goal": [
+      2.12,
+      -0.1,
+      0.55
+    ]
+  },
+  "docks": {
+    "start": [
+      -1.5,
+      1.45,
+      0.36
+    ],
+    "pickup": [
+      -1.4,
+      0,
+      0.36
+    ],
+    "delivery": [
+      1.4,
+      0,
+      0.36
+    ],
+    "retreat": [
+      1.8,
+      1.45,
+      0.36
+    ]
+  },
+  "flight": {
+    "height": 1.15,
+    "corridor": [
+      -2.0,
+      -0.42,
+      2.2,
+      1.85
+    ],
+    "no_guests": true
+  },
+  "initial": [
+    "At(parcel,source)",
+    "AtBase(fetch0,start)",
+    "AtBase(fetch1,start)",
+    "Landed(drone,start)",
+    "RotorsStopped(drone)",
+    "TrayEmpty(drone)",
+    "ZoneFree(air_lane)",
+    "ZoneFree(load_bay)",
+    "ZoneFree(unload_bay)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "TrayEmpty(drone)",
+    "Landed(drone,retreat)",
+    "RotorsStopped(drone)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch1,retreat)"
+  ],
+  "concurrent_windows": [
+    [
+      "drone.FlyEmptyToPickup",
+      "fetch1.NavigateDock(unload_bay)"
+    ],
+    [
+      "fetch0.Retreat",
+      "drone.FlyLoaded(delivery)"
+    ],
+    [
+      "fetch1.Retreat",
+      "drone.FlyEmpty(retreat)"
+    ]
+  ],
+  "pending": [
+    "Fetch接近飞行区前等待落台停桨，绝不边转桨边装卸",
+    "顶置改装托盘，无weld/吸附",
+    "飞行空域不得与餐桌/人员区重叠"
+  ]
+}

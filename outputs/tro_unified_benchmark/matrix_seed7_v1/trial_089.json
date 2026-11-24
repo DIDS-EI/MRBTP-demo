@@ -1,0 +1,1422 @@
+{
+  "name": "n4_l3_w2_k2_free_d3_critical",
+  "factors": {
+    "robots": 4,
+    "depth": 3,
+    "width": 2,
+    "overlap": 2,
+    "coupling": "free",
+    "duration": 3,
+    "fault": "critical"
+  },
+  "results": {
+    "mrbtp_no_is": {
+      "method": "mrbtp_no_is",
+      "terminal": "stalled_unknown",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 3,
+      "first_post_fault_finish": 3,
+      "replans": 1,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              null,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 1,
+            "name": "Step(r1,C0S0)",
+            "token": [
+              null,
+              "Step(r1,C0S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              null,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                null,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S0)",
+              "token": [
+                null,
+                "Step(r1,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S0)",
+              "token": [
+                null,
+                "Step(r3,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                null,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 3
+            },
+            {
+              "id": 1,
+              "generation": 0,
+              "robot": 1,
+              "name": "Step(r1,C0S0)",
+              "token": [
+                null,
+                "Step(r1,C0S0)"
+              ],
+              "start": 0,
+              "due": 3
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": [
+            2
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 2,
+          "proposals": [],
+          "active": [
+            2
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 3,
+          "flight": {
+            "id": 2,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              null,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "before": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 3,
+          "proposals": [],
+          "active": []
+        },
+        {
+          "kind": "replan",
+          "tick": 3,
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 3,
+          "proposals": [],
+          "active": []
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "trees": [
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C1S0)\n                    --> Step(r0,C1S1)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r0,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(c0s2) & P(c1s1)\n            [-] Sequence\n                --> P(available1) & P(c0s2) & P(c1s0)\n                --> Step(r1,C1S1)\n        --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available2) & P(c0s1) & P(c1s2)\n            [-] Sequence\n                [o] Fallback\n                    --> P(available2) & P(c0s0) & P(c1s2)\n                    [-] Sequence\n                        --> P(available2) & P(c0s0) & P(c1s1)\n                        --> Step(r2,C1S2)\n                --> Step(r2,C0S1)\n            [-] Sequence\n                --> P(available2) & P(c0s1) & P(c1s1)\n                --> Step(r2,C1S2)\n        --> Step(r2,C0S2)\n    [-] Sequence\n        --> P(available2) & P(c0s2) & P(c1s1)\n        --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(c1s0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        --> P(available3) & P(c0s1) & P(c1s2)\n        --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n"
+            ],
+            "node_count": 519
+          }
+        },
+        {
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "trees": [
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C1S0)\n                    --> Step(r0,C1S1)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r0,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(c0s2) & P(c1s1)\n            [-] Sequence\n                --> P(available1) & P(c0s2) & P(c1s0)\n                --> Step(r1,C1S1)\n        --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available2) & P(c0s1) & P(c1s2)\n            [-] Sequence\n                [o] Fallback\n                    --> P(available2) & P(c0s0) & P(c1s2)\n                    [-] Sequence\n                        --> P(available2) & P(c0s0) & P(c1s1)\n                        --> Step(r2,C1S2)\n                --> Step(r2,C0S1)\n            [-] Sequence\n                --> P(available2) & P(c0s1) & P(c1s1)\n                --> Step(r2,C1S2)\n        --> Step(r2,C0S2)\n    [-] Sequence\n        --> P(available2) & P(c0s2) & P(c1s1)\n        --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(c1s0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        --> P(available3) & P(c0s1) & P(c1s2)\n        --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n"
+            ],
+            "node_count": 519
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.6355275000096299,
+          "construction_seconds": 0.006575500010512769,
+          "artifact": {
+            "search_seconds": 0.0013297499972395599,
+            "btml_seconds": 0.001246625033672899,
+            "expanded": 80,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0062_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 0.5089567500399426,
+          "construction_seconds": 0.00742891599657014,
+          "artifact": {
+            "search_seconds": 0.0010654169600456953,
+            "btml_seconds": 0.0011275000288151205,
+            "expanded": 86,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0065_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 3,
+        "completed": 1,
+        "cancelled": 2,
+        "logical_makespan": null,
+        "planning_seconds": 1.1444842500495724,
+        "construction_seconds": 0.01400441600708291,
+        "execution_seconds": 0.006454292044509202,
+        "charged_compute_seconds": 1.1649429581011645
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(c1s0)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      }
+    },
+    "mrbtp_atomic_is": {
+      "method": "mrbtp_atomic_is",
+      "terminal": "stalled_unknown",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 3,
+      "first_post_fault_finish": 3,
+      "replans": 1,
+      "communication": 4,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              null,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              null,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(c0s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                null,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 1,
+              "name": "Step(r1,C0S1)",
+              "token": [
+                null,
+                "Step(r1,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(c0s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "real_precondition_wait"
+            },
+            {
+              "robot": 2,
+              "name": "Step(r2,C0S1)",
+              "token": [
+                null,
+                "Step(r2,C0S1)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(c0s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "real_precondition_wait"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S0)",
+              "token": [
+                null,
+                "Step(r3,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(c0s0)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                null,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 3
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": [
+            1
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 2,
+          "proposals": [],
+          "active": [
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 3,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              null,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "before": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 3,
+          "proposals": [],
+          "active": []
+        },
+        {
+          "kind": "replan",
+          "tick": 3,
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 3,
+          "proposals": [],
+          "active": []
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "trees": [
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C1S0)\n                    --> Step(r0,C1S1)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r0,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(c0s2) & P(c1s1)\n            [-] Sequence\n                --> P(available1) & P(c0s2) & P(c1s0)\n                --> Step(r1,C1S1)\n        --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available2) & P(c0s1) & P(c1s2)\n            [-] Sequence\n                [o] Fallback\n                    --> P(available2) & P(c0s0) & P(c1s2)\n                    [-] Sequence\n                        --> P(available2) & P(c0s0) & P(c1s1)\n                        --> Step(r2,C1S2)\n                --> Step(r2,C0S1)\n            [-] Sequence\n                --> P(available2) & P(c0s1) & P(c1s1)\n                --> Step(r2,C1S2)\n        --> Step(r2,C0S2)\n    [-] Sequence\n        --> P(available2) & P(c0s2) & P(c1s1)\n        --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(c1s0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        --> P(available3) & P(c0s1) & P(c1s2)\n        --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n"
+            ],
+            "node_count": 519
+          }
+        },
+        {
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "trees": [
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n            --> Step(r0,C0S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r0,C0S0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                        [-] Sequence\n                            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                            --> Step(r0,C0S0)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available2) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n                        [-] Sequence\n                            --> P(available0) & P(available2) & P(seed0) & P(seed1)\n                            --> Step(r0,C1S0)\n                    --> Step(r0,C1S1)\n            --> Step(r0,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r0,C1S0)\n            --> Step(r0,C1S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r0,C1S0)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available1) & P(c0s2) & P(c1s1)\n            [-] Sequence\n                --> P(available1) & P(c0s2) & P(c1s0)\n                --> Step(r1,C1S1)\n        --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available2) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available3) & P(c0s1) & P(c1s2)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n                        [-] Sequence\n                            --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n                            --> Step(r1,C0S0)\n                    --> Step(r1,C0S1)\n                [-] Sequence\n                    [o] Fallback\n                        --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                        [-] Sequence\n                            [o] Fallback\n                                --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                                [-] Sequence\n                                    --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n                                    --> Step(r1,C0S0)\n                            --> Step(r1,C0S1)\n                    --> Step(r1,C1S1)\n            --> Step(r1,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(seed0) & P(seed1)\n            --> Step(r1,C0S0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(seed0) & P(seed1)\n                    --> Step(r1,C0S0)\n            --> Step(r1,C0S1)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        [o] Fallback\n            --> P(available2) & P(c0s1) & P(c1s2)\n            [-] Sequence\n                [o] Fallback\n                    --> P(available2) & P(c0s0) & P(c1s2)\n                    [-] Sequence\n                        --> P(available2) & P(c0s0) & P(c1s1)\n                        --> Step(r2,C1S2)\n                --> Step(r2,C0S1)\n            [-] Sequence\n                --> P(available2) & P(c0s1) & P(c1s1)\n                --> Step(r2,C1S2)\n        --> Step(r2,C0S2)\n    [-] Sequence\n        --> P(available2) & P(c0s2) & P(c1s1)\n        --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(c1s0)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available1) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c1s1) & P(seed0)\n            --> Step(r2,C1S2)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(c0s0) & P(c0s2) & P(seed1)\n            --> Step(r2,C0S1)\n        [-] Sequence\n            [o] Fallback\n                --> P(available0) & P(available2) & P(c0s1) & P(seed1)\n                [-] Sequence\n                    --> P(available0) & P(available2) & P(c0s0) & P(seed1)\n                    --> Step(r2,C0S1)\n            --> Step(r2,C0S2)\n",
+              "[o] Fallback\n    --> P(c0s2) & P(c1s2)\n    [-] Sequence\n        --> P(available3) & P(c0s1) & P(c1s2)\n        --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available2) & P(c0s2) & P(c1s1)\n        [-] Sequence\n            --> P(available2) & P(available3) & P(c0s1) & P(c1s1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            [o] Fallback\n                --> P(available1) & P(available3) & P(c0s1) & P(c1s0)\n                [-] Sequence\n                    --> P(available1) & P(available3) & P(c0s1) & P(seed1)\n                    --> Step(r3,C1S0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s2) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(c1s0)\n            --> Step(r3,C0S2)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s2)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s2) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(c0s2) & P(seed1)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C0S2)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s1)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(c1s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s1) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s1) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s2) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s2) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s1) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(c1s1) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c0s0) & P(c1s0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(c0s0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available1) & P(available3) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available1) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n    [o] Fallback\n        --> P(available0) & P(available2) & P(c1s0) & P(seed0)\n        [-] Sequence\n            --> P(available0) & P(available2) & P(available3) & P(seed0) & P(seed1)\n            --> Step(r3,C1S0)\n"
+            ],
+            "node_count": 519
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.6355275000096299,
+          "construction_seconds": 0.006715208000969142,
+          "artifact": {
+            "search_seconds": 0.0013297499972395599,
+            "btml_seconds": 0.001246625033672899,
+            "expanded": 80,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0062_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 0.5089567500399426,
+          "construction_seconds": 0.006625124951824546,
+          "artifact": {
+            "search_seconds": 0.0010654169600456953,
+            "btml_seconds": 0.0011275000288151205,
+            "expanded": 86,
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0065_mr"
+          },
+          "status": "generated_not_solvability_proof"
+        }
+      ],
+      "metrics": {
+        "started": 2,
+        "completed": 1,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 1.1444842500495724,
+        "construction_seconds": 0.013340332952793688,
+        "execution_seconds": 0.004889166972134262,
+        "charged_compute_seconds": 1.1627137499745004
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(c1s0)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      }
+    },
+    "fd_native_dag": {
+      "method": "fd_native_dag",
+      "terminal": "unreachable",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 3,
+      "first_post_fault_finish": 3,
+      "replans": 1,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              1,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S0)",
+              "token": [
+                1,
+                "Step(r3,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 3
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": [
+            1
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 2,
+          "proposals": [],
+          "active": [
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 3,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              1,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "before": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 3,
+          "proposals": [],
+          "active": []
+        },
+        {
+          "kind": "replan",
+          "tick": 3,
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r3,C1S0)",
+              "Step(r0,C1S1)",
+              "Step(r1,C1S2)",
+              "Step(r1,C0S1)",
+              "Step(r2,C0S2)"
+            ],
+            "predecessors": [
+              [],
+              [],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                0
+              ],
+              [
+                4
+              ]
+            ],
+            "ordering": "causal links and threats; earliest ready occurrence; robot exclusion only at admission",
+            "trees": {},
+            "node_count": 0
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.2406393749988638,
+          "construction_seconds": 1.9916973542422056e-05,
+          "artifact": {
+            "expanded": 7,
+            "returncode": 0,
+            "search_reported_peak_kb": 435306992,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0063_fd"
+          },
+          "status": "solved"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 0.30122249998385087,
+          "construction_seconds": 0.0,
+          "artifact": {
+            "expanded": 0,
+            "returncode": 12,
+            "search_reported_peak_kb": 435307136,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0066_fd"
+          },
+          "status": "unreachable"
+        }
+      ],
+      "metrics": {
+        "started": 2,
+        "completed": 1,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 0.5418618749827147,
+        "construction_seconds": 1.9916973542422056e-05,
+        "execution_seconds": 1.9751081708818674e-05,
+        "charged_compute_seconds": 0.5419015430379659
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(c1s0)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      }
+    },
+    "fd_plan_bt": {
+      "method": "fd_plan_bt",
+      "terminal": "unreachable",
+      "success": false,
+      "budgets": {
+        "horizon": 120,
+        "max_replans": 2,
+        "compute_budget": 30.0
+      },
+      "active": [],
+      "fault_exposed": true,
+      "disabled": [
+        0,
+        1
+      ],
+      "finish_tick": null,
+      "stopped_tick": 3,
+      "first_post_fault_finish": 3,
+      "replans": 1,
+      "communication": 0,
+      "events": [
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 0,
+            "generation": 0,
+            "robot": 0,
+            "name": "Step(r0,C0S0)",
+            "token": [
+              0,
+              "Step(r0,C0S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "start",
+          "tick": 0,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              1,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "predicted": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 0,
+          "proposals": [
+            {
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            },
+            {
+              "robot": 3,
+              "name": "Step(r3,C1S0)",
+              "token": [
+                1,
+                "Step(r3,C1S0)"
+              ],
+              "predicted": [
+                "P(available0)",
+                "P(available1)",
+                "P(available2)",
+                "P(available3)",
+                "P(seed0)",
+                "P(seed1)"
+              ],
+              "reason": "accepted"
+            }
+          ],
+          "active": [
+            0,
+            1
+          ]
+        },
+        {
+          "kind": "fault",
+          "tick": 1,
+          "disabled": [
+            0,
+            1
+          ],
+          "before": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "cancelled": [
+            {
+              "id": 0,
+              "generation": 0,
+              "robot": 0,
+              "name": "Step(r0,C0S0)",
+              "token": [
+                0,
+                "Step(r0,C0S0)"
+              ],
+              "start": 0,
+              "due": 3
+            }
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 1,
+          "proposals": [],
+          "active": [
+            1
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 2,
+          "proposals": [],
+          "active": [
+            1
+          ]
+        },
+        {
+          "kind": "finish",
+          "tick": 3,
+          "flight": {
+            "id": 1,
+            "generation": 0,
+            "robot": 3,
+            "name": "Step(r3,C1S0)",
+            "token": [
+              1,
+              "Step(r3,C1S0)"
+            ],
+            "start": 0,
+            "due": 3
+          },
+          "before": [
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "after": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        },
+        {
+          "kind": "selection",
+          "tick": 3,
+          "proposals": [],
+          "active": []
+        },
+        {
+          "kind": "replan",
+          "tick": 3,
+          "generation": 1,
+          "state": [
+            "P(available2)",
+            "P(available3)",
+            "P(c1s0)",
+            "P(seed0)",
+            "P(seed1)"
+          ]
+        }
+      ],
+      "generations": [
+        {
+          "generation": 0,
+          "state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(seed0)",
+            "P(seed1)"
+          ],
+          "evidence": {
+            "plan": [
+              "Step(r0,C0S0)",
+              "Step(r3,C1S0)",
+              "Step(r0,C1S1)",
+              "Step(r1,C1S2)",
+              "Step(r1,C0S1)",
+              "Step(r2,C0S2)"
+            ],
+            "predecessors": [
+              [],
+              [],
+              [
+                1
+              ],
+              [
+                2
+              ],
+              [
+                0
+              ],
+              [
+                4
+              ]
+            ],
+            "ordering": "causal links and threats; earliest ready occurrence; robot exclusion only at admission",
+            "trees": {
+              "0": "[o] robot0\n    --> robot0_done\n    --> occurrence0:Step(r0,C0S0)\n    --> occurrence2:Step(r0,C1S1)\n",
+              "1": "[o] robot1\n    --> robot1_done\n    --> occurrence3:Step(r1,C1S2)\n    --> occurrence4:Step(r1,C0S1)\n",
+              "2": "[o] robot2\n    --> robot2_done\n    --> occurrence5:Step(r2,C0S2)\n",
+              "3": "[o] robot3\n    --> robot3_done\n    --> occurrence1:Step(r3,C1S0)\n"
+            },
+            "node_count": 14
+          }
+        }
+      ],
+      "costs": [
+        {
+          "generation": 0,
+          "planning_seconds": 0.2406393749988638,
+          "construction_seconds": 6.512500112876296e-05,
+          "artifact": {
+            "expanded": 7,
+            "returncode": 0,
+            "search_reported_peak_kb": 435306992,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0063_fd"
+          },
+          "status": "solved"
+        },
+        {
+          "generation": 1,
+          "planning_seconds": 0.30122249998385087,
+          "construction_seconds": 0.0,
+          "artifact": {
+            "expanded": 0,
+            "returncode": 12,
+            "search_reported_peak_kb": 435307136,
+            "deadline_scope": "export+driver+translation+search+parse+validate",
+            "directory": "outputs/tro_unified_benchmark/matrix_seed7_v1/planner_calls/call_0066_fd"
+          },
+          "status": "unreachable"
+        }
+      ],
+      "metrics": {
+        "started": 2,
+        "completed": 1,
+        "cancelled": 1,
+        "logical_makespan": null,
+        "planning_seconds": 0.5418618749827147,
+        "construction_seconds": 6.512500112876296e-05,
+        "execution_seconds": 6.129208486527205e-05,
+        "charged_compute_seconds": 0.5419882920687087
+      },
+      "final_state": [
+        "P(available2)",
+        "P(available3)",
+        "P(c1s0)",
+        "P(seed0)",
+        "P(seed1)"
+      ],
+      "replay": {
+        "verified": true,
+        "fault_oracle": {
+          "status": "unreachable",
+          "witness": null
+        }
+      }
+    }
+  },
+  "fd_pair_equal": true
+}

@@ -1,0 +1,396 @@
+{
+  "success": false,
+  "label": "NOT VALIDATED",
+  "errors": [
+    "R1连续6s无进展，保存现场停止有限试验"
+  ],
+  "behavior_trees": {
+    "spot": [
+      "spot_grasp_handle",
+      "spot_carry_to_door",
+      "spot_release_on_door",
+      "spot_clear_handoff"
+    ],
+    "r1": [
+      "r1_wait_for_delivery",
+      "r1_face_and_navigate_to_door",
+      "r1_grasp_handle",
+      "r1_carry_to_living",
+      "r1_release_on_living"
+    ]
+  },
+  "assistance": {
+    "weld": false,
+    "adhesion": false,
+    "cargo_gravcomp": false
+  },
+  "limitations": [
+    "R1 uses x/y/yaw position servos, not wheel dynamics.",
+    "Contact proxies approximate original garden walls and furniture.",
+    "R1 finger travel direction is repaired in this derived scene."
+  ],
+  "scope": "隔离 reset-at-door R1 验证；包裹起始在门口，不是整条双机任务通过",
+  "initialized_fixture": {
+    "parcel_xyz": [
+      -1.45,
+      -7.48,
+      0.685
+    ],
+    "parcel_yaw_deg": 90,
+    "r1_start": [
+      -0.85,
+      0.75
+    ],
+    "spot_park": [
+      -1.9,
+      -9.1
+    ]
+  },
+  "protected_source_sha256": {
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/expanded_garden.xml": "9a2f05a2af269669298db0c1dd7918b84a71ccc06718a2f95e6f2fb2dd0391b8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/spot_mobile_controller.py": "e4abcae94b2fd07487522a74cdc626dd6e8d8304155a2570dfb3382d087e46c4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/spot_controller_test/scene.xml": "dca1ca3bf56d2915cbe9906f4573b276b9c40c4d2a0f59bf359eee07f59b018e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/house.xml": "cc9f662d14e187a20ec602ad9fcc8d64efa67de0c48e11098b90539da1aebcba"
+  },
+  "r1_audit": {
+    "carry_steps": 0,
+    "carry_bilateral_steps": 0,
+    "carry_min_pad_N": [
+      1000000000.0,
+      1000000000.0
+    ],
+    "carry_min_parcel_z": 1000000000.0,
+    "release_steps": 0,
+    "release_min_support_N": 1000000000.0,
+    "release_max_pad_N": 0.0,
+    "release_max_other_N": 0.0,
+    "max_r1_static_penetration_m": 0.0014583697529406655,
+    "worst_static_contact": [
+      "garden_collision_straight_chair_amgwaw_2_35",
+      "right_arm_link4_collision",
+      50.918000000016264
+    ]
+  },
+  "stalled_status": {
+    "state": "active",
+    "phase": "drive",
+    "reason": null,
+    "position_error": 0.9753269983690701,
+    "yaw_error": 0.022092637528758674,
+    "speed": 0.0001014996105601402,
+    "yaw_rate": 7.245283900546713e-06,
+    "goal_xy": [
+      -0.8000000000000007,
+      -2.1999999999999993
+    ],
+    "goal_yaw": -1.5696777993837538,
+    "settled_since": null
+  },
+  "stalled_ctrl": [
+    0.04499080653715093,
+    -2.035750654778289,
+    -1.5696777993837232
+  ],
+  "failure_status": {
+    "time": 50.918000000016264,
+    "base": {
+      "state": "active",
+      "phase": "drive",
+      "reason": null,
+      "position_error": 0.9753269983690701,
+      "yaw_error": 0.022092637528758674,
+      "speed": 0.0001014996105601402,
+      "yaw_rate": 7.245283900546713e-06,
+      "goal_xy": [
+        -0.8000000000000007,
+        -2.1999999999999993
+      ],
+      "goal_yaw": -1.5696777993837538,
+      "settled_since": null
+    },
+    "left_arm": {
+      "state": "holding",
+      "ik": {
+        "success": true,
+        "position_error": 0.00013802875186713789,
+        "rotation_error": 5.708658842846695e-05,
+        "iterations": 1
+      },
+      "settled_since": null
+    },
+    "right_arm": {
+      "state": "holding",
+      "ik": {
+        "success": true,
+        "position_error": 0.0005533163316720263,
+        "rotation_error": 0.006023882949537624,
+        "iterations": 1
+      },
+      "settled_since": null
+    },
+    "left_gripper": {
+      "state": "idle",
+      "opening": null,
+      "actual_opening": 0.0050402581606091255,
+      "max_opening": 0.06500600000000012,
+      "settled_since": null
+    },
+    "right_gripper": {
+      "state": "idle",
+      "opening": null,
+      "actual_opening": 0.005015401134119607,
+      "max_opening": 0.06500600000000001,
+      "settled_since": null
+    }
+  },
+  "protected_sources_unchanged": true,
+  "scene_manifest": {
+    "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/expanded_garden.xml",
+    "source_sha256": "9a2f05a2af269669298db0c1dd7918b84a71ccc06718a2f95e6f2fb2dd0391b8",
+    "removed_door_leaves": [
+      "door_ktydvs_0",
+      "door_lvgliq_0",
+      "gate_wvbxij_0"
+    ],
+    "original_spot_arm_restored": true,
+    "tray_pusher_and_elevator": false,
+    "r1_gripper_correction": [
+      {
+        "joint": "left_gripper_finger_joint1",
+        "old_range": "0 0.036",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "-0.030 0"
+      },
+      {
+        "joint": "left_gripper_finger_joint2",
+        "old_range": "-0.036 0",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "0 0.030"
+      },
+      {
+        "joint": "right_gripper_finger_joint1",
+        "old_range": "0 0.036",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "-0.030 0"
+      },
+      {
+        "joint": "right_gripper_finger_joint2",
+        "old_range": "-0.036 0",
+        "old_ctrlrange": "-0.036 0.036",
+        "new_range": "0 0.030"
+      }
+    ],
+    "solver": {
+      "cone": {
+        "old": null,
+        "new": "elliptic"
+      },
+      "impratio": {
+        "old": null,
+        "new": "100"
+      },
+      "iterations": {
+        "old": "60",
+        "new": "80"
+      }
+    },
+    "r1_servo_changes": [
+      {
+        "name": "servo_base_x",
+        "old_kp": "1200",
+        "old_kv": "500",
+        "kp": 6000,
+        "kv": 1200
+      },
+      {
+        "name": "servo_base_y",
+        "old_kp": "1200",
+        "old_kv": "500",
+        "kp": 6000,
+        "kv": 1200
+      },
+      {
+        "name": "servo_base_rz",
+        "old_kp": "800",
+        "old_kv": "100",
+        "kp": 12000,
+        "kv": 400
+      }
+    ],
+    "parcel_mass_kg": 0.20000000000000007,
+    "source_table": [
+      -1.58,
+      -14.0
+    ],
+    "door_table": [
+      -1.45,
+      -7.48
+    ],
+    "living_table": [
+      -0.52,
+      1.1
+    ],
+    "assistance": {
+      "weld": false,
+      "adhesion": false,
+      "cargo_gravcomp": false
+    },
+    "start_spot": [
+      -2.4,
+      -14.0
+    ],
+    "start_r1": [
+      -0.85,
+      0.75
+    ]
+  },
+  "no_assistance_verified": true,
+  "evidence_columns": [
+    "time",
+    "pad1_N",
+    "pad2_N",
+    "door_support_N",
+    "living_support_N",
+    "other_cargo_N",
+    "parcel_x",
+    "parcel_y",
+    "parcel_z",
+    "base_x",
+    "base_y",
+    "base_yaw"
+  ],
+  "simulated_seconds": 50.918000000016264,
+  "events": [
+    {
+      "t": 0.0,
+      "event": "r1:navigation_arm_clearance:begin"
+    },
+    {
+      "t": 4.441999999999733,
+      "event": "r1:navigation_arm_clearance:end"
+    },
+    {
+      "t": 4.441999999999733,
+      "event": "r1:navigation_arm_clearance:begin"
+    },
+    {
+      "t": 9.307999999999778,
+      "event": "r1:navigation_arm_clearance:end"
+    },
+    {
+      "t": 9.307999999999778,
+      "event": "r1:back_out_before_turn:begin"
+    },
+    {
+      "t": 14.528000000001521,
+      "event": "r1:back_out_before_turn:end"
+    },
+    {
+      "t": 14.528000000001521,
+      "event": "r1:face_and_approach:begin"
+    }
+  ],
+  "paths": {
+    "r1_to_entry": {
+      "points": [
+        [
+          -1.1959089298879229,
+          0.7500009350398656
+        ],
+        [
+          -0.8000000000000007,
+          -0.5199999999999995
+        ],
+        [
+          -0.8000000000000007,
+          -2.1999999999999993
+        ],
+        [
+          -1.6799999999999997,
+          -2.4399999999999995
+        ],
+        [
+          -2.1,
+          -5.6
+        ]
+      ],
+      "audit": {
+        "waypoints": 53,
+        "length_m": 7.110210060343979,
+        "radius_m": 0.36,
+        "resolution_m": 0.08,
+        "blocked_cells": 50683,
+        "total_cells": 112500,
+        "segments_free": true
+      }
+    },
+    "r1_entry_to_package": {
+      "points": [
+        [
+          -2.1,
+          -5.6
+        ],
+        [
+          -1.7599999999999998,
+          -7.799999999999999
+        ],
+        [
+          -1.7,
+          -7.8500000000000005
+        ]
+      ],
+      "audit": {
+        "waypoints": 18,
+        "length_m": 2.3042201935576885,
+        "radius_m": 0.36,
+        "resolution_m": 0.08,
+        "blocked_cells": 50683,
+        "total_cells": 112500,
+        "segments_free": true
+      }
+    }
+  },
+  "stats": {
+    "spot_hold_samples": 0,
+    "r1_hold_samples": 0,
+    "door_supported_samples": 1018,
+    "living_supported_samples": 0,
+    "max_static_penetration_m": 0.0014583467189629852,
+    "state_guard_steps": 25459
+  },
+  "bt_index": {
+    "spot": 4,
+    "r1": 1
+  },
+  "bt_status": {
+    "spot": "SUCCESS",
+    "r1": "RUNNING"
+  },
+  "spot_steps": 0,
+  "final": {
+    "parcel": [
+      -1.45,
+      -7.48,
+      0.6848922445797833
+    ],
+    "spot_body": [
+      -1.9017339124776478,
+      -9.100005312341448,
+      0.447125505954862
+    ],
+    "base_link": [
+      -0.769999065388557,
+      -1.2251345232956183,
+      0.0
+    ]
+  },
+  "sample_period": 0.05,
+  "model_file": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/r1_stage_servo02/scene.xml",
+  "trajectory_samples": 1019,
+  "source_sha256": {
+    "armed_delivery_scene.py": "063196777f9489befa866a7a0954563c0cc64d062e6e521d714c7ea7a2de38a4",
+    "armed_delivery.py": "a47024e427af9cb8f5ae394f1d0d1def712710daef608f9c566412cf8fe701f8",
+    "spot_mobile_controller.py": "e4abcae94b2fd07487522a74cdc626dd6e8d8304155a2570dfb3382d087e46c4",
+    "r1_mobile_controller.py": "1408a26de410bbb03c3110c3131dea232cba3e0cdd11c0d7f84f9290e29c3323"
+  }
+}

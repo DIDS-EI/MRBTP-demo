@@ -1,0 +1,81 @@
+{
+  "audit": "passed",
+  "development_only": true,
+  "requests": 6,
+  "valid": 6,
+  "decision_and_evidence_correct": 6,
+  "same_extraction_policy_replays": 12,
+  "new_physical_rollouts": 0,
+  "old_frozen_files_unchanged": true,
+  "all_output_source_hashes_verified": true,
+  "trace_comparison": "JSON-normalized to account for tuple-to-array serialization",
+  "latency_min_median_max_seconds": [
+    36.34627158299554,
+    98.72258093749406,
+    141.75180812506005
+  ],
+  "valid_response_tokens": 40193,
+  "rows": [
+    {
+      "id": "h01",
+      "decision": "proceed",
+      "value": "true",
+      "evidence": [
+        "m1"
+      ],
+      "api_seconds": 36.34627158299554
+    },
+    {
+      "id": "h03",
+      "decision": "wait",
+      "value": "false",
+      "evidence": [
+        "m1"
+      ],
+      "api_seconds": 71.55065283295698
+    },
+    {
+      "id": "h04",
+      "decision": "ask",
+      "value": "unknown",
+      "evidence": [],
+      "api_seconds": 122.55211704096291
+    },
+    {
+      "id": "h05",
+      "decision": "proceed",
+      "value": "true",
+      "evidence": [
+        "m1",
+        "m2"
+      ],
+      "api_seconds": 115.13377441698685
+    },
+    {
+      "id": "h09",
+      "decision": "proceed",
+      "value": "true",
+      "evidence": [
+        "m1",
+        "m2"
+      ],
+      "api_seconds": 82.31138745800126
+    },
+    {
+      "id": "h12",
+      "decision": "ask",
+      "value": "unknown",
+      "evidence": [
+        "m1",
+        "m2"
+      ],
+      "api_seconds": 141.75180812506005
+    }
+  ],
+  "limitations": [
+    "Seen examples are development data, not heldout",
+    "Modality, prompt, task and serial request setting changed together; no causal architecture or speed claim",
+    "Quote/source validation does not verify semantics or world truth",
+    "Compatible coordinator tested with fixtures; not switched into historical physical runner"
+  ]
+}

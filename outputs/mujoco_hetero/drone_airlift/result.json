@@ -1,0 +1,114 @@
+{
+  "task": "drone_airlift",
+  "title": "双 Fetch + X2 无人机空运",
+  "success": true,
+  "failure_reason": null,
+  "sim_time": 92.11999999996671,
+  "wall_seconds": 19.90698249998968,
+  "robot_count": 3,
+  "initial": [
+    "At(parcel,source)",
+    "Clear(goal)",
+    "Docked(drone,pickup)",
+    "Ready(drone)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "TrayEmpty(drone)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Docked(drone,delivery)",
+    "Ready(drone)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "TrayEmpty(drone)"
+  ],
+  "final": [
+    "At(parcel,goal)",
+    "Clear(source)",
+    "Docked(drone,delivery)",
+    "Ready(drone)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "TrayEmpty(drone)"
+  ],
+  "metrics": {
+    "mode": "heterogeneous_actuator_contact",
+    "object_welds": 0,
+    "runtime_pose_write_guard": true,
+    "max_contact_penetration_m": 0.0003154806220980437,
+    "max_forbidden_penetration_m": 0.0,
+    "forbidden_contacts": [],
+    "foot_distal_mesh_contacts": 0,
+    "max_distal_mesh_force_N": 0.0,
+    "max_cargo_speed": 0.2199262118813681,
+    "completed_actions": [
+      {
+        "name": "Load(fetch0,parcel,source,drone,pickup)",
+        "seconds": 33.44000000000134,
+        "lift": 0.15921806724405696,
+        "dual_samples": 8870,
+        "max_slip": 0.004161400139616526,
+        "max_force_gap": 0.0
+      },
+      {
+        "name": "FlyLoaded(drone,parcel,pickup,delivery)",
+        "seconds": 19.380000000023685,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0
+      },
+      {
+        "name": "Unload(fetch1,parcel,drone,delivery,goal)",
+        "seconds": 33.25999999994429,
+        "lift": 0.23282851242750746,
+        "dual_samples": 8451,
+        "max_slip": 0.003931402004411168,
+        "max_force_gap": 0.0
+      }
+    ],
+    "bilateral_grasp_samples": 17321,
+    "max_grasp_slip_m": 0.004161400139616526,
+    "max_carrier_roll_pitch_rad": 0.044575743702872844,
+    "max_cargo_tray_offset_m": 0.00043317084851545655,
+    "physics_steps": 46060,
+    "max_loaded_contact_penetration_m": 0.0003154806220980437,
+    "max_foot_penetration_m": 0.0,
+    "max_cargo_step_m": 0.00043985242376272393,
+    "carrier_support_samples": 19142,
+    "foot_liftoffs": {}
+  },
+  "limitations": [
+    "中心上方载货盘为改装结构，不是原厂功能或实体吊钩",
+    "仅静风慢速轻载0.04kg，无空气动力地效或风场模型",
+    "Fetch驻车固定装卸，不模拟差速轮移动"
+  ],
+  "bt_ticks": {
+    "fetch0": 4356,
+    "drone": 4356,
+    "fetch1": 4356
+  },
+  "source_sha256": {
+    "backends/mujoco_hetero/fetch.py": "5e9e0836881e38c7df0f9be17d55c50ea2953fc3e3d7c8db1d28a911315b4f2a",
+    "backends/mujoco_hetero/world.py": "93b90238291c7ff464d318e3ec29e4472f36bf30789cacabf4bb251b7155ea21",
+    "backends/mujoco_hetero/backend.py": "333e28dbf2be88c3c0e1601adaf4e1bd96b960dbd6afa1907c50357f4f1d04d7",
+    "backends/mujoco_hetero/drone.py": "964be70fb0e6214b9761d693a09fceff3455478ec99031401cbf2fae2ca72199",
+    "backends/mujoco_hetero/scene.py": "6a8a2e31a80982bb8e19afc800b3ac77bd1a137419227c1faed124424d69cd23",
+    "backends/mujoco_hetero/legged.py": "a6e23b2b75626fe530078d700f16c632984fd6e596bd990a158bad061b0579f1",
+    "core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+    "core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+    "core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+    "core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+    "core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+    "core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa"
+  },
+  "mujoco_version": "3.10.0",
+  "runtime_qpos_readonly": true
+}

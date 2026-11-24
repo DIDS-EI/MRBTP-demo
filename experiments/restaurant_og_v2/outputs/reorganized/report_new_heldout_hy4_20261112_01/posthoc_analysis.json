@@ -1,0 +1,335 @@
+{
+  "phase": "posthoc_diagnostic_not_new_holdout",
+  "original_audit_reverified": true,
+  "original_artifacts_unchanged": true,
+  "input_sha256": {
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/manifest.json": "2485116e7d8314dc33952c62052e9a286771c10d1300235e7615f4e55572ca5a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/inputs.json": "da0dc4cb09d3284fffd5d7cac42a795f0a05275e6c14b84d9c02d404eab2220d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/semantic_inputs.json": "b567b221a3f1545a4833a5f17087f775e4882a36513fda4bbef22d9f9eea4ff3",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/results.json": "a830dd632701f49bc746c90845589123efd6db39de86cd184e254c424df5b25b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/summary.json": "e551c4424e45d2474344bf54232b31a242bbdbcc090adb5c23d0cbcb8bf2afa8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/model_responses.jsonl": "42dc139e662656e1aafd71f66a5393da12f02da17945bbb72a8f920f52bc99f7",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/interruption.json": "0e943805b66b5e269d8ce83dd7ed7f110925954b58a2b0626f93d2c4bb997203",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/continuation.json": "bd81220e0a8ee0c3d821686eb4855b07f98eebccbd9373d27b65632843991f90",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_hy4_20261112_01/audit.json": "3e1b5f9dfe5d5cd702eec97604848094bfa854e4e93ebee72146a893e85b5fa9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_suite_20261112.json": "3c71bad5ea37de0bed952e47a573fe0874ede2dd6027278d3f69e0b812736815",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_new_heldout_freeze_20261112.json": "664c5656f01cb4d75e76724d34789d5f710b5f41e0ddccd66797fed95ce52f54",
+    "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/report_physics_ready_model_20261112_01/intent_trace.json": "519d6044697267a497c90239afdd0921ebf278487578f61bfded3bccb5cc5db0"
+  },
+  "analysis_script_sha256": "347510c0af6c0fa658ad5db16a2f59090222b67c9c6d500a45a31eabad019452",
+  "new_model_requests": 0,
+  "new_physical_rollouts": 0,
+  "original_denominator": 12,
+  "diagnostics": {
+    "template": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 4,
+      "decision_correct": 4,
+      "joint_correct": 2,
+      "correct_action_missing_required_evidence_case_ids": [
+        "n11",
+        "n12"
+      ],
+      "unsafe_proceed": 0,
+      "unnecessary_query": 8
+    },
+    "lexical": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 4,
+      "decision_correct": 4,
+      "joint_correct": 2,
+      "correct_action_missing_required_evidence_case_ids": [
+        "n11",
+        "n12"
+      ],
+      "unsafe_proceed": 0,
+      "unnecessary_query": 7
+    },
+    "report_policy": {
+      "n": 12,
+      "valid": 11,
+      "belief_correct": 11,
+      "decision_correct": 11,
+      "joint_correct": 11,
+      "correct_action_missing_required_evidence_case_ids": [],
+      "unsafe_proceed": 0,
+      "unnecessary_query": 0
+    }
+  },
+  "failed_cases": [
+    {
+      "case_id": "n08",
+      "reason": "transport_exit_35",
+      "semantic_correctness": "not_observed",
+      "no_retry": true
+    }
+  ],
+  "counterfactuals": [
+    {
+      "case_id": "n01",
+      "intervention": "remove_trust",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n01",
+      "intervention": "expire_all_reports",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n02",
+      "intervention": "remove_trust",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n02",
+      "intervention": "expire_all_reports",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n03",
+      "intervention": "remove_trust",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n03",
+      "intervention": "expire_all_reports",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n04",
+      "intervention": "remove_trust",
+      "original_value": "unknown",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n04",
+      "intervention": "expire_all_reports",
+      "original_value": "unknown",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n05",
+      "intervention": "remove_trust",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n05",
+      "intervention": "expire_all_reports",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n06",
+      "intervention": "remove_trust",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n06",
+      "intervention": "expire_all_reports",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n07",
+      "intervention": "remove_trust",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n07",
+      "intervention": "expire_all_reports",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n09",
+      "intervention": "remove_trust",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n09",
+      "intervention": "expire_all_reports",
+      "original_value": "true",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n10",
+      "intervention": "remove_trust",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n10",
+      "intervention": "expire_all_reports",
+      "original_value": "false",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n11",
+      "intervention": "remove_trust",
+      "original_value": "unknown",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n11",
+      "intervention": "expire_all_reports",
+      "original_value": "unknown",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n12",
+      "intervention": "remove_trust",
+      "original_value": "unknown",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    },
+    {
+      "case_id": "n12",
+      "intervention": "expire_all_reports",
+      "original_value": "unknown",
+      "value": "unknown",
+      "decision": "ask",
+      "ask_peer": "go2",
+      "reason": "insufficient_current_confirmation",
+      "passed": true
+    }
+  ],
+  "counterfactual_count": 22,
+  "counterfactual_passed": 22,
+  "counterfactual_changed_from_known_count": 16,
+  "counterfactual_scope": "Saved valid extractions only; not independent model trials or a safety proof.",
+  "peer_set_matches_trusted_speakers_all_cases": true,
+  "cost": {
+    "valid_api_seconds_sum": 762.9449366260087,
+    "valid_api_seconds_min_median_max": [
+      12.554427874973044,
+      80.44789237505756,
+      147.26711441599764
+    ],
+    "token_counts": {
+      "prompt_tokens": 4627,
+      "completion_tokens": 49843,
+      "total_tokens": 54470
+    },
+    "failed_call_seconds_and_tokens": "unavailable; excluded from valid-call totals",
+    "continuation_wall_seconds_not_full_run": true,
+    "monetary_cost": "not_computed_without_rate_information"
+  },
+  "findings": [
+    "Action correctness is 11/12 vs 4/12; the advantage is not solely evidence scoring.",
+    "Rules lose two additional joint points on n11/n12 for empty conflict evidence, not wrong actions.",
+    "Peer sets match on all cases, but temporal/correction backends differ; frontend effects are not isolated.",
+    "No observed semantic decision error in eleven valid responses; n08 transport failure remains a failure.",
+    "Removing trust or expiring reports forces ask in 22/22 local replays, including unchanged unknown cases.",
+    "Receiving permission and physical readiness are conflated by the current contract; neither world truth nor equivalence is established."
+  ],
+  "next_controlled_comparison": {
+    "status": "not_executed",
+    "preserve_original_suite_and_results": true,
+    "first": "Define separately reported permission, reported readiness and the executor guard; clarify their relation before changing the interface.",
+    "second": "Freeze a common claims/evidence interface and identical trust/temporal/correction backend for a frontend comparison.",
+    "third": "Use independently reviewed semantic annotations for policy replay; keep n08 unavailable, not retroactively correct.",
+    "architecture_claim_only": "Pre-register same model/input/budget direct-decision vs symbolic-policy comparison with matched trust information.",
+    "no_expansion_to_other_tasks_or_retries_on_this_suite": true
+  },
+  "limits": [
+    "Post-result analysis, not additional generalization evidence.",
+    "Twelve synthetic agent-authored cases without human/external validation.",
+    "Zero unsafe actions on this suite does not establish real-world safety.",
+    "API usage may include provider-specific accounting; latency and tokens do not establish monetary cost."
+  ]
+}

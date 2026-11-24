@@ -1,0 +1,758 @@
+\documentclass[journal]{IEEEtran}
+% T-RO double-anonymous submission: keep the PDF metadata free of author information.
+\pdfinfo{/Author () /Title (MRBTP: Efficient Multi-Robot Behavior Tree Planning and Collaboration)}
+\usepackage{amsmath,amsfonts,amssymb}
+\usepackage{algorithmic}
+\usepackage{algorithm}
+\usepackage{array}
+\usepackage[caption=false,font=normalsize,labelfont=sf,textfont=sf]{subfig}
+\usepackage{textcomp}
+\usepackage{stfloats}
+\usepackage{url}
+\usepackage{verbatim}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{multirow}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{pifont}
+\hyphenation{op-tical net-works semi-conduc-tor IEEE-Xplore}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\usepackage{balance}
+
+% Theorem-like environments and helper macros (from my.sty of the original paper)
+\newtheorem{example}{Example}
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+\newtheorem{problem}{Problem}
+\newtheorem{lemma}{Lemma}
+
+\newcommand{\constant}[1]{{\ttfamily #1}}
+\newcommand{\StateCommentLabel}[3]{\STATE #1 \label{#3} \hfill $\triangleright$ #2}
+\newcommand{\StateComment}[2]{\STATE #1 \hfill $\triangleright$ #2}
+\newcommand{\StateLabel}[2]{\STATE #1 \label{#2}}
+\newcommand{\State}[1]{\STATE #1}
+\newcommand{\Comment}[1]{\hfill $\triangleright$ #1}
+\newcommand\multio[1]{\left\{#1\right\}_{i=1}^n}
+\newcommand\multi[1]{\left\{#1_i\right\}_{i=1}^n}
+\newcommand\algofunc[2]{\constant{#1(}#2\constant{)}}
+\newcommand\tuple[1]{\left<#1\right>}
+\newlength\myindent
+\setlength\myindent{2em}
+\newcommand\bindent{\begingroup\setlength{\itemindent}{\myindent}\addtolength{\algorithmicindent}{\myindent}}
+\newcommand\eindent{\endgroup}
+\newcommand{\xmark}{\ding{55}}
+\allowdisplaybreaks
+
+\begin{document}
+\title{MRBTP: Efficient Multi-Robot Behavior Tree Planning and Collaboration}
+
+% \author{Yishuai Cai, Xinglin Chen, Zhongxuan Cai, Yunxin Mao, Minglong Li, Wenjing Yang, and Ji Wang%
+% \thanks{Y. Cai, X. Chen, Z. Cai, Y. Mao, M. Li, W. Yang, and J. Wang are with the College of Computer Science and Technology, National University of Defense Technology, Changsha 410073, China (e-mail: \{caiyishuai, chenxinglin, caizhongxuan, maoyunxin, liminglong10, wenjing.yang, wj\}@nudt.edu.cn).}%
+% \thanks{Y. Cai and X. Chen contributed equally to this work. Z. Cai and M. Li are corresponding authors.}%
+% \thanks{Source code: \protect\url{https://github.com/DIDS-EI/MRBTP}.}}
+
+% The paper headers
+% \markboth{IEEE Transactions on Robotics,~Vol.~XX, No.~X, 2026}%
+% {Cai \MakeLowercase{\textit{et al.}}: MRBTP: Efficient Multi-Robot Behavior Tree Planning and Collaboration}
+% The running head is deliberately left unset: the submission system stamps
+% the PDF, and the header must not contain names or a short title.
+\maketitle
+
+\begin{abstract}
+Multi-robot task planning and collaboration are critical challenges in robotics. While Behavior Trees (BTs) have been established as a popular control architecture and are plannable for a single robot, the development of effective multi-robot BT planning algorithms remains challenging due to the complexity of coordinating diverse action spaces. We propose the Multi-Robot Behavior Tree Planning (MRBTP) algorithm, with theoretical guarantees of both soundness and completeness. MRBTP features cross-tree expansion to coordinate heterogeneous actions across different BTs to achieve the team's goal. For homogeneous actions, we retain backup structures among BTs to ensure robustness and prevent redundant execution through intention sharing. While MRBTP is capable of generating BTs for both homogeneous and heterogeneous robot teams, its efficiency can be further improved. We then propose an optional plugin for MRBTP when Large Language Models (LLMs) are available to translate natural-language instructions into goal conditions and reason goal-related actions for each robot. These relevant actions can be pre-planned to form long-horizon subtrees, significantly enhancing the planning speed and collaboration efficiency of MRBTP. We evaluate our algorithm in warehouse management and everyday service scenarios. Results demonstrate MRBTP's robustness and execution efficiency under varying settings, as well as the ability of the pre-trained LLM to understand natural-language instructions and generate effective task-specific subtrees for MRBTP.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Behavior trees, multi-robot systems, task planning, intention sharing, subtree pre-planning, intent understanding, large language models.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{M}{ULTI-ROBOT} systems (MRS) that involve robots with diverse capabilities offer the potential for improved performance and fault tolerance compared to single-robot solutions \cite{colledanchise2016advantages}. Developing an autonomous MRS requires an efficient and robust control architecture, along with methods to adapt them for specific tasks. Behavior Trees (BTs) have emerged as a popular control architecture due to their modularity, interpretability, reactivity, and robustness, making them well-suited for both single- and multi-robot systems \cite{heppner2024behavior,heppnerl2023distributed,neupane2019learning,colledanchise2016advantages}. As the potential of BTs gains more attention, various methods for automatically generating BTs have been proposed, including evolutionary computing \cite{neupane2019learning,colledanchise2019learning}, reinforcement learning \cite{banerjee2018autonomous,pereira2015framework}, and BT synthesis \cite{tadewos2022specificationguided,neupane2023designing}. Among these methods, BT planning \cite{chen2024integrating,chen2024efficient,cai2021bt,colledanchise2019blended} has advantages in leveraging interpretable action models and producing reliable BTs to achieve goals, which make it a promising approach to generate BTs for autonomous robot systems.
+
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=\columnwidth]{images/introduction.png}
+	\caption{An example of two BTs planned by MRBTP: (1) Cross-tree expansion, (2) Intention sharing, (3) Optional plugin: subtree pre-planning.}
+	\label{fig:introduction}
+\end{figure}
+
+However, current BT planning focuses primarily on a single robot, and the development of effective multi-robot BT planning algorithms remains challenging. The challenges mainly arise from two aspects:
+\begin{itemize}
+\item For heterogeneous actions, how to coordinate them across different BTs to accomplish the team's goal.
+\item For homogeneous actions, how to use them to improve fault tolerance without redundant execution.
+\end{itemize}
+
+In this paper, we propose Multi-Robot Behavior Tree Planning (MRBTP), the first sound and complete algorithm for generating reliable and robust BTs for MRS. MRBTP addresses the above challenges as follows:
+\begin{itemize}
+\item We employ cross-tree expansion, where the condition expanded in one BT will be further expanded by all BTs. This means one robot may take an action to satisfy another's precondition, enabling multi-tree collaboration.
+\item We allow backup structures to be expanded by robots with homogeneous actions to ensure fault tolerance, while using intention sharing to avoid redundant execution. During execution, each robot broadcasts its current action so that others can predict its effects and avoid performing actions with the same effects.
+\end{itemize}
+
+As shown in Figure \ref{fig:introduction}, in an everyday service scenario, the team's goal is to prepare a \constant{Salad}. The humanoid robot can perform the action \constant{Make(Fruit,Salad)}, if the precondition \constant{Has(Fruit)} is satisfied. Although it cannot do \constant{Unload(Fruit,Package)}, it can push \constant{Has} \constant{(Fruit)} to the planning queue, and another quadruped robot will expand this action through cross-tree expansion, enabling multi-tree coordination. 
+
+In another case where \constant{In(Salad,Refrigerator)} is satisfied, and both robots can do \constant{Open(Refrigerator)} and \constant{Get(Salad)}. In this case, MRBTP will expand the same structure in both trees to ensure failure tolerance. If both robots are available, the humanoid robot with higher priority will do \constant{Open}\constant{(Refrigerator)} and share its intention. The quadruped robot will then assume \constant{IsOpen}\constant{(Refrigerator)} is true and walk to the \constant{Refrigerator}, waiting to do \constant{Get(Salad,} \constant{Refrigerator)} as long as the \constant{Refrigerator} is truly open. The intention sharing ensures parallelization and improves execution efficiency of the robot team.
+
+Although MRBTP is a domain-independent algorithm, it is possible to enhance the planning and execution efficiency if Large Language Models (LLMs) are available for domain-dependent reasoning. Therefore, we further propose an optional plugin named subtree pre-planning. Beyond reasoning useful actions for each robot according to its capabilities, the LLM can also translate a natural-language instruction into the team's goal condition, enabling the MRBTP pipeline to be driven directly by natural language. Assuming the LLM can reason some useful actions for each robot according to its capabilities, we can use these actions to plan useful subtree structures quickly before the long-horizon planning process. These subtrees can not only increase the planning speed, but can also decrease the communication expenses during execution. Experiments in warehouse management and everyday service scenarios demonstrate MRBTP's robustness and execution efficiency under varying settings, as well as the ability of pre-trained LLMs to generate effective task-specific subtrees for MRBTP.
+
+\section{Background}
+\paragraph{Behavior Tree.} 
+A BT is a directed rooted tree where the execution nodes interact with the environment and the control flow nodes handle the triggering logic of their children\cite{colledanchise2018behavior}. 
+At each time step, the BT initiates a tick that goes through control nodes, determining the action that the robot will execute according to the environmental state. This paper mainly focuses on four typical BT nodes:
+
+\begin{itemize}
+\item \textbf{Condition} \includegraphics[height=0.75em]{images/BTnodes/condition.png}: 
+An execution node that checks whether the environment state satisfies the specified condition, returning either {\ttfamily success} or {\ttfamily failure} accordingly.
+
+\item \textbf{Action} \includegraphics[height=0.75em]{images/BTnodes/action.png}: An execution node that controls the robot to perform an action, returning {\ttfamily success}, {\ttfamily failure}, {\ttfamily running} depending upon the outcome of execution.
+
+\item \textbf{Sequence} \includegraphics[height=0.75em]{images/BTnodes/sequence.png}: A control flow node that only returns {\ttfamily success} if all its children succeed. Otherwise, it ticks its children from left to right, and the first child to return {\ttfamily failure} or {\ttfamily running} will determine its return status. 
+
+\item \textbf{Fallback} \includegraphics[height=0.75em]{images/BTnodes/selector.png}:  A control flow node with logic opposite to the sequence node. It returns {\ttfamily failure} only if all of its children fail. If not, the first occurrence of {\ttfamily success} or {\ttfamily running} during ticking becomes its return status.
+\end{itemize}
+
+\paragraph{BT Planning.}
+In BT planning for a single robot \cite{cai2021bt}, we represent a BT as a three-tuple $\mathcal{T} = <f, r, \Delta t>$. $f:2^{n}\rightarrow 2^{n}$ is its effect on the environment state, $\Delta t$ is the time step, and $r:2^{n}\mapsto \{ $\constant{S}, \constant{R}, \constant{F}\} partitions states into three regions, where $\mathcal{T}$ returns success, running, failure, respectively.
+
+Then the BT planning problem can be described as: \(<\mathcal{S},\mathcal{L},\mathcal{A},\mathcal{M}, s_0,g>\), where \( \mathcal{S} \) is the finite set of environment states, $\mathcal{L}$ is the finite set of literals that form states, \( \mathcal{A} \) is the finite set of actions, $\mathcal{M}$ is the action model, $s_0$  is the initial state, $g$ is the goal condition. 
+
+A condition $c$ in BT is usually a subset of a state $s$. If $c\subseteq s$, it is said condition $c$ holds in that state $s$. The state transition affected by action $a\in \mathcal{A}$ can be defined as a triplet \( \mathcal{M}(a)=<pre(a),add(a),del(a)> \), comprising the precondition, add effects, and delete effects of the action. If $a$ is finished after $k$ time step, the subsequent state $s_{t'}$ will be:
+\begin{equation}\label{eqn:s_f}
+	s_{t'}=f_a(s_t)=\left(s_t\cup add(a)\right)\setminus del(a),\quad t'=t + k
+\end{equation}
+where $add(a)\cap del(a)=\emptyset$ and $add(a)\cap pre(a)=\emptyset$. For the formal results, actions are deterministic and atomic: an action dispatched with $pre(a)\subseteq s_t$ returns \constant{R} while executing, finishes in finite time, and applies its effects only upon completion; otherwise it returns \constant{F} without changing the state. No exogenous state change occurs.
+
+\section{Problem Formulation}
+We first extend the BT representation from a single robot to a multi-robot system. 
+
+\begin{definition}[Serialized Multi-BT System]\label{def:system}
+An $n$-robot BT system is a pair $\left<\Phi,\sigma\right>$, where $\Phi = \left\{ \mathcal{T}_i \right\}_{i=1}^n$ is the set of BTs and $\sigma$ is a centralized serialized scheduler. Whenever no action is running, $\sigma$ either dispatches one action node of one BT $\mathcal{T}_i$, which robot $i$ executes by ticking the branch of $\mathcal{T}_i$ containing it, or dispatches nothing.
+\end{definition}
+Hence at most one environment-changing action is running at any time, and an execution induces a sequence of transitions given by (\ref{eqn:s_f}). Due to variability in hardware performance, we allow each robot's BT to have a different response frequency; this affects only the duration of an action, not the order of committed transitions. Parallel execution (Section~\ref{sec:intention}) is covered by the formal results only if it is \emph{serializable}, i.e., equivalent to an admissible serialized order whose final state equals the joint update $\left(s\cup\bigcup_i add(a_i)\right)\setminus\bigcup_i del(a_i)$.
+
+For a condition $c$, the goal-conditioned team status is
+\begin{equation}\label{eqn:status}
+    r_{\Phi,\sigma,c}(s) = 
+\begin{cases}
+    \text{\constant{S}} & \text{if } c\subseteq s, \\
+    \text{\constant{R}} & \text{if } c\nsubseteq s \text{ and } \sigma \text{ is executing}\\
+    & \text{or dispatches an action}, \\
+    \text{\constant{F}} & \text{otherwise.}
+\end{cases}
+\end{equation}
+\begin{definition}[Finite Time Successful]
+$\left<\Phi,\sigma,c\right>$ is finite time successful (FTS) from region of attraction (ROA) $R$, if $\forall s_0 \in R$ there is 
+ a finite time $\tau$ such that for any $t<\tau$, $r_{\Phi,\sigma,c}(s_t)=$ \constant{R}, and for any $t\geq\tau$, $r_{\Phi,\sigma,c}(s_t)=$ \constant{S} and $c\subseteq s_t$.
+\end{definition}
+This restates the FTS notion of \cite{colledanchise2016how} for a team of BTs; since $\mathcal{S}$ is finite and durations are deterministic, the uniform time bound required there exists. With definitions above, the multi-robot BT planning problem can finally be defined.
+
+\begin{problem}[Multi-Robot BT Planning]\label{problem:mrbtp}
+The problem is a tuple \(\left<\mathcal{S},\mathcal{L},\{\mathcal{A}_i\}_{i=1}^n,\mathcal{M}, s_0,g\right>\), where \( \mathcal{S} \) is the finite set of environment states, $\mathcal{L}$ is the finite set literals that form states and conditions, $\mathcal{A}_i$ is the finite action set of robot $i$, $\mathcal{M}$ is the action model, $s_0$  is the initial state, $g$ is the goal condition. A solution to this problem is a BT set $\Phi = \{\mathcal{T}_i\}_{i=1}^n$ built with $\{\mathcal{A}_i\}_{i=1}^n$, together with a serialized scheduler $\sigma$, such that $\left<\Phi,\sigma,g\right>$ is FTS from some $R\ni s_0$.
+\end{problem}
+
+\begin{algorithm}[t]
+\caption{One-step cross-tree expansion}
+\label{alg:one_step}
+\begin{algorithmic}[1]
+\State \textbf{function} \constant{ExpandOneRobot(}$\mathcal{T},\mathcal{A}, c$\constant{)}
+\begin{ALC@g}
+\StateComment{$\mathcal{T}_{new} \leftarrow c$}{newly expanded subtree}
+\StateComment{$\mathcal{C}_{new} \gets \emptyset$}{newly expanded conditions}
+\FOR{\textbf{each} action $a \in \mathcal{A}$}
+    \IF{$c \cap (pre(a) \cup (add(a) \setminus del(a))) \neq \emptyset$ and $c \setminus del(a) = c$} \label{line:select}
+    \STATE $c_a \leftarrow pre(a) \cup (c \setminus add(a))$ \label{line:ca}
+    \STATE $\mathcal{T}_a \leftarrow Sequence(c_a, a)$; record edge $c_a\xrightarrow{a}c$ \label{line:ta}
+    \STATE $\mathcal{T}_{new} \leftarrow Fallback(\mathcal{T}_{new}, \mathcal{T}_a)$
+    \State{$\mathcal{C}_{new} \gets \mathcal{C}_{new} \cup \{c_a\}$}
+    \ENDIF
+\ENDFOR
+\IF{$\mathcal{C}_{new}\neq \emptyset$}
+    \IF{\constant{ConditionInTree}($c$, $\mathcal{T}$)}
+        \StateComment{Replace $c$ with $\mathcal{T}_{new}$ in $\mathcal{T}$}{in-tree expand} \label{InsideExpand}
+    \ELSE
+        \StateComment{Remove $c$ from $\mathcal{T}_{new}$; $\mathcal{T} \gets Fallback(\mathcal{T},\mathcal{T}_{new}) $}{cross-tree expand} \label{OutsideExpand}
+    \ENDIF
+\ENDIF
+\end{ALC@g}
+\RETURN $\mathcal{T}, \mathcal{C}_{new}$ \label{line:return1}
+\end{algorithmic}
+\end{algorithm}
+
+\section{Methods}
+
+We first detail MRBTP, analyzing its soundness, completeness, and computational complexity. Then, we demonstrate how intention sharing functions among BTs during execution. Finally, we introduce the optional plugin, subtree pre-planning, to further enhance efficiency.
+
+\subsection{Multi-Robot Behavior Tree Planning}
+
+\subsubsection{One-Step Cross-Tree Expansion}
+Algorithm \ref{alg:one_step} gives the pseudocode of one-step cross-tree expansion for one robot. Given its current BT $\mathcal{T}$, action space $\mathcal{A}$ and the condition to expand $c$ (line 1), the function returns an expanded BT $\mathcal{T}$ along with the newly expanded condition set $\mathcal{C}_{new}$ (line \ref{line:return1}). Similar to one-step expansion for a single robot \cite{cai2021bt}, the expansion begins with $\mathcal{T}_{new}=c$ and $\mathcal{C}_{new}=\emptyset$ (line 2-3). Then we go through the action space $\mathcal{A}$ to find all premise actions that can lead to $c$ (line 4-5). For each premise action $a$, we calculate its corresponding precondition $c_a$ (line \ref{line:ca}), form a sequence structure $\mathcal{T}_a$ and record the backchaining edge $c_a\xrightarrow{a}c$ (line \ref{line:ta}), and add $\mathcal{T}_a$ to the tail of the root fallback node of $\mathcal{T}_{new}$. Now $\mathcal{T}_{new}$ can achieve $c$ using these expanded actions if their precondition are met. We store these preconditions in $\mathcal{C}_{new}$. 
+
+If $\mathcal{T}_{new}$ is expanded, we need to decide where in $\mathcal{T}$ to place it. There are two cases: (1) $c$ is in $\mathcal{T}$, which means it was previously expanded by $\mathcal{T}$ itself. So we replace $c$ with $\mathcal{T}_{new}$ in $\mathcal{T}$ just like in single-robot BT expansion (line \ref{InsideExpand}); (2) $c$ is not in $\mathcal{T}$, which means it was expanded by other BTs. To allow this BT to take actions to fulfill $c$, we remove the leading condition $c$ from $\mathcal{T}_{new}$, so that an intermediate condition is never reported as the team goal, and add the remaining branches to the tail of the root fallback node of $\mathcal{T}$ (line \ref{OutsideExpand}).
+
+We call each $\mathcal{T}_a=Sequence(c_a,a)$ a \emph{branch} $b$ with \emph{guard} $c_a$ and \emph{target} $c$. Following the controller notation of sequential composition \cite{burridge1999sequential,colledanchise2016how}, its domain and goal are $D(b)=\{s\in\mathcal{S}\mid c_a\subseteq s\}$ and $G(b)=\{s\in\mathcal{S}\mid c\subseteq s\}$. Let $\mathcal{S}_{new}=\bigcup_{c_a\in\mathcal{C}_{new}}\{s\in\mathcal{S}\mid c_a\subseteq s\}$.
+\begin{proposition}\label{pro:inside}
+    If $\mathcal{T}$ is expanded by Algorithm \ref{alg:one_step} given $c$, $c$ is in $\mathcal{T}$ and $\mathcal{C}_{new} \neq \emptyset$, then the subtree $\mathcal{T}_{new}$ replacing $c$ (i) returns the same status as $c$ whenever $c\subseteq s$, and (ii) when ticked in isolation, is FTS from $\mathcal{S}_{new}\cup\{s\in\mathcal{S}\mid c\subseteq s\}$ to $c$.
+\end{proposition}
+
+\begin{proposition}\label{pro:outside}
+    If $\mathcal{T}$ is expanded by Algorithm \ref{alg:one_step} given $c$, $c$ is not in $\mathcal{T}$ and $\mathcal{C}_{new} \neq \emptyset$, then each appended branch $b$ satisfies: if $s\in D(b)$, dispatching its action reaches a state in $G(b)$ in finite time.
+\end{proposition}
+The above two propositions are local. In-tree expansion adds ways of establishing $c$ without changing the continuation executed after $c$ succeeds (Proposition \ref{pro:inside}). With cross-tree expansion, $c$ becomes a new sub-goal for $\mathcal{T}$ to be achieved from $\mathcal{S}_{new}$ (Proposition \ref{pro:outside}).\footnote{The formal proofs are provided in Appendix~\ref{app:proofs}.} Unlike single-robot BT expansion \cite{cai2021bt}, these local properties do not compose into a team-level guarantee by themselves: the goal of a cross-tree branch lies in the domain of a branch in \emph{another} robot's tree, so the Sequence and Fallback composition lemmas of \cite{colledanchise2016how} cannot be applied tree by tree. We address this with a team-level scheduler below.
+
+\begin{algorithm}[t]
+\caption{MRBTP}
+\label{alg:MABTP}
+\textbf{Input}: problem $\tuple{\mathcal{S},\mathcal{L},\multi{\mathcal{A}},\mathcal{M},s_0,g}$ \\
+\textbf{Output}: solution $\Phi = \multi{\mathcal{T}}$ 
+\begin{algorithmic}[1]
+
+\STATE $\mathcal{C}_U\gets \{g\}$ \label{line:cu}
+		\hfill $\triangleright$ conditions to be explored
+\StateCommentLabel{$\mathcal{C}_E\gets \emptyset$}{expanded conditions}{line:ce}
+\FOR{$i = 1$ \TO $n$}
+    \STATE $\mathcal{T}_i \gets Fallback(g)$ \label{line:initBT} \Comment{init the BTs}
+\ENDFOR
+\IF{\algofunc{HasSubSet}{$s_0,\mathcal{C}_U$}} \label{line:initcheck}
+    \RETURN $\Phi=\{\mathcal{T}_i\}_{i=1}^n$
+\ENDIF
+\WHILE{ $\mathcal{C}_U \neq \emptyset$}
+\STATE $c\gets $ \constant{Pop(}$\mathcal{C}_U$\constant{)} \label{line:pickC}
+\hfill $\triangleright$ explore $c$
+
+\StateComment{\textbf{if} \algofunc{HasSubSet}{$c,\mathcal{C}_E$} \textbf{then} \textbf{continue}}{prune} \label{line:prune}
+
+\STATE $\mathcal{C}_{round}\gets\emptyset$; $\kappa(c)\gets|\mathcal{C}_E|$ \label{line:rank} \Comment{rank}
+\FOR{$i = 1$ \TO $n$}
+    \STATE $\mathcal{T}_i, \mathcal{C}_{new} \gets$ \algofunc{ExpandOneRobot}{$\mathcal{T}_i,\mathcal{A}_i,c$} \label{line:oneStep}
+    \STATE $\mathcal{C}_{round}\gets\mathcal{C}_{round}\cup\mathcal{C}_{new}$
+    \StateCommentLabel{$\mathcal{C}_U \gets \mathcal{C}_U \cup \mathcal{C}_{new}$}{add new conditions}{line:addcu}
+\ENDFOR
+\IF{\algofunc{HasSubSet}{$s_0,\mathcal{C}_{round}$}} \label{line:returnif}
+    \RETURN $\Phi=\{\mathcal{T}_i\}_{i=1}^n$ \Comment{return a solution}
+\ENDIF
+\State{$\mathcal{C}_E \gets \mathcal{C}_E \cup \{c\}$} \label{line:updatece}
+
+\ENDWHILE
+  
+\RETURN \constant{Unsolvable} \label{line:unsolvable}
+    
+\end{algorithmic}
+\end{algorithm}
+
+\subsubsection{MRBTP}
+Algorithm \ref{alg:MABTP} gives the pseudocode of MRBTP to plan BTs for the whole robot team. The algorithm initializes a set of conditions to be explored $\mathcal{C}_U=\{g\}$ and a set of expanded conditions $\mathcal{C}_E=\emptyset$ (lines \ref{line:cu}--\ref{line:ce}). The BT for each robot $i$ is initialized as $\mathcal{T}_i=Fallback(g)$ (line \ref{line:initBT}), and the algorithm returns immediately if $g\subseteq s_0$ (line \ref{line:initcheck}). Then the algorithm continually explores conditions in $\mathcal{C}_U$ (line \ref{line:pickC}) until a solution is found, otherwise it returns \constant{Unsolvable} (line \ref{line:unsolvable}). For each explored $c$, it is either pruned if $\exists c' \in \mathcal{C}_E, c'\subseteq c$ (line \ref{line:prune}), or expanded by all robots through one-step cross-tree expansion (line \ref{line:oneStep}). The newly expanded conditions of all robots are collected in $\mathcal{C}_{round}$ and appended to $\mathcal{C}_U$ (line \ref{line:addcu}). After all robots have expanded $c$, if $\exists c'\in \mathcal{C}_{round}, c'\subseteq s_0$, a solution is found and the algorithm returns $\Phi=\{\mathcal{T}_i\}_{i=1}^n$ (line \ref{line:returnif}); otherwise $c$ is added to $\mathcal{C}_E$ (line \ref{line:updatece}).
+
+Each branch generated while expanding $c$ receives the \emph{rank} $\rho(b)=\kappa(c)$, the number of conditions expanded before $c$ (line \ref{line:rank}). Thus $\kappa(g)=0$, and a smaller rank means that the target was reached earlier by backchaining from $g$, i.e., that the branch is closer to the goal. Let $\mathcal{B}(\Phi)$ be the set of branches of $\Phi$ and $V(s)=\{b\in\mathcal{B}(\Phi)\mid s\in D(b)\}$ the set of branches valid in $s$.
+
+\begin{definition}[Prioritized Switching Scheduler]\label{def:scheduler}
+Whenever no action is running, $\sigma_\rho$ (i) dispatches nothing if $g\subseteq s$; (ii) otherwise dispatches the action of a branch in $V(s)$ with the smallest rank, breaking ties by a fixed order (robot index, then position); and (iii) dispatches nothing if $V(s)=\emptyset$. The dispatched action runs to completion, after which all roots are reticked.
+\end{definition}
+
+This is the switching rule of the sequential composition of Burridge et al. \cite{burridge1999sequential}: controllers are totally ordered by backchaining from the goal, and the highest-priority valid controller is activated. Equivalently, $\sigma_\rho$ ticks a virtual team-level tree $Fallback(g,b_1,\ldots,b_K)$ whose children are the branches of \emph{all} robots sorted by rank. This is the construction of Lemma 9 in \cite{colledanchise2016how}, used there to show that BTs generalize Burridge's composition, but the ordering here crosses tree boundaries.
+
+\begin{proposition}\label{pro-k-loop}
+At every point of Algorithm \ref{alg:MABTP}, each generated condition $d$ has a finite backchaining chain $d=c_m\xrightarrow{a_m}\cdots\xrightarrow{a_1}c_0=g$ in which each edge $c_j\xrightarrow{a_j}c_{j-1}$ is a branch $b_j$ of one of the BTs and $\rho(b_1)<\cdots<\rho(b_m)$. In particular, if a branch $b$ has target $c\neq g$, some branch $b'$ with guard $c$ satisfies $\rho(b')<\rho(b)$ and $G(b)\subseteq D(b')$, i.e., $b$ \emph{prepares} a higher-priority branch in the sense of \cite{burridge1999sequential}.
+\end{proposition}
+
+Proposition \ref{pro-k-loop} implies that every dispatch of $\sigma_\rho$ strictly decreases the smallest rank of the valid branches until $g$ holds. This is the discrete counterpart of Burridge's argument that each controller drives the system into the domain of a higher-priority controller \cite{burridge1999sequential}. The priority must be placed on branches rather than on robots: a rule that always lets a fixed highest-priority robot act whenever one of its preconditions holds can livelock even when Algorithm \ref{alg:MABTP} has returned. Appendix~\ref{app:proofs} gives a three-robot counterexample in which one robot alternates between two actions forever.
+
+\begin{proposition}\label{pro-sound}
+Algorithm \ref{alg:MABTP} is sound, i.e. if it returns a result $\Phi$ rather than \constant{Unsolvable}, then $(\Phi,\sigma_\rho)$ is a solution of Problem \ref{problem:mrbtp}. More precisely, $\left<\Phi,\sigma_\rho,g\right>$ is FTS from $R_\Phi=\{s\in\mathcal{S}\mid g\subseteq s\}\cup\bigcup_{b\in\mathcal{B}(\Phi)}D(b)\ni s_0$.
+\end{proposition}
+
+\begin{figure*}[!t]
+	\centering
+	\includegraphics[width=\textwidth]{images/framework.png}
+	\caption{The framework of our paper. (1) MRBTP. A sound and complete algorithm for the multi-robot BT planning problem, capable of coordinating diverse actions across different BTs through cross-tree expansion. (2) Intention Sharing. Robots share intentions with each other during execution, enabling multi-BT parallelization without compromising failure tolerance. (3) Optional Plugin: Subtree Pre-planning. This plugin utilizes LLMs to pre-plan task-specific subtrees, establishing long-horizon action sequences to enhance MRBTP's planning and execution efficiency.}
+	\label{fig:failure_example}
+\end{figure*}
+
+\begin{proposition}\label{pro-complete}
+Algorithm \ref{alg:MABTP} is complete, i.e., if Problem \ref{problem:mrbtp} is solvable, the algorithm returns a $\Phi$ which, together with $\sigma_\rho$, is a solution.
+\end{proposition}
+
+Proposition \ref{pro-sound} follows from Proposition \ref{pro-k-loop} because the smallest valid rank strictly decreases along every execution. Proposition \ref{pro-complete} follows from Proposition \ref{pro-sound}, the termination of Algorithm \ref{alg:MABTP}, and a backward induction over the action sequence of any serialized solution, in the same manner as the completeness proof of BT expansion \cite{cai2021bt}. These two propositions state the soundness and completeness of MRBTP, which makes it an effective algorithm to solve the multi-robot BT planning problem.
+
+The time complexity of MRBTP in the worst case is $O(|\bigcup_{i=1}^n \mathcal{A}_i||\mathcal{S}||\mathcal{L}|)$, which is polynomial to the system size. In this case, the algorithm has to explore all states $s \in \mathcal{S}$ to find a solution. And in each exploration, the actions of all robots will be checked, with the checking complexity of $O(|\mathcal{L}|)$.
+
+\subsection{Intention Sharing for Multi-BT Execution}
+\label{sec:intention}
+
+From the MRBTP planning process, we can observe that if multiple robots have identical actions (or similar actions with the same effect), MRBTP will expand them simultaneously in different BTs. This could lead to backup structures. These structures are beneficial for fault tolerance because if one robot fails, others can take over and complete the action. However, when multiple robots are available, backup structures can result in redundant execution. To avoid this, we introduce the multi-BT intention sharing method based on communication. Intention sharing is an efficiency mechanism: the guarantees of Propositions \ref{pro-sound} and \ref{pro-complete} cover a parallel execution only when it is serializable (see the paragraph after Definition~\ref{def:system}) and its serialized order is one that $\sigma_\rho$ could have produced.
+
+\paragraph{Intention Queue}
+During execution, each robot $i$ maintains an intention queue $\mathcal{I}_i = (a_1, a_2, \dots, a_m)$ that indicates the actions being performed by other robots. In a situation with good communication, all robots' intention queues should remain consistent. Therefore, in the following text, we use $\mathcal{I}$ to refer to the intention queues of all robots. Based on the intention queue, we can calculate the belief success space $\mathcal{B}^S_i$ and the belief failure space $\mathcal{B}^F_i$ for robot $i$:
+\setlength{\jot}{5pt}  % set the vertical spacing between equations
+\begin{gather}
+\mathcal{B}^S_{i} = \bigcup_{k=1}^{j-1} \left( add(a_k) \setminus del(a_k) \right) \\
+\mathcal{B}^F_i = \bigcup_{k=1}^{j-1} \left( del(a_k) \setminus add(a_k) \right) 
+\end{gather}
+where $j$ is the index of its own action $a_j$ in the intention queue $\mathcal{I}$. If $j=1$, then $\mathcal{B}^S_i = \mathcal{B}^F_i = \emptyset$, which means the action is not dependent on any other's intention. If the robot currently has no action, it will be treated as $j = m+1$ when calculating belief spaces. These union expressions assume that the queued effects do not assign opposing values to the same literal. For opposing intentions, their order must be retained rather than using an unordered union; the ordered belief updates and implementation boundaries of the evaluated reproduction are specified in Section~\ref{sec:mechanism_analysis}.
+
+$\mathcal{B}^S$ and $\mathcal{B}^F$ will be used during the ticks of each BT. For each atomic condition node represented by a single literal $c = {l}$, it will first check if $l$ is in the belief spaces when ticked. If $l \in \mathcal{B}^S$, it returns \constant{S} without interacting with the environment, and returns \constant{F} when $l \in \mathcal{B}^F$. 
+
+Whenever a robot $i$ exits an action or enters a new one, it will be broadcast to every other robot. Each robot then removes the old action of robot $i$ from the intention queue $\mathcal{I}$ (if it exists) and pushes the new action into it (if applicable). After this, each robot will update its belief spaces $\mathcal{B}^S$ and $\mathcal{B}^F$ to adjust its actions reactively. Note that an action exiting or entering may be due to two cases: (1) the environment state has changed, or (2) the belief spaces have changed. As a result, any addition or removal of actions in the intention queue $\mathcal{I}$ may lead to adjustments in other actions, creating a chain reaction. In other words, our intention-sharing method maintains the reactivity and robustness of BTs in response to uncertain environments.
+
+\subsubsection{Parallelism and Blocking}
+
+While intention sharing can avoid redundant execution, it also enhances action parallelism within the robot team. For example, as shown in Figure \ref{fig:failure_example}, in a warehouse management scenario, there are two robots capable of opening doors and transporting packages. They have expanded almost identical tree structures, sequentially executing \constant{Open}\constant{(Door)}, \constant{Walk}\constant{(Package)}, and \constant{Move}\constant{(Package)}. However, since \constant{IsClose(Door)}$\in s_0$, both robots satisfy the precondition to execute \constant{Open} \constant{(Door)}. Without intention sharing, they would perform this action simultaneously, causing redundancy. With intention sharing, however, if robot $1$ ticks its BT $\mathcal{T}_1$ first, it will execute \constant{Open(Door)} and send this intention to robot $2$. For robot $2$, \constant{IsOpen(Door)} $\in \mathcal{B}^S_2$ after updating the intention queue $\mathcal{I}$, so the corresponding condition node for \constant{IsOpen(Door)} will return \constant{S}, allowing the BT $\mathcal{T}_2$ to continue ticking and start executing \constant{Walk(Package)}. This transforms a serial BT structure into parallel execution.
+
+However, when robot $2$ attempts to execute \constant{Move} \constant{(Package)}, which relies on the precondition \constant{IsOpen} \constant{(Door)}, robot $2$ must wait until the door is actually opened by robot $1$. Formally, an action $a$ is blocked when $(pre(a)\cap\mathcal{B}^S_i)\setminus s\ne\emptyset$. A blocked action returns \constant{R} without executing or applying effects: predicted condition success is not a substitute for a real action precondition. In the atomic reproduction evaluated in Section~\ref{sec:mechanism_analysis}, this return occurs before registering a new intention, so the blocked action is not itself advertised; this differs from a protocol that also advertises waiting actions. Intention sharing can expose existing parallel work, but cannot remove a genuine causal dependency or, by itself, guarantee safe execution under arbitrary interference.
+
+\subsection{Optional Plugin: Subtree Pre-planning}
+
+While MRBTP with intention sharing is proven to be an effective and efficient algorithm for the multi-robot BT planning problem, there is still room for further improving its efficiency. To achieve this, we begin by considering the following observations.
+\begin{itemize}
+\item During planning, the same tree structure might be generated multiple times, especially when multiple robots have overlapping action spaces.
+\item During execution, sharing the intentions of every short-horizon atomic action not only increases the communication overhead but is also ineffective for long-term task scheduling.
+\end{itemize}
+
+A natural idea is that if we can obtain some long-horizon actions for each robot that are beneficial to the task, which we call subtrees, and add these actions to the corresponding robot's action space. During planning, we let these subtrees be prioritized over atomic actions, thereby speeding up the search for solutions and avoiding redundant planning. During execution, we only share the intentions of these subtrees. If the subtrees are well-designed, this approach can reduce communication overhead while also improving the efficiency of parallel execution.
+
+\subsubsection{Intent Understanding from Natural Language}
+
+Problem~\ref{problem:mrbtp} assumes the goal condition $g$ is given. In practice, however, a human operator usually specifies the task in natural language rather than as a formal condition. Since pre-trained LLMs have strong instruction-following ability, we further use an LLM to translate a natural-language instruction into the goal condition $g$, a stage we call \emph{intent understanding}. It serves as the upstream stage of subtree pre-planning, thereby closing the loop from a natural-language instruction to a goal condition and then to task-specific subtrees and BTs. To guide the LLM, the prompt provides the scenario schema (the predicate names and their argument domains that the goal condition must comply with), the composition and capabilities of the robot team, and few-shot demonstrations, and instructs the model to output a well-formed goal formula. We cover six types of team-level semantics in the instructions: \emph{plain} (no executor specified), \emph{division} (conjunctive subgoals amenable to parallelism), \emph{alternative} (disjunctive choices), \emph{assignee} (a designated or excluded executor), \emph{joint} (joint participation required), and \emph{negation} (a prohibitive constraint). The output is verified by the same grammar-and-schema checker used for subtrees, and feedback is returned to the LLM upon failure, mirroring the feedback loop used for subtree pre-planning.
+
+\subsubsection{Subtree Pre-planning}
+
+Let's first assume that we have obtained an action sequence $A=(a_1,a_2,\dots, a_m)$ for planning the subtree, and then consider how to use LLMs to generate task-related action sequences for each robot. Due to the modularity of the BT, we can treat the action sequence $A$ as a long-horizon action, and its action model can be calculated:
+\setlength{\jot}{3pt}  % set the vertical spacing between equations
+\begin{align}
+pre(A) &= \bigcup_{j=1}^m \left(pre(a_j) \setminus \bigcup_{k=1}^{j-1} add(a_k)\right)\\
+add(A) &= \bigcup_{j=1}^m \left( add(a_j) \setminus del(a_j) \right) - pre(A) \\
+del(A) &= \bigcup_{j=1}^m \left( del(a_j) \setminus add(a_j) \right) 
+\end{align}
+
+We can obtain the tree structure of execution actions in $A$ sequentially by running a single-robot BT planning algorithm, with constraints on the order of actions to be expanded, a process we call subtree pre-planning.
+
+However, to make a subtree behave like an atomic action, i.e., not to exit the precondition of $A$ while running in intermediate states, we need to introduce an additional subtree control structure, as illustrated in Figure \ref{fig-subtree_bt}. The subtree $\mathcal{T}_A$ has the preconditions \constant{Close(Door)} and \constant{Empty(Hand)}, but after \constant{Get(Key)}, the \constant{Empty(Hand)} condition is no longer satisfied. In the conventional BT planning algorithm, this would result in the subsequent actions not being ticked, causing the entire subtree $\mathcal{T}_A$ to fail. To address this issue, we introduce three subtree control nodes: \constant{EnterSubtree}, \constant{ExitSubtree}, and \constant{RunningSubtree}. If $pre(A)$ is satisfied and the robot is not currently running this subtree $\mathcal{T}_A$, then \constant{EnterSubtree} will be executed. This action will change the status of the subtree to running. The \constant{RunningSubtree} will return \constant{S} until \constant{ExitSubtree} is executed, or the BT begins executing a new action due to a change in the environment state. The parameter for the three nodes can be any identifier of the subtree. A simple way is to use the add effect $add(a_m)$ of the last action in the action sequence $A$ as the identifier.
+
+\begin{figure}[!t]
+	\centering
+	\includegraphics[width=\columnwidth]{images/subtree.png}
+	\caption{ An example of a pre-planned subtree structure for open a door.}
+	\label{fig-subtree_bt}
+\end{figure}
+
+\begin{figure*}[!t]
+    \centering
+    \subfloat[The impact of homogeneity on robustness\label{fig:robust_results}]{\includegraphics[width=0.48\textwidth]{images/exp-robust-combined.pdf}}
+    \hfill
+    \subfloat[The impact of intention sharing on execution efficiency\label{fig:subtask_chaining_results}]{\includegraphics[width=0.48\textwidth]{images/exp-parallel-combined.pdf}}
+    \caption{Comparison of success rate and team steps under different conditions for 4 and 8 robots. Each data point represents the average of 500 trials.}
+    \label{fig:combined_results}
+\end{figure*}
+
+\subsubsection{Prompt and Feedback for LLMs}
+Appropriate subtrees for each robot can significantly improve the efficiency of planning and execution. However, obtaining these subtrees before planning is a very tricky task. Fortunately, pre-trained LLMs have been proven to possess task reasoning capabilities \cite{liu2023llm,song2023llmplanner}. When such models are available, subtree pre-planning can be a highly effective plugin for MRBTP.
+
+To obtain suitable action sequences for each robot from pre-trained LLMs, the model's prompt should include: (1) task information, including the initial environment state and goal; (2) objects in the environment; (3) the action space for each robot; (4) few-shot demonstrations; and (5) a system prompt to guide the model to output correctly. 
+
+After the LLM produces an output, we designed a checker to automatically verify it. We provide feedback to the LLM in three cases: (1) the output has grammar errors; (2) the action sequences cannot be pre-planned into a subtree, meaning they are not coherent; (3) the number of action sequences generated for each robot is insufficient. Once the output is good enough or the maximum number of feedback attempts has been reached, we begin subtree pre-planning. After pre-planning is completed, we add each subtree to the action spaces of all robots that contain all of the actions in the subtree, to fully utilize the subtrees.
+
+\section{Experiments}
+
+We evaluate the performance of MRBTP in two simulated scenarios: (1) Warehouse management with coarse action granularity and a smaller action space, and (2) Home service with finer granularity and a larger action space. First, we assess the robustness of the MRBTP method under varying levels of homogeneity by introducing a failure probability for each action. Next, we conduct an ablation study on intention sharing to verify its contribution to the execution efficiency of multi-robot BTs. Then, given the finer action granularity in the home service scenario, we perform an ablation study to evaluate subtree pre-planning, examining the effectiveness of pre-trained LLMs in generating task-related action sequences and their impact on the overall efficiency of the MRBTP. We further examine how the robustness result transfers to task structures with different dependency graphs and to larger robot teams. The benchmark experiments were conducted on a system equipped with an AMD Ryzen 9 5900X 12-core processor with a 3.70 GHz base clock and 128 GB of DDR4 RAM. The additional trace-based checks in Section~\ref{sec:mechanism_analysis} report logical execution rounds and events rather than hardware-dependent running times.
+
+\subsection{Experimental Setup}
+
+\subsubsection{Scenarios} (a) Warehouse Management. We extend the Minigrid \cite{chevalier-boisvert2023minigrid} environment for multi-robot simulations with 4-8 robots in 4 rooms containing randomly placed packages. Robots have diverse action spaces, including room inspection and package relocation, with some possessing specialized capabilities or restricted access. The goal is to optimize warehouse space utilization. (b) Home Service. In the VirtualHome \cite{puig2018virtualhome} environment, 2-4 robots interact with dozens of objects and perform hundreds of potential actions. Each robot’s action space is diverse, aiming to complete complex household tasks, such as setting the table or preparing a meal.
+
+\subsubsection{Task Dependency Structures}
+To examine whether the robustness result depends on the task topology, we additionally evaluate three warehouse-style symbolic structures with increasing structural complexity, in which deeper dependencies also entail a larger action repertoire: (i) \emph{flat}: five independent one-step actions (dependency depth 1, width 5, 5 action classes); (ii) \emph{room/package}: four mirrored open-then-move chains (depth 2, width 4, 8 action classes), which is exactly the warehouse domain used above; and (iii) \emph{pipeline}: three serial chains of five stages (depth 5, width 3, 15 action classes). All three share the same action-assignment process, \texttt{is\_fail} failure semantics, BT planner, and \texttt{py\_trees} execution stack; only the precondition graph and the size of the action repertoire co-vary with structural complexity. For both the robustness experiment and the intention-sharing efficiency experiment, the team size is extended to 12 robots, and each configuration is averaged over 500 trials.
+
+\subsubsection{Evaluation Metrics}
+The algorithm's performance was evaluated using the following metrics: (a) Success Rate (SR): The percentage of successfully completed tasks across multiple trials, accounting for action failure probabilities. (b) Team Steps (TS): The total number of steps required for all robots to complete their tasks in parallel. (c) Total Robot Steps (RS): The sum of steps taken by each robot independently. (d) Communication Overhead (Comm.): The number of broadcast communications between robots due to intention sharing. (e) Number of Expanded Conditions (EC): The number of condition nodes expanded during the multi-robot BTs planning process, including those from subtree pre-planning if available. (f) Planning Time (PT): The time taken for multi-robot BT planning, including subtree pre-planning when available. 
+
+\subsubsection{Settings}
+(a)  Homogeneity ($\boldsymbol{\alpha}$): The proportion of redundant actions assigned to robots, where $\boldsymbol{\alpha} = 1$ denotes complete homogeneity (identical action spaces, with every action shared by all robots) and $\boldsymbol{\alpha} = 0$ denotes complete heterogeneity (no overlap in action spaces).
+(b) Action Failure Probability (FP): The probability that a robot fails to execute an action.
+(c) Subtree Intention Sharing (Subtree IS) and Atomic Action Nodes Intention Sharing (Atomic IS): These terms refer to the application of Intention Sharing either among subtrees or at the level of individual atomic action nodes.
+(d) Feedback (F) and No Feedback (NF): This setting distinguishes between LLMs that use feedback during subtree generation and those that do not. In the Feedback condition, the LLM receives up to 3 feedback iterations, while in the No Feedback condition, no feedback is provided.
+
+\begin{table}[!t]
+\centering
+\caption{Performance comparison with baseline in warehouse management (4 robots, averaged over 500 trials).}
+\label{tab:comparison_with_baseline}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{c ccc c c c c}
+\toprule
+\multirow{2}{*}{\textbf{Method}} & \multicolumn{3}{c}{\textbf{$\boldsymbol{\alpha = 1}$ }} & & \textbf{\textbf{$\boldsymbol{\alpha \approx 0.5}$ }} & & \textbf{\textbf{$\boldsymbol{\alpha = 0}$ }} \\
+\cline{2-4} \cline{6-6} \cline{8-8}
+\\[-1.5ex]
+&  \textbf{SR(\%)} & \textbf{TS} & \textbf{RS} & &  \textbf{SR(\%)} & &  \textbf{SR(\%)} \\
+\midrule
+\textbf{BT-Expansion} & 100 & 8.8 & 33.8 & & 12.4 & & 4.6 \\
+\textbf{MRBTP} & 100 & 5.8 & 15.3 & & 100 & & 100 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table*}[!t]
+    \centering
+    \caption{Execution efficiency with subtree pre-planning and intention sharing.}
+    \label{tab:llm_sutree_result}
+    \small
+    \setlength{\tabcolsep}{2pt}
+    \resizebox{\textwidth}{!}{%
+    \begin{tabular}{cc |cc cccc| cc cccc | cc cccc}
+        \toprule
+        \multicolumn{2}{c}{\textbf{Homogeneity}} & \multicolumn{6}{c}{\textbf{$\boldsymbol{\alpha = 1}$ }} & \multicolumn{6}{c}{\textbf{$\boldsymbol{\alpha \approx 0.5 } $}} & \multicolumn{6}{c}{\textbf{$\boldsymbol{\alpha=0}$}} \\ 
+       \midrule 
+      \multicolumn{2}{c|}{\textbf{Subtree}}   & - & - & \ding{51} &\ding{51} &\ding{51} &\ding{51} & - & - &  \ding{51} &\ding{51} &\ding{51} &\ding{51}  &- & -&  \ding{51} &\ding{51} &\ding{51} &\ding{51}  \\ 
+        \multicolumn{2}{c|}{\textbf{Subtree IS}}          &- & - & -&-  & \ding{51} & \ding{51} &- & - & -&- & \ding{51} & \ding{51} &- & - &- &- & \ding{51} & \ding{51} \\ 
+        \multicolumn{2}{c|}{\textbf{Atomic IS}}           &  - & \ding{51} & -  & \ding{51} & - & \ding{51}  & - &  \ding{51} & - & \ding{51} & - & \ding{51} & - & \ding{51} &- &\ding{51}  & -& \ding{51} \\ 
+        \midrule
+        \multirow{2}{*}{\textbf{TS}}   &  \textbf{NF}    & 161 & 159.4 & 114.4 & 109.6 & 78.9 & 79.8 & 139.7 & 137.5 & 126.2 & 119.6 & 86.9 & 102.5 & 73.7 & 68.5 & 96.1 & 94.8 & 75.6 & 78.0 \\ 
+         &  \textbf{F} & - & - & 116.7 & 114.2 & \textbf{77.1} & 79.16 & - & - & 124.6 & 126.0 & \textbf{80.8} & 96.2 & - & - & 107.1 & 106.4 & \textbf{70.4} & 76.8 \\  
+        \midrule
+        \multirow{2}{*}{\textbf{RS}}   &  \textbf{NF}      & 570.8 & 557.3 & 374 & 359.4 & 217.4 & 219.1 & 385.2 & 380.1 & 345.8 & 326.6 & 209.6 & 222 & 128.6 & 128.6 & 128.6 & 128.6 & 128.6 & 128.6 \\ 
+        &  \textbf{F}  & - & - & 377 & 370.9 & \textbf{205.2} & 208 & - & - & 380.7 & 348.2 & \textbf{192.2} & 209 & - & - & 128.6 & 128.6 & 128.6 & 128.6 \\ 
+        \midrule
+        \multirow{2}{*}{\textbf{Comm.}}  &  \textbf{NF}  & 0.0 & 63.8 & 0.0 & 7.1 & 6.7 & 14.1 & 0.0 & 43.5 & 0.0 & 8.0 & 7.1 & 20.9 & 0.0 & 15.2 & 0.0 & 2.8 & 6.5 & 9.3 \\ 
+         & \textbf{F} & - & - & 0.0 & 4.8 & \textbf{6.6} & 12.2 & - & - & 0.0 & 4.4 & \textbf{6.4} & 13.2 & - & - & 0.0 & 0.7 & \textbf{5.2} & 6.0 \\ 
+    \bottomrule
+    \end{tabular}}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Planning efficiency with pre-planned subtrees. The average response time per LLM invocation is 4.2 seconds.}
+\label{tab:planning_time}
+\small
+\setlength{\tabcolsep}{5.5pt}
+\renewcommand{\arraystretch}{0.9}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Homogeneity} & \textbf{Subtree} & \textbf{Feedback} & \textbf{EC}   & \textbf{PT (s)}  \\ \midrule
+\multirow{3}{*}{ \textbf{$\boldsymbol{\alpha = 1}$ } } & - & - & 8033.3  &  Timeout \\
+ & \ding{51} & - & 998.1  & 12.4 \\
+  & \ding{51} & \ding{51}& \textbf{384.3}  & \textbf{3.7} \\
+\midrule
+\multirow{3}{*}{\textbf{$\boldsymbol{\alpha \approx 0.5 } $} } & - & - & 7882.5 &  Timeout \\
+ & \ding{51} & - &  623.8 & 7.2 \\ 
+  & \ding{51} &\ding{51} & \textbf{267.9} & \textbf{2.6} \\ 
+\midrule
+\multirow{3}{*}{\textbf{$\boldsymbol{\alpha=0}$}} &- & - & 2695.5 & 20.2 \\
+& \ding{51} & - &  576.6  & 5.6\\  
+& \ding{51} & \ding{51} &  \textbf{146.8}  & \textbf{1.4}\\ 
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsection{Baselines}
+BT planning algorithms typically utilize action models for planning. To ensure consistency under the same problem assumptions, we propose directly adapting the BT-Expansion \cite{cai2021bt} algorithm, which has been proven sound and complete in single-robot settings, to multi-robot scenarios as our baseline. In BT-Expansion, each robot independently performs backward planning towards the team's goal, without incorporating cross-tree expansion or intention sharing. 
+
+\subsection{Experimental Results}
+
+\subsubsection{Performance Comparison}
+ 
+We randomly generated solvable multi-robot BT planning problems under various settings. Table \ref{tab:comparison_with_baseline} shows a significant drop in BT-Expansion's success rate as homogeneity decreases. In contrast, MRBTP maintains a perfect success rate of 100\% across all settings due to its cross-tree expansion. To avoid bias in execution efficiency (TS, RS) caused by planning failures, we only compared cases where both algorithms succeeded. Notably, even under full homogeneity, MRBTP outperforms BT-Expansion in execution efficiency due to intention sharing.
+
+\subsubsection{Robustness}
+As shown in Figure \ref{fig:robust_results}, the robustness of our algorithm improves with increasing homogeneity and is further enhanced by a larger number of robots. This improvement results from the increased likelihood of other robots compensating for action failures. Even with a 50\% failure probability per action, the system retains approximately a 50\% chance of achieving the goal with 8 robots and complete action space homogeneity. 
+
+\subsubsection{Robustness across Task Structures and Team Sizes}
+Figure \ref{fig:robust_structures} extends the robustness study to the three dependency structures and to 12 robots. Structure B with 4 and 8 robots is the same warehouse configuration as Figure \ref{fig:robust_results}, evaluated under an identical planning, execution, and failure-injection protocol, so the curves are directly comparable. Two trends emerge. First, redundancy becomes more consequential as the task structure grows more complex: at FP $= 0.3$ with 4 robots, the homogeneity required to reach a 50\% success rate rises from $\alpha = 0.35$ (flat) to $0.73$ (room/package), while the pipeline structure stays below 50\% even at $\alpha = 1$ (14.8\%); at FP $= 0.1$, the success-rate gain from $\alpha = 0$ to $\alpha = 1$ increases from 42.8 to 56.0 and 71.0 percentage points across the three structures. Second, this gain saturates with team size: with 12 robots the FP $= 0.3$ curves reach their plateau at much smaller $\alpha$ (0.09 for flat, 0.12 for room/package, and 0.26 for pipeline), and the improvement from 8 to 12 robots is far smaller than that from 4 to 8. Under severe action failures, however, redundancy cannot fully compensate for long serial chains: at FP $= 0.5$ the pipeline structure attains only 26.6\% at $\alpha = 1$ with 12 robots, versus 95.4\% for the flat structure. Table~\ref{tab:alpha_star} reports the minimum homogeneity $\alpha^\star$ required to reach a 50\% success rate, which increases with structural complexity and decreases with team size, saturating beyond eight robots.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{images/exp-robust-structures.pdf}
+    \caption{Robustness under different task dependency structures and team sizes. Each row is one task structure (dependency depth / width indicated above the row) and each column one team size; curves show success rate versus homogeneity $\alpha$ at a fixed action failure probability (FP). Structure B with 4 and 8 robots is exactly the warehouse setting of Figure~\ref{fig:robust_results}. All data points use the same BT planning, \texttt{py\_trees} execution, and \texttt{is\_fail} failure semantics, and each is averaged over 500 trials.}
+    \label{fig:robust_structures}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Minimum homogeneity $\alpha^\star$ attaining a 50\% success rate ($>1$: unattainable within $\alpha \le 1$). Each point averages 500 trials.}
+\label{tab:alpha_star}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lc ccc}
+\toprule
+\multirow{2}{*}{Structure (depth/width)} & \multirow{2}{*}{Robots}
+ & \multicolumn{3}{c}{Action failure probability} \\
+\cline{3-5}
+ & & 0.1 & 0.3 & 0.5 \\
+\midrule
+\multirow{3}{*}{flat (1/5)}
+ & 4  & 0.00 & 0.35 & $>1$ \\
+ & 8  & 0.00 & 0.12 & 0.41 \\
+ & 12 & 0.00 & 0.09 & 0.22 \\
+\midrule
+\multirow{3}{*}{room/package (2/4)}
+ & 4  & 0.06 & 0.73 & $>1$ \\
+ & 8  & 0.02 & 0.21 & 0.98 \\
+ & 12 & 0.02 & 0.12 & 0.38 \\
+\midrule
+\multirow{3}{*}{pipeline (5/3)}
+ & 4  & 0.26 & $>1$ & $>1$ \\
+ & 8  & 0.08 & 0.64 & $>1$ \\
+ & 12 & 0.05 & 0.26 & $>1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Execution Efficiency}
+
+As shown in Figure \ref{fig:subtask_chaining_results}, in fully heterogeneous scenarios, enabling intention sharing results in fewer team steps, indicating that our MRBTP algorithm inherently maintains superior execution efficiency under these conditions. Additionally, as homogeneity increases, the likelihood of robots performing redundant actions rises, reducing the probability of parallel task execution. However, with intention sharing, redundant actions are significantly minimized, preventing further efficiency loss. In this context, increased homogeneity brings more backup structures, further improving execution efficiency. 
+
+\subsubsection{Efficiency across Task Structures and Team Sizes}
+Figure \ref{fig:efficiency_structures} extends the intention-sharing ablation to the three dependency structures and to 12 robots. Structure B with 4 and 8 robots uses the same warehouse configuration as Figure \ref{fig:subtask_chaining_results} under an identical planning, execution, and 500-trial protocol. Consistent with that figure, intention sharing has almost no effect at $\alpha = 0$, where no redundant actions exist to suppress, and its benefit grows with $\alpha$. The size of the gain depends on the task structure: at $\alpha = 1$ it amounts to 3--4 team steps for the flat structure, 7--8 for room/package, and only 2 for the deep serial pipeline, where long dependency chains leave little room for parallel execution. Furthermore, the gain saturates with team size: enlarging the team from 8 to 12 robots leaves the saving unchanged for all three structures (4, 8, and 2 steps, respectively), whereas the increase from 4 to 8 robots still yields a small improvement on the flat and room/package structures. Table~\ref{tab:delta_ts} summarizes the team-step saving $\Delta\mathrm{TS} = \mathrm{TS}_{\mathrm{off}} - \mathrm{TS}_{\mathrm{on}}$ at $\alpha = 1$. These savings are robust to the step budget: enlarging the horizon from 20 to 30 and 50 steps leaves every saving in Table~\ref{tab:delta_ts} unchanged, so the small pipeline gain reflects its limited parallel slack rather than truncation at the 20-step horizon.
+
+\begin{figure*}[!t]
+    \centering
+    \includegraphics[width=\textwidth]{images/exp-efficiency-structures.pdf}
+    \caption{Execution efficiency with and without atomic intention sharing under different task dependency structures and team sizes. Each row is one task structure (dependency depth / width indicated above the row) and each column one team size; curves show the mean number of team steps versus homogeneity $\alpha$. Structure B with 4 and 8 robots is the same warehouse configuration as Figure~\ref{fig:subtask_chaining_results}, evaluated under the identical planning, execution, and 500-trial protocol with no action failures; team steps are averaged over successful trials.}
+    \label{fig:efficiency_structures}
+\end{figure*}
+
+\begin{table}[!t]
+\centering
+\caption{Team steps saved by atomic intention sharing at $\alpha = 1$ ($\Delta\mathrm{TS} = \mathrm{TS}_{\mathrm{off}} - \mathrm{TS}_{\mathrm{on}}$).}
+\label{tab:delta_ts}
+\small
+\begin{tabular}{lccc}
+\toprule
+Structure (depth/width) & 4 robots & 8 robots & 12 robots \\
+\midrule
+flat (1/5)         & 3 & 4 & 4 \\
+room/package (2/4) & 7 & 8 & 8 \\
+pipeline (5/3)     & 2 & 2 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Intent Understanding from Natural Language}
+We evaluate the intent-understanding ability of an LLM (Hunyuan Hy4) on $540$ natural-language instructions across four scenarios ($120$ warehouse management, $180$ home service, $120$ restaurant service, and $120$ AI2-THOR breakfast), spanning the six team-level semantics and three difficulty levels. Three metrics are used: \emph{grammar accuracy} (GA), the fraction of outputs that parse and comply with the scenario schema; \emph{intent accuracy} (IA), the fraction of outputs semantically equivalent to the ground-truth goal, reported both exactly and after logical normalization; and \emph{end-to-end executability} (E2E), the fraction of grammar-valid outputs whose goal is solvable by MRBTP and ticks to success. Table~\ref{tab:intent_understanding} summarizes the results. The LLM achieves perfect grammar accuracy across all scenarios, indicating that the schema-guided prompting reliably constrains the output format. Intent accuracy is high overall but varies by semantics: the \emph{plain} and \emph{division} types are near perfect, whereas \emph{negation} is the most challenging ($74.2\%$), showing that the LLM still struggles to faithfully capture prohibitive constraints such as ``do not place it on the table''. Intent accuracy also degrades as the difficulty increases (from $98.2\%$ on easy to $92.2\%$ on hard). The AI2-THOR breakfast scenario, whose goals follow AI2-THOR's capability-state separation (openable/toggleable/sliceable/breakable/canFillWithLiquid), attains $100\%$ on every metric across all six edge types (prohibition, coupling, consumption, compatibility, compound, and negation). Notably, the end-to-end executability reaches $99.6\%$, demonstrating that once the goal is correctly understood, MRBTP can almost always plan and execute it to success, which validates the entire natural-language-to-BT pipeline.
+
+\begin{table}[!t]
+\centering
+\caption{Intent understanding of Hunyuan Hy4 across four scenarios. GA, IA, and E2E denote grammar accuracy, intent accuracy, and end-to-end executability, respectively.}
+\label{tab:intent_understanding}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{l c c c c c}
+\toprule
+\textbf{Scenario} & \textbf{\#Inst.} & \textbf{GA} & \textbf{IA (exact)} & \textbf{IA (norm.)} & \textbf{E2E} \\
+\midrule
+Warehouse management & 120 & 100\% & 98.3\% & 98.3\% & 100\% \\
+Home service & 180 & 100\% & 93.9\% & 97.2\% & 98.9\% \\
+Restaurant service & 120 & 100\% & 99.2\% & 100\% & 100\% \\
+AI2-THOR breakfast & 120 & 100\% & 100\% & 100\% & 100\% \\
+\midrule
+Total & 540 & 100\% & 97.4\% & 98.7\% & 99.6\% \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsubsection{Effectiveness of Task-Specific Subtree Pre-Planning}
+We constructed a dataset of 75 instances across three levels of homogeneity. The model used to generate subtrees is \textit{gpt-4o-mini-2024-07-18} \cite{openai2023gpt4}. Table \ref{tab:llm_sutree_result} provides a comparative analysis of the impact of introducing task-specific subtrees on execution efficiency, and communication overhead. The improvement in execution efficiency brought about by intention sharing increases with higher homogeneity. Execution efficiency is highest when subtrees are combined with intention sharing. During execution, the long-horizon subtrees facilitate forward planning, leading to more efficient and less frequent communication compared to finer-grained atomic actions. Table \ref{tab:planning_time} shows that subtree pre-planning significantly reduces BTs planning time under a 60-second constraint by minimizing redundancy through subtree reuse and similar robot action spaces. Additionally, both Table \ref{tab:llm_sutree_result} and Table \ref{tab:planning_time} demonstrate that feedback effectively enhances both planning and execution efficiency, especially when integrated with the sharing of the subtree and intentions.
+
+\subsubsection{Execution Efficiency across Different LLMs}
+We tested different versions of LLMs, including \textit{gpt-3.5-turbo (2024.12)} and \textit{gpt-4o-2024-08-06} \cite{openai2023gpt4}, for assisting in subtree pre-planning. As shown in Table \ref{tab:different_llms}, with the increased reasoning capability of the LLMs, there is a slight improvement in execution efficiency, while communication overhead remains largely unchanged. This can be attributed to the fact that subtree pre-planning becomes more appropriate and effective as the model's reasoning ability improves. Additionally, the results further demonstrate that the feedback mechanism enhances execution efficiency across all LLMs.
+
+\begin{table}[!t]
+\centering
+\caption{Execution efficiency across different LLMs under $\boldsymbol{\alpha = 1}$ with subtree and subtree intention sharing.}
+\label{tab:different_llms}
+\small
+\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{c ccc c ccc}
+\toprule
+\multirow{2}{*}{\textbf{Models}} & \multicolumn{3}{c}{\textbf{No Feedback}} &  & \multicolumn{3}{c}{\textbf{Feedback}} \\
+\cline{2-4} \cline{6-8}
+\\[-1.5ex]
+    & \textbf{TS} & \textbf{RS}  & \textbf{Comm.} & & \textbf{TS} & \textbf{RS}  & \textbf{Comm.}  \\
+\midrule
+\textbf{GPT-3.5-turbo}   & 81.6   & 223.6   & 5.1   & & 80.0   & 219.0   & 5.1   \\
+\textbf{GPT-4o-mini}    & 78.9   & 217.4   & 6.7   & & 77.1   & 205.2   & 6.6   \\
+\textbf{GPT-4o}    & 77.4   & 200.9   & 6.3   & & 74.9   & 190.7   & 6.3   \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Trace-Based Mechanism Analysis}
+\label{sec:mechanism_analysis}
+
+We separate three mechanisms using small symbolic cases: suppression of redundant execution, earlier selection of independent work, and takeover after a failed action. These are explanatory checks of the existing method, not a new planning algorithm or a comparison with an external planner. The current reproduction uses Python 3.11.9 and \texttt{py\_trees} 2.2.3; its correspondence to the source revision used for the original submission has not been certified. Each case is planned once and, for the no-failure comparisons, the same BT is executed with Atomic IS off and on. LLM generation and subtree intentions are disabled.
+
+\paragraph{Execution and verification}
+Robots tick in fixed identifier order; effects are applied immediately at an action update, so a later robot can observe an earlier robot's completion in the same round. TS counts actual environment rounds, RS counts robot steps returning an action, and Comm. counts intention insertion and withdrawal broadcasts. RS therefore measures selected execution work, not the number of completed effects. The node parameters 1 and 2 both require an initial selection and a second uninterrupted update to commit in this runtime; they are not physical durations. We record action selection, blocking, completion or failure, condition outcomes, and queue updates through passive Python call/return profiling. Independent replay checks real preconditions at observed starts and commits, STRIPS effects, state continuity, ordered belief updates, and the final real goal. Replay also checks the exact 30-round budget and uses exhaustive search on these small instances to determine whether the remaining live robots can still achieve the goal after a failure, assuming no further failures.
+
+\begin{table}[!t]
+\centering
+\caption{Trace-verified illustrative cases. Entries are TS / RS / Comm.; IS denotes atomic intention sharing. These are deterministic logical counts, not timing benchmarks.}
+\label{tab:mechanism_trace}
+\small
+\begin{tabular}{lcc}
+\toprule
+Case & IS off & IS on \\
+\midrule
+Redundant execution & 3 / 6 / 0 & 3 / 4 / 4 \\
+Earlier independent work & 5 / 7 / 0 & 4 / 6 / 6 \\
+Failure with a backup & -- & 5 / 5 / 6 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Redundant execution versus completion rounds}
+Two robots can each \constant{Open} and then \constant{Get}. With IS off, both start \constant{Open} in round 1; after the first robot commits, the second may already select a subsequent branch rather than finish its own redundant action. With IS on, only the first robot starts \constant{Open}; the second selects \constant{Get} but waits for the real open fact without publishing a new intention. Both runs reach the goal in three rounds, while RS decreases from six to four (Table~\ref{tab:mechanism_trace}). Thus, reducing selected redundant work does not necessarily shorten team completion.
+
+\paragraph{Earlier selection of independent work}
+Robot 0 can \constant{Open}; robot 1 can \constant{Walk}, \constant{Open}, and \constant{Get}. \constant{Walk} requires only the initial ready fact and produces an at-location fact; \constant{Get} requires both the at-location and open facts. The generated BT first selects robot 1's \constant{Walk}. Without IS, robot 0 selects \constant{Open} in round 3, after the at-location fact becomes real in round 2. With IS, the \constant{Walk} intention makes this BT condition succeed predictively, and robot 0 starts \constant{Open} in round 2, before robot 1's \constant{Walk} commits later in that round. The actual \constant{Open} precondition is already true. Robot 1's redundant \constant{Open} is skipped, and the real goal is reached in round 4 rather than 5. This observed order is \constant{Walk}-first, not the \constant{Open}-first schematic example in Section~\ref{sec:intention}; both illustrate exploiting existing independence rather than executing with a predicted-only precondition.
+
+\paragraph{Failure, withdrawal, and takeover}
+Robots 0 and 2 can \constant{Open}, while robot 1 requires the open fact to \constant{Get}. With IS on, failure probability 0.5 and a fixed random seed of 1, robot 0 starts in round 1 and fails at the completion attempt in round 2 without applying effects. Its intention is withdrawn before robot 2 starts \constant{Open} later in round 2. Exhaustive search confirms a remaining plan consisting of robot 2's \constant{Open} followed by robot 1's \constant{Get}; these actions actually commit in rounds 3 and 5. With failure probability 1, both providers fail, the intention queue becomes empty, and exhaustive search finds no remaining plan. Reaching the 30-round budget in this case is an unreachable task, not evidence of a recoverable deadlock. These fixed trials illustrate the failure path, not an estimated recovery success rate or an advantage over replanning.
+
+\paragraph{Implementation and guarantee boundaries}
+The audited reproduction updates beliefs in queue order, $S_k=(S_{k-1}\cup add(a_k))\setminus del(a_k)$ and $F_k=(F_{k-1}\cup del(a_k))\setminus add(a_k)$, starting from empty sets. Unlike the idealized condition rule, a currently true literal can return success even when it appears in the belief-failure set. Blocked atomic nodes return before registering a new intention. Completion-time probabilistic failure follows the withdrawal path in the observed atomic trace; simply disabling a robot before its tick can bypass that path and leave a stale intention. The cases contain no opposing effects, resources, geometry, or communication delay. Two Python hash seeds change the visitation order of some conjunctive condition leaves, but preserve the action and queue traces and the reported counts; this is an ordering check, not independent task sampling. The verified starts and commits establish legality only for these traces: they do not prove arbitrary concurrent safety, deadlock freedom, a general speedup, or completion from capability coverage alone. They also do not constitute a full end-to-end MRBTP evaluation.
+
+\subsection{Controlled Comparison under a Common Execution Contract}
+\label{sec:controlled_comparison}
+
+\paragraph{Tasks and baselines}
+We compare four configurations on a predeclared factorial set of 144 grounded STRIPS tasks: team size $n\in\{2,4,6\}$, two chains with depth $L\in\{2,3\}$, one or two holders per stage capability, independent work or a shared token resource, action duration $d\in\{1,3\}$, and no failure, disabling robot 0, or disabling all holders of the first stage of a critical chain. Stage capabilities are assigned cyclically across robots. The four configurations are the current MABTP implementation with atomic intentions off (MR0) or on (MR1), and Fast Downward release-24.06 with unit-cost A* and LM-cut, executed as a native dependency DAG (FD-D) or a real \texttt{py\_trees} controller (FD-B). The team goal is not preallocated to robots. MR0 and MR1 share an initial planning artifact but construct separate BTs; FD-D and FD-B share the same external plan and causal/threat dependencies. Plan occurrences are indexed by position, and each idle robot selects its earliest ready occurrence without imposing unnecessary same-robot plan-order edges. Physical robot exclusion is enforced by the common execution layer. These configurations exclude LLM generation, macro actions, subtree intentions, and structural sharing.
+
+\paragraph{Common execution and failure contract}
+An admitted action starts at logical time $t$, applies no effects at start, and commits at $t+d$. Real preconditions are checked at admission and completion. A common gate excludes simultaneous use of one robot and negative interference between an action's delete effects and another action's preconditions or add effects. At each boundary, external failure and cancellation precede due completions, real-goal evaluation, and dispatch in robot-index order. At boundary 1, the specified robots become permanently unavailable; their availability facts are removed and their in-flight actions are cancelled without effects. Atomic intentions represent admitted in-flight actions only, with predicted effects accumulated in admission order; completion or cancellation withdraws the intention immediately, and blocked proposals are not advertised. An in-flight action runs to completion unless cancelled, rather than being interrupted by a reactive branch change. All configurations replan only when no action is in flight and none can be admitted; planning pauses the logical clock and dispatch resumes at the same boundary.
+
+\paragraph{Budgets, measurements, and guarantee scope}
+Each initial or recovery planning call has a 5-s artifact-generation limit, with at most two recovery attempts and a logical horizon of 120. Every configuration is charged the recorded original planning cost even when an artifact is shared. A 30-s accounted-compute threshold is checked at boundaries, not enforced as a hard deadline; evidence rendering, some output operations, and post-artifact process cleanup are excluded. No end-to-end wall-clock speed ratio is reported. Fast Downward optimizes unit action cost, not temporal makespan. Exhaustive search is used offline to classify the remaining task after failure, never to select online actions. Event replay checks actual preconditions, effects, interference, cancellation, the logged FD dependencies, and execution counts; it does not independently certify every controller decision. The two Python hash seeds are ordering checks, not independent task samples. Both give the same goal coverage and successful completion counts below, and the native/BT FD trajectories agree in all 288 pairs.
+
+The formal statements of Propositions~\ref{pro-sound} and~\ref{pro-complete} concern $(\Phi,\sigma_\rho)$ under their serialized execution assumptions. This experiment does not use $\sigma_\rho$: it uses the common admission layer above, and thus neither validates arbitrary parallel completion nor extends those propositions to external failures. It is also distinct from the ordered-tick reproduction in Section~\ref{sec:mechanism_analysis}. The comparison isolates specified execution mechanisms in a normalized symbolic setting, not a certified original-submission runtime or a complete end-to-end system.
+
+\begin{table}[!t]
+\centering
+\caption{Real-goal completion under the 5-s planning limit. MR0/MR1 are MABTP without/with atomic IS; FD-D/FD-B are native/BT execution of the same FD plan. Counts are per hash seed, not pooled independent samples.}
+\label{tab:controlled_coverage}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrr}
+\toprule
+Cohort & $N$ & MR0 & MR1 & FD-D & FD-B \\
+\midrule
+No failure & 48 & 44 & 44 & 48 & 48 \\
+Recoverable failure & 24 & 20 & 20 & 24 & 24 \\
+All solvable & 72 & 64 & 64 & 72 & 72 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Logical completion on common-goal pairs. F/E/S denote the first method being faster/equal/slower; R/P gives its recovery attempts versus the reference. These paired subsets exclude MR planning timeouts.}
+\label{tab:controlled_tradeoff}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrc}
+\toprule
+Cohort & $N$ & F & E & S & R/P \\
+\midrule
+\multicolumn{6}{l}{MR1 versus FD-D (also FD-B)} \\
+No failure & 44 & 0 & 40 & 4 & 0/0 \\
+Recoverable failure & 20 & 8 & 10 & 2 & 0/1 \\
+\midrule
+\multicolumn{6}{l}{MR1 versus MR0} \\
+No failure & 44 & 4 & 38 & 2 & 0/0 \\
+Recoverable failure & 20 & 0 & 8 & 12 & 0/0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Results and limitations}
+Offline search classifies 48 no-failure, 24 recoverable-failure, and 72 unreachable-failure cells. Unreachable tasks are excluded from recovery success: FD reports impossibility, whereas MR reports stalled or timeout unknown. MR0 and MR1 each complete 64 of the 72 solvable cells, with eight initial planning timeouts; both FD configurations complete all 72 (Table~\ref{tab:controlled_coverage}). The eight unknown cells use $n\in\{4,6\}$, $L=3$, two capability holders, and token coupling, and reduce to two distinct initial planning inputs. They are budget-limited unknowns, not proofs of unsolvability. Table~\ref{tab:controlled_tradeoff} compares common successful executions only.
+
+\paragraph{Finite budget follow-up}
+We subsequently retest only those two initial inputs at 15 s, and at 30 s only after a timeout, without changing the planner or running a new full matrix. The four-robot input times out at 15 s but produces an artifact in approximately 21 s under the 30-s limit; the six-robot input remains unknown at both limits. The accepted four-robot artifact is reused for the four affected duration/failure cells, with a separately declared 120-s accounted-compute soft threshold to isolate execution from the original 30-s threshold. Both MR configurations complete all four without recovery planning, in 12/13 logical ticks for duration 1 and 36/37 for duration 3 (no failure/single failure), matching the original FD logical completion times. Their recorded planning-plus-construction-plus-execution costs exceed 30 s, so these are not successes under the original total threshold and are not pooled into Table~\ref{tab:controlled_coverage}. This limited check shows a cutoff effect for one input, but neither resolves the other within the tested limits nor establishes a new execution advantage. No larger budget or additional input is tested.
+
+Pre-generated branches avoid online planning in all 20 recoverable cells completed by MR, while FD replans once in each of its 24 completed recoverable cells. This is an observed benefit of existing backup structure, but not a general performance advantage: MR1 is never faster than FD in the 44 common no-failure cells, and is faster/equal/slower in 8/10/2 common recoverable cells. Relative to MR0, MR1 is slower by one logical tick in 12 of those 20 recoverable cells. Suppressing redundant in-flight work can remove an already-progressing backup when a provider fails; this explains a possible cost of deduplication, not a universal causal claim. Initial generation coverage, recovery demand, and redundancy exposure must therefore be considered together. These deterministic symbolic results neither establish state-of-the-art scalability nor show that fewer replans imply lower total wall-clock cost; they strengthen the analysis of existing mechanisms rather than constitute a new algorithmic contribution.
+
+\section{Discussion: What Actually Determines Robustness}
+\label{sec:discussion}
+
+A natural reading of Figure~\ref{fig:robust_structures} is that deeper dependencies make redundancy more valuable. A controlled experiment shows that this causal reading is not correct. We additionally evaluated three structures with the \emph{same} number of action classes ($m = 8$) and only different precondition graphs (depth $\times$ width = $1\times8$, $2\times4$, $4\times2$). Their planned BTs are clearly different---on the same 4-robot, fully homogeneous instance, the planner expands 248, 163 and 23 conditions and a successful trial takes 10, 14 and 10 team steps---yet the SR curves coincide: the gain $\mathrm{SR}(\alpha{=}1)-\mathrm{SR}(\alpha{=}0)$ is identical across the three structures at every failure probability and team size (e.g., $+52.4$, $+87.8$ and $+93.8$ percentage points at FP $= 0.3$ for 4, 8 and 12 robots, respectively), and their SR values differ by at most 7 percentage points anywhere in the grid. The same invariance holds at a larger repertoire: fixing $m = 15$ and varying only the chain length (a $5\times3$ line, the $3\times5$ pipeline, and a single 15-stage chain), the three structures again coincide to within 5.4 percentage points, and the deep 15-stage chain attains the same success rate as the 3-stage line. In the main experiment, where the three structures carry 5, 8 and 15 action classes, the same curves separate by tens of percentage points.
+
+Under the completion-time \texttt{is\_fail} semantics, an action attempt fails with probability FP and its robot becomes permanently unavailable. In these symbolic tasks, redundancy supplies alternative holders of a required capability and can therefore support takeover. Capability coverage is an explanation of the observed robustness trend, not a general necessary-and-sufficient condition for execution success: already completed requirements need no surviving holder, while uncompleted requirements also depend on a feasible remaining plan, released intentions, legal execution, and sufficient budget. Failed attempts, redundant selections, and branch changes can alter the number and ordering of completion attempts; neither exactly $m$ failure draws nor an identical random stream across arbitrary dependency graphs follows from the failure model alone. The fixed-$m$ controls above show little sensitivity to depth in the evaluated settings, but do not prove topology invariance for all tasks or policies. Attributing the separation in Figure~\ref{fig:robust_structures} to dependency depth alone would therefore confound repertoire size with depth.
+
+This account yields testable predictions. (i) If failures were retryable rather than permanently disabling, topology should re-enter SR through the re-try budget; (ii) tightening the step budget should likewise make topology matter; and (iii) as $k$ approaches the team size, coverage saturates, so the required homogeneity should decrease with team size with diminishing returns---exactly the saturation observed in Table~\ref{tab:alpha_star}.
+
+Two boundary conditions follow. First, the robustness observations above use completion-time permanent capability loss; directly disabling a robot before its tick is a different event unless intention withdrawal is explicitly supplied. The three structures are different dependency graphs within one symbolic STRIPS framework with a shared action model, no resources, and no geometry, rather than distinct application domains. Second, redundant capability enables replacement but does not shorten an unavoidable causal chain. Intention sharing can remove duplicate work and expose existing parallel opportunities, as Section~\ref{sec:mechanism_analysis} demonstrates, but cannot create missing independence. For long serial tasks, retries, checkpoints, or replanning would require separate evaluation. Subtree pre-planning may improve planning and communication efficiency; grouping primitive actions into a subtree does not by itself eliminate their physical execution failures or establish an additional robustness guarantee.
+
+\section{Related Work}
+
+\paragraph{BT Planning.}
+Many works have focused on automatically generating BTs to perform tasks, such as evolutionary computing \cite{neupane2019learning,colledanchise2019learning,lim2010evolving}, reinforcement learning \cite{banerjee2018autonomous,pereira2015framework}, imitation learning \cite{french2019learning}, MCTS \cite{scheide2021behavior}, and formal synthesis \cite{li2021reactive,tadewos2022specificationguided,neupane2023designing}. Recently, some works directly generate BTs using LLMs \cite{lykov2023llmbrain,lykov2023llmmars}. However, the above methods either require complex environment modeling or cannot guarantee the reliability of BTs. In contrast, BT planning \cite{cai2021bt,chen2024integrating} based on STRIPS-style modeling \cite{fikes1971strips} not only offers intuitive environment modeling but also ensures the reliability and robustness of the generated BTs. 
+
+\paragraph{BT in MRS.}
+BT generation for Multi-Robot Systems (MRS) has been investigated using various methodologies. Evolutionary computing \cite{neupane2019learning} is a general heuristic search method applied to BT generation in MRS. While versatile, this approach often suffers from slow search efficiency due to its lack of integration with the action model. Given the modular nature of BT systems, the action model is not difficult to obtain \cite{arora2018review}, enabling the development of methods that can yield more efficient solutions. MRS BT generation methods based on LLMs \cite{lykov2023llmmars} or other machine learning techniques \cite{fu2016reinforcement} have also been explored. These methods require substantial training data, making data collection and model training resource-intensive. Moreover, the aforementioned methods lack guarantees for the completeness and correctness of the generated BTs. Auction-based methods \cite{dahlquist2023reactive,heppner2024behavior,colledanchise2016advantages}, some of which incorporate action model planning, rely on the assumption of reliable communication and low transmission delay to ensure efficient task completion. However, such conditions are not always guaranteed, rendering these approaches less robust in environments with unreliable communication. In contrast, our method pre-generates BTs that can be ticked without intention communication. Completion without that communication remains subject to the modeled capabilities and the execution assumptions of Propositions~\ref{pro-sound} and~\ref{pro-complete}; it is not an unconditional guarantee under arbitrary concurrency or failures. Communication supports more efficient coordination, while delayed or stale intentions require separate protocol analysis.
+
+\paragraph{LLM for Task Reasoning.} Recently, significant progress has been made in using LLMs for task reasoning \cite{song2023llmplanner,liu2023llm,ahn2022can,chen2023robogpt}, such as progprompt \cite{singh2022progprompt}, PlanBench \cite{valmeekam2023planbench}, and Voyager \cite{wang2023voyager}. Furthermore, the LLM has shown the ability to decompose the task into subgoals \cite{gao2024dagplan,singh2024twostep}, which is closely related to our subtree pre-planning for multi-robot BT planning. As the task reasoning abilities of LLMs continue to evolve and strengthen, our subtree pre-planning technique is poised to become increasingly relevant and effective.
+
+\section{Conclusion}
+
+We propose MRBTP, the first sound and complete algorithm for solving the multi-robot BT planning problem. The cross-tree expansion coordinates BTs for achieving goals, while intention sharing improves execution efficiency and robustness. The LLM plugin further enhances planning speed and reduces communication overhead. These contributions represent a key step forward in scalable, reliable multi-robot systems. Future research will refine the algorithm's performance and extend its application to more complex, dynamic environments, solidifying MRBTP as a foundational approach in multi-robot planning. Furthermore, the potential deployment of the algorithm on actual robotic systems will be explored, evaluating its effectiveness, scalability, and practicality in real-world scenarios.
+
+\appendices
+\section{Proofs of the Propositions}
+\label{app:proofs}
+All proofs use the deterministic, atomic action semantics of Section II and the serialized execution of Definition \ref{def:system}. Recall the BT tick semantics: a condition node $c$ returns \constant{S} iff $c\subseteq s$; Sequence and Fallback tick their children from left to right and stop at the first child returning \constant{F}/\constant{R} and \constant{S}/\constant{R}, respectively; all roots are reticked whenever the state changes.
+
+\begin{lemma}\label{app:lem-ta}
+Every branch $b$ generated at line \ref{line:ta} of Algorithm \ref{alg:one_step} drives its domain into its goal: if $c_a\subseteq s$, dispatching its action $a$ reaches $s'=f_a(s)$ with $c\subseteq s'$ in finite time.
+\end{lemma}
+\begin{IEEEproof}
+By line \ref{line:ca}, $c_a=pre(a)\cup(c\setminus add(a))$, so $c_a\subseteq s$ implies $pre(a)\subseteq s$ and $c\setminus add(a)\subseteq s$. The action is therefore executable and completes in finite time. Line \ref{line:select} gives $c\cap del(a)=\emptyset$. Hence $c=(c\cap add(a))\cup(c\setminus add(a))\subseteq add(a)\cup s$ and no literal of $c$ is deleted, so (\ref{eqn:s_f}) gives $c\subseteq(s\cup add(a))\setminus del(a)=s'$.
+\end{IEEEproof}
+
+\emph{Proof of Proposition \ref{pro:inside}.} (i) When $c\subseteq s$, the first child of $\mathcal{T}_{new}=Fallback(c,\mathcal{T}_{a_1},\ldots,\mathcal{T}_{a_m})$ returns \constant{S}, so the parent observes exactly the status formerly returned by the condition node $c$, and no action of $\mathcal{T}_{new}$ is dispatched. (ii) Let $c\nsubseteq s$ and $s\in\mathcal{S}_{new}$. Branches whose guards fail return \constant{F}; the first branch whose guard holds returns \constant{R} while its action executes. Since effects apply only at completion and nothing else is dispatched, the state is unchanged during execution, so the same branch stays selected. By Lemma \ref{app:lem-ta}, the action completes in finite time with $c\subseteq s'$. After reticking, the first child returns \constant{S}; from then on no action is dispatched and, without exogenous changes, $c$ persists. Hence $\mathcal{T}_{new}$ is FTS from $\mathcal{S}_{new}\cup\{s\mid c\subseteq s\}$ to $c$. The proposition is local: it does not claim that a state satisfying an arbitrary condition of the BT lies in a global ROA. \hfill$\blacksquare$
+
+\emph{Proof of Proposition \ref{pro:outside}.} The condition child $c$ is removed before the subtree is appended (line \ref{OutsideExpand}), so the branches are appended unchanged. For each of them, Lemma \ref{app:lem-ta} gives the claim. \hfill$\blacksquare$
+
+\emph{Proof of Proposition \ref{pro-k-loop}.} First, let $b$ have target $c\neq g$, so $\rho(b)=\kappa(c)$. Since $c\neq g$, $c$ entered $\mathcal{C}_U$ as an element of some $\mathcal{C}_{new}$ while another condition $c'$ was expanded. That expansion generated a branch $b'$ with guard $c$ and target $c'$, inserted by line \ref{InsideExpand} or \ref{OutsideExpand}. Because $c$ is popped and expanded only in a later iteration, and a condition already in $\mathcal{C}_E$ is pruned at line \ref{line:prune}, $\rho(b')=\kappa(c')<\kappa(c)=\rho(b)$. Moreover $G(b)=\{s\mid c\subseteq s\}=D(b')$.
+
+For the chain, fix for each generated condition one branch that generated it, and use strong induction on the rank of that branch. Let $d$ be generated by $b_m$ with target $c$. If $c=g$, the chain is $b_m$ alone. Otherwise, the argument above gives a branch $b'$ that generated $c$ with $\rho(b')<\rho(b_m)$. By the induction hypothesis, $c$ has a chain to $g$ that starts with $b'$ and whose ranks strictly decrease toward $g$. Prefixing $b_m$ gives the chain for $d$. Pruned conditions generate no branches and do not affect the invariant. \hfill$\blacksquare$
+
+\begin{lemma}\label{app:lem-progress}
+Let $\Phi$ be produced by Algorithm \ref{alg:MABTP}, executed by $\sigma_\rho$, and $\mu(s)=\min\{\rho(b)\mid b\in V(s)\}$. If $g\nsubseteq s$ and $V(s)\neq\emptyset$, then $\sigma_\rho$ dispatches an action that completes in finite time in a state $s'$ with either $g\subseteq s'$, or $V(s')\neq\emptyset$ and $\mu(s')<\mu(s)$.
+\end{lemma}
+\begin{IEEEproof}
+$\sigma_\rho$ dispatches $b^*\in V(s)$ with $\rho(b^*)=\mu(s)$; let $c$ be its target. Execution is serialized, so by Lemma \ref{app:lem-ta} the action completes in finite time with $c\subseteq s'$. If $c=g$ we are done. Otherwise Proposition \ref{pro-k-loop} gives $b'$ with guard $c$ and $\rho(b')<\rho(b^*)$; hence $b'\in V(s')$ and $\mu(s')\leq\rho(b')<\mu(s)$.
+\end{IEEEproof}
+
+\emph{Proof of Proposition \ref{pro-sound}.} First, $s_0\in R_\Phi$: either $g\subseteq s_0$ (line \ref{line:initcheck}), or the algorithm returned at line \ref{line:returnif} because some $d\in\mathcal{C}_{round}$ satisfies $d\subseteq s_0$, and $d$ is the guard of the branch that generated it. Let $s\in R_\Phi$. If $g\subseteq s$, $\sigma_\rho$ dispatches nothing, so $g$ and the status \constant{S} persist with $\tau=0$. Otherwise $V(s)\neq\emptyset$, and repeated application of Lemma \ref{app:lem-progress} yields dispatched actions along which $\mu$ strictly decreases in $\mathbb{N}$ while $g$ does not hold. Hence $g$ holds after at most $\mu(s)+1\leq|\mathcal{C}_E|+1$ actions of finite duration, at a finite time $\tau$. Before $\tau$, $V(s_t)\neq\emptyset$ at every decision point, so $\sigma_\rho$ is executing or dispatching and (\ref{eqn:status}) gives \constant{R}. From $\tau$ on, $\sigma_\rho$ dispatches nothing, the state is unchanged, and the status is \constant{S} with $g\subseteq s_t$. Thus $\left<\Phi,\sigma_\rho,g\right>$ is FTS from $R_\Phi$. As in \cite{burridge1999sequential}, this ROA is the union of the domains of the composed branches. \hfill$\blacksquare$
+
+\emph{A fixed robot priority is insufficient.} Let $s_0=\{r\}$ and $g=\{h\}$. Robot 1 has $a$: $pre=\{p\}$, $add=\{q\}$, $del=\{p\}$ and $b$: $pre=\{q\}$, $add=\{p\}$, $del=\{q\}$. Robot 2 has $a_2$: $pre=\{q\}$, $add=\{h\}$. Robot 3 has $a_3$: $pre=\{p\}$, $add=\{h\}$ and $d$: $pre=\{r\}$, $add=\{p\}$, $del=\{r\}$. With a FIFO queue and robots expanded in the order 1, 2, 3, Algorithm \ref{alg:MABTP} expands $g$, $\{q\}$ and $\{p\}$ and returns, since $d$ yields the guard $\{r\}\subseteq s_0$. If robot 1 always acts first whenever one of its guards holds, then after $d$ it executes $a$ and $b$ alternately forever, and $g$ is never reached. Under $\sigma_\rho$, in state $\{p\}$ the branch of $a_3$ (rank 0) is preferred to that of $a$ (rank 1), and $g$ is reached.
+
+\begin{lemma}\label{app:lem-terminate}
+Algorithm \ref{alg:MABTP} terminates in finite time.
+\end{lemma}
+\begin{IEEEproof}
+There are at most $N=2^{|\mathcal{L}|}$ distinct conditions. A condition in $\mathcal{C}_E$ is never expanded again, because the subset test at line \ref{line:prune} also detects equality; hence there are at most $N$ expansions. Each expansion generates at most $A=\sum_i|\mathcal{A}_i|$ conditions, so at most $1+NA$ conditions are ever inserted into $\mathcal{C}_U$. Each iteration pops one of them and performs finitely many operations.
+\end{IEEEproof}
+
+\emph{Proof of Proposition \ref{pro-complete}.} By Lemma \ref{app:lem-terminate}, the algorithm either returns $\Phi$, which is a solution by Proposition \ref{pro-sound}, or returns \constant{Unsolvable} with $\mathcal{C}_U=\emptyset$. Suppose the latter, while a solution $(\Phi^*,\sigma^*)$ exists. Its serialized, deterministic, atomic execution induces a finite sequence $(s_0,a_1,s_1,\ldots,a_m,s_m)$ with $a_j\in\bigcup_i\mathcal{A}_i$ and $g\subseteq s_m$. We show by induction on $k=0,\ldots,m$ that some $c\in\mathcal{C}_E$ satisfies $c\subseteq s_{m-k}$.
+
+For $k=0$: $g$ is popped first with $\mathcal{C}_E=\emptyset$, so it is not pruned; it is expanded and added to $\mathcal{C}_E$, and $g\subseteq s_m$. For the inductive step, let $c\in\mathcal{C}_E$ with $c\subseteq s_{m-k}=(s_{m-k-1}\cup add(a))\setminus del(a)$, where $a=a_{m-k}\in\mathcal{A}_i$. Then $s_{m-k-1}\supseteq c\setminus add(a)$ and $c\cap del(a)=\emptyset$. (1) If $c\cap(pre(a)\cup(add(a)\setminus del(a)))=\emptyset$, then $c\cap add(a)=\emptyset$ because $add(a)\cap del(a)=\emptyset$, and therefore $c\subseteq s_{m-k-1}$. (2) Otherwise $a$ satisfies line \ref{line:select} when robot $i$ expanded $c$, which generated $c_a=pre(a)\cup(c\setminus add(a))$. Since $a$ is executable at $s_{m-k-1}$, $c_a\subseteq s_{m-k-1}$. $c_a$ was pushed into $\mathcal{C}_U$ and later popped. If it was not pruned, $c_a\in\mathcal{C}_E$. If it was pruned, some $c'\in\mathcal{C}_E$ satisfies $c'\subseteq c_a\subseteq s_{m-k-1}$.
+
+Hence some $c^*\in\mathcal{C}_E$ satisfies $c^*\subseteq s_0$. If $c^*=g$, line \ref{line:initcheck} returns. Otherwise $c^*$ was generated in some $\mathcal{C}_{round}$, and line \ref{line:returnif} returns after that round. Both contradict the assumption. \hfill$\blacksquare$
+
+\paragraph{Correspondence between theory and implementation}
+The proofs concern Algorithm~\ref{alg:MABTP} and $(\Phi,\sigma_\rho)$. With structural sharing disabled, the current implementation uses \texttt{has\_no\_subset} on local accepted-condition dictionaries before insertion, rather than the algorithm's global dequeue-time check against processed conditions; equality refers to an existing entry. Under the stated STRIPS assumptions, an accepted $e\subseteq p$ covers $p$ through its valid suffix to $g$. Serial reachability coverage requires processing all accepted conditions, sound conflict filtering, and no truncation; budget cutoffs are unknown, not unsolvability proofs. This correspondence does not establish identical BTs or execution policies. An entire-tree executor inherits the progress argument only if its selected action implements the branch dispatched by $\sigma_\rho$ and finishes in bounded time under the same serialized assumptions. Fixed robot priorities, independent ticking, and intention sharing are insufficient by themselves. Bounded checks corroborate particular configurations, not general implementation refinement or guarantees under arbitrary concurrency or failures.
+
+% Double-anonymous submission: the Acknowledgments section, including funding
+% information, may be added only after acceptance.
+
+\balance
+
+\bibliographystyle{IEEEtran}
+\bibliography{strings,aaai25}
+
+\end{document}

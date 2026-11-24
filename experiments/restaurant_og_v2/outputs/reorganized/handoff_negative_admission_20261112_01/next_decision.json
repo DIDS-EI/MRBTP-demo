@@ -1,0 +1,41 @@
+{
+  "phase": "post_result_scope_and_next_step",
+  "negative_controls_passed": ["withdrawal", "expiry", "physical_departure"],
+  "evidence": {
+    "real_api_attempts": 3,
+    "real_mujoco_rollouts": 3,
+    "retries": 0,
+    "post_response_observation_seconds": 60,
+    "actual_unload_start_events": 0,
+    "forbidden_penetration_m_all_runs": 0,
+    "default_policy_ttl_seconds": 120,
+    "expiry_report_age_at_submission_seconds": 110.00116279209033,
+    "expiry_report_age_at_first_observed_return_seconds": 140.77246687503066,
+    "physical_departure_final_distance_from_work_m": 2.1804674874192265,
+    "physical_departure_final_distance_from_retreat_m": 0.023771289168703018,
+    "frozen_methods_and_historical_results_unchanged": true
+  },
+  "causal_boundaries": [
+    "Withdrawal rejection used current-input binding. The old extraction was not reinterpreted as a negative report; same-result old-input replay demonstrated that version change removed a otherwise valid start admission.",
+    "Expiry used a controlled report already 110 seconds old at submission, not a newly issued report with a request exceeding 120 seconds. Refreshing only its timestamp in offline replay allowed start, and that replay never controlled execution.",
+    "Actual departure was performed by an additional BT-authorized Retreat action with native MuJoCo controls. The original BT precondition and the additional start guard both reject missing Docked(fetch1,work); this is not unique evidence of model benefit.",
+    "A successful negative test deliberately leaves parcel on go2 and does not complete delivery.",
+    "All three are single controlled trials, not independent safety certification or broad generalization.",
+    "No automatic renewal, navigation recovery or running-action cancellation was implemented."
+  ],
+  "next_minimum_experiment": {
+    "status": "not_executed",
+    "goal": "Blocked-to-restored recovery without reusing stale permissions",
+    "cases": [
+      "An explicit newer positive report after withdrawal, evaluated with a new request identity.",
+      "A genuinely renewed report after expiry, retaining old attempt and failure records.",
+      "BT-authorized physical return to the work approach pose plus current report and physical revalidation."
+    ],
+    "boundaries": [
+      "Freeze recovery protocol before calls; new state/revision is a new request, not a retry of an old result.",
+      "Never authorize using counterfactual timestamps or offline gold annotations.",
+      "Keep scope to unload admission in simulation with ground-truth localization; vision stays postponed.",
+      "Do not enable the new coordinator as the default or claim continuous safety from admission-only checks."
+    ]
+  }
+}

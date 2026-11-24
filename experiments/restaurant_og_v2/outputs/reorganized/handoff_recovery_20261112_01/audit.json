@@ -1,0 +1,86 @@
+{
+  "audit": "passed",
+  "model_attempts": 6,
+  "recoveries": [
+    {
+      "case": "withdrawal",
+      "recovery_success": true,
+      "physical_success": true,
+      "model_attempts": 2,
+      "errors": [],
+      "requests": [
+        {
+          "phase": "old",
+          "status": "valid",
+          "reason": null,
+          "api_seconds": 54.457582958973944,
+          "simulation_advanced_seconds": 83.58000000039908
+        },
+        {
+          "phase": "new",
+          "status": "valid",
+          "reason": null,
+          "api_seconds": 80.05496154096909,
+          "simulation_advanced_seconds": 140.8200000006724
+        }
+      ],
+      "unload_start_count": 1
+    },
+    {
+      "case": "expiry",
+      "recovery_success": true,
+      "physical_success": true,
+      "model_attempts": 2,
+      "errors": [],
+      "requests": [
+        {
+          "phase": "old",
+          "status": "valid",
+          "reason": null,
+          "api_seconds": 24.265851832926273,
+          "simulation_advanced_seconds": 39.40000000018813
+        },
+        {
+          "phase": "new",
+          "status": "valid",
+          "reason": null,
+          "api_seconds": 63.95739845803473,
+          "simulation_advanced_seconds": 103.26000000049305
+        }
+      ],
+      "unload_start_count": 1
+    },
+    {
+      "case": "physical_departure",
+      "recovery_success": true,
+      "physical_success": true,
+      "model_attempts": 2,
+      "errors": [],
+      "requests": [
+        {
+          "phase": "old",
+          "status": "valid",
+          "reason": null,
+          "api_seconds": 22.21064429206308,
+          "simulation_advanced_seconds": 34.980000000167024
+        },
+        {
+          "phase": "new",
+          "status": "valid",
+          "reason": null,
+          "api_seconds": 22.08681437501218,
+          "simulation_advanced_seconds": 39.600000000189084
+        }
+      ],
+      "unload_start_count": 1
+    }
+  ],
+  "all_recoveries_passed": true,
+  "sources_history_unchanged": true,
+  "limits": [
+    "Three controlled recovery trials, not external validation or safety guarantee.",
+    "Failed old request/cause prevents renewal; failed new request remains failure, never retried.",
+    "Current-version binding invalidates old result even when physical position is restored.",
+    "Limited to unloading start; running-action revocation is not implemented."
+  ]
+}

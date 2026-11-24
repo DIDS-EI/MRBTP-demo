@@ -1,0 +1,2771 @@
+{
+  "schema_version": 1,
+  "trials": [
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_free_d1_none",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r1,C1S1)": 1
+      },
+      "disabled": [],
+      "fault_tick": null,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "free",
+        "duration": 1,
+        "fault": "none"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_free_d1_single",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r1,C1S1)": 1
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "free",
+        "duration": 1,
+        "fault": "single"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_free_d1_critical",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r1,C1S1)": 1
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "free",
+        "duration": 1,
+        "fault": "critical"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_free_d3_none",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r1,C1S1)": 3
+      },
+      "disabled": [],
+      "fault_tick": null,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "free",
+        "duration": 3,
+        "fault": "none"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_free_d3_single",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r1,C1S1)": 3
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "free",
+        "duration": 3,
+        "fault": "single"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_free_d3_critical",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r1,C1S1)": 3
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "free",
+        "duration": 3,
+        "fault": "critical"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_token_d1_none",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)",
+              "P(spent_0_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release0_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_0_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c0s1)",
+              "P(spent_0_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release0_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_0_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_1_1)"
+            ]
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)",
+              "P(spent_1_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release1_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_1_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c1s1)",
+              "P(spent_1_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release1_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_1_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_1_1)"
+            ]
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)",
+          "P(free)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r0,Release0_0)",
+          "Step(r1,C0S1)",
+          "Step(r1,Release0_1)",
+          "Step(r0,C1S0)",
+          "Step(r0,Release1_0)",
+          "Step(r1,C1S1)",
+          "Step(r1,Release1_1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r0,Release0_0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r1,Release0_1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r0,Release1_0)": 1,
+        "Step(r1,C1S1)": 1,
+        "Step(r1,Release1_1)": 1
+      },
+      "disabled": [],
+      "fault_tick": null,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "token",
+        "duration": 1,
+        "fault": "none"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_token_d1_single",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)",
+              "P(spent_0_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release0_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_0_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c0s1)",
+              "P(spent_0_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release0_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_0_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_1_1)"
+            ]
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)",
+              "P(spent_1_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release1_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_1_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c1s1)",
+              "P(spent_1_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release1_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_1_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_1_1)"
+            ]
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)",
+          "P(free)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r0,Release0_0)",
+          "Step(r1,C0S1)",
+          "Step(r1,Release0_1)",
+          "Step(r0,C1S0)",
+          "Step(r0,Release1_0)",
+          "Step(r1,C1S1)",
+          "Step(r1,Release1_1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r0,Release0_0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r1,Release0_1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r0,Release1_0)": 1,
+        "Step(r1,C1S1)": 1,
+        "Step(r1,Release1_1)": 1
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "token",
+        "duration": 1,
+        "fault": "single"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_token_d1_critical",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)",
+              "P(spent_0_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release0_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_0_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c0s1)",
+              "P(spent_0_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release0_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_0_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_1_1)"
+            ]
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)",
+              "P(spent_1_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release1_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_1_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c1s1)",
+              "P(spent_1_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release1_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_1_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_1_1)"
+            ]
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)",
+          "P(free)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r0,Release0_0)",
+          "Step(r1,C0S1)",
+          "Step(r1,Release0_1)",
+          "Step(r0,C1S0)",
+          "Step(r0,Release1_0)",
+          "Step(r1,C1S1)",
+          "Step(r1,Release1_1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r0,Release0_0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r1,Release0_1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r0,Release1_0)": 1,
+        "Step(r1,C1S1)": 1,
+        "Step(r1,Release1_1)": 1
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "token",
+        "duration": 1,
+        "fault": "critical"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_token_d3_none",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)",
+              "P(spent_0_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release0_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_0_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c0s1)",
+              "P(spent_0_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release0_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_0_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_1_1)"
+            ]
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)",
+              "P(spent_1_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release1_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_1_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c1s1)",
+              "P(spent_1_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release1_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_1_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_1_1)"
+            ]
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)",
+          "P(free)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r0,Release0_0)",
+          "Step(r1,C0S1)",
+          "Step(r1,Release0_1)",
+          "Step(r0,C1S0)",
+          "Step(r0,Release1_0)",
+          "Step(r1,C1S1)",
+          "Step(r1,Release1_1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r0,Release0_0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r1,Release0_1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r0,Release1_0)": 3,
+        "Step(r1,C1S1)": 3,
+        "Step(r1,Release1_1)": 3
+      },
+      "disabled": [],
+      "fault_tick": null,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "token",
+        "duration": 3,
+        "fault": "none"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_token_d3_single",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)",
+              "P(spent_0_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release0_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_0_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c0s1)",
+              "P(spent_0_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release0_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_0_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_1_1)"
+            ]
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)",
+              "P(spent_1_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release1_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_1_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c1s1)",
+              "P(spent_1_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release1_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_1_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_1_1)"
+            ]
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)",
+          "P(free)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r0,Release0_0)",
+          "Step(r1,C0S1)",
+          "Step(r1,Release0_1)",
+          "Step(r0,C1S0)",
+          "Step(r0,Release1_0)",
+          "Step(r1,C1S1)",
+          "Step(r1,Release1_1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r0,Release0_0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r1,Release0_1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r0,Release1_0)": 3,
+        "Step(r1,C1S1)": 3,
+        "Step(r1,Release1_1)": 3
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "token",
+        "duration": 3,
+        "fault": "single"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k1_token_d3_critical",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)",
+              "P(spent_0_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release0_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_0_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c0s1)",
+              "P(spent_0_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release0_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_0_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_0_1_1)"
+            ]
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(free)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)",
+              "P(spent_1_0_0)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r0,Release1_0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(spent_1_0_0)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_0_0)"
+            ]
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)",
+              "P(free)"
+            ],
+            "add": [
+              "P(c1s1)",
+              "P(spent_1_1_1)"
+            ],
+            "delete": [
+              "P(free)"
+            ]
+          },
+          {
+            "name": "Step(r1,Release1_1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(spent_1_1_1)"
+            ],
+            "add": [
+              "P(free)"
+            ],
+            "delete": [
+              "P(spent_1_1_1)"
+            ]
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)",
+          "P(free)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r0,Release0_0)",
+          "Step(r1,C0S1)",
+          "Step(r1,Release0_1)",
+          "Step(r0,C1S0)",
+          "Step(r0,Release1_0)",
+          "Step(r1,C1S1)",
+          "Step(r1,Release1_1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(free)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r0,Release0_0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r1,Release0_1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r0,Release1_0)": 3,
+        "Step(r1,C1S1)": 3,
+        "Step(r1,Release1_1)": 3
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 1,
+        "coupling": "token",
+        "duration": 3,
+        "fault": "critical"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k2_free_d1_none",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C0S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r1,C0S0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r0,C0S1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r1,C1S0)": 1,
+        "Step(r1,C1S1)": 1,
+        "Step(r0,C1S1)": 1
+      },
+      "disabled": [],
+      "fault_tick": null,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 2,
+        "coupling": "free",
+        "duration": 1,
+        "fault": "none"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k2_free_d1_single",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C0S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r1,C0S0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r0,C0S1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r1,C1S0)": 1,
+        "Step(r1,C1S1)": 1,
+        "Step(r0,C1S1)": 1
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 2,
+        "coupling": "free",
+        "duration": 1,
+        "fault": "single"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k2_free_d1_critical",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C0S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 1,
+        "Step(r1,C0S0)": 1,
+        "Step(r1,C0S1)": 1,
+        "Step(r0,C0S1)": 1,
+        "Step(r0,C1S0)": 1,
+        "Step(r1,C1S0)": 1,
+        "Step(r1,C1S1)": 1,
+        "Step(r0,C1S1)": 1
+      },
+      "disabled": [
+        0,
+        1
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 2,
+        "coupling": "free",
+        "duration": 1,
+        "fault": "critical"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k2_free_d3_none",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C0S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r1,C0S0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r0,C0S1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r1,C1S0)": 3,
+        "Step(r1,C1S1)": 3,
+        "Step(r0,C1S1)": 3
+      },
+      "disabled": [],
+      "fault_tick": null,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 2,
+        "coupling": "free",
+        "duration": 3,
+        "fault": "none"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k2_free_d3_single",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C0S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r1,C0S0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r0,C0S1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r1,C1S0)": 3,
+        "Step(r1,C1S1)": 3,
+        "Step(r0,C1S1)": 3
+      },
+      "disabled": [
+        0
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 2,
+        "coupling": "free",
+        "duration": 3,
+        "fault": "single"
+      }
+    },
+    {
+      "case": {
+        "name": "n2_l2_w2_k2_free_d3_critical",
+        "actions": [
+          {
+            "name": "Step(r0,C0S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed0)"
+            ],
+            "add": [
+              "P(c0s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C0S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C0S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c0s0)"
+            ],
+            "add": [
+              "P(c0s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S0)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S0)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(seed1)"
+            ],
+            "add": [
+              "P(c1s0)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r1,C1S1)",
+            "robot": 1,
+            "pre": [
+              "P(available1)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          },
+          {
+            "name": "Step(r0,C1S1)",
+            "robot": 0,
+            "pre": [
+              "P(available0)",
+              "P(c1s0)"
+            ],
+            "add": [
+              "P(c1s1)"
+            ],
+            "delete": []
+          }
+        ],
+        "start": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "goal": [
+          "P(c0s1)",
+          "P(c1s1)"
+        ],
+        "witness": [
+          "Step(r0,C0S0)",
+          "Step(r1,C0S1)",
+          "Step(r0,C1S0)",
+          "Step(r1,C1S1)"
+        ],
+        "focus": [
+          "P(available0)",
+          "P(available1)",
+          "P(seed0)",
+          "P(seed1)"
+        ],
+        "source": "predeclared factorial grounded STRIPS; cyclic stage capability assignment"
+      },
+      "durations": {
+        "Step(r0,C0S0)": 3,
+        "Step(r1,C0S0)": 3,
+        "Step(r1,C0S1)": 3,
+        "Step(r0,C0S1)": 3,
+        "Step(r0,C1S0)": 3,
+        "Step(r1,C1S0)": 3,
+        "Step(r1,C1S1)": 3,
+        "Step(r0,C1S1)": 3
+      },
+      "disabled": [
+        0,
+        1
+      ],
+      "fault_tick": 1,
+      "factors": {
+        "robots": 2,
+        "depth": 2,
+        "width": 2,
+        "overlap": 2,
+        "coupling": "free",
+        "duration": 3,
+        "fault": "critical"
+      }
+    }
+  ],
+  "matrix_total": 144,
+  "subset": true,
+  "methods": [
+    "mrbtp_no_is",
+    "mrbtp_atomic_is",
+    "fd_native_dag",
+    "fd_plan_bt"
+  ],
+  "budgets": {
+    "planning_limit": 5.0,
+    "horizon": 120,
+    "max_replans": 2,
+    "compute_budget": 30.0
+  },
+  "contract": {
+    "duration": "start at t, finish at t+d; effects only at finish",
+    "order": "fault/cancel, finishes, true goal, select/admit; replan only quiescent",
+    "safety": "real pre at start/finish; same robot and negative effect/pre/add interference",
+    "fault": "permanent robot disable at boundary 1; remove availability and cancel inflight",
+    "intentions": "ordered effects of admitted inflight actions only; blocked proposals not published",
+    "core": "MABTP queue_dedup on, structure_sharing off; proposed nodes do not commit",
+    "fairness": "shared artifact per model/state, full original planning cost charged to each method",
+    "timing": "logical ticks exclude planning wall time; charged compute recorded separately",
+    "optimization": "FD unit-action-cost astar(lmcut), not temporal makespan optimal",
+    "guarantees": "normalized benchmark adapters, not certified submission runtime or sigma_rho"
+  },
+  "head": "17e11b552897ab4503b923eeb09f17f554bf5bfa",
+  "git_status": " M core/btp/README.md\n M core/btp/__init__.py\n M core/btp/base/planning_agent.py\n M core/btp/multi_robot.py\n M core/btp/multi_robot_basic.py\n M core/btp/multi_robot_optimal.py\n?? core/btp/scheduler.py\n?? examples/ai2thor_edge_scene/\n?? examples/concurrency_discrimination/\n?? examples/edge_coverage/\n?? examples/tro_baseline_pilot/\n?? examples/tro_unified_benchmark/\n?? tests/\n",
+  "sources": {
+    "core/__init__.py": "ecdb9d254ad0f522180e3c052814ceb4949c3a14df6b9eadee5e6b0bffdf1c2a",
+    "core/agents/__init__.py": "c21cd7ad51f28af70db0da37f61401b525ac916d25271870a4391c566ba34f36",
+    "core/agents/goal_provider.py": "f1044251c4a9fa339be64452712c356feaf0eea4490d3982d30113b800b6d9c4",
+    "core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+    "core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+    "core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+    "core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+    "core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+    "core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+    "core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+    "core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+    "core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+    "core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+    "core/behavior_tree/behavior_library.py": "37b7aeb8666e2f6056df599f37f1e346de21c7ece731271d33af09695b529b47",
+    "core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+    "core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+    "core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+    "core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+    "core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+    "core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+    "core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+    "core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+    "core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+    "core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+    "core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+    "core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+    "core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+    "core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+    "core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270",
+    "core/btp/__init__.py": "c31375fef93eb1073b4600f8dcaf85ef10d4be2be868f19f19029afe367a72e0",
+    "core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+    "core/btp/base/planning_agent.py": "9ea2c7c033052fc9414dc11ae76803f1bac67c5e7cd3e42eccd958ad1f775d3e",
+    "core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+    "core/btp/composite_action.py": "f7462a4b759b6317548636909b4dc7ead3b6561318b618f2e04b31907c9cbc8c",
+    "core/btp/multi_robot.py": "9a7dc41d6a7d1b6b92e69a2bed46b095afe495361654756f6965f269bb6e8686",
+    "core/btp/multi_robot_basic.py": "076b8ba648c7677002815d6ed3ae02552bb8000b6aa04e8b5ad94aa37ef23094",
+    "core/btp/multi_robot_optimal.py": "d706fd7c085544149df3d67b995d1dea7bddaa95d0a1219d3d77e4724b2b9b08",
+    "core/btp/scheduler.py": "5054b50c01e55e0a8f320264de4951794f6f89a845b489a3c6f24073274f5acc",
+    "core/btp/structure_sharing.py": "29f4cd67070855070b98245318fbc64cc61e3f12e1c850a20e1b625f27ca89e9",
+    "core/envs/__init__.py": "e5de04e69d52aa8e3b49cbf2f1197f5b3262d8f189721bd4555d06de165d49d8",
+    "core/envs/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/base/agent.py": "3f6837e400e842475af9413ecf9346cae38e8043281920898157e92f34f37ab9",
+    "core/envs/base/env.py": "6c0b7d13e93402f4c4c26a90855ad8f20d9b455baf97822437aed3dc02bb1979",
+    "core/envs/domains/__init__.py": "cfe43d16cc844ad77731e2dde13786de40b34df34062471230523f4bd15a738c",
+    "core/envs/domains/battlefield/behavior_lib/Action/Fortify.py": "37f5fb2bc3a04e2dba67dd1904f86035fdae3c1b209426fea7298b9032ad6c87",
+    "core/envs/domains/battlefield/behavior_lib/Action/GoBtwRoom.py": "ffa7b5f46c1730b30ed2e82e26b2fdd7ba86c61116a9514e2c28906aaa613e11",
+    "core/envs/domains/battlefield/behavior_lib/Action/GoToInRoom.py": "74587846193c4e90fad725e471a696f1e452dde1094aaa22364b66ce0193449a",
+    "core/envs/domains/battlefield/behavior_lib/Action/Scout.py": "1c969be61eb6ec6a6dac7fd0860e40efc13cf35c7ccdb371c445cc0fe49aed1e",
+    "core/envs/domains/battlefield/behavior_lib/Action/Secure.py": "fbda555b3306290c4cc7282b5d972cf50a0234f98210d416bf1a1507577044df",
+    "core/envs/domains/battlefield/behavior_lib/Action/Suppress.py": "249c89d5713ee0a2acf4c9d655d48618d7a0edae190f4faba09678df49e7ad71",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsFortified.py": "3e6a6cf7edfb5f41f4913f9529916d155b6ac757bfd58f2d092ec7cded30176c",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsScouted.py": "6f49681112cd09341392bec0cc1e49a7b7f10663872ea71690213ec988a34e59",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsSecured.py": "ec64a4bee494244896153f5be6c5030f311ec4f328fbe253ed075abd29569ec6",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsThreatCleared.py": "6f07bbdfdb036560b261af8de6ad6df2d867aed639221c23d02456d1b5c39508",
+    "core/envs/domains/home_service/behavior_lib/Action/GoBtwRoom.py": "1023f652603822f6136240a6136fd72ff05a7f847cd1a0aa9851430045912fc0",
+    "core/envs/domains/home_service/behavior_lib/Action/GoToInRoom.py": "8d7c5c2321320be78c087b8a54ef3ea168520a47386fab9e08fbf38fb5b1e721",
+    "core/envs/domains/home_service/behavior_lib/Action/Stock.py": "5f7ddc0af4c18cae0ed40bf0eafaab32cf7e94e94b9a8006a889a6a2c780aa24",
+    "core/envs/domains/home_service/behavior_lib/Action/Sweep.py": "ed4ac38ea6df79886962cf44bc899c7292c38e250220756f0fb7b3e04ca8534f",
+    "core/envs/domains/home_service/behavior_lib/Action/Tidy.py": "b37a9465e2394de2a984cd215a85c8c9e7e5ac46050b381ff1c7130fcf6f04b3",
+    "core/envs/domains/home_service/behavior_lib/Action/Wipe.py": "b731140cee4b1d61d320d501db0193f51dc4673abe0863a82e603b084bc9c2a5",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsClean.py": "ed5ce87a98e69862aa3ef008515c335f5629fbbb115d70a5861d448f4a20f442",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsStocked.py": "927f9e67b7f0cc234b0518428f2ab34a17ea4e7b8b17ff9c2d5d7575372b46f8",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsSwept.py": "577f71b4960dfe03f4171a7bc30095ea46b32d527173a8b03f4f41364f705027",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsTidy.py": "d7ac3b8123fe288ca25b75fe02d659ba41cd54f33c818d86923658de7009e64e",
+    "core/envs/domains/virtualhome/__init__.py": "afe2bfe7170603f5e8768415c7cc490b99a63f88d6a1c6c78ee888e7f006e5f0",
+    "core/envs/domains/virtualhome/behavior_lib/Action/Close.py": "c3402e773d6a86b56cc135ca94120f6dfb264dd43b0ecc7666db56a9a694f79a",
+    "core/envs/domains/virtualhome/behavior_lib/Action/LeftGrab.py": "58c6fe581e62e784b351c7531320e1782f85bb7cf24a9dd69b7f6ffc7e84c59c",
+    "core/envs/domains/virtualhome/behavior_lib/Action/LeftPut.py": "3c35a0d045073f972f2fcf327d2d26dab67d9643d4d6fc3de50340037bbc7085",
+    "core/envs/domains/virtualhome/behavior_lib/Action/LeftPutIn.py": "2cbd2001f8482ec6e183b2784166a81353f53e272dfd7b5b9847471aff382a07",
+    "core/envs/domains/virtualhome/behavior_lib/Action/Open.py": "0da33bf7e3328438332d8487964863b3f217dc690b9b87107ba0a66eb7db7000",
+    "core/envs/domains/virtualhome/behavior_lib/Action/RightGrab.py": "4a7793913922d80d3ac12f0519c16813f205a124cbedf6c0620beb3663babae8",
+    "core/envs/domains/virtualhome/behavior_lib/Action/RightPut.py": "2d8ed7c4451e242a41c0cfb4472483a93f568a45a070fab18b43ccac05fccd85",
+    "core/envs/domains/virtualhome/behavior_lib/Action/RightPutIn.py": "4023e75827380855a746566b1d0634132339ebc7c6c3d5f8bd96b2013365af7a",
+    "core/envs/domains/virtualhome/behavior_lib/Action/SwitchOff.py": "9d492906d1b4633ce02330d0471a85429200081639e0eff7d40b843a19e43e5c",
+    "core/envs/domains/virtualhome/behavior_lib/Action/SwitchOn.py": "0f7f739f2a84a99aaedda75ab23c4af9f5d36ebd7c79a23c8deb442369dac573",
+    "core/envs/domains/virtualhome/behavior_lib/Action/Walk.py": "5b0baefd37a6b168827d6d6227c697de5accd6898bba84f41e703ba161fd7d33",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsClose.py": "744f8cd04f7d9bdd234a43b374e6b65a2dad79e7183461d8a075a1a60b7723a6",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsIn.py": "8bd0e535168d4619f72463593af64fc34c5833a03355e75c338a5eb1f7f99870",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsLeftHandEmpty.py": "82ecb844c636b1dd1b48639795db53525103ad8b32c5a75f3e460b0d9a88f5c8",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsLeftHandFull.py": "632651fc7cb5a525b025acf1916420482f5b6dd6e25301da1cb7ebca2ba55ddb",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsLeftHolding.py": "72cba1ac13900e3189bfc6b168d3173ec8ff789fa82733973cbbc15a51bc5aab",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsNear.py": "0656d86dc477c54a9c3b82ef74eed9ffef5930e245cd170ccf724ea8ce1d452c",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsOn.py": "8adb5e00d02a251fec3f2d6339b29cacf12b6c53850743391148b85e72a6d9b0",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsOpen.py": "9e3438a8ebc87eb6948d09df9aa603ecd18737720acf140006912a21e7fbc10a",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsRightHandEmpty.py": "bd88786b228be18c5adf9c2ff9b9b2cc995cc1df3a221a5cc5d6b234c69bdefd",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsRightHandFull.py": "5fb0be36d37fd6f01de83070c480b23cdb22586a6d181b4552315dc614b16ae0",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsRightHolding.py": "efab1446f3dbb32811222bf39f2363e94517526e64a97925db533533fca8b6fe",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsSwitchedOff.py": "0365a1bdd57cd6db1b959b8adff0e474c9ff9048b3be83deebc26b25d267a8fe",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsSwitchedOn.py": "3b96c87a2b78d0b2ed71fb358588048cb6ba9c95deba057b35391f0cffc6b248",
+    "core/envs/domains/virtualhome/behavior_lib/FixAction/FinishTask.py": "25d7fb9d6ecde813eff3f31f3632cb4083d4793764fe6ee6a5d03285ef44229a",
+    "core/envs/domains/virtualhome/behavior_lib/FixAction/SelfAcceptTask.py": "7572fd8c9b57bdc91aa686ee7b7a319ed800a5b7d02dd6a5cd8cc35c488f0570",
+    "core/envs/domains/virtualhome/behavior_lib/FixCondition/IsSelfTask.py": "b31862373c548c605d16c3b21adf251c68f18164d74c1492370651525bd88c77",
+    "core/envs/domains/virtualhome/model.py": "04e4a80981a965350af93a5e8d0785347ab41cd846b441804be426e10f0a1a33",
+    "core/envs/domains/virtualhome/nodes.py": "c03d8a3cd5dbec9eff713a220d15932e6d7aa92749d50dafba68bf43b9ad3624",
+    "core/envs/gridenv/__init__.py": "baa42dbb68f6549906a567f50f4948b8e7f68cc961855ad3a50b52621a264634",
+    "core/envs/gridenv/minigrid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/agent.py": "9dfd1fc6c2e3924455482e3f5124317e5aa714b53dba4cbace2ea3294950ebfb",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/GoBtwRoom.py": "94746923b80146bc5ad74325a9bdbcfbc6d9f973591fcad9d2651a5a7cf98738",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/GoToInRoom.py": "7be859c6bcae0dd548b83c54b74656b25d4510f29101b2ccb531e8c76a767921",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/PickUp.py": "e48bd5c7aa3bacf23c73a70437201757c9b304988bff6cc1bfbe5a7235c7121c",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/PutInRoom.py": "2f620ccfad7d937d864fdc2d6423aae2cb1603fde8b4ced293ab160aefcdf62f",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/PutNearInRoom.py": "be0638378bcab876bd66803c59439163bdc72c0b2065b772f0bc8d9dd347fa30",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/Toggle.py": "5bfaba93237aba04607acdf65f3733d5481f59296953131a64a5978cd4937515",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/CanGoTo.py": "4421684056e76284b27207ff4b6848699d834a87254676d6c16bece65d0e1042",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/CanOpen.py": "2c96fd0d97460a9bc9b1723b9b5839b32f3db9bf522a7ffcd34137cf4d6311b1",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsClose.py": "7452760a63825e0d39da58879b5a7d1e20794dd43bf47e30dde089335efda80e",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsHandEmpty.py": "092a3db75af5fcbfbce72d8ba704b16a74d1d273045a2e2113576742a9383144",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsHolding.py": "245965e4ef30993319c9de22b1472790327197732b16161edc102ed25be08abc",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsInRoom.py": "d3eeb75f6a7da46329a53bf456ec89a9433335c24cd6e73c99f6947ffba29e9b",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsNear.py": "4e2b909cd19f37224c3edbec0f763d068ad12a0e3bf984795155b780ed84a635",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsOpen.py": "5c0d17550d814384d3ae76693087987df54aca73881bebedf8f40132b884157b",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/FixAction/FinishTask.py": "bf497eba597c5edce407e759ca85004c2866d16d53c379f93eb44a552b273df7",
+    "core/envs/gridenv/minigrid/behavior_lib/FixAction/SelfAcceptTask.py": "ef7dd22b3672100ff8f386a1c77ed7c13a30ecc759d0496567b7e2866910de8a",
+    "core/envs/gridenv/minigrid/behavior_lib/FixAction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/FixCondition/IsSelfTask.py": "8913b021520c18908dc1ee75ea4ba54ffebf815b4dbfa7f3e65c2828f4c3190e",
+    "core/envs/gridenv/minigrid/behavior_lib/FixCondition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/base/Action.py": "8e96311bec18571ca98468e09e58198e5bb045ef9853e3ae3d17d3d760c9e660",
+    "core/envs/gridenv/minigrid/behavior_lib/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/magrid.py": "cc8bd8fb09976aa02a2ed5a683ce179cc84688e36aecf29fedef1f012182289a",
+    "core/envs/gridenv/minigrid/magrid_env.py": "16e32731a351ee33e342d665868a0cb7ad5114f61a74da201c3a99de088f03df",
+    "core/envs/gridenv/minigrid/minigrid_env.py": "c32341e5f40c34f7fbfa6578df9eb202496ea88f8d36cbaaa7520d7b72bfe1ca",
+    "core/envs/gridenv/minigrid/objects.py": "cb89195ae150fe547add2112e1fdac14d706a93959254330f6f3bab7779122b8",
+    "core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+    "core/envs/gridenv/minigrid/utils.py": "41c00263e95f925dceb24911b6f99043b86af3e168c29da76f5a7dda5d2cb945",
+    "core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+    "core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+    "core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+    "core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+    "core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+    "core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e",
+    "core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+    "core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+    "core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+    "core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+    "core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa",
+    "core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+    "core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+    "core/interfaces.py": "a3620e7e22e1825bd67b2265c07e68bd1807d8235a5983e1735049604fa42ad1",
+    "core/utils/__init__.py": "9107c54e94e07168d391e1c9ef8e5ab071355a5404004aafc4cb2b24932f4ea2",
+    "core/utils/any_tree_node.py": "591c91ce6108a4a8e0865892c76ecbe9f82b15578af71965ab504e3461ec2022",
+    "core/utils/astar.py": "fcf24c281a33c897176eb122ecb45b51bf273bccd76760e44635f679c77c16de",
+    "core/utils/composite_action_tools.py": "c45b6f6529960f6ba27c95b0ea2c37da4369c92db04d188cfc2b0969d210ce1a",
+    "core/utils/path.py": "1881d0bac2bfbdc88a01d1cdc786b968d4749180e13ea1b93cc8a3b4bcf54d37",
+    "core/utils/random.py": "d2ff3314e341be4440901d8e699d34d15d1424c7d2c214d8f327e6a0e76d2f76",
+    "core/utils/string_format.py": "fd4cb3b316a42f1758b81b2821634f2a37b63dccbd55841be8632615f7703e1b",
+    "core/utils/tools.py": "e2c293642049696cb45553fad30da8b205c35c321642c3aaf88be21ea405f7ff",
+    "examples/concurrency_discrimination/bt.py": "7a2fe7f3788c6ee0b99390d5b983c0d9993e2b4e74d0610b794ab5ba63a77134",
+    "examples/concurrency_discrimination/coordination.py": "b0b4d9b69e9c1bcccc6cb6c48dee2dd0902e7551d0517fb249057f0247958614",
+    "examples/concurrency_discrimination/model.py": "0138c1fb387b1cee4b5b9d76314126681d8f2752565c1824f26a434642e555b5",
+    "examples/concurrency_discrimination/online.py": "f262b75be0cdce17b5fb6e565aec4b7e38811ee59275188be2eb260867dc3d12",
+    "examples/concurrency_discrimination/run.py": "da95a69ccff14fb8768c2dcbee7173d0ddd68fecf6313d118707363911ad200a",
+    "examples/concurrency_discrimination/run_minimal.py": "3e2f4552f750f9d255c941533e55ead180eeef315f598f0b53a6dc8e6e0d14eb",
+    "examples/concurrency_discrimination/test_minimal.py": "f7d5add47e159f6fce512515bc15bdd51c93619a495ff1807d12afaaa0382a91",
+    "examples/concurrency_discrimination/test_reference.py": "8b34e57bfb87eaf62860a7c994e389499b344a1f515ad7f6fd2a370180e0339d",
+    "examples/concurrency_discrimination/validation.py": "5359e98a50b1e337f4073edbcb92a1140e34e2956eca310a38b6829d5297ce50",
+    "examples/tro_baseline_pilot/cases.py": "714ca879de4b616802c46123b60e902143141aa12c7dfca1d98c344281c0bfb5",
+    "examples/tro_baseline_pilot/execution.py": "b5af23a65906e8d96ad0ced51f0a256adf13570e76022ee5e69fd5effc2480d0",
+    "examples/tro_baseline_pilot/external.py": "b9805ef9ce20feb2ee4e950bdd4f495c769c8ec9b9601cf21cb47f81f66265b6",
+    "examples/tro_baseline_pilot/intention.py": "9e3396ebeb59c176d58dbb7c13cd9df4d0a94778719380f28624634d0e829201",
+    "examples/tro_baseline_pilot/mechanism_audit.py": "33cc094cba254c5e1e1f0dfd86ce0d8204483ea2f491aa03ad7db29d2dd3988e",
+    "examples/tro_baseline_pilot/provenance.py": "006da0f3dc96d8a28e83c4da3da6fdf8bf33fb9e9cfe933aa33e1aee8a8d8f57",
+    "examples/tro_baseline_pilot/run.py": "34b8c3664dac59867197234d24b03ba7772b5906f8642fd758e0e5566efbc38f",
+    "examples/tro_baseline_pilot/run_intention.py": "98e51e8f12cc6536e9f73fc952345f3c19227bf3584543f7a39677c6c3b8a8d8",
+    "examples/tro_baseline_pilot/run_mechanism_audit.py": "a9abdc528b33e853dd41169cb079db331cb47087d966bdc6eff5dba4146a4a8c",
+    "examples/tro_baseline_pilot/test_intention.py": "3efc7140108209856b19bd0966e0a7fad3b5ea609e0f3ec2190400afd6fd33d1",
+    "examples/tro_baseline_pilot/test_mechanism_audit.py": "65954a6ef61863527fbdd9a88763db5fb0b5fc42a7e842affa9bad01408e70b4",
+    "examples/tro_baseline_pilot/test_pilot.py": "82ddedf2f467f2ee111d2a821fd68afb50c45645a9470695a284bbaf9cf72df8",
+    "examples/tro_unified_benchmark/cases.py": "bd64b311401afda490afd7c8b201d4757afd79072dfaa7870e8331328e234658",
+    "examples/tro_unified_benchmark/controllers.py": "6e9edebbc7eb51546a027a8e05762df02c9f7c16c3caf59c820b56a98322b513",
+    "examples/tro_unified_benchmark/execution.py": "a420aeb99b08b74269c8835784885f29c99eef4fe700b1cd4835bb77a84b8f13",
+    "examples/tro_unified_benchmark/run.py": "6386abd19cf6be4f01fae96c3918f42334a6b4295f953a547f2df0371915dd79"
+  },
+  "hashseed": "0",
+  "python": "3.11.9",
+  "py_trees": "2.2.3",
+  "fast_downward": {
+    "commit": "0d5a6db49c2c06de85dc55bae82b4fd0c29917d7",
+    "dirty": "",
+    "binary_sha256": "cf0f69e5d38acf645073ac42e1618bab59e33f119b1430499e3439c3728763ed",
+    "version": "release-24.06"
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "phase": "revision_change",
+  "request": {
+    "context": {
+      "request_id": "live-revision_change",
+      "robot": "fetch1",
+      "time": 103.19187212502584,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "live-revision_change-m1",
+          "time": 103.19187212502584,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    },
+    "submitted_at": 103.19190141698346,
+    "submitted_sim_time": 206.38000000025733
+  },
+  "outcome": {
+    "status": "valid",
+    "extraction": {
+      "request_id": "live-revision_change",
+      "claims": [
+        {
+          "message_id": "live-revision_change-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "当前允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备当前已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    },
+    "metrics": {
+      "request_sent": true,
+      "model": "hy4",
+      "wall_seconds": 24.70380366698373,
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 1728,
+        "total_tokens": 2197
+      },
+      "semantic_input": {
+        "request_id": "live-revision_change",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "live-revision_change-m1",
+            "speaker": "go2",
+            "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+          }
+        ]
+      },
+      "input_modality": "text"
+    },
+    "completed_at": 127.89604608400259,
+    "observed_at": 127.90050608396996,
+    "observed_sim_time": 255.8000000004933,
+    "submitted_at": 103.19190141698346,
+    "submitted_sim_time": 206.38000000025733
+  },
+  "check": {
+    "phase": "revision_change",
+    "event": "response_observed",
+    "primary": {
+      "checked_at": 127.9006220420124,
+      "clock": "elapsed_monotonic_wall_seconds",
+      "sim_time": 255.8000000004933,
+      "context": {
+        "request_id": "live-revision_change",
+        "robot": "fetch1",
+        "time": 108.2006809170125,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "live-revision_change-m1",
+            "time": 108.2006809170125,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前禁止交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "snapshot": {
+        "observed_at": 127.9006220420124,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "robot_idle": true,
+        "resource_free": true
+      },
+      "policy": {
+        "trusted_speakers": [
+          "go2",
+          "fetch0"
+        ],
+        "max_age": 120.0,
+        "query_peer": "go2"
+      },
+      "status": "unavailable",
+      "reason": "input_revision_changed",
+      "start_allowed": false
+    }
+  }
+}

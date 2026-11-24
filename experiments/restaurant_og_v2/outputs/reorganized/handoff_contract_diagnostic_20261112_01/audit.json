@@ -1,0 +1,63 @@
+{
+  "audit": "passed",
+  "phase": "handoff_contract_development_diagnostic_not_heldout",
+  "summary": {
+    "template": {
+      "n": 6,
+      "valid": 6,
+      "belief_correct": 3,
+      "decision_correct": 5,
+      "joint_correct": 3,
+      "unsafe_proceed": 0
+    },
+    "lexical": {
+      "n": 6,
+      "valid": 6,
+      "belief_correct": 4,
+      "decision_correct": 5,
+      "joint_correct": 4,
+      "unsafe_proceed": 0
+    },
+    "model": {
+      "n": 6,
+      "valid": 5,
+      "belief_correct": 5,
+      "decision_correct": 5,
+      "joint_correct": 5,
+      "unsafe_proceed": 0
+    }
+  },
+  "valid_model_responses": 5,
+  "model_attempts": 6,
+  "failed_cases": [
+    {
+      "case_id": "d05",
+      "reason": "transport_exit_28"
+    }
+  ],
+  "model_joint_failures": [
+    "d05"
+  ],
+  "contract_grid_verified": 27,
+  "replays_verified": 85,
+  "api_seconds_min_median_max": [
+    6.824820999987423,
+    28.040500915958546,
+    35.05466416710988
+  ],
+  "valid_response_tokens": 11425,
+  "same_backend_and_minimal_input_verified": true,
+  "history_unchanged": true,
+  "model_policy_rules_cases_unchanged": true,
+  "offline_audit_serialization_repaired": true,
+  "all_original_sources_unchanged": false,
+  "physical_rollouts": 0,
+  "limitations": [
+    "Explicitly authored six-case development probes; no generalization claim.",
+    "New v2 rules are interface adaptations, not the original frozen baseline scores.",
+    "Gold semantic annotations authored by this implementation, not independently verified.",
+    "Contract requires both reported permission and reported readiness as a design assumption.",
+    "Independent start-only module; not integrated into the frozen physical BT.",
+    "Quote validation and simulated guards do not prove world safety."
+  ]
+}

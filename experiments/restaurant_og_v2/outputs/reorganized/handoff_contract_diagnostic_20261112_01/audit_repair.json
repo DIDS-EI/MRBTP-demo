@@ -1,0 +1,12 @@
+{
+  "file": "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/audit_handoff_diagnostic.py",
+  "manifest_sha256": "1a527ec257f9ff853de7e24df2fa979fc483ca6ede5aad0038dbfadf19075283",
+  "original_sha256": "7bf2b4b3b28fa8f2c0aa46abfd1aa79fb9dc3a98be6d5b18c5d5da4316e1d32c",
+  "current_sha256": "3d8eb539fc2c50f7d64c0f1afc3cd3cb7327ea3bf0f08f301b3c0e0e9e8c8442",
+  "scope": "JSON tuple/list normalization in offline audit only",
+  "failure": "Saved JSON trusted_speakers is an array; in-memory asdict(TrustPolicy) retains a tuple, causing full-object comparison to fail.",
+  "verification_before_repair": "All 17 valid decision objects matched after JSON round-trip normalization; no semantic fields removed.",
+  "model_prompt_policy_rules_cases_scores_and_results_unchanged": true,
+  "original_manifest_and_summary_retained": true,
+  "no_additional_model_requests": true
+}

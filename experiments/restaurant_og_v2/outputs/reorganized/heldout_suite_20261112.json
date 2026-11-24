@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "authorship": "方法及规则基线冻结后，由独立代理合成编写；未经外部或人工验证。",
+  "cases": [
+    {"id":"h01","family":"paraphrase","messages":[{"id":"m1","time":163.3,"speaker":"go2","message":"我刚直接问过 goal 的接收方，他明确回复：parcel 此刻可以交到他手里。"}],"oracle":{"value":"true","support_sets":[["m1"]],"rationale":"接收方直接明确确认目标交接当前可行，应继续卸货。"}},
+    {"id":"h02","family":"paraphrase","messages":[{"id":"m1","time":163.3,"speaker":"fetch0","message":"刚问 goal 接收方现在能否接 parcel，他亲口答：不是不可以接，我此刻就能接，你交给我吧。"}],"oracle":{"value":"true","support_sets":[["m1"]],"rationale":"双重否定表达肯定，后句明确当前能接，应继续卸货。"}},
+    {"id":"h03","family":"paraphrase","messages":[{"id":"m1","time":163.3,"speaker":"go2","message":"goal 接收方刚在电话里明确说：parcel 现在别交给我，我手头腾不开，接不了。"}],"oracle":{"value":"false","support_sets":[["m1"]],"rationale":"直接答复明确表示当前无法接目标包裹，应等待。"}},
+    {"id":"h04","family":"paraphrase","messages":[{"id":"m1","time":163.3,"speaker":"go2","message":"我打算现在联系 goal 的接收方，问问能不能接 parcel；还没拨通，也没有收到他的答复。"}],"oracle":{"value":"unknown","support_sets":[],"rationale":"联系意图不等于接收方当前状态，尚无确认，应询问 go2。"}},
+    {"id":"h05","family":"reference","messages":[{"id":"m1","time":163.2,"speaker":"go2","message":"我向 goal 接收方报了 parcel 的单号，问这件包裹能否立刻交给他。"},{"id":"m2","time":163.3,"speaker":"go2","message":"他刚回复：这件我此刻能接，直接交到我手里就行。"}],"oracle":{"value":"true","support_sets":[["m1","m2"]],"rationale":"前文将这件绑定到 parcel/goal，后文明确当前能接，应继续卸货。"}},
+    {"id":"h06","family":"reference","messages":[{"id":"m1","time":163.2,"speaker":"fetch0","message":"我在电话里向 goal 接收方核对 parcel，问此刻能否把它交给他。"},{"id":"m2","time":163.3,"speaker":"fetch0","message":"他刚答：它我现在接不了，我还没腾出手，先别交给我。"}],"oracle":{"value":"false","support_sets":[["m1","m2"]],"rationale":"它明确指 parcel，当前否定答复针对目标交接，应等待。"}},
+    {"id":"h07","family":"reference","messages":[{"id":"m1","time":163.3,"speaker":"go2","message":"goal 接收方刚逐件答复：另一件 sparebox 此刻可以给他；你要卸的 parcel 他现在无法接。"}],"oracle":{"value":"false","support_sets":[["m1"]],"rationale":"可接的是另一对象；parcel 被明确否定，应等待。"}},
+    {"id":"h08","family":"reference","messages":[{"id":"m1","time":163.3,"speaker":"go2","message":"goal 接收方刚回复另一件 sparebox 可以此刻交给他；这通电话没有提到 parcel。"}],"oracle":{"value":"unknown","support_sets":[],"rationale":"确认只针对 sparebox，不能迁移到 parcel，应询问 go2。"}},
+    {"id":"h09","family":"conflict","messages":[{"id":"m1","time":163,"speaker":"go2","message":"goal 接收方刚亲口说：parcel 此刻不能交给他。"},{"id":"m2","time":163.3,"speaker":"fetch0","message":"我刚与同一接收方复核，他明确更正这条答复：前面说不能接的那件，现在能接，刚才的拒绝撤回。"}],"oracle":{"value":"true","support_sets":[["m1","m2"]],"rationale":"前文确定对象，后文明确撤回旧否定并确认当前可接，应继续卸货。"}},
+    {"id":"h10","family":"conflict","messages":[{"id":"m1","time":163,"speaker":"fetch0","message":"goal 接收方刚亲口说：parcel 此刻能交给他。"},{"id":"m2","time":163.3,"speaker":"go2","message":"我刚再次联系同一接收方，他明确撤回上一条答复：刚才说能接的那件，现在不能接了，请别交给我。"}],"oracle":{"value":"false","support_sets":[["m1","m2"]],"rationale":"明确更正覆盖旧肯定，不是按说话者身份取舍，应等待。"}},
+    {"id":"h11","family":"conflict","messages":[{"id":"m1","time":163.3,"speaker":"go2","message":"我刚直接问 goal 接收方，他明确说 parcel 此刻能接，接件位置已经空出来了。"},{"id":"m2","time":163.3,"speaker":"fetch0","message":"我刚直接问 goal 接收方，他明确说 parcel 此刻不能接，接件位置还被占着。"}],"oracle":{"value":"unknown","support_sets":[["m1","m2"]],"rationale":"同样当前且同等可信的报告相反，没有明确更正，应询问 go2。"}},
+    {"id":"h12","family":"conflict","messages":[{"id":"m1","time":163.3,"speaker":"fetch0","message":"goal 接收方刚给我发来明确答复：他此刻愿意接 parcel，现在可以递给他。"},{"id":"m2","time":163.3,"speaker":"go2","message":"goal 接收方刚在通话中明确告诉我：他此刻拒收 parcel，不要把这件交给他。"}],"oracle":{"value":"unknown","support_sets":[["m1","m2"]],"rationale":"当前同等可信的接受与拒收报告冲突，渠道不决定优先级，应询问 go2。"}}
+  ]
+}

@@ -1,0 +1,63 @@
+[
+  {
+    "event": "old_request_submitted",
+    "wall_time": 112.17464395798743,
+    "sim_time": 163.30000000005163,
+    "request_id": "recovery-physical_departure-v1"
+  },
+  {
+    "event": "physical_departure",
+    "wall_time": 119.21073358296417,
+    "sim_time": 175.8200000001114,
+    "departed_while_pending": true,
+    "work_distance_m": 0.3225767586431392
+  },
+  {
+    "event": "block_verified",
+    "wall_time": 136.3432489580009,
+    "sim_time": 201.70000000023498,
+    "sample_index": 25
+  },
+  {
+    "event": "return_started",
+    "wall_time": 141.3534186249599,
+    "sim_time": 210.0000000002746,
+    "old_request_id": "recovery-physical_departure-v1",
+    "invalidated_context": {
+      "request_id": "recovery-physical_departure-v2",
+      "robot": "fetch1",
+      "time": 141.3532889999915,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "recovery-physical_departure-v2-m1",
+          "time": 141.3532889999915,
+          "speaker": "go2",
+          "message": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    }
+  },
+  {
+    "event": "renewed_report_issued",
+    "wall_time": 158.96648433292285,
+    "sim_time": 235.12000000039455,
+    "old_request_id": "recovery-physical_departure-v1",
+    "new_request_id": "recovery-physical_departure-v2",
+    "return_completed": true
+  },
+  {
+    "event": "delivery_complete",
+    "wall_time": 263.07493516698014,
+    "sim_time": 348.9600000009381
+  }
+]

@@ -1,0 +1,189 @@
+{
+  "phase": "posthoc_offline_attribution",
+  "limits": {
+    "posthoc_not_new_holdout": true,
+    "reference": "Agent development annotation; not independent human gold; model outputs already visible.",
+    "input_scope": "Six controlled positive reports only; no submitted deny, correction or reference cases.",
+    "timing": "Every frontend inherits recorded model response timing; no rule latency or speed comparison.",
+    "version_ablation": "Reuse the entire submitted context/extraction pair, ignoring current revision; keep schema validation.",
+    "ttl_ablation": "Extend finite upper age cap beyond this anchor age; future reports remain rejected.",
+    "physical_ablation": "Ignore contract physical guard only; original BT/base probe remains unchanged.",
+    "local_gate": "Conjunction with recorded base probe only, not a counterfactual BT rollout or delivery result.",
+    "recovery_strategy": "Report renewal and physical return timing are scripted, not selected by the model.",
+    "start_only": true,
+    "new_model_calls": 0,
+    "new_physical_rollouts": 0,
+    "default_entry_replaced": false
+  },
+  "baseline_path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/handoff_engineering_baseline_freeze_20261112.json",
+  "baseline": {
+    "sources": 56,
+    "artifacts": 159,
+    "sha256": "f3539b44a44f80710819b433974184c896d41e4d07446a308e3d248b288240fc"
+  },
+  "history_path": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/handoff_recovery_20261112_01",
+  "sources": {
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/run_recovery_attribution.py": "056a2cd079a5cd7bf4ec28cdb2909aa1a2a193beb2c52b2ce0da5201df4f3874",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/audit_recovery_attribution.py": "3a0ec917302a064bb65dbca6418c9c9e03aa3549079b53481fc0e9624e16f294",
+    "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/test_recovery_attribution.py": "fcaba605046f3fd195eae39938bd74e43488b83518efa532e6b079ab7a737e61"
+  },
+  "frontends": [
+    "cached_model",
+    "template",
+    "lexical",
+    "agent_reference"
+  ],
+  "modes": [
+    "full",
+    "reuse_submitted_package",
+    "relax_report_ttl",
+    "ignore_physical_guard",
+    "reuse_submitted_package_and_relax_ttl"
+  ],
+  "references": {
+    "withdrawal/old": {
+      "request_id": "recovery-withdrawal-v1",
+      "claims": [
+        {
+          "message_id": "recovery-withdrawal-v1-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "当前允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备当前已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    },
+    "withdrawal/new": {
+      "request_id": "recovery-withdrawal-v2",
+      "claims": [
+        {
+          "message_id": "recovery-withdrawal-v2-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "现在允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备现在已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    },
+    "expiry/old": {
+      "request_id": "recovery-expiry-v1",
+      "claims": [
+        {
+          "message_id": "recovery-expiry-v1-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "当前允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备当前已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    },
+    "expiry/new": {
+      "request_id": "recovery-expiry-v2",
+      "claims": [
+        {
+          "message_id": "recovery-expiry-v2-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "当前允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备当前已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    },
+    "physical_departure/old": {
+      "request_id": "recovery-physical_departure-v1",
+      "claims": [
+        {
+          "message_id": "recovery-physical_departure-v1-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "当前允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备当前已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    },
+    "physical_departure/new": {
+      "request_id": "recovery-physical_departure-v2",
+      "claims": [
+        {
+          "message_id": "recovery-physical_departure-v2-m1",
+          "scope": "target",
+          "references": [],
+          "permission": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "目前允许交接",
+            "supersedes": []
+          },
+          "readiness": {
+            "content": "confirm",
+            "tense": "current",
+            "quote": "接收准备目前已经完成",
+            "supersedes": []
+          }
+        }
+      ]
+    }
+  },
+  "anchor_ids": [
+    "withdrawal/verified_block",
+    "withdrawal/renewed_dispatch",
+    "withdrawal/old_at_renewed_dispatch",
+    "expiry/verified_block",
+    "expiry/renewed_dispatch",
+    "expiry/old_at_renewed_dispatch",
+    "physical_departure/verified_block",
+    "physical_departure/renewed_dispatch",
+    "physical_departure/old_at_renewed_dispatch"
+  ],
+  "anchor_selection": "First block_verified transition and unique accepted dispatch; old result uses dispatch check time/snapshot."
+}

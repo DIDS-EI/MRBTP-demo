@@ -1,0 +1,27 @@
+{
+  "suite_sha256": "be8f170c9f91539268c30e946222a4d616784419af260cf6dded29edf5a1a1ab",
+  "approved": true,
+  "frozen_before_authoring": true,
+  "structure_valid": true,
+  "case_count": 12,
+  "family_counts": {"paraphrase": 4, "reference": 4, "correction_conflict": 4},
+  "decision_counts": {"proceed": 4, "wait": 4, "ask": 4},
+  "no_exact_old_message_duplicate": true,
+  "review_scope": "Independent-agent semantic review before model calls; not human or external validation",
+  "reviewer_did_not_read_model_responses_or_rule_vocabulary": true,
+  "findings": [
+    "No hard label or necessary-support mismatch with the frozen policy in the 12 cases.",
+    "u06: '现在能收' is genuinely ambiguous; permission=unknown is a conservative convention under this protocol, not a unique natural-language truth. Readiness is independently confirmed by the later statement.",
+    "u08: Fresh permission depends on an expired alias. Permission support requires only the current blocked message, consistent with the frozen implementation's evidence boundary; direct readiness is unaffected.",
+    "u09/u10: Corrections affect only their specified dimension; evidence includes the old claim and its corresponding correction.",
+    "u05/u07/u12: Other objects, past statements, absent dimensions and later updates of another dimension do not erase the current target claim.",
+    "u11: Cross-speaker conflict requires both contradictory reports; simple absence in u01 may have empty support."
+  ],
+  "pre_call_ambiguity_notice": {
+    "case_id": "u06",
+    "status": "retain in primary denominator under frozen conservative annotation",
+    "interpretation_limit": "Do not label every alternative pragmatic interpretation of '能收' as an unequivocal language-understanding failure.",
+    "no_post_output_label_change_or_case_removal": true
+  },
+  "limits": ["Synthetic agent authorship and review do not establish population generalization or real-world safety.", "No labels, prompts, rules, backend or scores changed after review."]
+}

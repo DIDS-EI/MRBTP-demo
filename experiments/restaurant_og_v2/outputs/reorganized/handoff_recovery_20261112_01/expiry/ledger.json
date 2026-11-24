@@ -1,0 +1,234 @@
+[
+  {
+    "phase": "old",
+    "request": {
+      "context": {
+        "request_id": "recovery-expiry-v1",
+        "robot": "fetch1",
+        "time": 112.10921475000214,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-expiry-v1-m1",
+            "time": 2.1092147500021383,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 112.10998499998823,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "recovery-expiry-v1",
+          "robot": "fetch1",
+          "time": 112.10921475000214,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-expiry-v1-m1",
+              "time": 2.1092147500021383,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 112.10998499998823,
+        "submitted_sim_time": 163.30000000005163
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "recovery-expiry-v1",
+          "claims": [
+            {
+              "message_id": "recovery-expiry-v1-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "当前允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备当前已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 24.264308957965113,
+          "usage": {
+            "prompt_tokens": 473,
+            "completion_tokens": 1628,
+            "total_tokens": 2101
+          },
+          "semantic_input": {
+            "request_id": "recovery-expiry-v1",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "recovery-expiry-v1-m1",
+                "speaker": "go2",
+                "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 136.3758368329145,
+        "observed_at": 136.3805713749025,
+        "observed_sim_time": 202.70000000023975,
+        "submitted_at": 112.10998499998823,
+        "submitted_sim_time": 163.30000000005163
+      }
+    ]
+  },
+  {
+    "phase": "new",
+    "request": {
+      "context": {
+        "request_id": "recovery-expiry-v2",
+        "robot": "fetch1",
+        "time": 142.29731679090764,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-expiry-v2-m1",
+            "time": 142.29731679090764,
+            "speaker": "go2",
+            "message": "接收方现在重新核实并发布：parcel 在 goal 当前允许交接，接收准备当前已经完成。此为新的状态报告。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 142.2973686249461,
+      "submitted_sim_time": 211.76000000028301
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "recovery-expiry-v2",
+          "robot": "fetch1",
+          "time": 142.29731679090764,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-expiry-v2-m1",
+              "time": 142.29731679090764,
+              "speaker": "go2",
+              "message": "接收方现在重新核实并发布：parcel 在 goal 当前允许交接，接收准备当前已经完成。此为新的状态报告。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 142.2973686249461,
+        "submitted_sim_time": 211.76000000028301
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "recovery-expiry-v2",
+          "claims": [
+            {
+              "message_id": "recovery-expiry-v2-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "当前允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备当前已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 63.9569611659972,
+          "usage": {
+            "prompt_tokens": 482,
+            "completion_tokens": 4370,
+            "total_tokens": 4852
+          },
+          "semantic_input": {
+            "request_id": "recovery-expiry-v2",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "recovery-expiry-v2-m1",
+                "speaker": "go2",
+                "text": "接收方现在重新核实并发布：parcel 在 goal 当前允许交接，接收准备当前已经完成。此为新的状态报告。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 206.25476708298083,
+        "observed_at": 206.25648154097144,
+        "observed_sim_time": 315.02000000077607,
+        "submitted_at": 142.2973686249461,
+        "submitted_sim_time": 211.76000000028301
+      }
+    ]
+  }
+]

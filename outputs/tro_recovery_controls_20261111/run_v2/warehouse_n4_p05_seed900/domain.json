@@ -1,0 +1,260 @@
+{
+  "domain": {
+    "name": "warehouse_n4_p05_seed900",
+    "actions": [
+      {
+        "name": "OpenRoom_3(agent-0)",
+        "robot": 0,
+        "pre": [
+          "IsClose(room-3)"
+        ],
+        "add": [
+          "IsOpen(room-3)"
+        ],
+        "delete": [
+          "IsClose(room-3)"
+        ]
+      },
+      {
+        "name": "OpenRoom_1(agent-0)",
+        "robot": 0,
+        "pre": [
+          "IsClose(room-1)"
+        ],
+        "add": [
+          "IsOpen(room-1)"
+        ],
+        "delete": [
+          "IsClose(room-1)"
+        ]
+      },
+      {
+        "name": "MovePackage_0(agent-0)",
+        "robot": 0,
+        "pre": [
+          "IsInRoom(package-0,room-0)",
+          "IsOpen(room-0)",
+          "IsOpen(room-3)"
+        ],
+        "add": [
+          "IsInRoom(package-0,room-3)"
+        ],
+        "delete": [
+          "IsInRoom(package-0,room-0)"
+        ]
+      },
+      {
+        "name": "MovePackage_1(agent-0)",
+        "robot": 0,
+        "pre": [
+          "IsInRoom(package-1,room-1)",
+          "IsOpen(room-1)",
+          "IsOpen(room-2)"
+        ],
+        "add": [
+          "IsInRoom(package-1,room-2)"
+        ],
+        "delete": [
+          "IsInRoom(package-1,room-1)"
+        ]
+      },
+      {
+        "name": "OpenRoom_2(agent-1)",
+        "robot": 1,
+        "pre": [
+          "IsClose(room-2)"
+        ],
+        "add": [
+          "IsOpen(room-2)"
+        ],
+        "delete": [
+          "IsClose(room-2)"
+        ]
+      },
+      {
+        "name": "MovePackage_3(agent-1)",
+        "robot": 1,
+        "pre": [
+          "IsInRoom(package-3,room-3)",
+          "IsOpen(room-0)",
+          "IsOpen(room-3)"
+        ],
+        "add": [
+          "IsInRoom(package-3,room-0)"
+        ],
+        "delete": [
+          "IsInRoom(package-3,room-3)"
+        ]
+      },
+      {
+        "name": "OpenRoom_0(agent-2)",
+        "robot": 2,
+        "pre": [
+          "IsClose(room-0)"
+        ],
+        "add": [
+          "IsOpen(room-0)"
+        ],
+        "delete": [
+          "IsClose(room-0)"
+        ]
+      },
+      {
+        "name": "OpenRoom_3(agent-2)",
+        "robot": 2,
+        "pre": [
+          "IsClose(room-3)"
+        ],
+        "add": [
+          "IsOpen(room-3)"
+        ],
+        "delete": [
+          "IsClose(room-3)"
+        ]
+      },
+      {
+        "name": "MovePackage_2(agent-2)",
+        "robot": 2,
+        "pre": [
+          "IsInRoom(package-2,room-2)",
+          "IsOpen(room-1)",
+          "IsOpen(room-2)"
+        ],
+        "add": [
+          "IsInRoom(package-2,room-1)"
+        ],
+        "delete": [
+          "IsInRoom(package-2,room-2)"
+        ]
+      },
+      {
+        "name": "MovePackage_3(agent-2)",
+        "robot": 2,
+        "pre": [
+          "IsInRoom(package-3,room-3)",
+          "IsOpen(room-0)",
+          "IsOpen(room-3)"
+        ],
+        "add": [
+          "IsInRoom(package-3,room-0)"
+        ],
+        "delete": [
+          "IsInRoom(package-3,room-3)"
+        ]
+      },
+      {
+        "name": "OpenRoom_1(agent-3)",
+        "robot": 3,
+        "pre": [
+          "IsClose(room-1)"
+        ],
+        "add": [
+          "IsOpen(room-1)"
+        ],
+        "delete": [
+          "IsClose(room-1)"
+        ]
+      },
+      {
+        "name": "OpenRoom_0(agent-3)",
+        "robot": 3,
+        "pre": [
+          "IsClose(room-0)"
+        ],
+        "add": [
+          "IsOpen(room-0)"
+        ],
+        "delete": [
+          "IsClose(room-0)"
+        ]
+      },
+      {
+        "name": "OpenRoom_2(agent-3)",
+        "robot": 3,
+        "pre": [
+          "IsClose(room-2)"
+        ],
+        "add": [
+          "IsOpen(room-2)"
+        ],
+        "delete": [
+          "IsClose(room-2)"
+        ]
+      },
+      {
+        "name": "MovePackage_0(agent-3)",
+        "robot": 3,
+        "pre": [
+          "IsInRoom(package-0,room-0)",
+          "IsOpen(room-0)",
+          "IsOpen(room-3)"
+        ],
+        "add": [
+          "IsInRoom(package-0,room-3)"
+        ],
+        "delete": [
+          "IsInRoom(package-0,room-0)"
+        ]
+      },
+      {
+        "name": "MovePackage_1(agent-3)",
+        "robot": 3,
+        "pre": [
+          "IsInRoom(package-1,room-1)",
+          "IsOpen(room-1)",
+          "IsOpen(room-2)"
+        ],
+        "add": [
+          "IsInRoom(package-1,room-2)"
+        ],
+        "delete": [
+          "IsInRoom(package-1,room-1)"
+        ]
+      },
+      {
+        "name": "MovePackage_2(agent-3)",
+        "robot": 3,
+        "pre": [
+          "IsInRoom(package-2,room-2)",
+          "IsOpen(room-1)",
+          "IsOpen(room-2)"
+        ],
+        "add": [
+          "IsInRoom(package-2,room-1)"
+        ],
+        "delete": [
+          "IsInRoom(package-2,room-2)"
+        ]
+      }
+    ],
+    "start": [
+      "IsClose(room-0)",
+      "IsClose(room-1)",
+      "IsClose(room-2)",
+      "IsClose(room-3)",
+      "IsInRoom(package-0,room-0)",
+      "IsInRoom(package-1,room-1)",
+      "IsInRoom(package-2,room-2)",
+      "IsInRoom(package-3,room-3)"
+    ],
+    "goal": [
+      "IsInRoom(package-0,room-3)",
+      "IsInRoom(package-1,room-2)",
+      "IsInRoom(package-2,room-1)",
+      "IsInRoom(package-3,room-0)"
+    ],
+    "robots": 4
+  },
+  "provenance": {
+    "source": "repro.exp_fig4._cell(4,0.5,0)",
+    "allocation_seed": 900,
+    "num_rooms": 4,
+    "target_rooms": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "capability_probability": 0.5
+  }
+}

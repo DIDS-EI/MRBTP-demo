@@ -1,0 +1,115 @@
+{
+  "success": false,
+  "label": "NATIVE INCOMPLETE",
+  "errors": [
+    "Global simulation limit（原生限时运行未完成）"
+  ],
+  "behavior_trees": {
+    "spot": [
+      "spot_grasp_handle",
+      "spot_carry_to_door",
+      "spot_release_on_door",
+      "spot_clear_handoff"
+    ],
+    "r1": [
+      "r1_wait_for_delivery",
+      "r1_face_and_navigate_to_door",
+      "r1_grasp_handle",
+      "r1_carry_to_living",
+      "r1_release_on_living"
+    ]
+  },
+  "assistance": {
+    "weld": false,
+    "adhesion": false,
+    "cargo_gravcomp": false,
+    "runtime_state_write": false
+  },
+  "limitations": [
+    "新短回归不等于历史长程 PHYSICS PASS。",
+    "R1 保留平面位置伺服，不证明轮动力学。",
+    "world 每物理步 forward；旧 Relay 每25步刷新观测，轨迹不保证逐步一致。"
+  ],
+  "continuation_config": {
+    "task": "garden_delivery",
+    "entrypoint": "tasks.garden_delivery.runner:run",
+    "seconds": 4000.0,
+    "requires_explicit_fullrun": true,
+    "resume_controller_cache_supported": false,
+    "note": "从初始化重新完整运行；历史 trajectory 不含控制器缓存，不能据此恢复长程阶段。"
+  },
+  "error_type": "TimeoutError",
+  "simulated_seconds": 2.0000000000000013,
+  "elapsed_simulation_seconds": 2.0000000000000013,
+  "events": [
+    {
+      "t": 0.0,
+      "event": "spot:settle:begin"
+    }
+  ],
+  "paths": {},
+  "stats": {
+    "spot_hold_samples": 0,
+    "r1_hold_samples": 0,
+    "door_supported_samples": 0,
+    "living_supported_samples": 0,
+    "max_static_penetration_m": 0.0,
+    "state_guard_steps": 1000,
+    "execution_state_write_count": 0,
+    "solver_warnings": 0
+  },
+  "bt_index": {
+    "spot": 0,
+    "r1": 0
+  },
+  "bt_status": {
+    "spot": "RUNNING",
+    "r1": "RUNNING"
+  },
+  "spot_steps": 0,
+  "final": {
+    "parcel": [
+      -1.58,
+      -14.0,
+      0.5248922445797832
+    ],
+    "spot_body": [
+      -2.401875493646744,
+      -14.000005475467661,
+      0.44734550577251625
+    ],
+    "base_link": [
+      -0.8499998919703479,
+      0.7500000000014244,
+      0.0
+    ]
+  },
+  "sample_period": 0.05,
+  "observation_forward_period": 0.002,
+  "control_period": 0.002,
+  "model_file": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/garden_delivery_native_smoke_01/scene.xml",
+  "trajectory_samples": 40,
+  "physics_steps": 1000,
+  "source_sha256": {
+    "tasks/garden_delivery/runner.py": "93dabd3387b07e24cab4181d2e0e6f8e2325320187c617f3bf64977f0b702ead",
+    "robots/spot/controller.py": "0b6ce5b374fb1f30e47b7e9483d7b3fe0099bb4dbc84b8ae785750fc1fd14418",
+    "robots/r1pro/controller.py": "3f9c799ebbe520cd72339f8d989e9568bdf2411e6f52c22213ebb8e319aab357",
+    "robots/base.py": "2b869540107b6b9a85f88ef73bb65fc279adda491a1e50ac2f0a6dd75996b994",
+    "robots/types.py": "0de060db7c436ba49f0dc35077d2a5efb5c6f2b30e8e56da948ca07b34baf6b2",
+    "sim/base_world.py": "74d46e071929fbe6c16a7240884e618760c6b689a875bdde9b1f30bef318beb6",
+    "robots/components/spot_mobile_controller.py": "105de655d1604f43b5dcae432c2543d58875757a59aa2bbd8d407fe2b173ed62",
+    "robots/components/r1_mobile_controller.py": "c2d436c2abc21bfd8a0f495fbbde9ef946df6fdda0e05b9b37a19ef81107bcc8",
+    "robots/components/legged.py": "84fb569c599b392fbce25cfcdfcb58ba4897c630e56200c24127d8ca5b7e28fa",
+    "scenes/garden/__init__.py": "f596df7e9ea0962bb1017d1f411741fc58e3dd25ca17bc1c9cc719a2bad06a52",
+    "navigation.py": "80dd66ba512c69f1062d92bcb7a8d1896fe388b7d1974c117add11472553c075"
+  },
+  "model_sha256": "2384bdf0a558610c56cceee8fb49fbd0e7e8eea90b1bb92487eb88bd91982108",
+  "scene_provider": "compiled_snapshot_fallback",
+  "initializer_source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/scenes/garden/__init__.py",
+  "calibration_source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/tasks/garden_delivery/runner.py",
+  "controller_generation": {
+    "spot": 1000,
+    "r1": 1000
+  },
+  "task_nodes_complete": false
+}

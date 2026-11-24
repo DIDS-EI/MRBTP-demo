@@ -1,0 +1,163 @@
+{
+  "id": "og_fetch_go2",
+  "title": "双 Fetch + Go2 分区送餐",
+  "kind": "go2",
+  "carrier": "go2",
+  "baseline": "fetch_go2",
+  "robots": [
+    {
+      "id": "fetch0",
+      "kind": "fetch",
+      "initial": [
+        -2.4,
+        -2.4,
+        0
+      ],
+      "work": [
+        -1.65,
+        -0.72,
+        0
+      ],
+      "retreat": [
+        -2.4,
+        -2.4,
+        0
+      ],
+      "yaw": 1.5707963268
+    },
+    {
+      "id": "go2",
+      "kind": "go2",
+      "initial": [
+        -1.7,
+        1.4,
+        0.39
+      ],
+      "work": [
+        -1.4,
+        0,
+        0.39
+      ],
+      "retreat": [
+        1.9,
+        1.4,
+        0.39
+      ],
+      "yaw": 0
+    },
+    {
+      "id": "fetch1",
+      "kind": "fetch",
+      "initial": [
+        2.4,
+        -2.4,
+        0
+      ],
+      "work": [
+        1.65,
+        -0.72,
+        0
+      ],
+      "retreat": [
+        2.4,
+        -2.4,
+        0
+      ],
+      "yaw": 1.5707963268
+    }
+  ],
+  "stations": {
+    "source": [
+      -2.1,
+      -0.1,
+      0.55
+    ],
+    "goal": [
+      2.1,
+      -0.1,
+      0.55
+    ]
+  },
+  "docks": {
+    "pickup": [
+      -1.4,
+      0,
+      0.39
+    ],
+    "delivery": [
+      1.4,
+      0,
+      0.39
+    ]
+  },
+  "routes": {
+    "go2_to_pickup": [
+      [
+        -1.7,
+        1.4
+      ],
+      [
+        -1.4,
+        1.0
+      ],
+      [
+        -1.4,
+        0
+      ]
+    ],
+    "go2_loaded": [
+      [
+        -1.4,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        1.4,
+        0
+      ]
+    ]
+  },
+  "ground_z": 0.12,
+  "max_load_kg": 0.04,
+  "initial": [
+    "At(parcel,source)",
+    "AtBase(fetch0,start)",
+    "AtBase(fetch1,start)",
+    "AtBase(go2,start)",
+    "TrayEmpty(go2)",
+    "HandEmpty(fetch0)",
+    "HandEmpty(fetch1)",
+    "ZoneFree(load_bay)",
+    "ZoneFree(unload_bay)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "TrayEmpty(go2)",
+    "AtBase(fetch0,retreat)",
+    "AtBase(fetch1,retreat)",
+    "AtBase(go2,retreat)"
+  ],
+  "concurrent_windows": [
+    [
+      "fetch0.NavigateDock(load_bay)",
+      "fetch1.NavigateDock(unload_bay)",
+      "go2.WalkEmpty(pickup)"
+    ],
+    [
+      "fetch0.Retreat",
+      "go2.WalkLoaded(delivery)"
+    ],
+    [
+      "fetch1.Retreat",
+      "go2.WalkEmpty(retreat)"
+    ]
+  ],
+  "pending": [
+    "Fetch移动底座闭环/刹停，不可用旧固定底座脚本冒充",
+    "Go2变向与多点空载步行",
+    "装卸口实体接触和载荷扫掠体"
+  ]
+}

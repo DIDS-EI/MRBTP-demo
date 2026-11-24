@@ -1,0 +1,249 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Restaurant v1 · MRBTP MuJoCo</title><style>:root{color-scheme:dark;--bg:#101821;--card:#192733;--line:#334957;--text:#e7eff5;--muted:#a1b4c0;--accent:#78d7c4;--amber:#e5b86c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFang SC",sans-serif}main{max-width:1180px;margin:auto;padding:46px 24px}h1{font-size:42px;line-height:1.2}h2{margin:0}p{color:var(--muted)}a{color:var(--accent)}.notice{border-left:4px solid var(--amber);background:#24313b;padding:18px;margin:24px 0}.top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.top div,.stats div{background:#14222c;padding:16px;border-radius:9px}.top strong,.stats strong{display:block;font-size:24px;color:var(--accent)}.top em,.stats em{font-style:normal;color:var(--muted);font-size:12px}article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:25px;margin:26px 0}header{display:flex;gap:16px;align-items:center}header>span{font-size:30px;color:var(--amber)}header>b{margin-left:auto;color:var(--accent);font-size:12px}small{color:var(--muted)}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;margin-top:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;background:#0d1821;padding:14px;border-radius:7px;font:12px/1.7 ui-monospace,monospace}.links{display:flex;gap:15px;flex-wrap:wrap}.next{border:1px solid var(--line);padding:22px;border-radius:12px}@media(max-width:720px){.top,.stats,.cols{grid-template-columns:1fr 1fr}main{padding:24px 12px}h1{font-size:30px}}</style><main><small>RESTAURANT V1 / COPIED BASELINE / CONTACT-DRIVEN</small><h1>餐厅更丰富，物理门槛不降低。</h1><p>现有版本原样保留；本目录是独立复制版。8桌餐厅、吧台、餐椅、杯盘和储物区围绕中央异构工作单元。每台机器人仍由MRBTP生成的一棵树驱动。</p><div class="notice"><b>边界：</b>三个任务已经在餐厅碰撞几何中真实运行，但仍是中央短程工作单元；“4/7/8号桌”目前是配送服务台语义，不代表机器人已经从中央通道绕行到每张桌边。Spot从已载货初态开始；无人机使用改装顶部托盘；Fetch底座驻车固定。</div><div class="top"><div><strong>3/3</strong><em>动力学任务通过</em></div><div><strong>8/8</strong><em>餐厅专项测试</em></div><div><strong>3 / 2 / 3</strong><em>每任务机器人/树数</em></div><div><strong>0</strong><em>运行期物体weld</em></div></div><article><header><span>01</span><div><small>restaurant_go2_service · 3 ROBOTS / 3 TREES</small><h2>主吧台出餐 → 双Fetch/Go2 → 4号桌服务台</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="restaurant_go2_service/preview.png" src="restaurant_go2_service/video.mp4"></video>
+        <div class="stats"><div><strong>182.36s</strong><em>仿真时间</em></div><div><strong>4435</strong><em>解码帧 / 25fps</em></div><div><strong>4.32mm</strong><em>最大抓持滑移</em></div><div><strong>0</strong><em>禁止碰撞记录</em></div></div>
+        <p>路线预检：True · 实际轨迹全足迹留在声明通道：True · 初始工作区无碰撞：True · 实际目标满足：True</p>
+        <details><summary>真实 initial / goal / final</summary><div class="cols"><pre>At(parcel,source)
+Clear(goal)
+Docked(go2,pickup)
+Ready(fetch0)
+Ready(fetch1)
+Ready(go2)
+TrayEmpty(go2)</pre><pre>At(parcel,goal)
+Docked(go2,delivery)
+Ready(fetch0)
+Ready(fetch1)
+Ready(go2)
+TrayEmpty(go2)</pre><pre>At(parcel,goal)
+Clear(source)
+Docked(go2,delivery)
+Ready(fetch0)
+Ready(fetch1)
+Ready(go2)
+TrayEmpty(go2)</pre></div></details><details><summary>fetch0 · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(go2,delivery) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2) &amp; TrayEmpty(go2)
+    fallback
+        condition Clear(goal) &amp; Docked(go2,pickup) &amp; On(parcel,go2) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2)
+        sequence
+            condition At(parcel,source) &amp; Clear(goal) &amp; Docked(go2,pickup) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2) &amp; TrayEmpty(go2)
+            action Load(fetch0,parcel,source,go2,pickup)
+</pre><pre>{
+  &quot;name&quot;: &quot;Load(fetch0,parcel,source,go2,pickup)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Docked(go2,pickup)&quot;,
+    &quot;Ready(fetch0)&quot;,
+    &quot;Ready(go2)&quot;,
+    &quot;TrayEmpty(go2)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;Clear(source)&quot;,
+    &quot;On(parcel,go2)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;TrayEmpty(go2)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details><details><summary>go2 · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(go2,delivery) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2) &amp; TrayEmpty(go2)
+    fallback
+        condition Clear(goal) &amp; Docked(go2,delivery) &amp; On(parcel,go2) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2)
+        sequence
+            condition Clear(goal) &amp; Docked(go2,pickup) &amp; On(parcel,go2) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2)
+            action WalkLoaded(go2,parcel,pickup,delivery)
+</pre><pre>{
+  &quot;name&quot;: &quot;WalkLoaded(go2,parcel,pickup,delivery)&quot;,
+  &quot;pre&quot;: [
+    &quot;Docked(go2,pickup)&quot;,
+    &quot;On(parcel,go2)&quot;,
+    &quot;Ready(fetch0)&quot;,
+    &quot;Ready(fetch1)&quot;,
+    &quot;Ready(go2)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;Docked(go2,delivery)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;Docked(go2,pickup)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details><details><summary>fetch1 · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(go2,delivery) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2) &amp; TrayEmpty(go2)
+    sequence
+        condition Clear(goal) &amp; Docked(go2,delivery) &amp; On(parcel,go2) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; Ready(go2)
+        action Unload(fetch1,parcel,go2,delivery,goal)
+</pre><pre>{
+  &quot;name&quot;: &quot;Unload(fetch1,parcel,go2,delivery,goal)&quot;,
+  &quot;pre&quot;: [
+    &quot;Clear(goal)&quot;,
+    &quot;Docked(go2,delivery)&quot;,
+    &quot;On(parcel,go2)&quot;,
+    &quot;Ready(fetch1)&quot;,
+    &quot;Ready(go2)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;TrayEmpty(go2)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;Clear(goal)&quot;,
+    &quot;On(parcel,go2)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details>
+        <p class="links"><a href="restaurant_go2_service/video.mp4">视频</a><a href="restaurant_go2_service/contact_sheet.jpg">关键帧</a><a href="restaurant_go2_service/result.json">物理结果</a><a href="restaurant_go2_service/task_and_actions.json">任务与动作</a><a href="restaurant_go2_service/trajectory.npz">轨迹</a><a href="restaurant_go2_service/scene.xml">MJCF</a></p></article><article><header><span>02</span><div><small>restaurant_spot_return · 2 ROBOTS / 2 TREES</small><h2>侧吧台低门槛 → Spot回收运送 → 7号桌餐具服务台</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="restaurant_spot_return/preview.png" src="restaurant_spot_return/video.mp4"></video>
+        <div class="stats"><div><strong>147.28s</strong><em>仿真时间</em></div><div><strong>3558</strong><em>解码帧 / 25fps</em></div><div><strong>5.26mm</strong><em>最大抓持滑移</em></div><div><strong>0</strong><em>禁止碰撞记录</em></div></div>
+        <p>路线预检：True · 实际轨迹全足迹留在声明通道：True · 初始工作区无碰撞：True · 实际目标满足：True</p>
+        <details><summary>真实 initial / goal / final</summary><div class="cols"><pre>Clear(goal)
+Docked(spot,pickup)
+On(parcel,spot)
+Ready(fetch1)
+Ready(spot)</pre><pre>At(parcel,goal)
+Docked(spot,delivery)
+Ready(fetch1)
+Ready(spot)
+TrayEmpty(spot)</pre><pre>At(parcel,goal)
+Docked(spot,delivery)
+Ready(fetch1)
+Ready(spot)
+TrayEmpty(spot)</pre></div></details><details><summary>spot · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(spot,delivery) &amp; Ready(fetch1) &amp; Ready(spot) &amp; TrayEmpty(spot)
+    fallback
+        condition Clear(goal) &amp; Docked(spot,delivery) &amp; On(parcel,spot) &amp; Ready(fetch1) &amp; Ready(spot)
+        sequence
+            condition Clear(goal) &amp; Docked(spot,pickup) &amp; On(parcel,spot) &amp; Ready(fetch1) &amp; Ready(spot)
+            action WalkLoaded(spot,parcel,pickup,delivery)
+</pre><pre>{
+  &quot;name&quot;: &quot;WalkLoaded(spot,parcel,pickup,delivery)&quot;,
+  &quot;pre&quot;: [
+    &quot;Docked(spot,pickup)&quot;,
+    &quot;On(parcel,spot)&quot;,
+    &quot;Ready(fetch1)&quot;,
+    &quot;Ready(spot)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;Docked(spot,delivery)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;Docked(spot,pickup)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details><details><summary>fetch1 · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(spot,delivery) &amp; Ready(fetch1) &amp; Ready(spot) &amp; TrayEmpty(spot)
+    sequence
+        condition Clear(goal) &amp; Docked(spot,delivery) &amp; On(parcel,spot) &amp; Ready(fetch1) &amp; Ready(spot)
+        action Unload(fetch1,parcel,spot,delivery,goal)
+</pre><pre>{
+  &quot;name&quot;: &quot;Unload(fetch1,parcel,spot,delivery,goal)&quot;,
+  &quot;pre&quot;: [
+    &quot;Clear(goal)&quot;,
+    &quot;Docked(spot,delivery)&quot;,
+    &quot;On(parcel,spot)&quot;,
+    &quot;Ready(fetch1)&quot;,
+    &quot;Ready(spot)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;TrayEmpty(spot)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;Clear(goal)&quot;,
+    &quot;On(parcel,spot)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details>
+        <p class="links"><a href="restaurant_spot_return/video.mp4">视频</a><a href="restaurant_spot_return/contact_sheet.jpg">关键帧</a><a href="restaurant_spot_return/result.json">物理结果</a><a href="restaurant_spot_return/task_and_actions.json">任务与动作</a><a href="restaurant_spot_return/trajectory.npz">轨迹</a><a href="restaurant_spot_return/scene.xml">MJCF</a></p></article><article><header><span>03</span><div><small>restaurant_drone_service · 3 ROBOTS / 3 TREES</small><h2>隔离后厨空运 → 双Fetch装卸 → 8号桌出餐服务台</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="restaurant_drone_service/preview.png" src="restaurant_drone_service/video.mp4"></video>
+        <div class="stats"><div><strong>92.12s</strong><em>仿真时间</em></div><div><strong>2179</strong><em>解码帧 / 25fps</em></div><div><strong>4.16mm</strong><em>最大抓持滑移</em></div><div><strong>0</strong><em>禁止碰撞记录</em></div></div>
+        <p>路线预检：True · 实际轨迹全足迹留在声明通道：True · 初始工作区无碰撞：True · 实际目标满足：True</p>
+        <details><summary>真实 initial / goal / final</summary><div class="cols"><pre>At(parcel,source)
+Clear(goal)
+Docked(drone,pickup)
+Ready(drone)
+Ready(fetch0)
+Ready(fetch1)
+TrayEmpty(drone)</pre><pre>At(parcel,goal)
+Docked(drone,delivery)
+Ready(drone)
+Ready(fetch0)
+Ready(fetch1)
+TrayEmpty(drone)</pre><pre>At(parcel,goal)
+Clear(source)
+Docked(drone,delivery)
+Ready(drone)
+Ready(fetch0)
+Ready(fetch1)
+TrayEmpty(drone)</pre></div></details><details><summary>fetch0 · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(drone,delivery) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; TrayEmpty(drone)
+    fallback
+        condition Clear(goal) &amp; Docked(drone,pickup) &amp; On(parcel,drone) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1)
+        sequence
+            condition At(parcel,source) &amp; Clear(goal) &amp; Docked(drone,pickup) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; TrayEmpty(drone)
+            action Load(fetch0,parcel,source,drone,pickup)
+</pre><pre>{
+  &quot;name&quot;: &quot;Load(fetch0,parcel,source,drone,pickup)&quot;,
+  &quot;pre&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Docked(drone,pickup)&quot;,
+    &quot;Ready(drone)&quot;,
+    &quot;Ready(fetch0)&quot;,
+    &quot;TrayEmpty(drone)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;Clear(source)&quot;,
+    &quot;On(parcel,drone)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;TrayEmpty(drone)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details><details><summary>drone · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(drone,delivery) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; TrayEmpty(drone)
+    fallback
+        condition Clear(goal) &amp; Docked(drone,delivery) &amp; On(parcel,drone) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1)
+        sequence
+            condition Clear(goal) &amp; Docked(drone,pickup) &amp; On(parcel,drone) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1)
+            action FlyLoaded(drone,parcel,pickup,delivery)
+</pre><pre>{
+  &quot;name&quot;: &quot;FlyLoaded(drone,parcel,pickup,delivery)&quot;,
+  &quot;pre&quot;: [
+    &quot;Docked(drone,pickup)&quot;,
+    &quot;On(parcel,drone)&quot;,
+    &quot;Ready(drone)&quot;,
+    &quot;Ready(fetch0)&quot;,
+    &quot;Ready(fetch1)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;Docked(drone,delivery)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;Docked(drone,pickup)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details><details><summary>fetch1 · 实际执行树和动作模型</summary><pre>fallback
+    condition At(parcel,goal) &amp; Docked(drone,delivery) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1) &amp; TrayEmpty(drone)
+    sequence
+        condition Clear(goal) &amp; Docked(drone,delivery) &amp; On(parcel,drone) &amp; Ready(drone) &amp; Ready(fetch0) &amp; Ready(fetch1)
+        action Unload(fetch1,parcel,drone,delivery,goal)
+</pre><pre>{
+  &quot;name&quot;: &quot;Unload(fetch1,parcel,drone,delivery,goal)&quot;,
+  &quot;pre&quot;: [
+    &quot;Clear(goal)&quot;,
+    &quot;Docked(drone,delivery)&quot;,
+    &quot;On(parcel,drone)&quot;,
+    &quot;Ready(drone)&quot;,
+    &quot;Ready(fetch1)&quot;
+  ],
+  &quot;add&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;TrayEmpty(drone)&quot;
+  ],
+  &quot;del&quot;: [
+    &quot;Clear(goal)&quot;,
+    &quot;On(parcel,drone)&quot;
+  ],
+  &quot;cost&quot;: 1.0
+}</pre></details>
+        <p class="links"><a href="restaurant_drone_service/video.mp4">视频</a><a href="restaurant_drone_service/contact_sheet.jpg">关键帧</a><a href="restaurant_drone_service/result.json">物理结果</a><a href="restaurant_drone_service/task_and_actions.json">任务与动作</a><a href="restaurant_drone_service/trajectory.npz">轨迹</a><a href="restaurant_drone_service/scene.xml">MJCF</a></p></article><section class="next"><h2>下一步：真正进入编号桌区</h2><ol><li>新增餐厅导航原语和扫掠体路径，先让Go2/Spot沿宽通道到4/7号桌服务区。</li><li>重新布置可移动操作机器人或桌边停靠台，不把当前固定Fetch说成移动Fetch。</li><li>无人机仍限定隔离后厨，加入空域走廊与动态禁入区；不飞越顾客区。</li><li>每延长一段路线，都重跑阻塞路线、单指失效、抢占冻结、足地/停桨和视频可见性测试。</li></ol><p><a href="../README.md">完整说明与复现命令</a> · <a href="../interfaces.py">关键接口</a> · <a href="../COPY_MANIFEST.json">复制与溯源</a> · <a href="test_report.json">测试报告</a></p></section></main></html>

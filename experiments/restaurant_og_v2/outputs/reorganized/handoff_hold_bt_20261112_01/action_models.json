@@ -1,0 +1,218 @@
+[
+  {
+    "key": "nav0",
+    "request": {
+      "robot": "fetch0",
+      "type": "NavigateDock",
+      "resources": [
+        "load_bay"
+      ],
+      "name": "NavigateDock(fetch0)"
+    },
+    "model": {
+      "name": "NavigateDock(fetch0)",
+      "pre": [
+        "AtBase(fetch0,start)",
+        "HandEmpty(fetch0)"
+      ],
+      "add": [
+        "Completed(nav0)",
+        "Docked(fetch0,work)"
+      ],
+      "del": [
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)"
+      ],
+      "cost": 1.0
+    }
+  },
+  {
+    "key": "nav1",
+    "request": {
+      "robot": "fetch1",
+      "type": "NavigateDock",
+      "resources": [
+        "unload_bay"
+      ],
+      "name": "NavigateDock(fetch1)"
+    },
+    "model": {
+      "name": "NavigateDock(fetch1)",
+      "pre": [
+        "AtBase(fetch1,start)",
+        "HandEmpty(fetch1)"
+      ],
+      "add": [
+        "Completed(nav1)",
+        "Docked(fetch1,work)"
+      ],
+      "del": [
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)"
+      ],
+      "cost": 1.0
+    }
+  },
+  {
+    "key": "load",
+    "request": {
+      "robot": "fetch0",
+      "type": "Load",
+      "resources": [
+        "load_bay"
+      ],
+      "object": "parcel",
+      "name": "Load(fetch0,parcel)"
+    },
+    "model": {
+      "name": "Load(fetch0,parcel)",
+      "pre": [
+        "At(parcel,source)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Docked(fetch0,work)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "TrayEmpty(go2)"
+      ],
+      "add": [
+        "Clear(source)",
+        "Completed(load)",
+        "On(parcel,go2)"
+      ],
+      "del": [
+        "At(parcel,source)",
+        "TrayEmpty(go2)"
+      ],
+      "cost": 1.0
+    }
+  },
+  {
+    "key": "retreat0",
+    "request": {
+      "robot": "fetch0",
+      "type": "Retreat",
+      "resources": [
+        "fetch0_retreat"
+      ],
+      "name": "Retreat(fetch0)"
+    },
+    "model": {
+      "name": "Retreat(fetch0)",
+      "pre": [
+        "Completed(load)",
+        "Docked(fetch0,work)",
+        "HandEmpty(fetch0)"
+      ],
+      "add": [
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "Completed(retreat0)"
+      ],
+      "del": [
+        "Docked(fetch0,work)"
+      ],
+      "cost": 1.0
+    }
+  },
+  {
+    "key": "walk",
+    "request": {
+      "robot": "go2",
+      "type": "WalkLoaded",
+      "resources": [
+        "ground_lane"
+      ],
+      "dock": "delivery",
+      "object": "parcel",
+      "name": "WalkLoaded(go2,delivery,parcel)"
+    },
+    "model": {
+      "name": "WalkLoaded(go2,delivery,parcel)",
+      "pre": [
+        "Completed(load)",
+        "Docked(go2,pickup)",
+        "On(parcel,go2)"
+      ],
+      "add": [
+        "AtBase(go2,retreat)",
+        "Completed(walk)",
+        "Docked(go2,delivery)"
+      ],
+      "del": [
+        "AtBase(go2,initial)",
+        "AtBase(go2,start)",
+        "Docked(go2,pickup)"
+      ],
+      "cost": 1.0
+    }
+  },
+  {
+    "key": "unload",
+    "request": {
+      "robot": "fetch1",
+      "type": "Unload",
+      "resources": [
+        "unload_bay"
+      ],
+      "object": "parcel",
+      "target": "goal",
+      "name": "Unload(fetch1,parcel,goal)"
+    },
+    "model": {
+      "name": "Unload(fetch1,parcel,goal)",
+      "pre": [
+        "Clear(goal)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(walk)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)"
+      ],
+      "add": [
+        "At(parcel,goal)",
+        "Completed(unload)",
+        "TrayEmpty(go2)"
+      ],
+      "del": [
+        "Clear(goal)",
+        "On(parcel,go2)"
+      ],
+      "cost": 1.0
+    }
+  },
+  {
+    "key": "retreat1",
+    "request": {
+      "robot": "fetch1",
+      "type": "Retreat",
+      "resources": [
+        "fetch1_retreat"
+      ],
+      "name": "Retreat(fetch1)"
+    },
+    "model": {
+      "name": "Retreat(fetch1)",
+      "pre": [
+        "Completed(unload)",
+        "Docked(fetch1,work)",
+        "HandEmpty(fetch1)"
+      ],
+      "add": [
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "Completed(retreat1)"
+      ],
+      "del": [
+        "Docked(fetch1,work)"
+      ],
+      "cost": 1.0
+    }
+  }
+]

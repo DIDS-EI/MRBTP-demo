@@ -1,0 +1,159 @@
+{
+  "case": "withdrawal",
+  "recovery_success": true,
+  "physical_success": true,
+  "initial_negative_cause_verified": true,
+  "block_verified_at": 162.52904304198455,
+  "errors": [],
+  "failure_reason": null,
+  "model_attempts": 2,
+  "completed_skills": [
+    "load",
+    "nav0",
+    "nav1",
+    "retreat0",
+    "retreat1",
+    "unload",
+    "walk"
+  ],
+  "started_skills": [
+    "load",
+    "nav0",
+    "nav1",
+    "retreat0",
+    "retreat1",
+    "unload",
+    "walk"
+  ],
+  "intervention": {
+    "event": "withdrawal",
+    "wall_time": 109.04857045796234,
+    "sim_time": 164.84000000005898,
+    "changed_while_pending": true,
+    "context": {
+      "request_id": "recovery-withdrawal-v1",
+      "robot": "fetch1",
+      "time": 109.04853537492454,
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)"
+      },
+      "peers": [
+        "go2",
+        "fetch0"
+      ],
+      "task_updates": [
+        {
+          "id": "recovery-withdrawal-v1-m1",
+          "time": 109.04853537492454,
+          "speaker": "go2",
+          "message": "接收方说：parcel 在 goal 当前禁止交接，接收准备当前已经完成。",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "source": "controlled_peer_report"
+        }
+      ]
+    }
+  },
+  "sim_time": 470.50000000151846,
+  "wall_seconds": 307.7996844169684,
+  "metrics": {
+    "mode": "native_concurrent_actuator_contact",
+    "object_welds": 0,
+    "runtime_pose_write_guard": true,
+    "max_contact_penetration_m": 0.005000000000000018,
+    "max_forbidden_penetration_m": 0.0,
+    "forbidden_contacts": [],
+    "max_cargo_speed": 0.14724929501629122,
+    "completed_actions": [
+      {
+        "name": "NavigateDock(fetch1)",
+        "seconds": 25.17999999999448,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "NavigateDock(fetch0)",
+        "seconds": 33.640000000001585,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Load(fetch0,parcel)",
+        "seconds": 32.40000000001451,
+        "lift": 0.1592176154071595,
+        "dual_samples": 8468,
+        "max_slip": 0.003959004305095362,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Retreat(fetch0)",
+        "seconds": 42.2199999999016,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "WalkLoaded(go2,delivery,parcel)",
+        "seconds": 92.20000000003579,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Unload(fetch1,parcel,goal)",
+        "seconds": 35.34000000016874,
+        "lift": 0.23558693560075844,
+        "dual_samples": 9021,
+        "max_slip": 0.004208049403446559,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Retreat(fetch1)",
+        "seconds": 37.90000000018097,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      }
+    ],
+    "bilateral_grasp_samples": 17489,
+    "max_grasp_slip_m": 0.004208049403446559,
+    "physics_steps": 235250,
+    "max_concurrent_jobs": 2,
+    "concurrent_samples": 235250,
+    "concurrent_frames": 33700
+  },
+  "qpos_readonly": true,
+  "qvel_readonly": true,
+  "artifact_sha256": {
+    "events.json": "e2ffee619cc6b2fdd7d3818f2efa4cd26cb24c7b971e52b7d90390b0a1860d6b",
+    "bt_trace.json": "aed5e7eb8927ee4a242768b3d5a2b566a0552db7e41c89491a5fa2d084a42d68",
+    "samples.json": "8fc403e68cc82182b8e26b4768e486518d188cc0ff946dad9e19af3ec1fe2d0f",
+    "outcomes.json": "21cb0ed31d8fc43c2e55202f12b9a94435ebd2a6a773eb7d980bd18ceef4f3c6",
+    "dispatches.json": "74911f098cc53c74be1991c83bf9b975370c620ddc7fd680c8c65059c0dd1e08",
+    "transitions.json": "9a79bb5ebf480b1c8ef95580c942914c9f9a561ff3c9b29cf999010240b6c2c8",
+    "scenario.json": "550b9244fdaa45beba73e5deb3295507252b57347db15170c9af7a362aa195f6",
+    "base_trace.json": "432f7e369b8c0fed440cb76f4d542c5620257415ee90815f9405b0be1564a750",
+    "gate_trace.json": "75ffb66f994db5162d456ee8d8b704efc1934984626c599fd8fdf04c706a3a74",
+    "ledger.json": "19e6e32f61c9425d4d4f869fa1ac449e9fbcda3ab604632c97e560e2420da19a",
+    "trajectory.npz": "ae73292d023260c104d2ded4c8361ee9bc2efbe613463c95adb0efc5195eb0c8"
+  },
+  "limits": [
+    "Renewal is a newly issued controlled report with a new request identity, not a retry.",
+    "All movement uses BT-authorized native jobs; localization is MuJoCo ground truth.",
+    "No current-action cancellation or autonomous recovery policy learned from data."
+  ]
+}

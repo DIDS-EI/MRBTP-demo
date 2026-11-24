@@ -1,0 +1,255 @@
+{
+  "scenario": {
+    "id": "restaurant_go2_service",
+    "title": "主吧台出餐 → 双Fetch/Go2 → 4号桌服务台",
+    "carrier": "go2",
+    "kind": "go2",
+    "description": "驻车 Fetch 0 从矮料台取货、放入 Go2 实体托盘；Go2 自由基座逐腿慢爬 0.7m；驻车 Fetch 1 卸货放到目标台。",
+    "robots": [
+      {
+        "id": "fetch0",
+        "kind": "fetch",
+        "base": [
+          -0.02,
+          -0.62,
+          0
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "id": "go2",
+        "kind": "go2",
+        "base": [
+          0.25,
+          0,
+          0.39
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "fetch1",
+        "kind": "fetch",
+        "base": [
+          1.1,
+          -0.62,
+          0
+        ],
+        "yaw": 1.5707963267948966
+      }
+    ],
+    "ground_z": 0.12,
+    "lane": {
+      "center": [
+        0.65,
+        0,
+        0.06
+      ],
+      "half": [
+        1.2,
+        0.32,
+        0.06
+      ]
+    },
+    "stations": {
+      "source": [
+        -0.22,
+        0,
+        0.55
+      ],
+      "goal": [
+        1.43,
+        0,
+        0.55
+      ]
+    },
+    "docks": {
+      "pickup": [
+        0.25,
+        0,
+        0.39
+      ],
+      "delivery": [
+        0.95,
+        0,
+        0.39
+      ]
+    },
+    "objects": [
+      {
+        "id": "parcel",
+        "half": [
+          0.02,
+          0.02,
+          0.02
+        ],
+        "mass": 0.04,
+        "initial": "source",
+        "rgba": [
+          0.96,
+          0.46,
+          0.1,
+          1
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "Load",
+        "robot": "fetch0",
+        "object": "parcel",
+        "source": "source",
+        "carrier": "go2",
+        "dock": "pickup"
+      },
+      {
+        "type": "WalkLoaded",
+        "robot": "go2",
+        "object": "parcel",
+        "source": "pickup",
+        "target": "delivery"
+      },
+      {
+        "type": "Unload",
+        "robot": "fetch1",
+        "object": "parcel",
+        "carrier": "go2",
+        "dock": "delivery",
+        "target": "goal"
+      }
+    ],
+    "initial": [
+      "At(parcel,source)",
+      "Clear(goal)",
+      "TrayEmpty(go2)",
+      "Docked(go2,pickup)",
+      "Ready(fetch0)",
+      "Ready(fetch1)",
+      "Ready(go2)"
+    ],
+    "goal": [
+      "At(parcel,goal)",
+      "Docked(go2,delivery)",
+      "TrayEmpty(go2)",
+      "Ready(fetch0)",
+      "Ready(fetch1)",
+      "Ready(go2)"
+    ],
+    "obstacles": [],
+    "max_sim_time": 240,
+    "limitations": [
+      "Fetch底座驻车固定，非差速轮导航",
+      "原尺寸Fetch，惯性按URDF质量归一化；碰撞为凸几何近似",
+      "Go2低速逐腿爬行，非RL跑步",
+      "平台通道高0.12m用于匹配Fetch装卸高度"
+    ],
+    "restaurant_task": {
+      "id": "restaurant_go2_service",
+      "baseline": "fetch_go2",
+      "name": "主吧台出餐 → 双Fetch/Go2 → 4号桌服务台",
+      "service_table": "table4",
+      "robot_count": 3,
+      "station_labels": {
+        "source": "主吧台低位出餐台",
+        "goal": "4号桌配送服务台"
+      },
+      "payload": "sealed_meal_box",
+      "initial_source": "inherit baseline initial, do not apply symbolic effects to physics",
+      "goal": [
+        "At(parcel,goal)",
+        "Docked(go2,delivery)",
+        "TrayEmpty(go2)",
+        "Ready(fetch0)",
+        "Ready(fetch1)",
+        "Ready(go2)"
+      ],
+      "future": [
+        "沿餐厅通道拓展Go2步行路线",
+        "重新标定4号桌服务台坐标与Fetch驻车位",
+        "餐椅/桌腿 swept-volume碰撞验证"
+      ]
+    },
+    "validation_status": "SCENE_AND_TASK_SCAFFOLD_NOT_ROLLOUT_VALIDATED"
+  },
+  "declared_initial": [
+    "At(parcel,source)",
+    "Clear(goal)",
+    "TrayEmpty(go2)",
+    "Docked(go2,pickup)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "Ready(go2)"
+  ],
+  "initial_measured": false,
+  "goal": [
+    "At(parcel,goal)",
+    "Docked(go2,delivery)",
+    "TrayEmpty(go2)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "Ready(go2)"
+  ],
+  "action_models": {
+    "fetch0": [
+      {
+        "name": "Load(fetch0,parcel,source,go2,pickup)",
+        "pre": [
+          "At(parcel,source)",
+          "Docked(go2,pickup)",
+          "Ready(fetch0)",
+          "Ready(go2)",
+          "TrayEmpty(go2)"
+        ],
+        "add": [
+          "Clear(source)",
+          "On(parcel,go2)"
+        ],
+        "del": [
+          "At(parcel,source)",
+          "TrayEmpty(go2)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "go2": [
+      {
+        "name": "WalkLoaded(go2,parcel,pickup,delivery)",
+        "pre": [
+          "Docked(go2,pickup)",
+          "On(parcel,go2)",
+          "Ready(fetch0)",
+          "Ready(fetch1)",
+          "Ready(go2)"
+        ],
+        "add": [
+          "Docked(go2,delivery)"
+        ],
+        "del": [
+          "Docked(go2,pickup)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "fetch1": [
+      {
+        "name": "Unload(fetch1,parcel,go2,delivery,goal)",
+        "pre": [
+          "Clear(goal)",
+          "Docked(go2,delivery)",
+          "On(parcel,go2)",
+          "Ready(fetch1)",
+          "Ready(go2)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "TrayEmpty(go2)"
+        ],
+        "del": [
+          "Clear(goal)",
+          "On(parcel,go2)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "tree_status": "generated, not executed; memory/cancel adapter must be bound before runtime"
+}

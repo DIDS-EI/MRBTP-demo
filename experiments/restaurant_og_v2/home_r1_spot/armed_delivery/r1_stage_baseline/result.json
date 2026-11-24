@@ -1,0 +1,159 @@
+{
+  "success": false,
+  "label": "NOT VALIDATED",
+  "errors": [
+    "r1 / face_and_approach did not converge"
+  ],
+  "behavior_trees": {
+    "spot": [
+      "spot_grasp_handle",
+      "spot_carry_to_door",
+      "spot_release_on_door",
+      "spot_clear_handoff"
+    ],
+    "r1": [
+      "r1_wait_for_delivery",
+      "r1_face_and_navigate_to_door",
+      "r1_grasp_handle",
+      "r1_carry_to_living",
+      "r1_release_on_living"
+    ]
+  },
+  "assistance": {
+    "weld": false,
+    "adhesion": false,
+    "cargo_gravcomp": false
+  },
+  "limitations": [
+    "R1 uses x/y/yaw position servos, not wheel dynamics.",
+    "Contact proxies approximate original garden walls and furniture.",
+    "R1 finger travel direction is repaired in this derived scene."
+  ],
+  "scope": "Isolated reset-at-door R1 validation, not full relay",
+  "simulated_seconds": 308.90200000074685,
+  "events": [
+    {
+      "t": 0.0,
+      "event": "r1:navigation_arm_clearance:begin"
+    },
+    {
+      "t": 4.447999999999732,
+      "event": "r1:navigation_arm_clearance:end"
+    },
+    {
+      "t": 4.447999999999732,
+      "event": "r1:navigation_arm_clearance:begin"
+    },
+    {
+      "t": 8.901999999999642,
+      "event": "r1:navigation_arm_clearance:end"
+    },
+    {
+      "t": 8.901999999999642,
+      "event": "r1:face_and_approach:begin"
+    },
+    {
+      "t": 308.90200000074685,
+      "event": "r1:face_and_approach:end"
+    }
+  ],
+  "paths": {
+    "r1_to_entry": {
+      "points": [
+        [
+          -0.8498856017134303,
+          0.7500259108722207
+        ],
+        [
+          -0.8000000000000007,
+          -2.1999999999999993
+        ],
+        [
+          -1.6799999999999997,
+          -2.4399999999999995
+        ],
+        [
+          -2.1,
+          -5.6
+        ]
+      ],
+      "audit": {
+        "waypoints": 53,
+        "length_m": 7.050377211742175,
+        "radius_m": 0.36,
+        "resolution_m": 0.08,
+        "blocked_cells": 50683,
+        "total_cells": 112500,
+        "segments_free": true
+      }
+    },
+    "r1_entry_to_package": {
+      "points": [
+        [
+          -2.1,
+          -5.6
+        ],
+        [
+          -1.7599999999999998,
+          -7.799999999999999
+        ],
+        [
+          -1.7,
+          -7.8500000000000005
+        ]
+      ],
+      "audit": {
+        "waypoints": 18,
+        "length_m": 2.3042201935576885,
+        "radius_m": 0.36,
+        "resolution_m": 0.08,
+        "blocked_cells": 50683,
+        "total_cells": 112500,
+        "segments_free": true
+      }
+    }
+  },
+  "stats": {
+    "spot_hold_samples": 0,
+    "r1_hold_samples": 0,
+    "door_supported_samples": 6178,
+    "living_supported_samples": 0,
+    "max_static_penetration_m": 0.003509339086885879,
+    "state_guard_steps": 154451
+  },
+  "bt_index": {
+    "spot": 4,
+    "r1": 1
+  },
+  "bt_status": {
+    "spot": "SUCCESS",
+    "r1": "RUNNING"
+  },
+  "spot_steps": 0,
+  "final": {
+    "parcel": [
+      -1.45,
+      -7.48,
+      0.6848922445797833
+    ],
+    "spot_body": [
+      -1.9017325766756186,
+      -9.100005317457933,
+      0.4471243749788348
+    ],
+    "base_link": [
+      -0.7922990175953933,
+      -0.8303946182198352,
+      0.0
+    ]
+  },
+  "sample_period": 0.05,
+  "model_file": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/scene.xml",
+  "trajectory_samples": 6179,
+  "source_sha256": {
+    "armed_delivery_scene.py": "ad7a1e225009020de88ea046bcb359ddc96703f06c69a87372ae8ebbb87f62e3",
+    "armed_delivery.py": "d5ab71322a4fcd8161cce94af20ad46278d19ce8afe56d26c043c68ec09a25a7",
+    "spot_mobile_controller.py": "e4abcae94b2fd07487522a74cdc626dd6e8d8304155a2570dfb3382d087e46c4",
+    "r1_mobile_controller.py": "1408a26de410bbb03c3110c3131dea232cba3e0cdd11c0d7f84f9290e29c3323"
+  }
+}

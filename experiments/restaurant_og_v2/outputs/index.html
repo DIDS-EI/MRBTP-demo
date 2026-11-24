@@ -1,0 +1,293 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>六项机器人任务 · 餐厅与无顶家庭</title><style>:root{color-scheme:dark;--bg:#101821;--card:#192733;--line:#334957;--text:#e7eff5;--muted:#a1b4c0;--accent:#78d7c4;--amber:#e5b86c}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 -apple-system,"PingFang SC",sans-serif}main{max-width:1180px;margin:auto;padding:46px 24px}h1{font-size:40px}h2{margin:0}p{color:var(--muted)}a{color:var(--accent)}.notice{border-left:4px solid var(--amber);background:#24313b;padding:18px;margin:24px 0}.top{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.top div,.stats div{background:#14222c;padding:16px;border-radius:9px}.top strong,.stats strong{display:block;font-size:24px;color:var(--accent)}.top em,.stats em{font-style:normal;color:var(--muted);font-size:12px}article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:25px;margin:26px 0}header{display:flex;gap:16px;align-items:center}header>span{font-size:30px;color:var(--amber)}header>b{margin-left:auto;color:var(--accent);font-size:12px}small{color:var(--muted)}video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;margin-top:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600}pre{white-space:pre-wrap;background:#0d1821;padding:14px;border-radius:7px;font:12px/1.7 ui-monospace,monospace}.links{display:flex;gap:15px;flex-wrap:wrap}.franka{border:1px solid var(--line);padding:22px;border-radius:12px}@media(max-width:720px){.top,.stats{grid-template-columns:1fr 1fr}main{padding:24px 12px}h1{font-size:30px}}</style><main><small>RESTAURANT BRUNCH ASSETS / V2 / CONTACT-DRIVEN</small><h1>餐厅接力与无顶家庭双机服务</h1><p>四个任务在真实 restaurant_brunch 素材场景中执行：Fetch 用两轮差速动力学底座转向-直行-刹停到位，三臂 Franka 固定臂分站接力；多个不冲突动作共享同一个 MuJoCo 时钟同时推进。四个餐厅任务使用脚本阶段调度和互斥资源运行多机作业，每机BT是设计蓝图、未独立tick；新家庭场景则由R1与Spot两棵顺序树分别tick，使用同一物理时钟。每个场景都可点击机器人按钮查看该机的行为树，节点按<b>本次真实执行轨迹</b>的动作起止时间随视频进度标记。</p><div class="notice"><b>边界：</b>Fetch底座由两侧真实接触轮电机驱动，平面x/y/yaw为无直接执行器约束，并非原厂Fetch轮系；X2四个旋翼盘的扫掠近似碰撞已开启，装卸需先落台停桨、接货侧Fetch随后入站；Spot初态已载货；三臂Franka为固定臂分站串行接力。第六场景保留放大1.5倍的原室内与花园，拆去屋门/房门/庭院门板但不拆墙；Spot恢复原机械臂和夹爪，以接触夹持提杆将同一包裹放到固定屋门桌；R1在它撤离后夹杆接力入客厅。无吸附/焊接/电动推杆，R1修正夹爪行程方向，底座仍为位置伺服。</div><div class="top"><div><strong>4/4</strong><em>四场景物理任务通过</em></div><div><strong>2</strong><em>最大并发动作</em></div><div><strong>3/3/2/3</strong><em>四任务机器人</em></div><div><strong>2/2</strong><em>家庭两机BT终态成功</em></div></div><article id="scene-og_fetch_go2" data-scene="og_fetch_go2"><header><span>01</span><div><small>og_fetch_go2 · 3 ROBOTS</small><h2>双 Fetch + Go2 分区送餐</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="og_fetch_go2/preview.png" src="og_fetch_go2/video.mp4"></video>
+        <div class="stats"><div><strong>237.6s</strong><em>仿真时间</em></div><div><strong>5940</strong><em>解码帧 / 25fps</em></div><div><strong>2</strong><em>最大并发动作</em></div><div><strong>33700</strong><em>并发采样帧</em></div></div>
+        <p>统一A*静态路径 5 段（全部净空通过） · 禁止碰撞 0 条 · 最大抓持滑移 4.20mm · 差速轮底座闭环 · 实际目标满足 True</p>
+        <div class="tree-controls" role="group" aria-label="查看机器人行为树"><button type="button" data-tree="fetch0" aria-pressed="true">查看 Fetch 装载 行为树</button><button type="button" data-tree="fetch1" aria-pressed="false">查看 Fetch 卸载 行为树</button><button type="button" data-tree="go2" aria-pressed="false">查看 Go2 四足 行为树</button></div><div class="tree-graph" role="region" aria-live="polite" aria-label="机器人行为树"></div><p class="tree-hint">点击按钮看该机器人的行为树；节点依据本次真实执行轨迹的开始/结束时间标记完成／当前／待执行。四个餐厅任务为脚本阶段调度下的每机BT蓝图，并非独立 tick 的树。</p><script type="application/json" class="tree-data">{"scene": "og_fetch_go2", "timeScale": 1.0, "simEnd": 237.5600000004062, "robots": [{"id": "fetch0", "label": "Fetch 装载", "success": true, "simEnd": 237.5600000004062, "nodes": [{"id": "NavigateDock(fetch0,load_bay)", "kind": "primitive", "action": "NavigateDock(fetch0,load_bay)", "label": "导航到装卸站位", "note": "差速轮底座按A*静态路径转向-直行-刹停到位", "wait_for": ["AtBase(fetch0,start)"], "acquire": ["load_bay"], "intervals": [{"action": "NavigateDock/fetch0", "key": "NavigateDock/fetch0", "start": 5.02, "end": 38.64}]}, {"id": "Load(fetch0,parcel,go2)", "kind": "primitive", "action": "Load(fetch0,parcel,go2)", "label": "装载物资到载运平台", "note": "臂/机构接触抓取并放到载具托盘上", "wait_for": ["At(parcel,source)", "Docked(fetch0,load_bay)", "Docked(go2,pickup)", "TrayEmpty(go2)"], "acquire": ["load_bay"], "intervals": [{"action": "Load/fetch0", "key": "Load/fetch0", "start": 38.68, "end": 71.06}]}, {"id": "ClearBay(fetch0)", "kind": "primitive", "action": "ClearBay(fetch0)", "label": "释放装卸位资源", "note": "设计中的资源互斥节点，轨迹未单独采样", "wait_for": ["On(parcel,go2)"], "acquire": ["load_bay"], "intervals": []}, {"id": "Retreat(fetch0)", "kind": "primitive", "action": "Retreat(fetch0)", "label": "退到待机位", "note": "让出装卸位后返回待机站位", "wait_for": ["BayClear(fetch0,load_bay)"], "acquire": ["fetch0_retreat"], "intervals": [{"action": "Retreat/fetch0", "key": "Retreat/fetch0", "start": 71.1, "end": 113.3}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(go2)", "AtBase(fetch0,retreat)", "AtBase(fetch1,retreat)", "AtBase(go2,retreat)"], "intervals": []}]}, {"id": "fetch1", "label": "Fetch 卸载", "success": true, "simEnd": 237.5600000004062, "nodes": [{"id": "NavigateDock(fetch1,unload_bay)", "kind": "primitive", "action": "NavigateDock(fetch1,unload_bay)", "label": "导航到装卸站位", "note": "差速轮底座按A*静态路径转向-直行-刹停到位", "wait_for": ["AtBase(fetch1,start)"], "acquire": ["fetch1_staging"], "intervals": [{"action": "NavigateDock/fetch1", "key": "NavigateDock/fetch1", "start": 5.02, "end": 30.18}]}, {"id": "Unload(fetch1,parcel,go2,goal)", "kind": "primitive", "action": "Unload(fetch1,parcel,go2,goal)", "label": "从载运平台卸下物资", "note": "接触夹持后放到目标台面", "wait_for": ["Docked(fetch1,unload_bay)", "Docked(go2,delivery)", "On(parcel,go2)"], "acquire": ["unload_bay"], "intervals": [{"action": "Unload/fetch1", "key": "Unload/fetch1", "start": 163.32, "end": 198.62}]}, {"id": "ClearBay(fetch1)", "kind": "primitive", "action": "ClearBay(fetch1)", "label": "释放装卸位资源", "note": "设计中的资源互斥节点，轨迹未单独采样", "wait_for": ["At(parcel,goal)"], "acquire": ["unload_bay"], "intervals": []}, {"id": "Retreat(fetch1)", "kind": "primitive", "action": "Retreat(fetch1)", "label": "退到待机位", "note": "让出装卸位后返回待机站位", "wait_for": ["BayClear(fetch1,unload_bay)"], "acquire": ["fetch1_retreat"], "intervals": [{"action": "Retreat/fetch1", "key": "Retreat/fetch1", "start": 198.66, "end": 236.54}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(go2)", "AtBase(fetch0,retreat)", "AtBase(fetch1,retreat)", "AtBase(go2,retreat)"], "intervals": []}]}, {"id": "go2", "label": "Go2 四足", "success": true, "simEnd": 237.5600000004062, "nodes": [{"id": "WalkEmpty(go2,pickup)", "kind": "primitive", "action": "WalkEmpty(go2,pickup)", "label": "空载行走", "note": "四足步态控制器行走，未携带物资", "wait_for": ["AtBase(go2,start)", "TrayEmpty(go2)"], "acquire": ["ground_pickup"], "intervals": []}, {"id": "WalkLoaded(go2,parcel,delivery)", "kind": "primitive", "action": "WalkLoaded(go2,parcel,delivery)", "label": "带载行走", "note": "四足步态携自由刚体物资行走，物资保留真实接触", "wait_for": ["BayClear(fetch0,load_bay)", "Docked(go2,pickup)", "On(parcel,go2)"], "acquire": ["ground_lane"], "intervals": [{"action": "WalkLoaded/go2", "key": "WalkLoaded/go2", "start": 71.1, "end": 163.28}]}, {"id": "WalkEmpty(go2,retreat)", "kind": "primitive", "action": "WalkEmpty(go2,retreat)", "label": "空载行走", "note": "四足步态控制器行走，未携带物资", "wait_for": ["BayClear(fetch1,unload_bay)", "TrayEmpty(go2)"], "acquire": ["ground_retreat"], "intervals": []}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(go2)", "AtBase(fetch0,retreat)", "AtBase(fetch1,retreat)", "AtBase(go2,retreat)"], "intervals": []}]}]}</script>
+        <details><summary>每机动作序列 / initial / goal / final</summary><pre>{
+  &quot;per_robot_actions&quot;: {
+    &quot;fetch0&quot;: [
+      &quot;NavigateDock(fetch0)&quot;,
+      &quot;Load(fetch0,parcel)&quot;,
+      &quot;Retreat(fetch0)&quot;
+    ],
+    &quot;fetch1&quot;: [
+      &quot;NavigateDock(fetch1)&quot;,
+      &quot;Unload(fetch1,parcel,goal)&quot;,
+      &quot;Retreat(fetch1)&quot;
+    ],
+    &quot;go2&quot;: [
+      &quot;WalkLoaded(go2,delivery,parcel)&quot;
+    ]
+  },
+  &quot;initial&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;AtBase(fetch0,initial)&quot;,
+    &quot;AtBase(fetch0,retreat)&quot;,
+    &quot;AtBase(fetch0,start)&quot;,
+    &quot;AtBase(fetch1,initial)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(fetch1,start)&quot;,
+    &quot;AtBase(go2,initial)&quot;,
+    &quot;AtBase(go2,start)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;Docked(go2,pickup)&quot;,
+    &quot;HandEmpty(fetch0)&quot;,
+    &quot;HandEmpty(fetch1)&quot;,
+    &quot;TrayEmpty(go2)&quot;
+  ],
+  &quot;goal&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;AtBase(fetch0,retreat)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(go2,retreat)&quot;,
+    &quot;TrayEmpty(go2)&quot;
+  ],
+  &quot;final&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;AtBase(fetch0,initial)&quot;,
+    &quot;AtBase(fetch0,retreat)&quot;,
+    &quot;AtBase(fetch0,start)&quot;,
+    &quot;AtBase(fetch1,initial)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(fetch1,start)&quot;,
+    &quot;AtBase(go2,retreat)&quot;,
+    &quot;Clear(source)&quot;,
+    &quot;Docked(go2,delivery)&quot;,
+    &quot;Docked(go2,retreat)&quot;,
+    &quot;HandEmpty(fetch0)&quot;,
+    &quot;HandEmpty(fetch1)&quot;,
+    &quot;TrayEmpty(go2)&quot;
+  ]
+}</pre></details>
+        <p class="links"><a href="og_fetch_go2/video.mp4">视频</a><a href="og_fetch_go2/result.json">物理结果</a><a href="og_fetch_go2/scene.xml">MJCF</a><a href="og_fetch_go2/trajectory.npz">轨迹</a><a href="og_fetch_go2/events.json">事件</a><a href="og_fetch_go2/bt_trace.json">执行轨迹</a></p></article><article id="scene-og_triple_franka" data-scene="og_triple_franka"><header><span>02</span><div><small>og_triple_franka · 3 ROBOTS</small><h2>三臂 Franka 分站备餐接力</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="og_triple_franka/preview.png" src="og_triple_franka/video.mp4"></video>
+        <div class="stats"><div><strong>100.6s</strong><em>仿真时间</em></div><div><strong>2516</strong><em>解码帧 / 25fps</em></div><div><strong>1</strong><em>最大并发动作</em></div><div><strong>0</strong><em>并发采样帧</em></div></div>
+        <p>统一A*静态路径 0 段（固定臂无需底盘规划） · 禁止碰撞 0 条 · 最大抓持滑移 1.21mm · 固定臂分站接力 · 实际目标满足 True</p>
+        <div class="tree-controls" role="group" aria-label="查看机器人行为树"><button type="button" data-tree="arm0" aria-pressed="true">查看 Franka 源台臂 行为树</button><button type="button" data-tree="arm1" aria-pressed="false">查看 Franka 中转臂 行为树</button><button type="button" data-tree="arm2" aria-pressed="false">查看 Franka 目标臂 行为树</button></div><div class="tree-graph" role="region" aria-live="polite" aria-label="机器人行为树"></div><p class="tree-hint">点击按钮看该机器人的行为树；节点依据本次真实执行轨迹的开始/结束时间标记完成／当前／待执行。四个餐厅任务为脚本阶段调度下的每机BT蓝图，并非独立 tick 的树。</p><script type="application/json" class="tree-data">{"scene": "og_triple_franka", "timeScale": 1.0, "simEnd": 100.59999999994695, "robots": [{"id": "arm0", "label": "Franka 源台臂", "success": true, "simEnd": 100.59999999994695, "nodes": [{"id": "PickPlace(arm0,parcel)", "kind": "primitive", "action": "PickPlace(arm0,parcel)", "label": "抓取并放置", "note": "固定臂双指接触抓取、抬举、搬运、放置", "wait_for": [], "acquire": [], "intervals": [{"action": "PickPlace/arm0", "key": "PickPlace/arm0", "start": 5.02, "end": 32.36}]}, {"id": "goal", "kind": "goal", "conds": [], "intervals": []}]}, {"id": "arm1", "label": "Franka 中转臂", "success": true, "simEnd": 100.59999999994695, "nodes": [{"id": "PickPlace(arm1,parcel)", "kind": "primitive", "action": "PickPlace(arm1,parcel)", "label": "抓取并放置", "note": "固定臂双指接触抓取、抬举、搬运、放置", "wait_for": [], "acquire": [], "intervals": [{"action": "PickPlace/arm1", "key": "PickPlace/arm1", "start": 32.4, "end": 69.12}]}, {"id": "goal", "kind": "goal", "conds": [], "intervals": []}]}, {"id": "arm2", "label": "Franka 目标臂", "success": true, "simEnd": 100.59999999994695, "nodes": [{"id": "PickPlace(arm2,parcel)", "kind": "primitive", "action": "PickPlace(arm2,parcel)", "label": "抓取并放置", "note": "固定臂双指接触抓取、抬举、搬运、放置", "wait_for": [], "acquire": [], "intervals": [{"action": "PickPlace/arm2", "key": "PickPlace/arm2", "start": 69.16, "end": 99.58}]}, {"id": "goal", "kind": "goal", "conds": [], "intervals": []}]}]}</script>
+        <details><summary>每机动作序列 / initial / goal / final</summary><pre>{
+  &quot;per_robot_actions&quot;: {
+    &quot;arm0&quot;: [
+      &quot;PickPlace(arm0,parcel)&quot;
+    ],
+    &quot;arm1&quot;: [
+      &quot;PickPlace(arm1,parcel)&quot;
+    ],
+    &quot;arm2&quot;: [
+      &quot;PickPlace(arm2,parcel)&quot;
+    ]
+  },
+  &quot;initial&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;Clear(handoff0)&quot;,
+    &quot;Clear(handoff1)&quot;,
+    &quot;HandEmpty(arm0)&quot;,
+    &quot;HandEmpty(arm1)&quot;,
+    &quot;HandEmpty(arm2)&quot;,
+    &quot;Home(arm0)&quot;,
+    &quot;Home(arm1)&quot;,
+    &quot;Home(arm2)&quot;
+  ],
+  &quot;goal&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;HandEmpty(arm0)&quot;,
+    &quot;HandEmpty(arm1)&quot;,
+    &quot;HandEmpty(arm2)&quot;,
+    &quot;Home(arm0)&quot;,
+    &quot;Home(arm1)&quot;,
+    &quot;Home(arm2)&quot;
+  ],
+  &quot;final&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;Clear(handoff0)&quot;,
+    &quot;Clear(handoff1)&quot;,
+    &quot;Clear(source)&quot;,
+    &quot;HandEmpty(arm0)&quot;,
+    &quot;HandEmpty(arm1)&quot;,
+    &quot;HandEmpty(arm2)&quot;,
+    &quot;Home(arm0)&quot;,
+    &quot;Home(arm1)&quot;,
+    &quot;Home(arm2)&quot;
+  ]
+}</pre></details>
+        <p class="links"><a href="og_triple_franka/video.mp4">视频</a><a href="og_triple_franka/result.json">物理结果</a><a href="og_triple_franka/scene.xml">MJCF</a><a href="og_triple_franka/trajectory.npz">轨迹</a><a href="og_triple_franka/events.json">事件</a><a href="og_triple_franka/bt_trace.json">执行轨迹</a></p></article><article id="scene-og_spot_fetch" data-scene="og_spot_fetch"><header><span>03</span><div><small>og_spot_fetch · 2 ROBOTS</small><h2>Spot 越3cm门槛 + Fetch 卸货</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="og_spot_fetch/preview.png" src="og_spot_fetch/video.mp4"></video>
+        <div class="stats"><div><strong>494.6s</strong><em>仿真时间</em></div><div><strong>12366</strong><em>解码帧 / 25fps</em></div><div><strong>2</strong><em>最大并发动作</em></div><div><strong>31430</strong><em>并发采样帧</em></div></div>
+        <p>统一A*静态路径 4 段（全部净空通过） · 禁止碰撞 0 条 · 最大抓持滑移 5.25mm · 差速轮底座闭环 · 实际目标满足 True</p>
+        <div class="tree-controls" role="group" aria-label="查看机器人行为树"><button type="button" data-tree="spot" aria-pressed="true">查看 Spot 机械狗 行为树</button><button type="button" data-tree="fetch1" aria-pressed="false">查看 Fetch 卸载 行为树</button></div><div class="tree-graph" role="region" aria-live="polite" aria-label="机器人行为树"></div><p class="tree-hint">点击按钮看该机器人的行为树；节点依据本次真实执行轨迹的开始/结束时间标记完成／当前／待执行。四个餐厅任务为脚本阶段调度下的每机BT蓝图，并非独立 tick 的树。</p><script type="application/json" class="tree-data">{"scene": "og_spot_fetch", "timeScale": 1.0, "simEnd": 494.6200000016336, "robots": [{"id": "spot", "label": "Spot 机械狗", "success": true, "simEnd": 494.6200000016336, "nodes": [{"id": "WalkLoaded(spot,parcel,delivery)", "kind": "primitive", "action": "WalkLoaded(spot,parcel,delivery)", "label": "带载行走", "note": "四足步态携自由刚体物资行走，物资保留真实接触", "wait_for": ["AtBase(spot,start)", "On(parcel,spot)"], "acquire": ["ground_lane"], "intervals": [{"action": "WalkLoaded/spot", "key": "WalkLoaded/spot", "start": 5.02, "end": 269.4}]}, {"id": "WalkEmpty(spot,retreat)", "kind": "primitive", "action": "WalkEmpty(spot,retreat)", "label": "空载行走", "note": "四足步态控制器行走，未携带物资", "wait_for": ["BayClear(fetch1,unload_bay)", "TrayEmpty(spot)"], "acquire": ["ground_retreat"], "intervals": [{"action": "WalkEmpty/spot", "key": "WalkEmpty/spot", "start": 309.7, "end": 493.6}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(spot)", "AtBase(fetch1,retreat)", "AtBase(spot,retreat)"], "intervals": []}]}, {"id": "fetch1", "label": "Fetch 卸载", "success": true, "simEnd": 494.6200000016336, "nodes": [{"id": "NavigateDock(fetch1,unload_bay)", "kind": "primitive", "action": "NavigateDock(fetch1,unload_bay)", "label": "导航到装卸站位", "note": "差速轮底座按A*静态路径转向-直行-刹停到位", "wait_for": ["AtBase(fetch1,start)"], "acquire": ["fetch1_staging"], "intervals": [{"action": "NavigateDock/fetch1", "key": "NavigateDock/fetch1", "start": 5.02, "end": 30.46}]}, {"id": "Unload(fetch1,parcel,spot,goal)", "kind": "primitive", "action": "Unload(fetch1,parcel,spot,goal)", "label": "从载运平台卸下物资", "note": "接触夹持后放到目标台面", "wait_for": ["Docked(fetch1,unload_bay)", "Docked(spot,delivery)", "On(parcel,spot)"], "acquire": ["unload_bay"], "intervals": [{"action": "Unload/fetch1", "key": "Unload/fetch1", "start": 269.44, "end": 309.66}]}, {"id": "ClearBay(fetch1)", "kind": "primitive", "action": "ClearBay(fetch1)", "label": "释放装卸位资源", "note": "设计中的资源互斥节点，轨迹未单独采样", "wait_for": ["At(parcel,goal)"], "acquire": ["unload_bay"], "intervals": []}, {"id": "Retreat(fetch1)", "kind": "primitive", "action": "Retreat(fetch1)", "label": "退到待机位", "note": "让出装卸位后返回待机站位", "wait_for": ["BayClear(fetch1,unload_bay)"], "acquire": ["fetch1_retreat"], "intervals": [{"action": "Retreat/fetch1", "key": "Retreat/fetch1", "start": 309.7, "end": 347.08}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(spot)", "AtBase(fetch1,retreat)", "AtBase(spot,retreat)"], "intervals": []}]}]}</script>
+        <details><summary>每机动作序列 / initial / goal / final</summary><pre>{
+  &quot;per_robot_actions&quot;: {
+    &quot;spot&quot;: [
+      &quot;WalkLoaded(spot,delivery,parcel)&quot;,
+      &quot;WalkEmpty(spot,retreat)&quot;
+    ],
+    &quot;fetch1&quot;: [
+      &quot;NavigateDock(fetch1)&quot;,
+      &quot;Unload(fetch1,parcel,goal)&quot;,
+      &quot;Retreat(fetch1)&quot;
+    ]
+  },
+  &quot;initial&quot;: [
+    &quot;AtBase(fetch1,initial)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(fetch1,start)&quot;,
+    &quot;AtBase(spot,initial)&quot;,
+    &quot;AtBase(spot,start)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;HandEmpty(fetch1)&quot;,
+    &quot;On(parcel,spot)&quot;
+  ],
+  &quot;goal&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(spot,retreat)&quot;,
+    &quot;TrayEmpty(spot)&quot;
+  ],
+  &quot;final&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;AtBase(fetch1,initial)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(fetch1,start)&quot;,
+    &quot;AtBase(spot,retreat)&quot;,
+    &quot;Docked(spot,retreat)&quot;,
+    &quot;HandEmpty(fetch1)&quot;,
+    &quot;TrayEmpty(spot)&quot;
+  ]
+}</pre></details>
+        <p class="links"><a href="og_spot_fetch/video.mp4">视频</a><a href="og_spot_fetch/result.json">物理结果</a><a href="og_spot_fetch/scene.xml">MJCF</a><a href="og_spot_fetch/trajectory.npz">轨迹</a><a href="og_spot_fetch/events.json">事件</a><a href="og_spot_fetch/bt_trace.json">执行轨迹</a></p></article><article id="scene-og_fetch_x2" data-scene="og_fetch_x2"><header><span>04</span><div><small>og_fetch_x2 · 3 ROBOTS</small><h2>双 Fetch + X2 物流分拣配送</h2></div><b>PHYSICS PASS</b></header>
+        <video controls preload="metadata" poster="og_fetch_x2/preview.png" src="og_fetch_x2/video.mp4"></video>
+        <div class="stats"><div><strong>233.1s</strong><em>仿真时间</em></div><div><strong>5828</strong><em>解码帧 / 25fps</em></div><div><strong>2</strong><em>最大并发动作</em></div><div><strong>20940</strong><em>并发采样帧</em></div></div>
+        <p>统一A*静态路径 4 段（全部净空通过） · 禁止碰撞 0 条 · 最大抓持滑移 4.17mm · 带实体旋翼碰撞的物流配送区 · 实际目标满足 True</p>
+        <div class="tree-controls" role="group" aria-label="查看机器人行为树"><button type="button" data-tree="drone" aria-pressed="true">查看 X2 无人机 行为树</button><button type="button" data-tree="fetch0" aria-pressed="false">查看 Fetch 装载 行为树</button><button type="button" data-tree="fetch1" aria-pressed="false">查看 Fetch 卸载 行为树</button></div><div class="tree-graph" role="region" aria-live="polite" aria-label="机器人行为树"></div><p class="tree-hint">点击按钮看该机器人的行为树；节点依据本次真实执行轨迹的开始/结束时间标记完成／当前／待执行。四个餐厅任务为脚本阶段调度下的每机BT蓝图，并非独立 tick 的树。</p><script type="application/json" class="tree-data">{"scene": "og_fetch_x2", "timeScale": 1.0, "simEnd": 233.0800000003848, "robots": [{"id": "drone", "label": "X2 无人机", "success": true, "simEnd": 233.0800000003848, "nodes": [{"id": "FlyEmpty(drone,pickup)", "kind": "primitive", "action": "FlyEmpty(drone,pickup)", "label": "空载飞行", "note": "四旋翼起飞并飞往目标点", "wait_for": ["Landed(drone,start)", "TrayEmpty(drone)"], "acquire": ["air_lane"], "intervals": [{"action": "FlyEmpty/drone", "key": "FlyEmpty/drone", "start": 5.02, "end": 29.28}, {"action": "FlyEmpty/drone", "key": "FlyEmpty/drone", "start": 194.8, "end": 216.26}]}, {"id": "FlyLoaded(drone,parcel,delivery)", "kind": "primitive", "action": "FlyLoaded(drone,parcel,delivery)", "label": "带载飞行", "note": "四旋翼携带物资飞行，旋翼扫掠碰撞视为实体", "wait_for": ["BayClear(fetch0,load_bay)", "Docked(drone,pickup)", "On(parcel,drone)"], "acquire": ["air_lane"], "intervals": [{"action": "FlyLoaded/drone", "key": "FlyLoaded/drone", "start": 96.78, "end": 117.16}]}, {"id": "FlyEmpty(drone,retreat)", "kind": "primitive", "action": "FlyEmpty(drone,retreat)", "label": "空载飞行", "note": "四旋翼起飞并飞往目标点", "wait_for": ["BayClear(fetch1,unload_bay)", "TrayEmpty(drone)"], "acquire": ["air_lane"], "intervals": [{"action": "FlyEmpty/drone", "key": "FlyEmpty/drone", "start": 5.02, "end": 29.28}, {"action": "FlyEmpty/drone", "key": "FlyEmpty/drone", "start": 194.8, "end": 216.26}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(drone)", "Landed(drone,retreat)", "RotorsStopped(drone)", "AtBase(fetch0,retreat)", "AtBase(fetch1,retreat)"], "intervals": []}]}, {"id": "fetch0", "label": "Fetch 装载", "success": true, "simEnd": 233.0800000003848, "nodes": [{"id": "NavigateDock(fetch0,load_bay)", "kind": "primitive", "action": "NavigateDock(fetch0,load_bay)", "label": "导航到装卸站位", "note": "差速轮底座按A*静态路径转向-直行-刹停到位", "wait_for": ["AtBase(fetch0,start)", "Landed(drone,pickup)", "RotorsStopped(drone)"], "acquire": ["load_bay"], "intervals": [{"action": "NavigateDock/fetch0", "key": "NavigateDock/fetch0", "start": 29.32, "end": 63.26}]}, {"id": "Load(fetch0,parcel,drone)", "kind": "primitive", "action": "Load(fetch0,parcel,drone)", "label": "装载物资到载运平台", "note": "臂/机构接触抓取并放到载具托盘上", "wait_for": ["At(parcel,source)", "Docked(drone,pickup)", "Docked(fetch0,load_bay)", "RotorsStopped(drone)", "TrayEmpty(drone)"], "acquire": ["load_bay"], "intervals": [{"action": "Load/fetch0", "key": "Load/fetch0", "start": 63.3, "end": 96.74}]}, {"id": "ClearBay(fetch0)", "kind": "primitive", "action": "ClearBay(fetch0)", "label": "释放装卸位资源", "note": "设计中的资源互斥节点，轨迹未单独采样", "wait_for": ["On(parcel,drone)"], "acquire": ["load_bay"], "intervals": []}, {"id": "Retreat(fetch0)", "kind": "primitive", "action": "Retreat(fetch0)", "label": "退到待机位", "note": "让出装卸位后返回待机站位", "wait_for": ["BayClear(fetch0,load_bay)"], "acquire": ["fetch0_retreat"], "intervals": [{"action": "Retreat/fetch0", "key": "Retreat/fetch0", "start": 96.78, "end": 139.18}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(drone)", "Landed(drone,retreat)", "RotorsStopped(drone)", "AtBase(fetch0,retreat)", "AtBase(fetch1,retreat)"], "intervals": []}]}, {"id": "fetch1", "label": "Fetch 卸载", "success": true, "simEnd": 233.0800000003848, "nodes": [{"id": "NavigateDock(fetch1,unload_bay)", "kind": "primitive", "action": "NavigateDock(fetch1,unload_bay)", "label": "导航到装卸站位", "note": "差速轮底座按A*静态路径转向-直行-刹停到位", "wait_for": ["AtBase(fetch1,start)"], "acquire": ["fetch1_staging"], "intervals": [{"action": "NavigateDock/fetch1", "key": "NavigateDock/fetch1", "start": 139.22, "end": 161.64}]}, {"id": "Unload(fetch1,parcel,drone,goal)", "kind": "primitive", "action": "Unload(fetch1,parcel,drone,goal)", "label": "从载运平台卸下物资", "note": "接触夹持后放到目标台面", "wait_for": ["Docked(drone,delivery)", "Docked(fetch1,unload_bay)", "Landed(drone,delivery)", "On(parcel,drone)", "RotorsStopped(drone)"], "acquire": ["unload_bay"], "intervals": [{"action": "Unload/fetch1", "key": "Unload/fetch1", "start": 161.68, "end": 194.76}]}, {"id": "ClearBay(fetch1)", "kind": "primitive", "action": "ClearBay(fetch1)", "label": "释放装卸位资源", "note": "设计中的资源互斥节点，轨迹未单独采样", "wait_for": ["At(parcel,goal)"], "acquire": ["unload_bay"], "intervals": []}, {"id": "Retreat(fetch1)", "kind": "primitive", "action": "Retreat(fetch1)", "label": "退到待机位", "note": "让出装卸位后返回待机站位", "wait_for": ["BayClear(fetch1,unload_bay)"], "acquire": ["fetch1_retreat"], "intervals": [{"action": "Retreat/fetch1", "key": "Retreat/fetch1", "start": 194.8, "end": 232.06}]}, {"id": "goal", "kind": "goal", "conds": ["At(parcel,goal)", "TrayEmpty(drone)", "Landed(drone,retreat)", "RotorsStopped(drone)", "AtBase(fetch0,retreat)", "AtBase(fetch1,retreat)"], "intervals": []}]}]}</script>
+        <details><summary>每机动作序列 / initial / goal / final</summary><pre>{
+  &quot;per_robot_actions&quot;: {
+    &quot;drone&quot;: [
+      &quot;FlyEmpty(drone,pickup)&quot;,
+      &quot;FlyLoaded(drone,delivery,parcel)&quot;,
+      &quot;FlyEmpty(drone,retreat)&quot;
+    ],
+    &quot;fetch0&quot;: [
+      &quot;NavigateDock(fetch0)&quot;,
+      &quot;Load(fetch0,parcel)&quot;,
+      &quot;Retreat(fetch0)&quot;
+    ],
+    &quot;fetch1&quot;: [
+      &quot;NavigateDock(fetch1)&quot;,
+      &quot;Unload(fetch1,parcel,goal)&quot;,
+      &quot;Retreat(fetch1)&quot;
+    ]
+  },
+  &quot;initial&quot;: [
+    &quot;At(parcel,source)&quot;,
+    &quot;AtBase(fetch0,initial)&quot;,
+    &quot;AtBase(fetch0,retreat)&quot;,
+    &quot;AtBase(fetch0,start)&quot;,
+    &quot;AtBase(fetch1,initial)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(fetch1,start)&quot;,
+    &quot;Clear(goal)&quot;,
+    &quot;Docked(drone,start)&quot;,
+    &quot;HandEmpty(fetch0)&quot;,
+    &quot;HandEmpty(fetch1)&quot;,
+    &quot;Landed(drone,initial)&quot;,
+    &quot;Landed(drone,start)&quot;,
+    &quot;RotorsStopped(drone)&quot;,
+    &quot;TrayEmpty(drone)&quot;
+  ],
+  &quot;goal&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;AtBase(fetch0,retreat)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;Landed(drone,retreat)&quot;,
+    &quot;RotorsStopped(drone)&quot;,
+    &quot;TrayEmpty(drone)&quot;
+  ],
+  &quot;final&quot;: [
+    &quot;At(parcel,goal)&quot;,
+    &quot;AtBase(fetch0,initial)&quot;,
+    &quot;AtBase(fetch0,retreat)&quot;,
+    &quot;AtBase(fetch0,start)&quot;,
+    &quot;AtBase(fetch1,initial)&quot;,
+    &quot;AtBase(fetch1,retreat)&quot;,
+    &quot;AtBase(fetch1,start)&quot;,
+    &quot;Clear(source)&quot;,
+    &quot;Docked(drone,retreat)&quot;,
+    &quot;HandEmpty(fetch0)&quot;,
+    &quot;HandEmpty(fetch1)&quot;,
+    &quot;Landed(drone,retreat)&quot;,
+    &quot;RotorsStopped(drone)&quot;,
+    &quot;TrayEmpty(drone)&quot;
+  ]
+}</pre></details>
+        <p class="links"><a href="og_fetch_x2/video.mp4">视频</a><a href="og_fetch_x2/result.json">物理结果</a><a href="og_fetch_x2/scene.xml">MJCF</a><a href="og_fetch_x2/trajectory.npz">轨迹</a><a href="og_fetch_x2/events.json">事件</a><a href="og_fetch_x2/bt_trace.json">执行轨迹</a></p></article><article><header><span>05</span><div><small>R1 Pro · 独立机器人实验场景</small><h2>全向底座＋双臂抓起、搬运、放下</h2></div><b>接触演示通过</b></header>
+        <video controls preload="metadata" poster="../r1pro_demo/preview.png" src="../r1pro_demo/video.mp4"></video>
+        <div class="stats"><div><strong>23.0s</strong><em>真实仿真</em></div><div><strong>460</strong><em>三维回放帧</em></div><div><strong>25</strong><em>执行器</em></div><div><strong>4</strong><em>头／腕相机</em></div></div>
+        <p>使用上游2026 URDF模型。左右臂各真实双指接触抓放自由方块；移动底盘为3自由度平面位置伺服（不是轮子动力学），本段位移0.10m。手指行程系显式改装；不声明原厂配置、复杂导航或每机BT。<a href="../r1pro_demo/result.json">双臂指标和物理轨迹</a> · <a href="../r1pro_demo/r1pro_scene.xml">场景MJCF</a></p></article><article id="full-garden-home" data-armed="relay"><header><span>06</span><div><small>完整 rs_garden / 原 Spot 臂夹爪 / 朝向导航</small><h2>Spot 提杆送到屋门，R1 前向导航接力入客厅</h2></div><b>PHYSICS PASS</b></header>
+        <video controls playsinline preload="metadata" poster="../home_r1_spot/armed_delivery/preview.png" src="../home_r1_spot/armed_delivery/video.mp4"></video>
+        <div class="stats"><div><strong>3560.4s</strong><em>连续物理运行</em></div><div><strong>200g</strong><em>同一个带杆包裹</em></div><div><strong>0</strong><em>吸附／焊接／推杆卸货</em></div><div><strong>4 + 5</strong><em>Spot 与 R1 顺序任务节点</em></div></div>
+        <p>Spot 在花园入口用原夹爪抓提杆，持物转向并朝前走到固定门口桌，放稳、松爪、退手并折臂撤离；R1 在远处等待该条件成立后才收臂、转向前往取货，夹住同一根提杆并携包裹穿过门洞，最后在客厅桌放下。两机都先转向再沿机身朝向前进，不做横移；Spot 慢爬存在躯干支撑摆动。三视图：左全景、右上 Spot、右下 R1，8× 回放，画面标注真实物理时间。</p><div class="tree-controls"><button type="button" data-armed-robot="spot" aria-pressed="true">查看 Spot 原夹爪 行为树</button><button type="button" data-armed-robot="r1" aria-pressed="false">查看 R1 Pro 行为树</button></div><div class="tree-graph" data-armed-graph></div><p class="tree-hint">按钮与各自视频独立联动。仅回放真实记录，不重新启动机器人。</p><script class="armed-data" type="application/json">{"labels":{"spot":"Spot 原夹爪","r1":"R1 Pro"},"trees":{"spot":["原夹爪抓杆并提起快递","先转向、沿朝向持物走到屋门","放到固定门口桌、松爪并退手","折臂退让，交出门口空间"],"r1":["等待落桌稳定且 Spot 已让开","抬手避桌、转向并前行到取货位","双指夹杆、抬起同一件快递","转向沿门洞路线进入客厅","客厅桌放下、张爪退手并验收"]},"trace":[{"t":0.05000000000000003,"index":{"spot":0,"r1":0},"status":{"spot":"RUNNING","r1":"RUNNING"}},{"t":28.099999999995305,"index":{"spot":1,"r1":0},"status":{"spot":"RUNNING","r1":"RUNNING"}},{"t":2428.599999956395,"index":{"spot":2,"r1":0},"status":{"spot":"RUNNING","r1":"RUNNING"}},{"t":2443.5499999560416,"index":{"spot":3,"r1":0},"status":{"spot":"RUNNING","r1":"RUNNING"}},{"t":3202.8999999380853,"index":{"spot":4,"r1":1},"status":{"spot":"SUCCESS","r1":"RUNNING"}},{"t":3360.4999999343586,"index":{"spot":4,"r1":2},"status":{"spot":"SUCCESS","r1":"RUNNING"}},{"t":3382.4499999338395,"index":{"spot":4,"r1":3},"status":{"spot":"SUCCESS","r1":"RUNNING"}},{"t":3538.5499999301483,"index":{"spot":4,"r1":4},"status":{"spot":"SUCCESS","r1":"RUNNING"}},{"t":3560.3679999296323,"index":{"spot":4,"r1":5},"status":{"spot":"SUCCESS","r1":"SUCCESS"}},{"t":3560.3679999296323,"index":{"spot":4,"r1":5},"status":{"spot":"SUCCESS","r1":"SUCCESS"}}],"speed":8}</script>
+        <p><b>模型边界：</b>Spot 保留原模型臂爪。R1 夹爪行程方向已修正，底座仍是 x/y/yaw 位置伺服而非轮式动力学；布景碰撞使用测量代理。全部抓取是接触力持物，不是吸附或位姿绑定。</p>
+        <p class="links"><a href="../home_r1_spot/armed_delivery/result.json">完整验收数据</a><a href="../home_r1_spot/armed_delivery.py">接力任务源码</a><a href="../home_r1_spot/armed_delivery_scene.py">新场景生成器</a><a href="../home_r1_spot/doorstep/result.json">历史推杆版记录</a></p></article><style>.tree-controls{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 12px}.tree-controls button{background:#213445;border:1px solid #4e6877;color:#e7eff5;padding:10px 18px;border-radius:8px;font:inherit;cursor:pointer}.tree-controls button[aria-pressed="true"]{background:#237968;border-color:#7cddcb;color:white}.tree-controls button:hover{border-color:#8fe3ce}.tree-graph{padding:18px;background:#10202b;border:1px solid #37505d;border-radius:10px;min-height:230px}.tree-root{border-left:4px solid #78d7c4;padding:7px 12px;margin-bottom:14px;background:#1b313d}.tree-list{list-style:none;padding:0;margin:0 0 0 18px;border-left:2px solid #55727c}.tree-list li{margin:0 0 11px 14px;padding:9px 13px;border-radius:7px;background:#203240;border:1px solid #405563}.tree-list li.done{background:#17483e;border-color:#489987}.tree-list li.active{background:#574a2d;border-color:#dcb767}.tree-list li.todo{opacity:.67}.tree-list li strong{display:block;font-size:15px}.tree-list li small{display:block;font-size:12px}.tree-hint{font-size:13px}</style>
+    <script>(function(){'use strict';
+    document.querySelectorAll('article[data-scene]').forEach(function(scene){
+ const data=scene.querySelector('script.tree-data'),video=scene.querySelector('video'),graph=scene.querySelector('.tree-graph');
+ if(!data||!video||!graph)return;
+ const payload=JSON.parse(data.textContent),buttons=[].slice.call(scene.querySelectorAll('.tree-controls [data-tree]'));
+ let chosen=payload.robots[0].id;
+ function update(){
+  const endT=Math.min(payload.simEnd,(payload.timeScale||1)*(video.duration||payload.simEnd)+1e-6);
+  const t=Math.min((video.currentTime||0)*(payload.timeScale||1),endT);
+  const bot=payload.robots.filter(function(r){return r.id===chosen;})[0]||payload.robots[0];
+  const status=bot.success?'SUCCESS':'RUNNING';
+  graph.replaceChildren();
+  const root=document.createElement('div');root.className='tree-root';
+  root.textContent=bot.label+'  /  每机独立执行树  /  '+status+'  /  t='+t.toFixed(1)+'s';
+  graph.append(root);
+  const list=document.createElement('ol');list.className='tree-list';
+  let pending=true;
+  bot.nodes.forEach(function(n,i){
+   const iv=n.intervals||[],last=iv.length?iv[iv.length-1]:null;
+   const running=iv.some(function(w){return t>=w.start&&t<=w.end;});
+   let stage;
+   if(n.kind==='goal')stage=(bot.success&&t>=endT-1e-6)?'done':'todo';
+   else if(running){stage='active';pending=false;}
+   else if(last&&t>last.end){stage='done';pending=false;}
+   else if(!iv.length)stage='todo';
+   else if(pending&&last&&t<last.start)stage='todo';
+   else{stage='done';pending=false;}
+   const item=document.createElement('li');item.className=stage;
+   const title=document.createElement('strong');
+   const mark=stage==='done'?'\u2713 ':stage==='active'?'\u25b6 ':'\u25cb ';
+   title.textContent=mark+(i+1)+'. '+(n.kind==='goal'?'完成全局目标条件':(n.label||n.id));
+   const info=document.createElement('small');
+   if(n.kind==='goal')info.textContent='目标条件：'+((n.conds||[]).join(' · ')||'见结果 final 状态');
+   else if(iv.length)info.textContent=(n.note||'')+' · 实际执行 '+iv[0].start.toFixed(1)+'s – '+last.end.toFixed(1)+'s · '+({done:'已完成',active:'当前执行',todo:'待执行'}[stage]);
+   else info.textContent=(n.note||'')+' · 设计节点，本次轨迹未单独采样';
+   item.append(title,info);list.append(item);
+  });
+  graph.append(list);
+ }
+ buttons.forEach(function(b){b.addEventListener('click',function(){chosen=b.dataset.tree;buttons.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});update();});});
+ video.addEventListener('timeupdate',update);video.addEventListener('seeked',update);video.addEventListener('loadedmetadata',update);update();
+    });})();</script><section class="franka"><h2>双臂 Franka（og_dual_franka）</h2><p>沿用 panda_relay 机制：两台固定 Panda，source→handoff→goal，真实摩擦夹持与每机一棵MRBTP树。该机制已在 mrbtp-demo 的 panda_relay 任务中通过12项回归与视频验收；本目录已编译其OG装饰场景 <a href="og_dual_franka/scene.xml">scene.xml</a> 与每机动作模型，未在OG场景中重复执行物理。</p></section><p><a href="../README.md">完整说明与复现命令</a> · <a href="../interfaces.py">并发接口</a> · <a href="../scenes/tasks.json">四任务布局</a></p><section id="independent-controllers"><h2>独立控制器与接触抓放验证</h2><p>两套控制器分别接受朝向导航、转向、末端 IK 和夹爪命令。以下是独立物理测试，不是合成动画。</p><article data-armed="spot_controller_test" id="controller-spot"><header><span>SPOT</span><div><small>独立运动导航操作控制器 / CTRL-ONLY</small><h2>原夹爪 Spot：抓杆、持物前进与转向、放桌</h2></div><b>接触验证通过</b></header>
+    <video controls playsinline preload="metadata" poster="../home_r1_spot/spot_controller_test/preview.png" src="../home_r1_spot/spot_controller_test/video.mp4"></video>
+    <p>原六自由度机械臂与单旋转夹爪未替换；200g包裹、24mm提杆。先夹杆、提起，再带载前进与转向，最后放桌松爪。 回放 2×，无运行期物体位姿改写、无焊接、无吸附。</p><div class="tree-controls"><button type="button" data-armed-robot="spot" aria-pressed="true">查看 Spot 原夹爪 行为树</button></div><div class="tree-graph" data-armed-graph></div><p class="tree-hint">按钮与各自视频独立联动。仅回放真实记录，不重新启动机器人。</p><script class="armed-data" type="application/json">{"labels":{"spot":"Spot 原夹爪"},"trees":{"spot":["站稳","展开机械臂","抬臂接近","降低预抓取位","伸爪对准提杆","闭爪接触","抬起","离台保持","持物前进","持物转向","沿新朝向前进","移动后保持","移动到放置位","下降放置","张爪释放","下移松脱提杆","退手","桌面独立支撑"]},"trace":[{"t":0.002,"index":{"spot":0},"status":{"spot":"RUNNING"}},{"t":3.001999999999891,"index":{"spot":1},"status":{"spot":"RUNNING"}},{"t":7.217999999999427,"index":{"spot":2},"status":{"spot":"RUNNING"}},{"t":10.968000000000332,"index":{"spot":3},"status":{"spot":"RUNNING"}},{"t":13.53600000000119,"index":{"spot":4},"status":{"spot":"RUNNING"}},{"t":17.036000000001437,"index":{"spot":5},"status":{"spot":"RUNNING"}},{"t":22.035999999998666,"index":{"spot":6},"status":{"spot":"RUNNING"}},{"t":26.037999999996448,"index":{"spot":7},"status":{"spot":"RUNNING"}},{"t":29.037999999994785,"index":{"spot":8},"status":{"spot":"RUNNING"}},{"t":48.44400000001324,"index":{"spot":9},"status":{"spot":"RUNNING"}},{"t":126.0619999998876,"index":{"spot":10},"status":{"spot":"RUNNING"}},{"t":143.9659999999593,"index":{"spot":11},"status":{"spot":"RUNNING"}},{"t":146.96599999997363,"index":{"spot":12},"status":{"spot":"RUNNING"}},{"t":149.96599999998796,"index":{"spot":13},"status":{"spot":"RUNNING"}},{"t":153.96600000000706,"index":{"spot":14},"status":{"spot":"RUNNING"}},{"t":156.96600000002138,"index":{"spot":15},"status":{"spot":"RUNNING"}},{"t":158.96600000003093,"index":{"spot":16},"status":{"spot":"RUNNING"}},{"t":163.9660000000548,"index":{"spot":17},"status":{"spot":"RUNNING"}},{"t":166.96400000006912,"index":{"spot":18},"status":{"spot":"SUCCESS"}}],"speed":2}</script>
+    <p class="links"><a href="../home_r1_spot/spot_mobile_controller.py">控制器源码</a><a href="../home_r1_spot/spot_controller_test/result.json">验收数据</a><a href="../home_r1_spot/spot_controller_test/video.mp4">下载视频</a></p></article><article data-armed="r1_handle_test" id="controller-r1"><header><span>R1</span><div><small>独立运动导航操作控制器 / CTRL-ONLY</small><h2>R1 Pro：朝向导航、转弯持物与双指放置</h2></div><b>接触验证通过</b></header>
+    <video controls playsinline preload="metadata" poster="../home_r1_spot/r1_handle_test/preview.png" src="../home_r1_spot/r1_handle_test/video.mp4"></video>
+    <p>向机身朝向前进，独立转向，再进行笛卡尔IK抓放。修正原派生模型夹爪开口方向，避免两指垫交叉；本演示不使用吸附辅助。 回放 1×，无运行期物体位姿改写、无焊接、无吸附。</p><div class="tree-controls"><button type="button" data-armed-robot="r1" aria-pressed="true">查看 R1 Pro 行为树</button></div><div class="tree-graph" data-armed-graph></div><p class="tree-hint">按钮与各自视频独立联动。仅回放真实记录，不重新启动机器人。</p><script class="armed-data" type="application/json">{"labels":{"r1":"R1 Pro"},"trees":{"r1":["稳定","接近提杆","下降对准","精对齐","闭爪接触","抬起","离台保持","持物转向","朝向前进","运输后保持","对齐桌面","下降放置","落桌稳定","张爪释放","退手","释放后支撑验收"]},"trace":[{"t":0.0,"index":{"r1":0},"status":{"r1":"RUNNING"}},{"t":1.500000000000001,"index":{"r1":1},"status":{"r1":"RUNNING"}},{"t":7.3959999999994075,"index":{"r1":2},"status":{"r1":"RUNNING"}},{"t":12.412000000000814,"index":{"r1":3},"status":{"r1":"RUNNING"}},{"t":12.912000000000981,"index":{"r1":4},"status":{"r1":"RUNNING"}},{"t":14.91200000000165,"index":{"r1":5},"status":{"r1":"RUNNING"}},{"t":22.041999999998662,"index":{"r1":6},"status":{"r1":"RUNNING"}},{"t":24.041999999997554,"index":{"r1":7},"status":{"r1":"RUNNING"}},{"t":27.861999999995437,"index":{"r1":8},"status":{"r1":"RUNNING"}},{"t":31.793999999993257,"index":{"r1":9},"status":{"r1":"RUNNING"}},{"t":32.793999999994114,"index":{"r1":10},"status":{"r1":"RUNNING"}},{"t":33.129999999994524,"index":{"r1":11},"status":{"r1":"RUNNING"}},{"t":41.30000000000451,"index":{"r1":12},"status":{"r1":"RUNNING"}},{"t":42.10000000000549,"index":{"r1":13},"status":{"r1":"RUNNING"}},{"t":43.60000000000732,"index":{"r1":14},"status":{"r1":"RUNNING"}},{"t":47.87400000001254,"index":{"r1":15},"status":{"r1":"RUNNING"}},{"t":49.97200000001511,"index":{"r1":16},"status":{"r1":"SUCCESS"}}],"speed":1}</script>
+    <p class="links"><a href="../home_r1_spot/r1_mobile_controller.py">控制器源码</a><a href="../home_r1_spot/r1_handle_test/result.json">验收数据</a><a href="../home_r1_spot/r1_handle_test/video.mp4">下载视频</a></p></article></section></main><script>(function(){
+const text=(el,s)=>{el.textContent=s;return el;};
+document.querySelectorAll('[data-armed]').forEach(card=>{
+ const p=JSON.parse(card.querySelector('.armed-data').textContent),v=card.querySelector('video'),g=card.querySelector('[data-armed-graph]'),buttons=[...card.querySelectorAll('[data-armed-robot]')];let who=Object.keys(p.labels)[0];
+ function update(){let t=Math.min((v.currentTime||0)*p.speed,p.trace.at(-1).t);
+ // The last encoded frame can sit slightly before the physical end; treat the
+ // end of the replay as the signed terminal sample of that run.
+ let s=null;
+ if(v.ended||(v.duration&&v.currentTime>=v.duration-.35)){s={t:p.trace.at(-1).t,index:{},status:{}};t=p.trace.at(-1).t;
+  for(const k of Object.keys(p.labels)){s.index[k]=p.trees[k].length;s.status[k]='SUCCESS';}}
+ if(!s){let lo=0,hi=p.trace.length-1;while(lo<hi){const mid=Math.ceil((lo+hi)/2);if(p.trace[mid].t<=t)lo=mid;else hi=mid-1;}s=p.trace[lo];}
+ const idx=s.index[who],done=s.status[who]==='SUCCESS';
+ g.replaceChildren();const r=text(document.createElement('div'),p.labels[who]+' / '+s.status[who]+' / 物理时间 '+t.toFixed(2)+'s');r.className='tree-root';g.append(r);
+ const ol=document.createElement('ol');ol.className='tree-list';p.trees[who].forEach((name,i)=>{const state=done||i<idx?'done':i===idx?'active':'todo',li=text(document.createElement('li'),(i+1)+'. '+name+' · '+({done:'已完成',active:'执行中',todo:'待执行'}[state]));li.className=state;ol.append(li)});g.append(ol);}
+ buttons.forEach(b=>b.addEventListener('click',()=>{who=b.dataset.armedRobot;buttons.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));update()}));['timeupdate','seeked','loadedmetadata','ended'].forEach(e=>v.addEventListener(e,update));update();
+});})();</script></html>

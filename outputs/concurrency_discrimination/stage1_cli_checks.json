@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "original_unchanged": true,
+  "checks": [
+    {
+      "check": "refuse_overwrite",
+      "exit_code": 2,
+      "stderr": "usage: run.py [-h] --out OUT [--structure-sharing {on,off}]\n              [--max-states MAX_STATES]\nrun.py: error: output exists; choose a new path\n"
+    },
+    {
+      "check": "invalid_limit",
+      "exit_code": 2,
+      "stderr": "usage: run.py [-h] --out OUT [--structure-sharing {on,off}]\n              [--max-states MAX_STATES]\nrun.py: error: --max-states must be positive\n"
+    },
+    {
+      "check": "budget_unknown",
+      "exit_code": 3,
+      "stderr": "Unknown (budget exceeded): state limit: unknown, not unreachable\n"
+    }
+  ]
+}

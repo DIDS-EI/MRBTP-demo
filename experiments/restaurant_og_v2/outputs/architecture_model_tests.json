@@ -1,0 +1,74 @@
+{
+  "passed": true,
+  "model_count": 6,
+  "physics_steps": 0,
+  "models": [
+    {
+      "kind": "fetch",
+      "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/baseline/backends/mujoco_hetero/scene.py",
+      "mobility": "differential_drive",
+      "capabilities": [
+        "navigate",
+        "arm_ik",
+        "gripper"
+      ],
+      "note": "Scene factory imports Fetch assets and constructs physical differential wheels.",
+      "exists": true
+    },
+    {
+      "kind": "franka",
+      "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/baseline/backends/mujoco/scene_builder.py",
+      "mobility": "fixed",
+      "capabilities": [
+        "arm_ik",
+        "gripper"
+      ],
+      "note": "Fixed Panda model is inserted by the scene factory; controller does not navigate a base.",
+      "exists": true
+    },
+    {
+      "kind": "go2",
+      "source": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/unitree_go2/go2.xml",
+      "mobility": "quadruped",
+      "capabilities": [
+        "navigate"
+      ],
+      "note": "Original free-base quadruped model; no arm.",
+      "exists": true
+    },
+    {
+      "kind": "spot",
+      "source": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/spot_arm.xml",
+      "mobility": "quadruped",
+      "capabilities": [
+        "navigate",
+        "arm_ik",
+        "gripper"
+      ],
+      "note": "Original 6DOF arm and rotational jaw; TCP is a calibrated site, not a constraint.",
+      "exists": true
+    },
+    {
+      "kind": "r1pro",
+      "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/r1pro_demo/build_scene.py",
+      "mobility": "planar_position_servo",
+      "capabilities": [
+        "navigate",
+        "dual_arm_ik",
+        "gripper"
+      ],
+      "note": "URDF conversion factory. Gripper travel direction repair is explicit in garden scene; compiled task scenes are not single-robot source assets.",
+      "exists": true
+    },
+    {
+      "kind": "x2",
+      "source": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/baseline/backends/mujoco_hetero/scene.py",
+      "mobility": "quadrotor",
+      "capabilities": [
+        "fly"
+      ],
+      "note": "Procedural four-rotor model factory; no fictitious standalone XML.",
+      "exists": true
+    }
+  ]
+}

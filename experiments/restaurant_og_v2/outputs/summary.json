@@ -1,0 +1,3110 @@
+{
+  "tasks": [
+    {
+      "task": "og_fetch_go2",
+      "title": "双 Fetch + Go2 分区送餐",
+      "status": "PHYSICS_VALIDATED",
+      "success": true,
+      "failure_reason": null,
+      "sim_time": 237.5600000004062,
+      "wall_seconds": 81.95377012499921,
+      "robot_count": 3,
+      "initial": [
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "TrayEmpty(go2)"
+      ],
+      "goal": [
+        "At(parcel,goal)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(go2,retreat)",
+        "TrayEmpty(go2)"
+      ],
+      "final": [
+        "At(parcel,goal)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,retreat)",
+        "Clear(source)",
+        "Docked(go2,delivery)",
+        "Docked(go2,retreat)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "TrayEmpty(go2)"
+      ],
+      "metrics": {
+        "mode": "concurrent_actuator_contact",
+        "object_welds": 0,
+        "runtime_pose_write_guard": true,
+        "max_contact_penetration_m": 0.005000000000000018,
+        "max_forbidden_penetration_m": 0.0,
+        "forbidden_contacts": [],
+        "max_cargo_speed": 0.14724929501629122,
+        "completed_actions": [
+          {
+            "name": "NavigateDock(fetch1)",
+            "seconds": 25.17999999999448,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "NavigateDock(fetch0)",
+            "seconds": 33.640000000001585,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Load(fetch0,parcel)",
+            "seconds": 32.40000000001451,
+            "lift": 0.1592176154071595,
+            "dual_samples": 8468,
+            "max_slip": 0.003959004305095362,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Retreat(fetch0)",
+            "seconds": 42.2199999999016,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "WalkLoaded(go2,delivery,parcel)",
+            "seconds": 92.20000000003579,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Unload(fetch1,parcel,goal)",
+            "seconds": 35.32000000016865,
+            "lift": 0.23560299587960726,
+            "dual_samples": 9013,
+            "max_slip": 0.0042032191515137835,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Retreat(fetch1)",
+            "seconds": 37.90000000018097,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          }
+        ],
+        "bilateral_grasp_samples": 17481,
+        "max_grasp_slip_m": 0.0042032191515137835,
+        "physics_steps": 118780,
+        "max_concurrent_jobs": 2,
+        "concurrent_samples": 118780,
+        "concurrent_frames": 33700
+      },
+      "concurrency": {
+        "max_concurrent_jobs": 2,
+        "concurrent_frames": 33700,
+        "concurrent_samples": 118780,
+        "note": "concurrent_frames counts control samples with 2+ running intents"
+      },
+      "mobile_fetch": {
+        "note": "two-wheel differential drive (see scene.xml wheel bodies + motor actuators); turn-drive-align pose controller"
+      },
+      "per_robot_actions": {
+        "fetch0": [
+          "NavigateDock(fetch0)",
+          "Load(fetch0,parcel)",
+          "Retreat(fetch0)"
+        ],
+        "fetch1": [
+          "NavigateDock(fetch1)",
+          "Unload(fetch1,parcel,goal)",
+          "Retreat(fetch1)"
+        ],
+        "go2": [
+          "WalkLoaded(go2,delivery,parcel)"
+        ]
+      },
+      "limitations": [],
+      "runtime_qpos_readonly": true,
+      "mujoco_version": "3.10.0",
+      "source_sha256": {
+        "baseline/backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+        "baseline/backends/mujoco/backend.py": "cf68e30677d8c89aba542acca0a95aa17e29c4b2490d9bcdb5fe7f2031421c13",
+        "baseline/backends/mujoco/controller.py": "2b88feb5ce0cd3b8ed09451559ea366f2847411114506f5e6caecf6c7f0fce1e",
+        "baseline/backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+        "baseline/backends/mujoco/physics.py": "789e3d1edd7e260c90825431e6874de88976b926af2235c5a05bbfd674f01bef",
+        "baseline/backends/mujoco/renderer.py": "7aa3cd2a0f3a92d76e8dcdefcb4e0d1b1f085800b4b0c58813b72c5a03f7a960",
+        "baseline/backends/mujoco/scene_builder.py": "7228044ff1ee1e1fb56b69feea49e7bc773a9653afc4e8109da39dacddd5d336",
+        "baseline/backends/mujoco_hetero/backend.py": "333e28dbf2be88c3c0e1601adaf4e1bd96b960dbd6afa1907c50357f4f1d04d7",
+        "baseline/backends/mujoco_hetero/drone.py": "964be70fb0e6214b9761d693a09fceff3455478ec99031401cbf2fae2ca72199",
+        "baseline/backends/mujoco_hetero/fetch.py": "5e9e0836881e38c7df0f9be17d55c50ea2953fc3e3d7c8db1d28a911315b4f2a",
+        "baseline/backends/mujoco_hetero/legged.py": "a6e23b2b75626fe530078d700f16c632984fd6e596bd990a158bad061b0579f1",
+        "baseline/backends/mujoco_hetero/scene.py": "6a8a2e31a80982bb8e19afc800b3ac77bd1a137419227c1faed124424d69cd23",
+        "baseline/backends/mujoco_hetero/test_drone.py": "c544674f08aef2096d929a1819fc76e9704ee86a604fda95dc2a0755742b7412",
+        "baseline/backends/mujoco_hetero/test_fetch.py": "af1afc20bd3f57535f7e7f7a52ec532baebaf7f0a9e7ad02f7740ab17f6262a7",
+        "baseline/backends/mujoco_hetero/test_legged.py": "bc480a561334f4e43bfac1299adc7dbb73570decd9fbdfb8bea50c37830b526e",
+        "baseline/backends/mujoco_hetero/world.py": "93b90238291c7ff464d318e3ec29e4472f36bf30789cacabf4bb251b7155ea21",
+        "baseline/core/__init__.py": "ecdb9d254ad0f522180e3c052814ceb4949c3a14df6b9eadee5e6b0bffdf1c2a",
+        "baseline/core/agents/__init__.py": "c21cd7ad51f28af70db0da37f61401b525ac916d25271870a4391c566ba34f36",
+        "baseline/core/agents/goal_provider.py": "f1044251c4a9fa339be64452712c356feaf0eea4490d3982d30113b800b6d9c4",
+        "baseline/core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+        "baseline/core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+        "baseline/core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+        "baseline/core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+        "baseline/core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+        "baseline/core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+        "baseline/core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+        "baseline/core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+        "baseline/core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+        "baseline/core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+        "baseline/core/behavior_tree/behavior_library.py": "37b7aeb8666e2f6056df599f37f1e346de21c7ece731271d33af09695b529b47",
+        "baseline/core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+        "baseline/core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+        "baseline/core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+        "baseline/core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+        "baseline/core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+        "baseline/core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+        "baseline/core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+        "baseline/core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+        "baseline/core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+        "baseline/core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270",
+        "baseline/core/btp/__init__.py": "f67f4e5d7a93c71aae7752444583962d5fa873d6f6088577f90c964b4fad948e",
+        "baseline/core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+        "baseline/core/btp/base/planning_agent.py": "a7d364617686d0b33048652cd236b6b330edc622d3d4b462786074aef7235f16",
+        "baseline/core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+        "baseline/core/btp/composite_action.py": "e3e582da517774e96aa3390cea63911d97ade58d08d98d1c9d2a431ab3693225",
+        "baseline/core/btp/multi_robot.py": "891a8415d5f0f1d045541340dd1db6eb83ec7d887dd7c14ca93b14042f935f3e",
+        "baseline/core/btp/multi_robot_basic.py": "8cc64cfa99115d10f38644611665034a144af6d22b6f186e9f889bedb89d48cd",
+        "baseline/core/btp/multi_robot_optimal.py": "d08065a176bb6d7a56c0dfb99ae9d1056a23ec3773b78d95880ab2159b453989",
+        "baseline/core/envs/__init__.py": "e5de04e69d52aa8e3b49cbf2f1197f5b3262d8f189721bd4555d06de165d49d8",
+        "baseline/core/envs/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/base/agent.py": "3f6837e400e842475af9413ecf9346cae38e8043281920898157e92f34f37ab9",
+        "baseline/core/envs/base/env.py": "6c0b7d13e93402f4c4c26a90855ad8f20d9b455baf97822437aed3dc02bb1979",
+        "baseline/core/envs/domains/__init__.py": "c309a0818a865dce149db4cec98bbf7d56978e7ac7690820794aa4e87dad1aaf",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Fortify.py": "37f5fb2bc3a04e2dba67dd1904f86035fdae3c1b209426fea7298b9032ad6c87",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoBtwRoom.py": "ffa7b5f46c1730b30ed2e82e26b2fdd7ba86c61116a9514e2c28906aaa613e11",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoToInRoom.py": "74587846193c4e90fad725e471a696f1e452dde1094aaa22364b66ce0193449a",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Scout.py": "1c969be61eb6ec6a6dac7fd0860e40efc13cf35c7ccdb371c445cc0fe49aed1e",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Secure.py": "fbda555b3306290c4cc7282b5d972cf50a0234f98210d416bf1a1507577044df",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Suppress.py": "249c89d5713ee0a2acf4c9d655d48618d7a0edae190f4faba09678df49e7ad71",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsFortified.py": "3e6a6cf7edfb5f41f4913f9529916d155b6ac757bfd58f2d092ec7cded30176c",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsScouted.py": "6f49681112cd09341392bec0cc1e49a7b7f10663872ea71690213ec988a34e59",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsSecured.py": "ec64a4bee494244896153f5be6c5030f311ec4f328fbe253ed075abd29569ec6",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsThreatCleared.py": "6f07bbdfdb036560b261af8de6ad6df2d867aed639221c23d02456d1b5c39508",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoBtwRoom.py": "1023f652603822f6136240a6136fd72ff05a7f847cd1a0aa9851430045912fc0",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoToInRoom.py": "8d7c5c2321320be78c087b8a54ef3ea168520a47386fab9e08fbf38fb5b1e721",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Stock.py": "5f7ddc0af4c18cae0ed40bf0eafaab32cf7e94e94b9a8006a889a6a2c780aa24",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Sweep.py": "ed4ac38ea6df79886962cf44bc899c7292c38e250220756f0fb7b3e04ca8534f",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Tidy.py": "b37a9465e2394de2a984cd215a85c8c9e7e5ac46050b381ff1c7130fcf6f04b3",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Wipe.py": "b731140cee4b1d61d320d501db0193f51dc4673abe0863a82e603b084bc9c2a5",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsClean.py": "ed5ce87a98e69862aa3ef008515c335f5629fbbb115d70a5861d448f4a20f442",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsStocked.py": "927f9e67b7f0cc234b0518428f2ab34a17ea4e7b8b17ff9c2d5d7575372b46f8",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsSwept.py": "577f71b4960dfe03f4171a7bc30095ea46b32d527173a8b03f4f41364f705027",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsTidy.py": "d7ac3b8123fe288ca25b75fe02d659ba41cd54f33c818d86923658de7009e64e",
+        "baseline/core/envs/gridenv/__init__.py": "baa42dbb68f6549906a567f50f4948b8e7f68cc961855ad3a50b52621a264634",
+        "baseline/core/envs/gridenv/minigrid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/agent.py": "9dfd1fc6c2e3924455482e3f5124317e5aa714b53dba4cbace2ea3294950ebfb",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoBtwRoom.py": "94746923b80146bc5ad74325a9bdbcfbc6d9f973591fcad9d2651a5a7cf98738",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoToInRoom.py": "7be859c6bcae0dd548b83c54b74656b25d4510f29101b2ccb531e8c76a767921",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PickUp.py": "e48bd5c7aa3bacf23c73a70437201757c9b304988bff6cc1bfbe5a7235c7121c",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutInRoom.py": "2f620ccfad7d937d864fdc2d6423aae2cb1603fde8b4ced293ab160aefcdf62f",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutNearInRoom.py": "be0638378bcab876bd66803c59439163bdc72c0b2065b772f0bc8d9dd347fa30",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/Toggle.py": "5bfaba93237aba04607acdf65f3733d5481f59296953131a64a5978cd4937515",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanGoTo.py": "4421684056e76284b27207ff4b6848699d834a87254676d6c16bece65d0e1042",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanOpen.py": "2c96fd0d97460a9bc9b1723b9b5839b32f3db9bf522a7ffcd34137cf4d6311b1",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsClose.py": "7452760a63825e0d39da58879b5a7d1e20794dd43bf47e30dde089335efda80e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHandEmpty.py": "092a3db75af5fcbfbce72d8ba704b16a74d1d273045a2e2113576742a9383144",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHolding.py": "245965e4ef30993319c9de22b1472790327197732b16161edc102ed25be08abc",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsInRoom.py": "d3eeb75f6a7da46329a53bf456ec89a9433335c24cd6e73c99f6947ffba29e9b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsNear.py": "4e2b909cd19f37224c3edbec0f763d068ad12a0e3bf984795155b780ed84a635",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsOpen.py": "5c0d17550d814384d3ae76693087987df54aca73881bebedf8f40132b884157b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/FinishTask.py": "bf497eba597c5edce407e759ca85004c2866d16d53c379f93eb44a552b273df7",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/SelfAcceptTask.py": "ef7dd22b3672100ff8f386a1c77ed7c13a30ecc759d0496567b7e2866910de8a",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/IsSelfTask.py": "8913b021520c18908dc1ee75ea4ba54ffebf815b4dbfa7f3e65c2828f4c3190e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/Action.py": "8e96311bec18571ca98468e09e58198e5bb045ef9853e3ae3d17d3d760c9e660",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/magrid.py": "cc8bd8fb09976aa02a2ed5a683ce179cc84688e36aecf29fedef1f012182289a",
+        "baseline/core/envs/gridenv/minigrid/magrid_env.py": "16e32731a351ee33e342d665868a0cb7ad5114f61a74da201c3a99de088f03df",
+        "baseline/core/envs/gridenv/minigrid/minigrid_env.py": "c32341e5f40c34f7fbfa6578df9eb202496ea88f8d36cbaaa7520d7b72bfe1ca",
+        "baseline/core/envs/gridenv/minigrid/objects.py": "cb89195ae150fe547add2112e1fdac14d706a93959254330f6f3bab7779122b8",
+        "baseline/core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+        "baseline/core/envs/gridenv/minigrid/utils.py": "41c00263e95f925dceb24911b6f99043b86af3e168c29da76f5a7dda5d2cb945",
+        "baseline/core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+        "baseline/core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e",
+        "baseline/core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa",
+        "baseline/core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+        "baseline/core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+        "baseline/core/interfaces.py": "728db304b735bbfff3bc51eb9beecaaab3129d286d73de71cd4b23a79e65e915",
+        "baseline/core/utils/__init__.py": "9107c54e94e07168d391e1c9ef8e5ab071355a5404004aafc4cb2b24932f4ea2",
+        "baseline/core/utils/any_tree_node.py": "591c91ce6108a4a8e0865892c76ecbe9f82b15578af71965ab504e3461ec2022",
+        "baseline/core/utils/astar.py": "fcf24c281a33c897176eb122ecb45b51bf273bccd76760e44635f679c77c16de",
+        "baseline/core/utils/composite_action_tools.py": "c45b6f6529960f6ba27c95b0ea2c37da4369c92db04d188cfc2b0969d210ce1a",
+        "baseline/core/utils/path.py": "1881d0bac2bfbdc88a01d1cdc786b968d4749180e13ea1b93cc8a3b4bcf54d37",
+        "baseline/core/utils/random.py": "d2ff3314e341be4440901d8e699d34d15d1424c7d2c214d8f327e6a0e76d2f76",
+        "baseline/core/utils/string_format.py": "fd4cb3b316a42f1758b81b2821634f2a37b63dccbd55841be8632615f7703e1b",
+        "baseline/core/utils/tools.py": "e2c293642049696cb45553fad30da8b205c35c321642c3aaf88be21ea405f7ff",
+        "baseline/scenes/mujoco/panda_chain.json": "ce870e8f1ddff22cac25d1d2ef9020979a39e0e281bb9d932995ac7a2922a22e",
+        "baseline/scenes/mujoco/panda_divider.json": "7b87f442692f70fd749f6dca19846b6ff062a53da50bbd35c25006a88d8b6082",
+        "baseline/scenes/mujoco/panda_relay.json": "dc21d6b062e76213edcbc0f86ec83d164eabae7ef0356f8b2c5f1bb070e26b48",
+        "baseline/scenes/mujoco_hetero/drone_airlift.json": "a27dbaf6ff0316fe3bf59699cf29eb812a856833a94c6e43579fe1f7fb0eb463",
+        "baseline/scenes/mujoco_hetero/fetch_go2.json": "a2407204723fd8fac3e835f1c784206ceafb66cc569e342fa123c1bcea4edb1a",
+        "baseline/scenes/mujoco_hetero/spot_terrain.json": "2bbbcf5bee3fbbb061e033f5c6bbfdac26a013c42e2b02df04a2c0f6fe5fd4f7",
+        "behavior_lib/actions.py": "bd76649a4be5e82fb10b2eec31ac023b65b76684cc7a81b1ad4343cad9575bc4",
+        "build.py": "56303eabf784507f2f5b978d27911c12fef06c4af7d82439b40c4336f67309cb",
+        "concurrent_world.py": "5fd41b9a8c8d4be4240ded959c918b00b834de37bc8deaf804863cd78f4150f8",
+        "navigation.py": "80dd66ba512c69f1062d92bcb7a8d1896fe388b7d1974c117add11472553c075",
+        "og_assets.py": "4761a3e77ffc556027eb27c531aba142c0f23b655d11c0f09b1597159f9cfcd9",
+        "runtime.py": "97ae8057229813cd95800424b6049190e6fb358912288c146ce0941e56d7ad7f",
+        "scenes/tasks.json": "ee9c144b669d5e7f49b038d65a5b61ef5e8990fafef06ee3f740e939a31aa01d"
+      },
+      "evidence_sha256": {
+        "scene.xml": "0f4c2cc1d31615cb8df194ecbb2936e680aead6c2cc0ca3ca13862cbf93b5ba4",
+        "events.json": "5730b30f5ae13ba1d4ec1e9296bd037722f274ca79dde87af87e3fe14afde200",
+        "trajectory.npz": "a1b2f9758b5816bb415441090e0f83e8c07f003f97ccc27ef2e809c336179ed1",
+        "bt_trace.json": "8b6686ffbee986f485be4d702d894e004a3606982d94aab3ca2cef95303b29b3"
+      }
+    },
+    {
+      "task": "og_triple_franka",
+      "title": "三臂 Franka 分站备餐接力",
+      "status": "PHYSICS_VALIDATED",
+      "success": true,
+      "failure_reason": null,
+      "sim_time": 100.59999999994695,
+      "wall_seconds": 24.25935854099953,
+      "robot_count": 3,
+      "initial": [
+        "At(parcel,source)",
+        "Clear(goal)",
+        "Clear(handoff0)",
+        "Clear(handoff1)",
+        "HandEmpty(arm0)",
+        "HandEmpty(arm1)",
+        "HandEmpty(arm2)",
+        "Home(arm0)",
+        "Home(arm1)",
+        "Home(arm2)"
+      ],
+      "goal": [
+        "At(parcel,goal)",
+        "HandEmpty(arm0)",
+        "HandEmpty(arm1)",
+        "HandEmpty(arm2)",
+        "Home(arm0)",
+        "Home(arm1)",
+        "Home(arm2)"
+      ],
+      "final": [
+        "At(parcel,goal)",
+        "Clear(handoff0)",
+        "Clear(handoff1)",
+        "Clear(source)",
+        "HandEmpty(arm0)",
+        "HandEmpty(arm1)",
+        "HandEmpty(arm2)",
+        "Home(arm0)",
+        "Home(arm1)",
+        "Home(arm2)"
+      ],
+      "metrics": {
+        "mode": "concurrent_actuator_contact",
+        "object_welds": 0,
+        "runtime_pose_write_guard": true,
+        "max_contact_penetration_m": 6.847529915651714e-05,
+        "max_forbidden_penetration_m": 0.0,
+        "forbidden_contacts": [],
+        "max_cargo_speed": 0.1597702904174633,
+        "completed_actions": [
+          {
+            "name": "PickPlace(arm0,parcel)",
+            "seconds": 27.35999999999391,
+            "lift": 0.15977296624775195,
+            "dual_samples": 6584,
+            "max_slip": 0.0008357309724349193,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "PickPlace(arm1,parcel)",
+            "seconds": 36.740000000026704,
+            "lift": 0.15971011242545485,
+            "dual_samples": 9502,
+            "max_slip": 0.0012107545190840091,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "PickPlace(arm2,parcel)",
+            "seconds": 30.439999999929057,
+            "lift": 0.15970815849006503,
+            "dual_samples": 6614,
+            "max_slip": 0.0009203026211155907,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          }
+        ],
+        "bilateral_grasp_samples": 22700,
+        "max_grasp_slip_m": 0.0012107545190840091,
+        "physics_steps": 50300,
+        "max_concurrent_jobs": 1,
+        "concurrent_samples": 50300,
+        "concurrent_frames": 0
+      },
+      "concurrency": {
+        "max_concurrent_jobs": 1,
+        "concurrent_frames": 0,
+        "concurrent_samples": 50300,
+        "note": "concurrent_frames counts control samples with 2+ running intents"
+      },
+      "mobile_fetch": {
+        "note": "fixed three-arm relay; no mobile base"
+      },
+      "per_robot_actions": {
+        "arm0": [
+          "PickPlace(arm0,parcel)"
+        ],
+        "arm1": [
+          "PickPlace(arm1,parcel)"
+        ],
+        "arm2": [
+          "PickPlace(arm2,parcel)"
+        ]
+      },
+      "limitations": [],
+      "runtime_qpos_readonly": true,
+      "mujoco_version": "3.10.0",
+      "source_sha256": {
+        "baseline/backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+        "baseline/backends/mujoco/backend.py": "cf68e30677d8c89aba542acca0a95aa17e29c4b2490d9bcdb5fe7f2031421c13",
+        "baseline/backends/mujoco/controller.py": "2b88feb5ce0cd3b8ed09451559ea366f2847411114506f5e6caecf6c7f0fce1e",
+        "baseline/backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+        "baseline/backends/mujoco/physics.py": "789e3d1edd7e260c90825431e6874de88976b926af2235c5a05bbfd674f01bef",
+        "baseline/backends/mujoco/renderer.py": "7aa3cd2a0f3a92d76e8dcdefcb4e0d1b1f085800b4b0c58813b72c5a03f7a960",
+        "baseline/backends/mujoco/scene_builder.py": "7228044ff1ee1e1fb56b69feea49e7bc773a9653afc4e8109da39dacddd5d336",
+        "baseline/backends/mujoco_hetero/backend.py": "333e28dbf2be88c3c0e1601adaf4e1bd96b960dbd6afa1907c50357f4f1d04d7",
+        "baseline/backends/mujoco_hetero/drone.py": "964be70fb0e6214b9761d693a09fceff3455478ec99031401cbf2fae2ca72199",
+        "baseline/backends/mujoco_hetero/fetch.py": "5e9e0836881e38c7df0f9be17d55c50ea2953fc3e3d7c8db1d28a911315b4f2a",
+        "baseline/backends/mujoco_hetero/legged.py": "a6e23b2b75626fe530078d700f16c632984fd6e596bd990a158bad061b0579f1",
+        "baseline/backends/mujoco_hetero/scene.py": "6a8a2e31a80982bb8e19afc800b3ac77bd1a137419227c1faed124424d69cd23",
+        "baseline/backends/mujoco_hetero/test_drone.py": "c544674f08aef2096d929a1819fc76e9704ee86a604fda95dc2a0755742b7412",
+        "baseline/backends/mujoco_hetero/test_fetch.py": "af1afc20bd3f57535f7e7f7a52ec532baebaf7f0a9e7ad02f7740ab17f6262a7",
+        "baseline/backends/mujoco_hetero/test_legged.py": "bc480a561334f4e43bfac1299adc7dbb73570decd9fbdfb8bea50c37830b526e",
+        "baseline/backends/mujoco_hetero/world.py": "93b90238291c7ff464d318e3ec29e4472f36bf30789cacabf4bb251b7155ea21",
+        "baseline/core/__init__.py": "ecdb9d254ad0f522180e3c052814ceb4949c3a14df6b9eadee5e6b0bffdf1c2a",
+        "baseline/core/agents/__init__.py": "c21cd7ad51f28af70db0da37f61401b525ac916d25271870a4391c566ba34f36",
+        "baseline/core/agents/goal_provider.py": "f1044251c4a9fa339be64452712c356feaf0eea4490d3982d30113b800b6d9c4",
+        "baseline/core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+        "baseline/core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+        "baseline/core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+        "baseline/core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+        "baseline/core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+        "baseline/core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+        "baseline/core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+        "baseline/core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+        "baseline/core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+        "baseline/core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+        "baseline/core/behavior_tree/behavior_library.py": "37b7aeb8666e2f6056df599f37f1e346de21c7ece731271d33af09695b529b47",
+        "baseline/core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+        "baseline/core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+        "baseline/core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+        "baseline/core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+        "baseline/core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+        "baseline/core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+        "baseline/core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+        "baseline/core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+        "baseline/core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+        "baseline/core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270",
+        "baseline/core/btp/__init__.py": "f67f4e5d7a93c71aae7752444583962d5fa873d6f6088577f90c964b4fad948e",
+        "baseline/core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+        "baseline/core/btp/base/planning_agent.py": "a7d364617686d0b33048652cd236b6b330edc622d3d4b462786074aef7235f16",
+        "baseline/core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+        "baseline/core/btp/composite_action.py": "e3e582da517774e96aa3390cea63911d97ade58d08d98d1c9d2a431ab3693225",
+        "baseline/core/btp/multi_robot.py": "891a8415d5f0f1d045541340dd1db6eb83ec7d887dd7c14ca93b14042f935f3e",
+        "baseline/core/btp/multi_robot_basic.py": "8cc64cfa99115d10f38644611665034a144af6d22b6f186e9f889bedb89d48cd",
+        "baseline/core/btp/multi_robot_optimal.py": "d08065a176bb6d7a56c0dfb99ae9d1056a23ec3773b78d95880ab2159b453989",
+        "baseline/core/envs/__init__.py": "e5de04e69d52aa8e3b49cbf2f1197f5b3262d8f189721bd4555d06de165d49d8",
+        "baseline/core/envs/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/base/agent.py": "3f6837e400e842475af9413ecf9346cae38e8043281920898157e92f34f37ab9",
+        "baseline/core/envs/base/env.py": "6c0b7d13e93402f4c4c26a90855ad8f20d9b455baf97822437aed3dc02bb1979",
+        "baseline/core/envs/domains/__init__.py": "c309a0818a865dce149db4cec98bbf7d56978e7ac7690820794aa4e87dad1aaf",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Fortify.py": "37f5fb2bc3a04e2dba67dd1904f86035fdae3c1b209426fea7298b9032ad6c87",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoBtwRoom.py": "ffa7b5f46c1730b30ed2e82e26b2fdd7ba86c61116a9514e2c28906aaa613e11",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoToInRoom.py": "74587846193c4e90fad725e471a696f1e452dde1094aaa22364b66ce0193449a",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Scout.py": "1c969be61eb6ec6a6dac7fd0860e40efc13cf35c7ccdb371c445cc0fe49aed1e",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Secure.py": "fbda555b3306290c4cc7282b5d972cf50a0234f98210d416bf1a1507577044df",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Suppress.py": "249c89d5713ee0a2acf4c9d655d48618d7a0edae190f4faba09678df49e7ad71",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsFortified.py": "3e6a6cf7edfb5f41f4913f9529916d155b6ac757bfd58f2d092ec7cded30176c",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsScouted.py": "6f49681112cd09341392bec0cc1e49a7b7f10663872ea71690213ec988a34e59",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsSecured.py": "ec64a4bee494244896153f5be6c5030f311ec4f328fbe253ed075abd29569ec6",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsThreatCleared.py": "6f07bbdfdb036560b261af8de6ad6df2d867aed639221c23d02456d1b5c39508",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoBtwRoom.py": "1023f652603822f6136240a6136fd72ff05a7f847cd1a0aa9851430045912fc0",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoToInRoom.py": "8d7c5c2321320be78c087b8a54ef3ea168520a47386fab9e08fbf38fb5b1e721",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Stock.py": "5f7ddc0af4c18cae0ed40bf0eafaab32cf7e94e94b9a8006a889a6a2c780aa24",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Sweep.py": "ed4ac38ea6df79886962cf44bc899c7292c38e250220756f0fb7b3e04ca8534f",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Tidy.py": "b37a9465e2394de2a984cd215a85c8c9e7e5ac46050b381ff1c7130fcf6f04b3",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Wipe.py": "b731140cee4b1d61d320d501db0193f51dc4673abe0863a82e603b084bc9c2a5",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsClean.py": "ed5ce87a98e69862aa3ef008515c335f5629fbbb115d70a5861d448f4a20f442",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsStocked.py": "927f9e67b7f0cc234b0518428f2ab34a17ea4e7b8b17ff9c2d5d7575372b46f8",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsSwept.py": "577f71b4960dfe03f4171a7bc30095ea46b32d527173a8b03f4f41364f705027",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsTidy.py": "d7ac3b8123fe288ca25b75fe02d659ba41cd54f33c818d86923658de7009e64e",
+        "baseline/core/envs/gridenv/__init__.py": "baa42dbb68f6549906a567f50f4948b8e7f68cc961855ad3a50b52621a264634",
+        "baseline/core/envs/gridenv/minigrid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/agent.py": "9dfd1fc6c2e3924455482e3f5124317e5aa714b53dba4cbace2ea3294950ebfb",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoBtwRoom.py": "94746923b80146bc5ad74325a9bdbcfbc6d9f973591fcad9d2651a5a7cf98738",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoToInRoom.py": "7be859c6bcae0dd548b83c54b74656b25d4510f29101b2ccb531e8c76a767921",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PickUp.py": "e48bd5c7aa3bacf23c73a70437201757c9b304988bff6cc1bfbe5a7235c7121c",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutInRoom.py": "2f620ccfad7d937d864fdc2d6423aae2cb1603fde8b4ced293ab160aefcdf62f",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutNearInRoom.py": "be0638378bcab876bd66803c59439163bdc72c0b2065b772f0bc8d9dd347fa30",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/Toggle.py": "5bfaba93237aba04607acdf65f3733d5481f59296953131a64a5978cd4937515",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanGoTo.py": "4421684056e76284b27207ff4b6848699d834a87254676d6c16bece65d0e1042",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanOpen.py": "2c96fd0d97460a9bc9b1723b9b5839b32f3db9bf522a7ffcd34137cf4d6311b1",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsClose.py": "7452760a63825e0d39da58879b5a7d1e20794dd43bf47e30dde089335efda80e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHandEmpty.py": "092a3db75af5fcbfbce72d8ba704b16a74d1d273045a2e2113576742a9383144",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHolding.py": "245965e4ef30993319c9de22b1472790327197732b16161edc102ed25be08abc",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsInRoom.py": "d3eeb75f6a7da46329a53bf456ec89a9433335c24cd6e73c99f6947ffba29e9b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsNear.py": "4e2b909cd19f37224c3edbec0f763d068ad12a0e3bf984795155b780ed84a635",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsOpen.py": "5c0d17550d814384d3ae76693087987df54aca73881bebedf8f40132b884157b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/FinishTask.py": "bf497eba597c5edce407e759ca85004c2866d16d53c379f93eb44a552b273df7",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/SelfAcceptTask.py": "ef7dd22b3672100ff8f386a1c77ed7c13a30ecc759d0496567b7e2866910de8a",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/IsSelfTask.py": "8913b021520c18908dc1ee75ea4ba54ffebf815b4dbfa7f3e65c2828f4c3190e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/Action.py": "8e96311bec18571ca98468e09e58198e5bb045ef9853e3ae3d17d3d760c9e660",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/magrid.py": "cc8bd8fb09976aa02a2ed5a683ce179cc84688e36aecf29fedef1f012182289a",
+        "baseline/core/envs/gridenv/minigrid/magrid_env.py": "16e32731a351ee33e342d665868a0cb7ad5114f61a74da201c3a99de088f03df",
+        "baseline/core/envs/gridenv/minigrid/minigrid_env.py": "c32341e5f40c34f7fbfa6578df9eb202496ea88f8d36cbaaa7520d7b72bfe1ca",
+        "baseline/core/envs/gridenv/minigrid/objects.py": "cb89195ae150fe547add2112e1fdac14d706a93959254330f6f3bab7779122b8",
+        "baseline/core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+        "baseline/core/envs/gridenv/minigrid/utils.py": "41c00263e95f925dceb24911b6f99043b86af3e168c29da76f5a7dda5d2cb945",
+        "baseline/core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+        "baseline/core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e",
+        "baseline/core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa",
+        "baseline/core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+        "baseline/core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+        "baseline/core/interfaces.py": "728db304b735bbfff3bc51eb9beecaaab3129d286d73de71cd4b23a79e65e915",
+        "baseline/core/utils/__init__.py": "9107c54e94e07168d391e1c9ef8e5ab071355a5404004aafc4cb2b24932f4ea2",
+        "baseline/core/utils/any_tree_node.py": "591c91ce6108a4a8e0865892c76ecbe9f82b15578af71965ab504e3461ec2022",
+        "baseline/core/utils/astar.py": "fcf24c281a33c897176eb122ecb45b51bf273bccd76760e44635f679c77c16de",
+        "baseline/core/utils/composite_action_tools.py": "c45b6f6529960f6ba27c95b0ea2c37da4369c92db04d188cfc2b0969d210ce1a",
+        "baseline/core/utils/path.py": "1881d0bac2bfbdc88a01d1cdc786b968d4749180e13ea1b93cc8a3b4bcf54d37",
+        "baseline/core/utils/random.py": "d2ff3314e341be4440901d8e699d34d15d1424c7d2c214d8f327e6a0e76d2f76",
+        "baseline/core/utils/string_format.py": "fd4cb3b316a42f1758b81b2821634f2a37b63dccbd55841be8632615f7703e1b",
+        "baseline/core/utils/tools.py": "e2c293642049696cb45553fad30da8b205c35c321642c3aaf88be21ea405f7ff",
+        "baseline/scenes/mujoco/panda_chain.json": "ce870e8f1ddff22cac25d1d2ef9020979a39e0e281bb9d932995ac7a2922a22e",
+        "baseline/scenes/mujoco/panda_divider.json": "7b87f442692f70fd749f6dca19846b6ff062a53da50bbd35c25006a88d8b6082",
+        "baseline/scenes/mujoco/panda_relay.json": "dc21d6b062e76213edcbc0f86ec83d164eabae7ef0356f8b2c5f1bb070e26b48",
+        "baseline/scenes/mujoco_hetero/drone_airlift.json": "a27dbaf6ff0316fe3bf59699cf29eb812a856833a94c6e43579fe1f7fb0eb463",
+        "baseline/scenes/mujoco_hetero/fetch_go2.json": "a2407204723fd8fac3e835f1c784206ceafb66cc569e342fa123c1bcea4edb1a",
+        "baseline/scenes/mujoco_hetero/spot_terrain.json": "2bbbcf5bee3fbbb061e033f5c6bbfdac26a013c42e2b02df04a2c0f6fe5fd4f7",
+        "behavior_lib/actions.py": "bd76649a4be5e82fb10b2eec31ac023b65b76684cc7a81b1ad4343cad9575bc4",
+        "build.py": "56303eabf784507f2f5b978d27911c12fef06c4af7d82439b40c4336f67309cb",
+        "concurrent_world.py": "5fd41b9a8c8d4be4240ded959c918b00b834de37bc8deaf804863cd78f4150f8",
+        "navigation.py": "80dd66ba512c69f1062d92bcb7a8d1896fe388b7d1974c117add11472553c075",
+        "og_assets.py": "4761a3e77ffc556027eb27c531aba142c0f23b655d11c0f09b1597159f9cfcd9",
+        "runtime.py": "97ae8057229813cd95800424b6049190e6fb358912288c146ce0941e56d7ad7f",
+        "scenes/tasks.json": "ee9c144b669d5e7f49b038d65a5b61ef5e8990fafef06ee3f740e939a31aa01d"
+      },
+      "evidence_sha256": {
+        "scene.xml": "4d76e3063ba279ee90eb406a5deb2eed1748be1a0268031d8dd7515ea68c75bf",
+        "events.json": "0f773a6e44bfa11a719b5239c75bb77b1100bf18ceb83bf16fce502df8307dfb",
+        "trajectory.npz": "8aa809a2fa0585c46d27ec726497cc336d4dfe16542e4b0cf682f76141f98e26",
+        "bt_trace.json": "679dc7351dcfec8d24360f7bfcd4c321041f71a4b78836748dfded97c4dbcbfd"
+      }
+    },
+    {
+      "task": "og_spot_fetch",
+      "title": "Spot 越3cm门槛 + Fetch 卸货",
+      "status": "PHYSICS_VALIDATED",
+      "success": true,
+      "failure_reason": null,
+      "sim_time": 494.6200000016336,
+      "wall_seconds": 288.76885516699986,
+      "robot_count": 2,
+      "initial": [
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(spot,initial)",
+        "AtBase(spot,start)",
+        "Clear(goal)",
+        "HandEmpty(fetch1)",
+        "On(parcel,spot)"
+      ],
+      "goal": [
+        "At(parcel,goal)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(spot,retreat)",
+        "TrayEmpty(spot)"
+      ],
+      "final": [
+        "At(parcel,goal)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(spot,retreat)",
+        "Docked(spot,retreat)",
+        "HandEmpty(fetch1)",
+        "TrayEmpty(spot)"
+      ],
+      "metrics": {
+        "mode": "concurrent_actuator_contact",
+        "object_welds": 0,
+        "runtime_pose_write_guard": true,
+        "max_contact_penetration_m": 0.0049999999999999906,
+        "max_forbidden_penetration_m": 0.0,
+        "forbidden_contacts": [],
+        "max_cargo_speed": 0.8184753295718985,
+        "completed_actions": [
+          {
+            "name": "NavigateDock(fetch1)",
+            "seconds": 25.459999999994324,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "WalkLoaded(spot,delivery,parcel)",
+            "seconds": 264.4000000005586,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Unload(fetch1,parcel,goal)",
+            "seconds": 40.24000000019214,
+            "lift": 0.17314000920589445,
+            "dual_samples": 11031,
+            "max_slip": 0.00525284968270358,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Retreat(fetch1)",
+            "seconds": 37.40000000017858,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "WalkEmpty(spot,retreat)",
+            "seconds": 183.9200000008782,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          }
+        ],
+        "bilateral_grasp_samples": 11031,
+        "max_grasp_slip_m": 0.00525284968270358,
+        "physics_steps": 247310,
+        "max_concurrent_jobs": 2,
+        "concurrent_samples": 247310,
+        "concurrent_frames": 31430
+      },
+      "concurrency": {
+        "max_concurrent_jobs": 2,
+        "concurrent_frames": 31430,
+        "concurrent_samples": 247310,
+        "note": "concurrent_frames counts control samples with 2+ running intents"
+      },
+      "mobile_fetch": {
+        "note": "two-wheel differential drive (see scene.xml wheel bodies + motor actuators); turn-drive-align pose controller"
+      },
+      "per_robot_actions": {
+        "spot": [
+          "WalkLoaded(spot,delivery,parcel)",
+          "WalkEmpty(spot,retreat)"
+        ],
+        "fetch1": [
+          "NavigateDock(fetch1)",
+          "Unload(fetch1,parcel,goal)",
+          "Retreat(fetch1)"
+        ]
+      },
+      "limitations": [],
+      "runtime_qpos_readonly": true,
+      "mujoco_version": "3.10.0",
+      "source_sha256": {
+        "baseline/backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+        "baseline/backends/mujoco/backend.py": "cf68e30677d8c89aba542acca0a95aa17e29c4b2490d9bcdb5fe7f2031421c13",
+        "baseline/backends/mujoco/controller.py": "2b88feb5ce0cd3b8ed09451559ea366f2847411114506f5e6caecf6c7f0fce1e",
+        "baseline/backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+        "baseline/backends/mujoco/physics.py": "789e3d1edd7e260c90825431e6874de88976b926af2235c5a05bbfd674f01bef",
+        "baseline/backends/mujoco/renderer.py": "7aa3cd2a0f3a92d76e8dcdefcb4e0d1b1f085800b4b0c58813b72c5a03f7a960",
+        "baseline/backends/mujoco/scene_builder.py": "7228044ff1ee1e1fb56b69feea49e7bc773a9653afc4e8109da39dacddd5d336",
+        "baseline/backends/mujoco_hetero/backend.py": "333e28dbf2be88c3c0e1601adaf4e1bd96b960dbd6afa1907c50357f4f1d04d7",
+        "baseline/backends/mujoco_hetero/drone.py": "964be70fb0e6214b9761d693a09fceff3455478ec99031401cbf2fae2ca72199",
+        "baseline/backends/mujoco_hetero/fetch.py": "5e9e0836881e38c7df0f9be17d55c50ea2953fc3e3d7c8db1d28a911315b4f2a",
+        "baseline/backends/mujoco_hetero/legged.py": "a6e23b2b75626fe530078d700f16c632984fd6e596bd990a158bad061b0579f1",
+        "baseline/backends/mujoco_hetero/scene.py": "6a8a2e31a80982bb8e19afc800b3ac77bd1a137419227c1faed124424d69cd23",
+        "baseline/backends/mujoco_hetero/test_drone.py": "c544674f08aef2096d929a1819fc76e9704ee86a604fda95dc2a0755742b7412",
+        "baseline/backends/mujoco_hetero/test_fetch.py": "af1afc20bd3f57535f7e7f7a52ec532baebaf7f0a9e7ad02f7740ab17f6262a7",
+        "baseline/backends/mujoco_hetero/test_legged.py": "bc480a561334f4e43bfac1299adc7dbb73570decd9fbdfb8bea50c37830b526e",
+        "baseline/backends/mujoco_hetero/world.py": "93b90238291c7ff464d318e3ec29e4472f36bf30789cacabf4bb251b7155ea21",
+        "baseline/core/__init__.py": "ecdb9d254ad0f522180e3c052814ceb4949c3a14df6b9eadee5e6b0bffdf1c2a",
+        "baseline/core/agents/__init__.py": "c21cd7ad51f28af70db0da37f61401b525ac916d25271870a4391c566ba34f36",
+        "baseline/core/agents/goal_provider.py": "f1044251c4a9fa339be64452712c356feaf0eea4490d3982d30113b800b6d9c4",
+        "baseline/core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+        "baseline/core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+        "baseline/core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+        "baseline/core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+        "baseline/core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+        "baseline/core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+        "baseline/core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+        "baseline/core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+        "baseline/core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+        "baseline/core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+        "baseline/core/behavior_tree/behavior_library.py": "37b7aeb8666e2f6056df599f37f1e346de21c7ece731271d33af09695b529b47",
+        "baseline/core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+        "baseline/core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+        "baseline/core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+        "baseline/core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+        "baseline/core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+        "baseline/core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+        "baseline/core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+        "baseline/core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+        "baseline/core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+        "baseline/core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270",
+        "baseline/core/btp/__init__.py": "f67f4e5d7a93c71aae7752444583962d5fa873d6f6088577f90c964b4fad948e",
+        "baseline/core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+        "baseline/core/btp/base/planning_agent.py": "a7d364617686d0b33048652cd236b6b330edc622d3d4b462786074aef7235f16",
+        "baseline/core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+        "baseline/core/btp/composite_action.py": "e3e582da517774e96aa3390cea63911d97ade58d08d98d1c9d2a431ab3693225",
+        "baseline/core/btp/multi_robot.py": "891a8415d5f0f1d045541340dd1db6eb83ec7d887dd7c14ca93b14042f935f3e",
+        "baseline/core/btp/multi_robot_basic.py": "8cc64cfa99115d10f38644611665034a144af6d22b6f186e9f889bedb89d48cd",
+        "baseline/core/btp/multi_robot_optimal.py": "d08065a176bb6d7a56c0dfb99ae9d1056a23ec3773b78d95880ab2159b453989",
+        "baseline/core/envs/__init__.py": "e5de04e69d52aa8e3b49cbf2f1197f5b3262d8f189721bd4555d06de165d49d8",
+        "baseline/core/envs/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/base/agent.py": "3f6837e400e842475af9413ecf9346cae38e8043281920898157e92f34f37ab9",
+        "baseline/core/envs/base/env.py": "6c0b7d13e93402f4c4c26a90855ad8f20d9b455baf97822437aed3dc02bb1979",
+        "baseline/core/envs/domains/__init__.py": "c309a0818a865dce149db4cec98bbf7d56978e7ac7690820794aa4e87dad1aaf",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Fortify.py": "37f5fb2bc3a04e2dba67dd1904f86035fdae3c1b209426fea7298b9032ad6c87",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoBtwRoom.py": "ffa7b5f46c1730b30ed2e82e26b2fdd7ba86c61116a9514e2c28906aaa613e11",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoToInRoom.py": "74587846193c4e90fad725e471a696f1e452dde1094aaa22364b66ce0193449a",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Scout.py": "1c969be61eb6ec6a6dac7fd0860e40efc13cf35c7ccdb371c445cc0fe49aed1e",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Secure.py": "fbda555b3306290c4cc7282b5d972cf50a0234f98210d416bf1a1507577044df",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Suppress.py": "249c89d5713ee0a2acf4c9d655d48618d7a0edae190f4faba09678df49e7ad71",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsFortified.py": "3e6a6cf7edfb5f41f4913f9529916d155b6ac757bfd58f2d092ec7cded30176c",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsScouted.py": "6f49681112cd09341392bec0cc1e49a7b7f10663872ea71690213ec988a34e59",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsSecured.py": "ec64a4bee494244896153f5be6c5030f311ec4f328fbe253ed075abd29569ec6",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsThreatCleared.py": "6f07bbdfdb036560b261af8de6ad6df2d867aed639221c23d02456d1b5c39508",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoBtwRoom.py": "1023f652603822f6136240a6136fd72ff05a7f847cd1a0aa9851430045912fc0",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoToInRoom.py": "8d7c5c2321320be78c087b8a54ef3ea168520a47386fab9e08fbf38fb5b1e721",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Stock.py": "5f7ddc0af4c18cae0ed40bf0eafaab32cf7e94e94b9a8006a889a6a2c780aa24",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Sweep.py": "ed4ac38ea6df79886962cf44bc899c7292c38e250220756f0fb7b3e04ca8534f",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Tidy.py": "b37a9465e2394de2a984cd215a85c8c9e7e5ac46050b381ff1c7130fcf6f04b3",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Wipe.py": "b731140cee4b1d61d320d501db0193f51dc4673abe0863a82e603b084bc9c2a5",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsClean.py": "ed5ce87a98e69862aa3ef008515c335f5629fbbb115d70a5861d448f4a20f442",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsStocked.py": "927f9e67b7f0cc234b0518428f2ab34a17ea4e7b8b17ff9c2d5d7575372b46f8",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsSwept.py": "577f71b4960dfe03f4171a7bc30095ea46b32d527173a8b03f4f41364f705027",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsTidy.py": "d7ac3b8123fe288ca25b75fe02d659ba41cd54f33c818d86923658de7009e64e",
+        "baseline/core/envs/gridenv/__init__.py": "baa42dbb68f6549906a567f50f4948b8e7f68cc961855ad3a50b52621a264634",
+        "baseline/core/envs/gridenv/minigrid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/agent.py": "9dfd1fc6c2e3924455482e3f5124317e5aa714b53dba4cbace2ea3294950ebfb",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoBtwRoom.py": "94746923b80146bc5ad74325a9bdbcfbc6d9f973591fcad9d2651a5a7cf98738",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoToInRoom.py": "7be859c6bcae0dd548b83c54b74656b25d4510f29101b2ccb531e8c76a767921",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PickUp.py": "e48bd5c7aa3bacf23c73a70437201757c9b304988bff6cc1bfbe5a7235c7121c",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutInRoom.py": "2f620ccfad7d937d864fdc2d6423aae2cb1603fde8b4ced293ab160aefcdf62f",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutNearInRoom.py": "be0638378bcab876bd66803c59439163bdc72c0b2065b772f0bc8d9dd347fa30",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/Toggle.py": "5bfaba93237aba04607acdf65f3733d5481f59296953131a64a5978cd4937515",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanGoTo.py": "4421684056e76284b27207ff4b6848699d834a87254676d6c16bece65d0e1042",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanOpen.py": "2c96fd0d97460a9bc9b1723b9b5839b32f3db9bf522a7ffcd34137cf4d6311b1",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsClose.py": "7452760a63825e0d39da58879b5a7d1e20794dd43bf47e30dde089335efda80e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHandEmpty.py": "092a3db75af5fcbfbce72d8ba704b16a74d1d273045a2e2113576742a9383144",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHolding.py": "245965e4ef30993319c9de22b1472790327197732b16161edc102ed25be08abc",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsInRoom.py": "d3eeb75f6a7da46329a53bf456ec89a9433335c24cd6e73c99f6947ffba29e9b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsNear.py": "4e2b909cd19f37224c3edbec0f763d068ad12a0e3bf984795155b780ed84a635",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsOpen.py": "5c0d17550d814384d3ae76693087987df54aca73881bebedf8f40132b884157b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/FinishTask.py": "bf497eba597c5edce407e759ca85004c2866d16d53c379f93eb44a552b273df7",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/SelfAcceptTask.py": "ef7dd22b3672100ff8f386a1c77ed7c13a30ecc759d0496567b7e2866910de8a",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/IsSelfTask.py": "8913b021520c18908dc1ee75ea4ba54ffebf815b4dbfa7f3e65c2828f4c3190e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/Action.py": "8e96311bec18571ca98468e09e58198e5bb045ef9853e3ae3d17d3d760c9e660",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/magrid.py": "cc8bd8fb09976aa02a2ed5a683ce179cc84688e36aecf29fedef1f012182289a",
+        "baseline/core/envs/gridenv/minigrid/magrid_env.py": "16e32731a351ee33e342d665868a0cb7ad5114f61a74da201c3a99de088f03df",
+        "baseline/core/envs/gridenv/minigrid/minigrid_env.py": "c32341e5f40c34f7fbfa6578df9eb202496ea88f8d36cbaaa7520d7b72bfe1ca",
+        "baseline/core/envs/gridenv/minigrid/objects.py": "cb89195ae150fe547add2112e1fdac14d706a93959254330f6f3bab7779122b8",
+        "baseline/core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+        "baseline/core/envs/gridenv/minigrid/utils.py": "41c00263e95f925dceb24911b6f99043b86af3e168c29da76f5a7dda5d2cb945",
+        "baseline/core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+        "baseline/core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e",
+        "baseline/core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa",
+        "baseline/core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+        "baseline/core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+        "baseline/core/interfaces.py": "728db304b735bbfff3bc51eb9beecaaab3129d286d73de71cd4b23a79e65e915",
+        "baseline/core/utils/__init__.py": "9107c54e94e07168d391e1c9ef8e5ab071355a5404004aafc4cb2b24932f4ea2",
+        "baseline/core/utils/any_tree_node.py": "591c91ce6108a4a8e0865892c76ecbe9f82b15578af71965ab504e3461ec2022",
+        "baseline/core/utils/astar.py": "fcf24c281a33c897176eb122ecb45b51bf273bccd76760e44635f679c77c16de",
+        "baseline/core/utils/composite_action_tools.py": "c45b6f6529960f6ba27c95b0ea2c37da4369c92db04d188cfc2b0969d210ce1a",
+        "baseline/core/utils/path.py": "1881d0bac2bfbdc88a01d1cdc786b968d4749180e13ea1b93cc8a3b4bcf54d37",
+        "baseline/core/utils/random.py": "d2ff3314e341be4440901d8e699d34d15d1424c7d2c214d8f327e6a0e76d2f76",
+        "baseline/core/utils/string_format.py": "fd4cb3b316a42f1758b81b2821634f2a37b63dccbd55841be8632615f7703e1b",
+        "baseline/core/utils/tools.py": "e2c293642049696cb45553fad30da8b205c35c321642c3aaf88be21ea405f7ff",
+        "baseline/scenes/mujoco/panda_chain.json": "ce870e8f1ddff22cac25d1d2ef9020979a39e0e281bb9d932995ac7a2922a22e",
+        "baseline/scenes/mujoco/panda_divider.json": "7b87f442692f70fd749f6dca19846b6ff062a53da50bbd35c25006a88d8b6082",
+        "baseline/scenes/mujoco/panda_relay.json": "dc21d6b062e76213edcbc0f86ec83d164eabae7ef0356f8b2c5f1bb070e26b48",
+        "baseline/scenes/mujoco_hetero/drone_airlift.json": "a27dbaf6ff0316fe3bf59699cf29eb812a856833a94c6e43579fe1f7fb0eb463",
+        "baseline/scenes/mujoco_hetero/fetch_go2.json": "a2407204723fd8fac3e835f1c784206ceafb66cc569e342fa123c1bcea4edb1a",
+        "baseline/scenes/mujoco_hetero/spot_terrain.json": "2bbbcf5bee3fbbb061e033f5c6bbfdac26a013c42e2b02df04a2c0f6fe5fd4f7",
+        "behavior_lib/actions.py": "bd76649a4be5e82fb10b2eec31ac023b65b76684cc7a81b1ad4343cad9575bc4",
+        "build.py": "56303eabf784507f2f5b978d27911c12fef06c4af7d82439b40c4336f67309cb",
+        "concurrent_world.py": "5fd41b9a8c8d4be4240ded959c918b00b834de37bc8deaf804863cd78f4150f8",
+        "navigation.py": "80dd66ba512c69f1062d92bcb7a8d1896fe388b7d1974c117add11472553c075",
+        "og_assets.py": "4761a3e77ffc556027eb27c531aba142c0f23b655d11c0f09b1597159f9cfcd9",
+        "runtime.py": "97ae8057229813cd95800424b6049190e6fb358912288c146ce0941e56d7ad7f",
+        "scenes/tasks.json": "ee9c144b669d5e7f49b038d65a5b61ef5e8990fafef06ee3f740e939a31aa01d"
+      },
+      "evidence_sha256": {
+        "scene.xml": "cb453080df6e03597500b2aed47fd9f1d9a841bc45091f6304e55affb1e2ba79",
+        "events.json": "fed98e833ce8072814bca4c9bca1063ecf8f84e7295b4cbdf49a3b87dbff9ca0",
+        "trajectory.npz": "f8cb29da9affbda4912380e360a5569f982fd3b31a906783e2f228e02afeff15",
+        "bt_trace.json": "30a8cb52592e332ed86e647da35402c400be22b9c902939e5975774ed451d637"
+      }
+    },
+    {
+      "task": "og_fetch_x2",
+      "title": "双 Fetch + X2 物流分拣配送",
+      "status": "PHYSICS_VALIDATED",
+      "success": true,
+      "failure_reason": null,
+      "sim_time": 233.0800000003848,
+      "wall_seconds": 59.30435975,
+      "robot_count": 3,
+      "initial": [
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "Clear(goal)",
+        "Docked(drone,start)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "Landed(drone,initial)",
+        "Landed(drone,start)",
+        "RotorsStopped(drone)",
+        "TrayEmpty(drone)"
+      ],
+      "goal": [
+        "At(parcel,goal)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch1,retreat)",
+        "Landed(drone,retreat)",
+        "RotorsStopped(drone)",
+        "TrayEmpty(drone)"
+      ],
+      "final": [
+        "At(parcel,goal)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "Clear(source)",
+        "Docked(drone,retreat)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "Landed(drone,retreat)",
+        "RotorsStopped(drone)",
+        "TrayEmpty(drone)"
+      ],
+      "metrics": {
+        "mode": "concurrent_actuator_contact",
+        "object_welds": 0,
+        "runtime_pose_write_guard": true,
+        "max_contact_penetration_m": 0.005000000000000018,
+        "max_forbidden_penetration_m": 0.0,
+        "forbidden_contacts": [],
+        "max_cargo_speed": 0.21992226140599316,
+        "completed_actions": [
+          {
+            "name": "FlyEmpty(drone,pickup)",
+            "seconds": 24.279999999994978,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "NavigateDock(fetch0)",
+            "seconds": 33.96000000003671,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Load(fetch0,parcel)",
+            "seconds": 33.45999999992457,
+            "lift": 0.15921609576048457,
+            "dual_samples": 8910,
+            "max_slip": 0.004174527130206533,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "FlyLoaded(drone,delivery,parcel)",
+            "seconds": 20.399999999952456,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Retreat(fetch0)",
+            "seconds": 42.41999999998056,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "NavigateDock(fetch1)",
+            "seconds": 22.440000000107148,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Unload(fetch1,parcel,goal)",
+            "seconds": 33.10000000015805,
+            "lift": 0.23288325796220255,
+            "dual_samples": 8461,
+            "max_slip": 0.003937598419378551,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "FlyEmpty(drone,retreat)",
+            "seconds": 21.480000000102564,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          },
+          {
+            "name": "Retreat(fetch1)",
+            "seconds": 37.280000000178006,
+            "lift": 0.0,
+            "dual_samples": 0,
+            "max_slip": 0.0,
+            "max_force_gap": 0.0,
+            "nav_distance": 0.0
+          }
+        ],
+        "bilateral_grasp_samples": 17371,
+        "max_grasp_slip_m": 0.004174527130206533,
+        "physics_steps": 116540,
+        "max_concurrent_jobs": 2,
+        "concurrent_samples": 116540,
+        "concurrent_frames": 20940
+      },
+      "concurrency": {
+        "max_concurrent_jobs": 2,
+        "concurrent_frames": 20940,
+        "concurrent_samples": 116540,
+        "note": "concurrent_frames counts control samples with 2+ running intents"
+      },
+      "mobile_fetch": {
+        "note": "two-wheel differential drive (see scene.xml wheel bodies + motor actuators); turn-drive-align pose controller"
+      },
+      "per_robot_actions": {
+        "drone": [
+          "FlyEmpty(drone,pickup)",
+          "FlyLoaded(drone,delivery,parcel)",
+          "FlyEmpty(drone,retreat)"
+        ],
+        "fetch0": [
+          "NavigateDock(fetch0)",
+          "Load(fetch0,parcel)",
+          "Retreat(fetch0)"
+        ],
+        "fetch1": [
+          "NavigateDock(fetch1)",
+          "Unload(fetch1,parcel,goal)",
+          "Retreat(fetch1)"
+        ]
+      },
+      "limitations": [],
+      "runtime_qpos_readonly": true,
+      "mujoco_version": "3.10.0",
+      "source_sha256": {
+        "baseline/backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+        "baseline/backends/mujoco/backend.py": "cf68e30677d8c89aba542acca0a95aa17e29c4b2490d9bcdb5fe7f2031421c13",
+        "baseline/backends/mujoco/controller.py": "2b88feb5ce0cd3b8ed09451559ea366f2847411114506f5e6caecf6c7f0fce1e",
+        "baseline/backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+        "baseline/backends/mujoco/physics.py": "789e3d1edd7e260c90825431e6874de88976b926af2235c5a05bbfd674f01bef",
+        "baseline/backends/mujoco/renderer.py": "7aa3cd2a0f3a92d76e8dcdefcb4e0d1b1f085800b4b0c58813b72c5a03f7a960",
+        "baseline/backends/mujoco/scene_builder.py": "7228044ff1ee1e1fb56b69feea49e7bc773a9653afc4e8109da39dacddd5d336",
+        "baseline/backends/mujoco_hetero/backend.py": "333e28dbf2be88c3c0e1601adaf4e1bd96b960dbd6afa1907c50357f4f1d04d7",
+        "baseline/backends/mujoco_hetero/drone.py": "964be70fb0e6214b9761d693a09fceff3455478ec99031401cbf2fae2ca72199",
+        "baseline/backends/mujoco_hetero/fetch.py": "5e9e0836881e38c7df0f9be17d55c50ea2953fc3e3d7c8db1d28a911315b4f2a",
+        "baseline/backends/mujoco_hetero/legged.py": "a6e23b2b75626fe530078d700f16c632984fd6e596bd990a158bad061b0579f1",
+        "baseline/backends/mujoco_hetero/scene.py": "6a8a2e31a80982bb8e19afc800b3ac77bd1a137419227c1faed124424d69cd23",
+        "baseline/backends/mujoco_hetero/test_drone.py": "c544674f08aef2096d929a1819fc76e9704ee86a604fda95dc2a0755742b7412",
+        "baseline/backends/mujoco_hetero/test_fetch.py": "af1afc20bd3f57535f7e7f7a52ec532baebaf7f0a9e7ad02f7740ab17f6262a7",
+        "baseline/backends/mujoco_hetero/test_legged.py": "bc480a561334f4e43bfac1299adc7dbb73570decd9fbdfb8bea50c37830b526e",
+        "baseline/backends/mujoco_hetero/world.py": "93b90238291c7ff464d318e3ec29e4472f36bf30789cacabf4bb251b7155ea21",
+        "baseline/core/__init__.py": "ecdb9d254ad0f522180e3c052814ceb4949c3a14df6b9eadee5e6b0bffdf1c2a",
+        "baseline/core/agents/__init__.py": "c21cd7ad51f28af70db0da37f61401b525ac916d25271870a4391c566ba34f36",
+        "baseline/core/agents/goal_provider.py": "f1044251c4a9fa339be64452712c356feaf0eea4490d3982d30113b800b6d9c4",
+        "baseline/core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+        "baseline/core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+        "baseline/core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+        "baseline/core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+        "baseline/core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+        "baseline/core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+        "baseline/core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+        "baseline/core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+        "baseline/core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+        "baseline/core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+        "baseline/core/behavior_tree/behavior_library.py": "37b7aeb8666e2f6056df599f37f1e346de21c7ece731271d33af09695b529b47",
+        "baseline/core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+        "baseline/core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+        "baseline/core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+        "baseline/core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+        "baseline/core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+        "baseline/core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+        "baseline/core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+        "baseline/core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+        "baseline/core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+        "baseline/core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+        "baseline/core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+        "baseline/core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270",
+        "baseline/core/btp/__init__.py": "f67f4e5d7a93c71aae7752444583962d5fa873d6f6088577f90c964b4fad948e",
+        "baseline/core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+        "baseline/core/btp/base/planning_agent.py": "a7d364617686d0b33048652cd236b6b330edc622d3d4b462786074aef7235f16",
+        "baseline/core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+        "baseline/core/btp/composite_action.py": "e3e582da517774e96aa3390cea63911d97ade58d08d98d1c9d2a431ab3693225",
+        "baseline/core/btp/multi_robot.py": "891a8415d5f0f1d045541340dd1db6eb83ec7d887dd7c14ca93b14042f935f3e",
+        "baseline/core/btp/multi_robot_basic.py": "8cc64cfa99115d10f38644611665034a144af6d22b6f186e9f889bedb89d48cd",
+        "baseline/core/btp/multi_robot_optimal.py": "d08065a176bb6d7a56c0dfb99ae9d1056a23ec3773b78d95880ab2159b453989",
+        "baseline/core/envs/__init__.py": "e5de04e69d52aa8e3b49cbf2f1197f5b3262d8f189721bd4555d06de165d49d8",
+        "baseline/core/envs/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/base/agent.py": "3f6837e400e842475af9413ecf9346cae38e8043281920898157e92f34f37ab9",
+        "baseline/core/envs/base/env.py": "6c0b7d13e93402f4c4c26a90855ad8f20d9b455baf97822437aed3dc02bb1979",
+        "baseline/core/envs/domains/__init__.py": "c309a0818a865dce149db4cec98bbf7d56978e7ac7690820794aa4e87dad1aaf",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Fortify.py": "37f5fb2bc3a04e2dba67dd1904f86035fdae3c1b209426fea7298b9032ad6c87",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoBtwRoom.py": "ffa7b5f46c1730b30ed2e82e26b2fdd7ba86c61116a9514e2c28906aaa613e11",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/GoToInRoom.py": "74587846193c4e90fad725e471a696f1e452dde1094aaa22364b66ce0193449a",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Scout.py": "1c969be61eb6ec6a6dac7fd0860e40efc13cf35c7ccdb371c445cc0fe49aed1e",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Secure.py": "fbda555b3306290c4cc7282b5d972cf50a0234f98210d416bf1a1507577044df",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Action/Suppress.py": "249c89d5713ee0a2acf4c9d655d48618d7a0edae190f4faba09678df49e7ad71",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsFortified.py": "3e6a6cf7edfb5f41f4913f9529916d155b6ac757bfd58f2d092ec7cded30176c",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsScouted.py": "6f49681112cd09341392bec0cc1e49a7b7f10663872ea71690213ec988a34e59",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsSecured.py": "ec64a4bee494244896153f5be6c5030f311ec4f328fbe253ed075abd29569ec6",
+        "baseline/core/envs/domains/battlefield/behavior_lib/Condition/IsThreatCleared.py": "6f07bbdfdb036560b261af8de6ad6df2d867aed639221c23d02456d1b5c39508",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoBtwRoom.py": "1023f652603822f6136240a6136fd72ff05a7f847cd1a0aa9851430045912fc0",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/GoToInRoom.py": "8d7c5c2321320be78c087b8a54ef3ea168520a47386fab9e08fbf38fb5b1e721",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Stock.py": "5f7ddc0af4c18cae0ed40bf0eafaab32cf7e94e94b9a8006a889a6a2c780aa24",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Sweep.py": "ed4ac38ea6df79886962cf44bc899c7292c38e250220756f0fb7b3e04ca8534f",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Tidy.py": "b37a9465e2394de2a984cd215a85c8c9e7e5ac46050b381ff1c7130fcf6f04b3",
+        "baseline/core/envs/domains/home_service/behavior_lib/Action/Wipe.py": "b731140cee4b1d61d320d501db0193f51dc4673abe0863a82e603b084bc9c2a5",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsClean.py": "ed5ce87a98e69862aa3ef008515c335f5629fbbb115d70a5861d448f4a20f442",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsStocked.py": "927f9e67b7f0cc234b0518428f2ab34a17ea4e7b8b17ff9c2d5d7575372b46f8",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsSwept.py": "577f71b4960dfe03f4171a7bc30095ea46b32d527173a8b03f4f41364f705027",
+        "baseline/core/envs/domains/home_service/behavior_lib/Condition/IsTidy.py": "d7ac3b8123fe288ca25b75fe02d659ba41cd54f33c818d86923658de7009e64e",
+        "baseline/core/envs/gridenv/__init__.py": "baa42dbb68f6549906a567f50f4948b8e7f68cc961855ad3a50b52621a264634",
+        "baseline/core/envs/gridenv/minigrid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/agent.py": "9dfd1fc6c2e3924455482e3f5124317e5aa714b53dba4cbace2ea3294950ebfb",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoBtwRoom.py": "94746923b80146bc5ad74325a9bdbcfbc6d9f973591fcad9d2651a5a7cf98738",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/GoToInRoom.py": "7be859c6bcae0dd548b83c54b74656b25d4510f29101b2ccb531e8c76a767921",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PickUp.py": "e48bd5c7aa3bacf23c73a70437201757c9b304988bff6cc1bfbe5a7235c7121c",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutInRoom.py": "2f620ccfad7d937d864fdc2d6423aae2cb1603fde8b4ced293ab160aefcdf62f",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/PutNearInRoom.py": "be0638378bcab876bd66803c59439163bdc72c0b2065b772f0bc8d9dd347fa30",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/Toggle.py": "5bfaba93237aba04607acdf65f3733d5481f59296953131a64a5978cd4937515",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Action/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanGoTo.py": "4421684056e76284b27207ff4b6848699d834a87254676d6c16bece65d0e1042",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/CanOpen.py": "2c96fd0d97460a9bc9b1723b9b5839b32f3db9bf522a7ffcd34137cf4d6311b1",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsClose.py": "7452760a63825e0d39da58879b5a7d1e20794dd43bf47e30dde089335efda80e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHandEmpty.py": "092a3db75af5fcbfbce72d8ba704b16a74d1d273045a2e2113576742a9383144",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsHolding.py": "245965e4ef30993319c9de22b1472790327197732b16161edc102ed25be08abc",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsInRoom.py": "d3eeb75f6a7da46329a53bf456ec89a9433335c24cd6e73c99f6947ffba29e9b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsNear.py": "4e2b909cd19f37224c3edbec0f763d068ad12a0e3bf984795155b780ed84a635",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/IsOpen.py": "5c0d17550d814384d3ae76693087987df54aca73881bebedf8f40132b884157b",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/Condition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/FinishTask.py": "bf497eba597c5edce407e759ca85004c2866d16d53c379f93eb44a552b273df7",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/SelfAcceptTask.py": "ef7dd22b3672100ff8f386a1c77ed7c13a30ecc759d0496567b7e2866910de8a",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixAction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/IsSelfTask.py": "8913b021520c18908dc1ee75ea4ba54ffebf815b4dbfa7f3e65c2828f4c3190e",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/FixCondition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/Action.py": "8e96311bec18571ca98468e09e58198e5bb045ef9853e3ae3d17d3d760c9e660",
+        "baseline/core/envs/gridenv/minigrid/behavior_lib/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "baseline/core/envs/gridenv/minigrid/magrid.py": "cc8bd8fb09976aa02a2ed5a683ce179cc84688e36aecf29fedef1f012182289a",
+        "baseline/core/envs/gridenv/minigrid/magrid_env.py": "16e32731a351ee33e342d665868a0cb7ad5114f61a74da201c3a99de088f03df",
+        "baseline/core/envs/gridenv/minigrid/minigrid_env.py": "c32341e5f40c34f7fbfa6578df9eb202496ea88f8d36cbaaa7520d7b72bfe1ca",
+        "baseline/core/envs/gridenv/minigrid/objects.py": "cb89195ae150fe547add2112e1fdac14d706a93959254330f6f3bab7779122b8",
+        "baseline/core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+        "baseline/core/envs/gridenv/minigrid/utils.py": "41c00263e95f925dceb24911b6f99043b86af3e168c29da76f5a7dda5d2cb945",
+        "baseline/core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+        "baseline/core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+        "baseline/core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e",
+        "baseline/core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+        "baseline/core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa",
+        "baseline/core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+        "baseline/core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+        "baseline/core/interfaces.py": "728db304b735bbfff3bc51eb9beecaaab3129d286d73de71cd4b23a79e65e915",
+        "baseline/core/utils/__init__.py": "9107c54e94e07168d391e1c9ef8e5ab071355a5404004aafc4cb2b24932f4ea2",
+        "baseline/core/utils/any_tree_node.py": "591c91ce6108a4a8e0865892c76ecbe9f82b15578af71965ab504e3461ec2022",
+        "baseline/core/utils/astar.py": "fcf24c281a33c897176eb122ecb45b51bf273bccd76760e44635f679c77c16de",
+        "baseline/core/utils/composite_action_tools.py": "c45b6f6529960f6ba27c95b0ea2c37da4369c92db04d188cfc2b0969d210ce1a",
+        "baseline/core/utils/path.py": "1881d0bac2bfbdc88a01d1cdc786b968d4749180e13ea1b93cc8a3b4bcf54d37",
+        "baseline/core/utils/random.py": "d2ff3314e341be4440901d8e699d34d15d1424c7d2c214d8f327e6a0e76d2f76",
+        "baseline/core/utils/string_format.py": "fd4cb3b316a42f1758b81b2821634f2a37b63dccbd55841be8632615f7703e1b",
+        "baseline/core/utils/tools.py": "e2c293642049696cb45553fad30da8b205c35c321642c3aaf88be21ea405f7ff",
+        "baseline/scenes/mujoco/panda_chain.json": "ce870e8f1ddff22cac25d1d2ef9020979a39e0e281bb9d932995ac7a2922a22e",
+        "baseline/scenes/mujoco/panda_divider.json": "7b87f442692f70fd749f6dca19846b6ff062a53da50bbd35c25006a88d8b6082",
+        "baseline/scenes/mujoco/panda_relay.json": "dc21d6b062e76213edcbc0f86ec83d164eabae7ef0356f8b2c5f1bb070e26b48",
+        "baseline/scenes/mujoco_hetero/drone_airlift.json": "a27dbaf6ff0316fe3bf59699cf29eb812a856833a94c6e43579fe1f7fb0eb463",
+        "baseline/scenes/mujoco_hetero/fetch_go2.json": "a2407204723fd8fac3e835f1c784206ceafb66cc569e342fa123c1bcea4edb1a",
+        "baseline/scenes/mujoco_hetero/spot_terrain.json": "2bbbcf5bee3fbbb061e033f5c6bbfdac26a013c42e2b02df04a2c0f6fe5fd4f7",
+        "behavior_lib/actions.py": "bd76649a4be5e82fb10b2eec31ac023b65b76684cc7a81b1ad4343cad9575bc4",
+        "build.py": "56303eabf784507f2f5b978d27911c12fef06c4af7d82439b40c4336f67309cb",
+        "concurrent_world.py": "5fd41b9a8c8d4be4240ded959c918b00b834de37bc8deaf804863cd78f4150f8",
+        "navigation.py": "80dd66ba512c69f1062d92bcb7a8d1896fe388b7d1974c117add11472553c075",
+        "og_assets.py": "4761a3e77ffc556027eb27c531aba142c0f23b655d11c0f09b1597159f9cfcd9",
+        "runtime.py": "97ae8057229813cd95800424b6049190e6fb358912288c146ce0941e56d7ad7f",
+        "scenes/tasks.json": "ee9c144b669d5e7f49b038d65a5b61ef5e8990fafef06ee3f740e939a31aa01d"
+      },
+      "evidence_sha256": {
+        "scene.xml": "3cc587134e00a548008aafd4fb31cd60907be8920d65ba9e7e7f59186c9c77a8",
+        "events.json": "ee6126c87f5a1b75f931900256e87a1a9e039334bc30b8e85f93c18f8a7afafa",
+        "trajectory.npz": "4ecc7080e68f3a7ef23b6ab34407d94706c12c016bf2f83220302901ae867fdf",
+        "bt_trace.json": "de73384078b1a00dd9808d8a68ab2c19526ec620b9058417c045adb2456a07e6"
+      }
+    }
+  ],
+  "r1_pro_standalone": {
+    "success": true,
+    "model_compiled": true,
+    "links": 43,
+    "meshes": 38,
+    "joints": 33,
+    "actuators": 25,
+    "cameras": 4,
+    "camera_names": [
+      "camera_head_left",
+      "camera_head_right",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "base_model": "3-DOF Cartesian position servo; NOT a wheeled dynamics controller",
+    "base": {
+      "start": [
+        -0.0,
+        -0.0,
+        -0.0
+      ],
+      "final": [
+        0.10025,
+        -0.0,
+        -0.0
+      ],
+      "max_abs_x": 0.10483,
+      "target_x": 0.1,
+      "shelf_to_chassis_proxy_lateral_clearance_m": 0.045
+    },
+    "ik_waypoint_position_errors_m": {
+      "left": {
+        "approach": 0.00025,
+        "descend": 0.0001,
+        "lift": 0.0001,
+        "carry": 1e-05,
+        "lower": 8e-05,
+        "retreat": 5e-05
+      },
+      "right": {
+        "approach": 0.00025,
+        "descend": 0.0001,
+        "lift": 0.0001,
+        "carry": 1e-05,
+        "lower": 7e-05,
+        "retreat": 5e-05
+      }
+    },
+    "physics": {
+      "time_step": 0.002,
+      "duration": 23.0,
+      "max_abs_qvel": 11.928026036135327,
+      "max_sampled_object_displacement_per_0.05s": 0.02808698470220404
+    },
+    "phases_seen": [
+      "settle",
+      "base_move",
+      "approach",
+      "descend",
+      "close",
+      "lift",
+      "carry",
+      "lower",
+      "release",
+      "retreat",
+      "done"
+    ],
+    "arms": {
+      "left": {
+        "lifted_by_two_finger_contact": true,
+        "carried_with_contact": true,
+        "placed_and_released": true,
+        "final_object_position": [
+          0.15982,
+          0.36857,
+          0.74425
+        ],
+        "max_height": 0.8588455348487404,
+        "both_pad_contact_samples": 200,
+        "lift_contact_samples": 49,
+        "carry_contact_samples": 26,
+        "minimum_tcp_error_at_close": 0.0065122427984621615,
+        "maximum_servo_tracking_error": 0.0847741464505456,
+        "success": true
+      },
+      "right": {
+        "lifted_by_two_finger_contact": true,
+        "carried_with_contact": true,
+        "placed_and_released": true,
+        "final_object_position": [
+          0.14943,
+          -0.39245,
+          0.73525
+        ],
+        "max_height": 0.8545783994177126,
+        "both_pad_contact_samples": 109,
+        "lift_contact_samples": 49,
+        "carry_contact_samples": 21,
+        "minimum_tcp_error_at_close": 0.002974104229686934,
+        "maximum_servo_tracking_error": 0.0848322753402947,
+        "success": true
+      }
+    },
+    "trace_sample_period_s": 0.05
+  },
+  "r1_spot_home": {
+    "success": true,
+    "label": "PHYSICS PASS",
+    "errors": [],
+    "behavior_trees": {
+      "spot": [
+        "spot_grasp_handle",
+        "spot_carry_to_door",
+        "spot_release_on_door",
+        "spot_clear_handoff"
+      ],
+      "r1": [
+        "r1_wait_for_delivery",
+        "r1_face_and_navigate_to_door",
+        "r1_grasp_handle",
+        "r1_carry_to_living",
+        "r1_release_on_living"
+      ]
+    },
+    "assistance": {
+      "weld": false,
+      "adhesion": false,
+      "cargo_gravcomp": false
+    },
+    "limitations": [
+      "R1 uses x/y/yaw position servos, not wheel dynamics.",
+      "Contact proxies approximate original garden walls and furniture.",
+      "R1 finger travel direction is repaired in this derived scene."
+    ],
+    "simulated_seconds": 3560.3679999296323,
+    "events": [
+      {
+        "t": 0.0,
+        "event": "spot:settle:begin"
+      },
+      {
+        "t": 3.001999999999891,
+        "event": "spot:settle:end"
+      },
+      {
+        "t": 3.001999999999891,
+        "event": "spot:unfold:begin"
+      },
+      {
+        "t": 7.217999999999427,
+        "event": "spot:unfold:end"
+      },
+      {
+        "t": 7.217999999999427,
+        "event": "spot:approach_high:begin"
+      },
+      {
+        "t": 10.966000000000331,
+        "event": "spot:approach_high:end"
+      },
+      {
+        "t": 10.966000000000331,
+        "event": "spot:approach_low:begin"
+      },
+      {
+        "t": 13.556000000001196,
+        "event": "spot:approach_low:end"
+      },
+      {
+        "t": 13.556000000001196,
+        "event": "spot:insert:begin"
+      },
+      {
+        "t": 17.056000000001426,
+        "event": "spot:insert:end"
+      },
+      {
+        "t": 17.056000000001426,
+        "event": "spot:close:begin"
+      },
+      {
+        "t": 22.057999999998653,
+        "event": "spot:close:end"
+      },
+      {
+        "t": 22.057999999998653,
+        "event": "spot:lift:begin"
+      },
+      {
+        "t": 26.059999999996435,
+        "event": "spot:lift:end"
+      },
+      {
+        "t": 26.059999999996435,
+        "event": "spot:hold:begin"
+      },
+      {
+        "t": 28.061999999995326,
+        "event": "spot:hold:end"
+      },
+      {
+        "t": 28.061999999995326,
+        "event": "spot_grasp_handle:SUCCESS"
+      },
+      {
+        "t": 28.061999999995326,
+        "event": "spot:carry:begin"
+      },
+      {
+        "t": 2428.555999956396,
+        "event": "spot:carry:end"
+      },
+      {
+        "t": 2428.555999956396,
+        "event": "spot_carry_to_door:SUCCESS"
+      },
+      {
+        "t": 2428.555999956396,
+        "event": "spot:door_align:begin"
+      },
+      {
+        "t": 2430.6199999563473,
+        "event": "spot:door_align:end"
+      },
+      {
+        "t": 2430.6199999563473,
+        "event": "spot:door_lower:begin"
+      },
+      {
+        "t": 2432.5139999563025,
+        "event": "spot:door_lower:end"
+      },
+      {
+        "t": 2432.5139999563025,
+        "event": "spot:release:begin"
+      },
+      {
+        "t": 2435.5159999562316,
+        "event": "spot:release:end"
+      },
+      {
+        "t": 2435.5159999562316,
+        "event": "spot:jaw_clear_down:begin"
+      },
+      {
+        "t": 2437.517999956184,
+        "event": "spot:jaw_clear_down:end"
+      },
+      {
+        "t": 2437.517999956184,
+        "event": "spot:withdraw:begin"
+      },
+      {
+        "t": 2441.5199999560896,
+        "event": "spot:withdraw:end"
+      },
+      {
+        "t": 2441.5199999560896,
+        "event": "spot:door_support_check:begin"
+      },
+      {
+        "t": 2443.5219999560422,
+        "event": "spot:door_support_check:end"
+      },
+      {
+        "t": 2443.5219999560422,
+        "event": "spot_release_on_door:SUCCESS"
+      },
+      {
+        "t": 2443.5219999560422,
+        "event": "spot:fold_arm:begin"
+      },
+      {
+        "t": 2445.523999955995,
+        "event": "spot:fold_arm:end"
+      },
+      {
+        "t": 2445.523999955995,
+        "event": "spot:clear_doorway:begin"
+      },
+      {
+        "t": 3202.8499999380865,
+        "event": "spot:clear_doorway:end"
+      },
+      {
+        "t": 3202.8499999380865,
+        "event": "spot_clear_handoff:SUCCESS"
+      },
+      {
+        "t": 3202.8499999380865,
+        "event": "r1_wait_for_delivery:SUCCESS"
+      },
+      {
+        "t": 3202.8499999380865,
+        "event": "r1:navigation_arm_clearance:begin"
+      },
+      {
+        "t": 3207.2939999379814,
+        "event": "r1:navigation_arm_clearance:end"
+      },
+      {
+        "t": 3207.2939999379814,
+        "event": "r1:navigation_arm_clearance:begin"
+      },
+      {
+        "t": 3212.1859999378657,
+        "event": "r1:navigation_arm_clearance:end"
+      },
+      {
+        "t": 3212.1859999378657,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3213.5039999378346,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3213.5039999378346,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3214.3459999378147,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3214.3459999378147,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3215.143999937796,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3215.143999937796,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3215.7839999377807,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3215.7839999377807,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3216.5919999377616,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3216.5919999377616,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3217.2399999377462,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3217.2399999377462,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3217.6919999377355,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3217.6919999377355,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3218.1699999377242,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3218.1699999377242,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3218.811999937709,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3218.811999937709,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3219.317999937697,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3219.317999937697,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3219.9439999376823,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3219.9439999376823,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3220.341999937673,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3220.341999937673,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3220.8139999376617,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3220.8139999376617,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3221.2119999376523,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3221.2119999376523,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3221.855999937637,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3221.855999937637,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3222.6759999376177,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3222.6759999376177,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3223.6619999375944,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3223.6619999375944,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3224.6199999375717,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3224.6199999375717,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3225.5939999375487,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3225.5939999375487,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3226.757999937521,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3226.757999937521,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3227.8479999374954,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3227.8479999374954,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3229.0239999374676,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3229.0239999374676,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3229.6579999374526,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3229.6579999374526,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3230.1579999374408,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3230.1579999374408,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3230.819999937425,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3230.819999937425,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3231.2739999374144,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3231.2739999374144,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3231.7379999374034,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3231.7379999374034,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3232.2899999373903,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3232.2899999373903,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3232.7439999373796,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3232.7439999373796,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3233.1659999373696,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3233.1659999373696,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3233.7999999373546,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3233.7999999373546,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3234.205999937345,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3234.205999937345,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3234.6159999373353,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3234.6159999373353,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3235.019999937326,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3235.019999937326,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3235.427999937316,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3235.427999937316,
+        "event": "r1:navigation_tuck_in:begin"
+      },
+      {
+        "t": 3235.8359999373065,
+        "event": "r1:navigation_tuck_in:end"
+      },
+      {
+        "t": 3235.8359999373065,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3236.829999937283,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3236.829999937283,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3237.3959999372696,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3237.3959999372696,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3237.8719999372584,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3237.8719999372584,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3238.4499999372447,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3238.4499999372447,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3239.371999937223,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3239.371999937223,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3240.375999937199,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3240.375999937199,
+        "event": "r1:navigation_compact:begin"
+      },
+      {
+        "t": 3241.479999937173,
+        "event": "r1:navigation_compact:end"
+      },
+      {
+        "t": 3241.479999937173,
+        "event": "r1:back_out_before_turn:begin"
+      },
+      {
+        "t": 3246.7079999370494,
+        "event": "r1:back_out_before_turn:end"
+      },
+      {
+        "t": 3246.7079999370494,
+        "event": "r1:face_and_approach:begin"
+      },
+      {
+        "t": 3360.4659999343594,
+        "event": "r1:face_and_approach:end"
+      },
+      {
+        "t": 3360.4659999343594,
+        "event": "r1_face_and_navigate_to_door:SUCCESS"
+      },
+      {
+        "t": 3360.4659999343594,
+        "event": "r1:open:begin"
+      },
+      {
+        "t": 3361.967999934324,
+        "event": "r1:open:end"
+      },
+      {
+        "t": 3361.967999934324,
+        "event": "r1:approach:begin"
+      },
+      {
+        "t": 3363.909999934278,
+        "event": "r1:approach:end"
+      },
+      {
+        "t": 3363.909999934278,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3364.3599999342673,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3364.3599999342673,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3364.8059999342568,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3364.8059999342568,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3365.2459999342464,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3365.2459999342464,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3365.6939999342358,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3365.6939999342358,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3366.1379999342253,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3366.1379999342253,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3366.577999934215,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3366.577999934215,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3367.0219999342044,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3367.0219999342044,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3367.463999934194,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3367.463999934194,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3367.8999999341836,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3367.8999999341836,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3368.3379999341732,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3368.3379999341732,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3368.777999934163,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3368.777999934163,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3369.2219999341523,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3369.2219999341523,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3369.6719999341417,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3369.6719999341417,
+        "event": "r1:descend:begin"
+      },
+      {
+        "t": 3370.121999934131,
+        "event": "r1:descend:end"
+      },
+      {
+        "t": 3370.121999934131,
+        "event": "r1:align:begin"
+      },
+      {
+        "t": 3370.623999934119,
+        "event": "r1:align:end"
+      },
+      {
+        "t": 3370.623999934119,
+        "event": "r1:close:begin"
+      },
+      {
+        "t": 3372.625999934072,
+        "event": "r1:close:end"
+      },
+      {
+        "t": 3372.625999934072,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3373.413999934053,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3373.413999934053,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3374.2019999340346,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3374.2019999340346,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3374.7599999340214,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3374.7599999340214,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3375.4699999340046,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3375.4699999340046,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3375.9419999339934,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3375.9419999339934,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3376.375999933983,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3376.375999933983,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3376.807999933973,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3376.807999933973,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3377.265999933962,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3377.265999933962,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3377.7079999339517,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3377.7079999339517,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3378.1479999339413,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3378.1479999339413,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3378.5999999339306,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3378.5999999339306,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3379.04199993392,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3379.04199993392,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3379.4859999339096,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3379.4859999339096,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3379.9459999338987,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3379.9459999338987,
+        "event": "r1:lift:begin"
+      },
+      {
+        "t": 3380.405999933888,
+        "event": "r1:lift:end"
+      },
+      {
+        "t": 3380.405999933888,
+        "event": "r1:hold:begin"
+      },
+      {
+        "t": 3382.4079999338405,
+        "event": "r1:hold:end"
+      },
+      {
+        "t": 3382.4079999338405,
+        "event": "r1_grasp_handle:SUCCESS"
+      },
+      {
+        "t": 3382.4079999338405,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3382.889999933829,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3382.889999933829,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3383.367999933818,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3383.367999933818,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3383.8379999338067,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3383.8379999338067,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3384.3099999337956,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3384.3099999337956,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3384.7839999337843,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3384.7839999337843,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3385.2539999337732,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3385.2539999337732,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3385.725999933762,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3385.725999933762,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3386.197999933751,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3386.197999933751,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3386.611999933741,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3386.611999933741,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3387.0919999337298,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3387.0919999337298,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3387.49999993372,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3387.49999993372,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3387.975999933709,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3387.975999933709,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3388.389999933699,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3388.389999933699,
+        "event": "r1:loaded_tuck_in:begin"
+      },
+      {
+        "t": 3388.8059999336892,
+        "event": "r1:loaded_tuck_in:end"
+      },
+      {
+        "t": 3388.8059999336892,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3389.2919999336777,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3389.2919999336777,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3389.7699999336664,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3389.7699999336664,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3390.329999933653,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3390.329999933653,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3391.133999933634,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3391.133999933634,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3392.0019999336137,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3392.0019999336137,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3392.8179999335944,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3392.8179999335944,
+        "event": "r1:loaded_compact:begin"
+      },
+      {
+        "t": 3393.687999933574,
+        "event": "r1:loaded_compact:end"
+      },
+      {
+        "t": 3393.687999933574,
+        "event": "r1:face_and_carry:begin"
+      },
+      {
+        "t": 3511.659999930784,
+        "event": "r1:face_and_carry:end"
+      },
+      {
+        "t": 3511.659999930784,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3512.4579999307653,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3512.4579999307653,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3513.09399993075,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3513.09399993075,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3513.6259999307376,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3513.6259999307376,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3514.155999930725,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3514.155999930725,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3514.6839999307126,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3514.6839999307126,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3515.2159999307,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3515.2159999307,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3515.7439999306876,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3515.7439999306876,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3516.271999930675,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3516.271999930675,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3516.7999999306626,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3516.7999999306626,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3517.32599993065,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3517.32599993065,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3517.8519999306377,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3517.8519999306377,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3518.3759999306253,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3518.3759999306253,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3518.897999930613,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3518.897999930613,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3519.4199999306006,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3519.4199999306006,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3519.9379999305884,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3519.9379999305884,
+        "event": "r1:living_unfold_loaded:begin"
+      },
+      {
+        "t": 3520.453999930576,
+        "event": "r1:living_unfold_loaded:end"
+      },
+      {
+        "t": 3520.453999930576,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3521.4219999305533,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3521.4219999305533,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3522.3359999305317,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3522.3359999305317,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3523.4079999305063,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3523.4079999305063,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3524.3799999304833,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3524.3799999304833,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3525.35799993046,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3525.35799993046,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3526.425999930435,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3526.425999930435,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3526.9859999304217,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3526.9859999304217,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3527.48799993041,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3527.48799993041,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3528.2979999303907,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3528.2979999303907,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3529.1419999303707,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3529.1419999303707,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3529.765999930356,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3529.765999930356,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3530.2499999303445,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3530.2499999303445,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3530.7099999303337,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3530.7099999303337,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3531.169999930323,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3531.169999930323,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3531.6379999303117,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3531.6379999303117,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3532.1039999303007,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3532.1039999303007,
+        "event": "r1:living_retract_empty:begin"
+      },
+      {
+        "t": 3532.5699999302897,
+        "event": "r1:living_retract_empty:end"
+      },
+      {
+        "t": 3532.5699999302897,
+        "event": "r1:living_final_approach:begin"
+      },
+      {
+        "t": 3538.5299999301487,
+        "event": "r1:living_final_approach:end"
+      },
+      {
+        "t": 3538.5299999301487,
+        "event": "r1_carry_to_living:SUCCESS"
+      },
+      {
+        "t": 3538.5299999301487,
+        "event": "r1:place_align:begin"
+      },
+      {
+        "t": 3538.8379999301415,
+        "event": "r1:place_align:end"
+      },
+      {
+        "t": 3538.8379999301415,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3539.4799999301263,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3539.4799999301263,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3539.9459999301152,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3539.9459999301152,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3540.3519999301056,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3540.3519999301056,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3540.7459999300963,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3540.7459999300963,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3541.149999930087,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3541.149999930087,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3541.559999930077,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3541.559999930077,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3541.9579999300677,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3541.9579999300677,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3542.357999930058,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3542.357999930058,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3542.7639999300486,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3542.7639999300486,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3543.165999930039,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3543.165999930039,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3543.5619999300297,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3543.5619999300297,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3543.9619999300203,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3543.9619999300203,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3544.361999930011,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3544.361999930011,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3544.7559999300015,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3544.7559999300015,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3545.149999929992,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3545.149999929992,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3545.545999929983,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3545.545999929983,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3545.9399999299735,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3545.9399999299735,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3546.8219999299527,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3546.8219999299527,
+        "event": "r1:place_lower:begin"
+      },
+      {
+        "t": 3547.78799992993,
+        "event": "r1:place_lower:end"
+      },
+      {
+        "t": 3547.78799992993,
+        "event": "r1:place_settle:begin"
+      },
+      {
+        "t": 3548.589999929911,
+        "event": "r1:place_settle:end"
+      },
+      {
+        "t": 3548.589999929911,
+        "event": "r1:release:begin"
+      },
+      {
+        "t": 3550.0919999298753,
+        "event": "r1:release:end"
+      },
+      {
+        "t": 3550.0919999298753,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3551.9359999298317,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3551.9359999298317,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3552.609999929816,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3552.609999929816,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3553.2799999298,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3553.2799999298,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3553.867999929786,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3553.867999929786,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3554.6199999297683,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3554.6199999297683,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3555.215999929754,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3555.215999929754,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3555.647999929744,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3555.647999929744,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3556.071999929734,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3556.071999929734,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3556.5119999297235,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3556.5119999297235,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3556.951999929713,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3556.951999929713,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3557.383999929703,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3557.383999929703,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3557.8239999296925,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3557.8239999296925,
+        "event": "r1:withdraw:begin"
+      },
+      {
+        "t": 3558.265999929682,
+        "event": "r1:withdraw:end"
+      },
+      {
+        "t": 3558.265999929682,
+        "event": "r1:living_support_check:begin"
+      },
+      {
+        "t": 3560.3679999296323,
+        "event": "r1:living_support_check:end"
+      },
+      {
+        "t": 3560.3679999296323,
+        "event": "r1_release_on_living:SUCCESS"
+      }
+    ],
+    "paths": {
+      "spot_delivery": {
+        "points": [
+          [
+            -2.401531711849472,
+            -14.000000415672044
+          ],
+          [
+            -1.45,
+            -8.3
+          ]
+        ],
+        "audit": {
+          "waypoints": 43,
+          "length_m": 5.778876823165263,
+          "radius_m": 0.44,
+          "resolution_m": 0.08,
+          "blocked_cells": 55602,
+          "total_cells": 112500,
+          "segments_free": true
+        }
+      },
+      "spot_retreat": {
+        "points": [
+          [
+            -1.454353524385478,
+            -8.290957223638484
+          ],
+          [
+            -1.9,
+            -9.1
+          ]
+        ],
+        "audit": {
+          "waypoints": 8,
+          "length_m": 0.9236617320266082,
+          "radius_m": 0.44,
+          "resolution_m": 0.08,
+          "blocked_cells": 55602,
+          "total_cells": 112500,
+          "segments_free": true
+        }
+      },
+      "r1_to_entry": {
+        "points": [
+          [
+            -1.1958237780540726,
+            0.7500000876555901
+          ],
+          [
+            -0.8000000000000007,
+            -0.5199999999999996
+          ],
+          [
+            -0.8000000000000007,
+            -2.1999999999999993
+          ],
+          [
+            -1.6799999999999997,
+            -2.4399999999999995
+          ],
+          [
+            -2.1,
+            -5.6
+          ]
+        ],
+        "audit": {
+          "waypoints": 53,
+          "length_m": 7.110183911523576,
+          "radius_m": 0.36,
+          "resolution_m": 0.08,
+          "blocked_cells": 50683,
+          "total_cells": 112500,
+          "segments_free": true
+        }
+      },
+      "r1_entry_to_package": {
+        "points": [
+          [
+            -2.1,
+            -5.6
+          ],
+          [
+            -1.7599999999999998,
+            -7.799999999999999
+          ],
+          [
+            -1.6984891010486383,
+            -7.84919022200935
+          ]
+        ],
+        "audit": {
+          "waypoints": 18,
+          "length_m": 2.3048785286323046,
+          "radius_m": 0.36,
+          "resolution_m": 0.08,
+          "blocked_cells": 50683,
+          "total_cells": 112500,
+          "segments_free": true
+        }
+      },
+      "r1_package_to_entry": {
+        "points": [
+          [
+            -1.701079660894068,
+            -7.847887048927564
+          ],
+          [
+            -1.8399999999999999,
+            -7.16
+          ],
+          [
+            -2.1,
+            -5.6
+          ]
+        ],
+        "audit": {
+          "waypoints": 19,
+          "length_m": 2.283292760620106,
+          "radius_m": 0.36,
+          "resolution_m": 0.08,
+          "blocked_cells": 50683,
+          "total_cells": 112500,
+          "segments_free": true
+        }
+      },
+      "r1_entry_to_living": {
+        "points": [
+          [
+            -2.1,
+            -5.6
+          ],
+          [
+            -1.6799999999999997,
+            -2.4399999999999995
+          ],
+          [
+            -0.8000000000000007,
+            -2.1999999999999993
+          ],
+          [
+            -0.8000000000000007,
+            -0.03999999999999915
+          ],
+          [
+            -1.2,
+            0.7300000000000001
+          ]
+        ],
+        "audit": {
+          "waypoints": 54,
+          "length_m": 7.12762764682728,
+          "radius_m": 0.36,
+          "resolution_m": 0.08,
+          "blocked_cells": 50683,
+          "total_cells": 112500,
+          "segments_free": true
+        }
+      }
+    },
+    "stats": {
+      "spot_hold_samples": 47273,
+      "r1_hold_samples": 3469,
+      "door_supported_samples": 18720,
+      "living_supported_samples": 224,
+      "max_static_penetration_m": 0.0003568627139921565,
+      "state_guard_steps": 1780184
+    },
+    "bt_index": {
+      "spot": 4,
+      "r1": 5
+    },
+    "bt_status": {
+      "spot": "SUCCESS",
+      "r1": "SUCCESS"
+    },
+    "spot_steps": 1388,
+    "final": {
+      "parcel": [
+        -0.5219955486305448,
+        1.09455806796788,
+        0.6848922445797833
+      ],
+      "spot_body": [
+        -1.9012019930461839,
+        -9.101932612543404,
+        0.44700627766590156
+      ],
+      "base_link": [
+        -0.7735534821795435,
+        0.7298579224157986,
+        0.0
+      ]
+    },
+    "sample_period": 0.05,
+    "model_file": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/armed_delivery/scene.xml",
+    "trajectory_samples": 71208,
+    "source_sha256": {
+      "armed_delivery_scene.py": "063196777f9489befa866a7a0954563c0cc64d062e6e521d714c7ea7a2de38a4",
+      "armed_delivery.py": "714d07060e27887a39075b3cfdb91276c041bf9b3e273c71bd82498a11e41afa",
+      "spot_mobile_controller.py": "e4abcae94b2fd07487522a74cdc626dd6e8d8304155a2570dfb3382d087e46c4",
+      "r1_mobile_controller.py": "1408a26de410bbb03c3110c3131dea232cba3e0cdd11c0d7f84f9290e29c3323"
+    }
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "0": [
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,cupcake)",
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "action": "LeftPut(agent-1,cupcake,kitchentable)",
+      "target": [
+        "IsOn(cupcake,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(cupcake,kitchentable)"
+      ],
+      "action": "LeftPut(agent-1,wine,kitchentable)",
+      "target": [
+        "IsOn(cupcake,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "action": "RightPut(agent-1,cupcake,kitchentable)",
+      "target": [
+        "IsOn(cupcake,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "action": "LeftPut(agent-1,wine,kitchentable)",
+      "target": [
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "action": "RightPut(agent-1,cupcake,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(cupcake,kitchentable)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,cupcake)",
+        "IsNear(agent-1,kitchentable)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "action": "RightPut(agent-1,wine,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-1,cupcake)",
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "action": "Walk(agent-1,kitchentable)",
+      "target": [
+        "IsNear(agent-1,kitchentable)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsNear(agent-1,cupcake)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "RightGrab(agent-1,cupcake)",
+      "target": [
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,cupcake)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "action": "Walk(agent-1,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-1,cupcake)",
+        "IsNear(agent-1,kitchentable)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "action": "Walk(agent-1,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,kitchentable)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-1,cupcake)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "action": "LeftGrab(agent-1,cupcake)",
+      "target": [
+        "IsLeftHolding(agent-1,cupcake)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,cupcake)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "RightGrab(agent-1,cupcake)",
+      "target": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsRightHolding(agent-1,cupcake)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsOn(wine,kitchentable)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "Walk(agent-1,cupcake)",
+      "target": [
+        "IsNear(agent-1,cupcake)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "action": "Walk(agent-1,cupcake)",
+      "target": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-1,cupcake)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "rank": 5
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "Walk(agent-1,cupcake)",
+      "target": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsNear(agent-1,cupcake)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "rank": 5
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-1,wine)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "LeftGrab(agent-1,wine)",
+      "target": [
+        "IsLeftHolding(agent-1,wine)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "rank": 6
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-1,wine)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "RightGrab(agent-1,wine)",
+      "target": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsRightHolding(agent-1,wine)"
+      ],
+      "rank": 6
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "action": "Walk(agent-1,wine)",
+      "target": [
+        "IsLeftHandEmpty(agent-1)",
+        "IsNear(agent-1,wine)",
+        "IsRightHandEmpty(agent-1)"
+      ],
+      "rank": 7
+    }
+  ],
+  "1": [
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,cupcake)",
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "action": "LeftPut(agent-0,cupcake,kitchentable)",
+      "target": [
+        "IsOn(cupcake,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(cupcake,kitchentable)"
+      ],
+      "action": "LeftPut(agent-0,wine,kitchentable)",
+      "target": [
+        "IsOn(cupcake,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "action": "RightPut(agent-0,cupcake,kitchentable)",
+      "target": [
+        "IsOn(cupcake,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 1
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "action": "LeftPut(agent-0,wine,kitchentable)",
+      "target": [
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "action": "RightPut(agent-0,cupcake,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(cupcake,kitchentable)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,cupcake)",
+        "IsNear(agent-0,kitchentable)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "action": "RightPut(agent-0,wine,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-0,cupcake)",
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(wine,kitchentable)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "action": "Walk(agent-0,kitchentable)",
+      "target": [
+        "IsNear(agent-0,kitchentable)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "rank": 2
+    },
+    {
+      "guard": [
+        "IsNear(agent-0,cupcake)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "RightGrab(agent-0,cupcake)",
+      "target": [
+        "IsOn(wine,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,cupcake)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "action": "Walk(agent-0,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-0,cupcake)",
+        "IsNear(agent-0,kitchentable)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "action": "Walk(agent-0,kitchentable)",
+      "target": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,kitchentable)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "rank": 3
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,cupcake)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "action": "LeftGrab(agent-0,cupcake)",
+      "target": [
+        "IsLeftHolding(agent-0,cupcake)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,cupcake)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "RightGrab(agent-0,cupcake)",
+      "target": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsRightHolding(agent-0,cupcake)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsOn(wine,kitchentable)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "Walk(agent-0,cupcake)",
+      "target": [
+        "IsNear(agent-0,cupcake)",
+        "IsOn(wine,kitchentable)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "rank": 4
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "action": "Walk(agent-0,cupcake)",
+      "target": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,cupcake)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "rank": 5
+    },
+    {
+      "guard": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "Walk(agent-0,cupcake)",
+      "target": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsNear(agent-0,cupcake)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "rank": 5
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,wine)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "LeftGrab(agent-0,wine)",
+      "target": [
+        "IsLeftHolding(agent-0,wine)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "rank": 6
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,wine)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "RightGrab(agent-0,wine)",
+      "target": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsRightHolding(agent-0,wine)"
+      ],
+      "rank": 6
+    },
+    {
+      "guard": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "action": "Walk(agent-0,wine)",
+      "target": [
+        "IsLeftHandEmpty(agent-0)",
+        "IsNear(agent-0,wine)",
+        "IsRightHandEmpty(agent-0)"
+      ],
+      "rank": 7
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "success": true,
+  "unit_tests": 6,
+  "physics_runs_audited": 4,
+  "scenes": [
+    {
+      "name": "fetch_go2_delivery",
+      "task": "og_fetch_go2",
+      "success": true,
+      "output": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/mrbtp_20261116_v3/fetch_go2_delivery",
+      "sim_time": 237.5400000004061,
+      "wall_seconds": 942.7733736250084,
+      "planning_seconds": 0.0019769668579101562,
+      "bt_ticks": {
+        "fetch0": 11627,
+        "go2": 11627,
+        "fetch1": 11627
+      },
+      "actions_completed": 7,
+      "max_concurrent_jobs": 2,
+      "goal_stable_seconds": 1.0
+    },
+    {
+      "name": "triple_franka_relay",
+      "task": "og_triple_franka",
+      "success": true,
+      "output": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/mrbtp_20261116_v3/triple_franka_relay",
+      "sim_time": 100.57999999994699,
+      "wall_seconds": 92.853191333008,
+      "planning_seconds": 0.0002770423889160156,
+      "bt_ticks": {
+        "arm0": 4779,
+        "arm1": 4779,
+        "arm2": 4779
+      },
+      "actions_completed": 3,
+      "max_concurrent_jobs": 1,
+      "goal_stable_seconds": 1.0
+    },
+    {
+      "name": "spot_fetch_return",
+      "task": "og_spot_fetch",
+      "success": true,
+      "output": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/mrbtp_20261116_v3/spot_fetch_return",
+      "sim_time": 494.60000000163353,
+      "wall_seconds": 628.9603749170201,
+      "planning_seconds": 0.0005152225494384766,
+      "bt_ticks": {
+        "spot": 24480,
+        "fetch1": 24480
+      },
+      "actions_completed": 5,
+      "max_concurrent_jobs": 2,
+      "goal_stable_seconds": 1.0
+    },
+    {
+      "name": "fetch_x2_delivery",
+      "task": "og_fetch_x2",
+      "success": true,
+      "output": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/mrbtp_20261116_v3/fetch_x2_delivery_retry",
+      "sim_time": 224.10000000034194,
+      "wall_seconds": 5145.103887540987,
+      "planning_seconds": 0.007835865020751953,
+      "bt_ticks": {
+        "fetch0": 10955,
+        "drone": 10955,
+        "fetch1": 10955
+      },
+      "actions_completed": 9,
+      "max_concurrent_jobs": 2,
+      "goal_stable_seconds": 1.0
+    }
+  ],
+  "limitations": [
+    "Unit fixtures do not constitute physics evidence.",
+    "Shared observed-state coordination; no distributed communication claim.",
+    "Fixed Franka relay is serial; heterogeneous tasks may run resource-independent jobs concurrently."
+  ]
+}

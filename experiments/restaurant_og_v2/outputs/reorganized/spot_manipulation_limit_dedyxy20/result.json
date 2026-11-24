@@ -1,0 +1,182 @@
+{
+  "mode": "mobile",
+  "configuration": {
+    "body": "spot_body",
+    "freejoint": "spot_freejoint",
+    "source": "/Users/yishuaicai/mywork/mjlab_demo/franka_demos/assets/mujoco_menagerie/boston_dynamics_spot/spot_arm.xml",
+    "home_z": 0.46,
+    "feet": [
+      "spot_FL",
+      "spot_FR",
+      "spot_HL",
+      "spot_HR"
+    ],
+    "scene": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/outputs/reorganized/spot_manipulation_limit_dedyxy20/scene.xml",
+    "tcp_local": [
+      0.185,
+      0.0,
+      -0.022833454629999996
+    ],
+    "rod_radius": 0.012,
+    "package_mass": 0.2,
+    "package_xy": [
+      0.82,
+      0.0
+    ],
+    "table_height": 0.5,
+    "timestep": 0.002,
+    "robot_tree_sha_before_site": "a12c2becf7083f9f03ed0eb69f2884f9395fcecf903104042313f818b4269581",
+    "source_sha256": "dd82ea4cbcfcd5cb2ec11326b00661dd8f679cf690e81cef469d76a641c69f6f",
+    "modifications": [
+      "原模型加名前缀、资产绝对路径和足端 site（append_legged）",
+      "固定腕新增无质量 TCP site；原臂手几何、惯量、关节和执行器不改"
+    ],
+    "assistance": {
+      "weld": false,
+      "adhesion": false,
+      "cargo_gravcomp": false,
+      "collision_removal": false,
+      "runtime_state_write": false
+    }
+  },
+  "model_audit": {
+    "checks": 1114,
+    "passed": true,
+    "failures": [],
+    "original_geom_count": 61,
+    "source_sha256": "dd82ea4cbcfcd5cb2ec11326b00661dd8f679cf690e81cef469d76a641c69f6f",
+    "equality_count": 0,
+    "cargo_gravcomp": 0.0
+  },
+  "control_audit": {
+    "state_arrays_unchanged": {
+      "qpos": true,
+      "qvel": true,
+      "qacc": true,
+      "qfrc_applied": true,
+      "xfrc_applied": true,
+      "eq_active": true
+    },
+    "only_owned_ctrl": true,
+    "leg_arm_ownership_released": true
+  },
+  "jacobian_audit": {
+    "max_absolute_error": 2.034262758243699e-10,
+    "passed": true,
+    "frame": "world",
+    "optimized_joint_count": 6
+  },
+  "close_angle": -0.12,
+  "errors": [
+    "Demo simulation limit; complete task not successful"
+  ],
+  "arm_ctrl_max_rate_rad_s": [
+    0.0007498468978617612,
+    0.021102274076589822,
+    0.5999999999999339,
+    0.00010325406702509066,
+    0.1716585253222658,
+    1.0994286320203922e-05
+  ],
+  "checks": {
+    "original_model_unchanged": true,
+    "world_rotation_jacobian": true,
+    "ctrl_only": true,
+    "standing_dual_jaw_hold": false,
+    "standing_lift_10cm": false,
+    "standing_hold_slip_lt_15mm": false,
+    "released_table_support": false,
+    "released_hand_clear": false,
+    "released_stable": false,
+    "forward_loaded_held": false,
+    "forward_loaded_target": false,
+    "turn_loaded_held": false,
+    "turn_loaded_target": false,
+    "forward_turned_loaded_held": false,
+    "forward_turned_loaded_target": false,
+    "turn_30deg": false,
+    "arm_ctrl_rate_limited": true,
+    "finite_trajectory": true
+  },
+  "passed": false,
+  "phase_metrics": {
+    "stand": {
+      "duration": 0.5,
+      "dual_contact_fraction": 0.0,
+      "jaw_force_min": [
+        0.0,
+        0.0
+      ],
+      "jaw_force_mean": [
+        0.0,
+        0.0
+      ],
+      "parcel_min_lift": -0.0001628025638601427,
+      "parcel_max_lift": -1.9619999999997972e-05,
+      "relative_handle_span": 0.01803783485898259,
+      "table_support_fraction": 1.0,
+      "table_force_mean": 1.96984800007655,
+      "hand_contact_fraction": 0.0,
+      "cargo_max_speed": 0.019620000000000054,
+      "max_tilt": 0.002394299637570665,
+      "base_start": [
+        4.5541443797434775e-06,
+        -2.1056912916269592e-08,
+        0.4599752129891842
+      ],
+      "base_end": [
+        -0.0019399360722137222,
+        -5.2345634636274e-06,
+        0.44738206687046583
+      ],
+      "yaw_start": -3.9428565136021526e-08,
+      "yaw_end": 2.3309597181196917e-06
+    }
+  },
+  "phases": [],
+  "events": [
+    {
+      "time": 0.0,
+      "event": "begin:stand"
+    }
+  ],
+  "navigation_events": [],
+  "simulation_seconds": 0.5000000000000003,
+  "runtime_qpos_qvel_guard_steps": 250,
+  "warning_counts": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "trajectory_sample_period": 0.002,
+  "contact_evidence": "每个物理子步 mj_forward 后，同一时刻原固定腕/活动指与同一 parcel_bar 法向力；桌面仅 parcel_box/table_top",
+  "execution_mode": "native robots + ControlWorld; calibration harness compatibility",
+  "physics_steps": 250,
+  "historical_trajectory_reused": false,
+  "limitations": [
+    "Frozen harness provides scene construction/calibration/assertions only; all runtime control is computed on shadows in robots and integrated by sim.ControlWorld."
+  ],
+  "source_sha256": {
+    "demos/runners.py": "de90c664a852fbc5ab00d2c7d7de7f9e8d8e7037e3291afeecdb9298fe0dad87",
+    "sim/base_world.py": "74d46e071929fbe6c16a7240884e618760c6b689a875bdde9b1f30bef318beb6",
+    "robots/base.py": "2b869540107b6b9a85f88ef73bb65fc279adda491a1e50ac2f0a6dd75996b994",
+    "robots/spot/controller.py": "0b6ce5b374fb1f30e47b7e9483d7b3fe0099bb4dbc84b8ae785750fc1fd14418",
+    "robots/r1pro/controller.py": "3f9c799ebbe520cd72339f8d989e9568bdf2411e6f52c22213ebb8e319aab357",
+    "robots/components/fetch.py": "6a6ff81f0a86d84c848a64112b6ca3d8fc97ea5838c338481cc81216a0e8b1ae",
+    "robots/components/r1_dual_arm.py": "72a0fa203dfb67ea57535565abe979c6a9b852105ee7c625b8f030964cc5a428",
+    "robots/components/r1_mobile_controller.py": "c2d436c2abc21bfd8a0f495fbbde9ef946df6fdda0e05b9b37a19ef81107bcc8",
+    "robots/components/drone.py": "00253ee022922d73d077144089ed93d5387b6d1b91d86fe14849277e6c64a4b7",
+    "robots/components/panda.py": "0a481ff8c90176155dd1f9b8572daf950a6b4d8f4cfb6106caa410619daf1f40",
+    "robots/components/drone_mixer.py": "6f02b7a181fbe1671aa53dfe6f7e15fbcb87eef63cee66b7428992dccba362ba",
+    "robots/components/__init__.py": "5159860cf61461b5c1b6e4c69f7550386fbb51272dab4cbdad5d49ce0bc06da2",
+    "robots/components/legged.py": "84fb569c599b392fbce25cfcdfcb58ba4897c630e56200c24127d8ca5b7e28fa",
+    "robots/components/spot_mobile_controller.py": "105de655d1604f43b5dcae432c2543d58875757a59aa2bbd8d407fe2b173ed62",
+    "robots/components/drone_pid.py": "d8b3a8d838c81725dce578b13640fb2d16cfe1b707247cba3b611f469695ad50",
+    "robots/components/diff_drive.py": "5c78e40d452e3441b1b79f8b21a7e37feb7441496f6522f314e66ecfa6052037"
+  },
+  "frozen_controller_hashes_unchanged": true
+}

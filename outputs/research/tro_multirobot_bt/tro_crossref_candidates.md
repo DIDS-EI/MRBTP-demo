@@ -1,0 +1,359 @@
+# Crossref 一手题录核验：IEEE Transactions on Robotics (ISSN 1552-3098)
+
+抓取范围 2010-01-01 ~ 2026-11-10，去重后 3333 条题录（5 页）。
+数据源：Crossref REST API `/journals/1552-3098/works`，含卷/期/页/DOI，属出版社注册元数据。
+说明：Crossref 只覆盖已注册 DOI 的正式卷期与部分 Early Access；未注册卷期的 EA 可能缺失。
+
+
+## A. 标题含 Behavior Tree 的 T-RO 论文（严格口径，全部年份）（4 条）
+
+- [2023] Active Inference and Behavior Trees for Reactive Action Planning and Execution in Robotics｜Corrado Pezzato; Carlos Hernández Corbato; Stefan Bonhof; Martijn Wisse｜vol.39 no.2 pp.1050-1069｜https://doi.org/10.1109/tro.2022.3226144
+- [2023] KT-BT: A Framework for Knowledge Transfer Through Behavior Trees in Multirobot Systems｜Sanjay Sarma Oruganti Venkata; Ramviyas Parasuraman; Ramana Pidaparti｜vol.39 no.5 pp.4114-4130｜https://doi.org/10.1109/tro.2023.3290449
+- [2022] Handling Concurrency in Behavior Trees｜Michele Colledanchise; Lorenzo Natale｜vol.38 no.4 pp.2557-2576｜https://doi.org/10.1109/tro.2021.3125863
+- [2017] How Behavior Trees Modularize Hybrid Control Systems and Generalize Sequential Behavior Compositions, the Subsumption Architecture, and Decision Trees｜Michele Colledanchise; Petter Ogren｜vol.33 no.2 pp.372-389｜https://doi.org/10.1109/tro.2016.2633567
+
+## B. 标题含「多机器人/多智能体/集群」+「规划/分配/协同/规约」的 T-RO 论文（124 条）
+
+- [2026] 4CNet: A Diffusion Approach to Map Prediction for Decentralized Multirobot Exploration｜Aaron Hao Tan; Siddarth Narasimhan; Goldie Nejat｜vol.42 pp.1371-1388｜https://doi.org/10.1109/tro.2026.3666133
+- [2026] <b>DynaHMRC: Decentralized Heterogeneous Multi-Robot Collaboration for Dynamic Tasks with Large Language Models</b>｜Wenhao Yu; Yu'ang Xie; Yifan Duan; Jie Peng; Guanting Ye; Ka-Veng Yuen; Yanyong Zhang; Jianmin Ji｜pp.1-20｜https://doi.org/10.1109/tro.2026.3740789
+- [2026] A Singularity-Free Vector-Field-Based Framework for Safe Distributed Motion Coordination of Multirobot Systems｜Zheng Li; Yaonan Wang; Hang Zhong; Xiangfeng Meng; Dongshen Li; Baiheng Cao; Weijia Yao; Xiangke Wang｜vol.42 pp.3513-3532｜https://doi.org/10.1109/tro.2026.3723179
+- [2026] Adaptive Shared Autonomy With Haptic Feedback for Multi-DoF Robot Swarm Control｜Enrico Turco; Chiara Castellani; Domenico Prattichizzo; Claudio Pacchierotti; Tommaso Lisini Baldi｜vol.42 pp.2972-2989｜https://doi.org/10.1109/tro.2026.3712459
+- [2026] Cooperative Geometry-Aware Collision Avoidance for Heterogeneous Robots via Negotiation on Separating Hyperplanes｜Zeming Wu; Chengcheng Fu; Yahui Hao; Lu Liu｜vol.42 pp.4140-4160｜https://doi.org/10.1109/tro.2026.3742236
+- [2026] db-ECBS: Interaction-Aware Multirobot Kinodynamic Motion Planning｜Akmaral Moldagalieva; Joaquim Ortiz-Haro; Wolfgang Hönig｜vol.42 pp.244-260｜https://doi.org/10.1109/tro.2025.3637148
+- [2026] Distributed Secure Learning Control for Large-scale Multirobots under Stealthy Actuator Attacks｜Xinglong Zhang; Qingwen Ma; Cong Li; Hui Yin; Changxin Zhang; Yueying Wang; Wei Pan; Xin Xu｜pp.1-22｜https://doi.org/10.1109/tro.2026.3737565
+- [2026] Fault-Tolerant Multimodal Localization of Multirobots on Matrix Lie Groups｜Mahboubeh Zarei; Robin Chhabra｜vol.42 pp.2459-2477｜https://doi.org/10.1109/tro.2026.3699440
+- [2026] From Local Odometry to Global Awareness: A Two-Stage Filter-Based Distributed Odometry for Multirobot Systems｜Cong Zhang; Qingchen Liu; Wen Zhong; Yuanzhou Liu; Junfeng Wu; Jiahu Qin｜vol.42 pp.3864-3883｜https://doi.org/10.1109/tro.2026.3731535
+- [2026] Large-Scale Multirobot Task Planning Using Efficient Hierarchical Reinforcement Learning｜Xuan Zhou; Xiang Shi; Lele Zhang; Chen Chen; Hongbo Li; Lin Ma; Fang Deng; Jie Chen｜vol.42 pp.2146-2165｜https://doi.org/10.1109/tro.2026.3686265
+- [2026] Lazy-DaSH: A Lazy Approach for Hypergraph-Based Multirobot Task and Motion Planning｜Seongwon Lee; James D. Motes; Isaac Ngui; Marco Morales Aguirre; Nancy M. Amato｜vol.42 pp.3198-3214｜https://doi.org/10.1109/tro.2026.3714647
+- [2026] Multirobot Target Monitoring and Encirclement via Triggered Distributed Feedback Optimization｜Lorenzo Pichierri; Guido Carnevale; Lorenzo Sforni; Giuseppe Notarstefano｜vol.42 pp.2596-2610｜https://doi.org/10.1109/tro.2026.3686280
+- [2026] Normalizing Flow-Enhanced Message Passing for Multirobot Collaborative Localization｜Han Shen; Guanghui Wen; Liangming Chen; Ming Cao｜pp.1-20｜https://doi.org/10.1109/tro.2026.3750685
+- [2026] Sampling-Based Coordination-Informed Multiobjective Multirobot Reinforcement Learning｜Antonio Marino; Esteban Restrepo; Soon-Jo Chung; Paolo Robuffo Giordano; Claudio Pacchierotti｜vol.42 pp.3570-3589｜https://doi.org/10.1109/tro.2026.3723950
+- [2026] Stable Kinematics for Multirobot Collaborative Transporting System With a Deformable Sheet｜Wenyao Ma; Jiawei Hu; Jiamao Li; Jingang Yi; Zhenhua Xiong｜vol.42 pp.837-853｜https://doi.org/10.1109/tro.2026.3653870
+- [2026] URGE: Efficient Decentralized Multirobot Exploration Guided by Unknown Regions Under Limited Communication｜Qingchen Bi; Xuebo Zhang; Shiyong Zhang; Qianli Dong; Jing Yuan｜vol.42 pp.3028-3047｜https://doi.org/10.1109/tro.2026.3714659
+- [2026] Visibility-Aware Cooperative Tracking With Decentralized LiDAR-Based Aerial Swarms｜Longji Yin; Yunfan Ren; Fangcheng Zhu; Liuyu Shi; Fanze Kong; Benxu Tang; Wenyi Liu; Ximin Lyu; Fu Zhang｜vol.42 pp.3388-3407｜https://doi.org/10.1109/tro.2026.3723180
+- [2025] Co-Optimizing Reconfigurable Environments and Policies for Decentralized Multiagent Navigation｜Zhan Gao; Guang Yang; Amanda Prorok｜vol.41 pp.4741-4760｜https://doi.org/10.1109/tro.2025.3588449
+- [2025] Deadlock-Aware Control for Multirobot Coordination With Multiple Safety Constraints｜Zhenwei Zhang; Yuhao Zhang; Xingwei Zhao; Bo Tao; Han Ding｜vol.41 pp.5209-5228｜https://doi.org/10.1109/tro.2025.3600159
+- [2025] Distributed Multirobot Multitarget Tracking Using Heterogeneous Limited-Range Sensors｜Jun Chen; Mohammed Abugurain; Philip Dames; Shinkyu Park｜vol.41 pp.1755-1772｜https://doi.org/10.1109/tro.2025.3543303
+- [2025] DREAM: Decentralized Real-Time Asynchronous Probabilistic Trajectory Planning for Collision-Free Multirobot Navigation in Cluttered Environments｜Baskn Şenbaşlar; Gaurav S. Sukhatme｜vol.41 pp.573-592｜https://doi.org/10.1109/tro.2024.3509015
+- [2025] Efficient Decentralized Parallel Task Allocation for Multiple Robots｜Teng Li; Hyo-Sang Shin; Antonios Tsourdos｜vol.41 pp.6006-6023｜https://doi.org/10.1109/tro.2025.3613566
+- [2025] GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multiagent Control｜Songyuan Zhang; Oswin So; Kunal Garg; Chuchu Fan｜vol.41 pp.1533-1552｜https://doi.org/10.1109/tro.2025.3530348
+- [2025] Heterogeneous Multirobot Task Allocation for Long-Endurance Missions in Dynamic Scenarios｜Álvaro Calvo; Jesús Capitán｜vol.41 pp.6494-6513｜https://doi.org/10.1109/tro.2025.3626651
+- [2025] Large-Scale Multirobot Coverage Path Planning on Grids With Path Deconfliction｜Jingtao Tang; Zining Mao; Hang Ma｜vol.41 pp.3348-3367｜https://doi.org/10.1109/tro.2025.3567476
+- [2025] Online Multirobot Coordination and Cooperation With Task Precedence Relationships｜Walker Gosrich; Saurav Agarwal; Kashish Garg; Siddharth Mayya; Matthew Malencia; Mark Yim; Vijay Kumar｜vol.41 pp.5854-5874｜https://doi.org/10.1109/tro.2025.3613558
+- [2025] Physics-Informed Multiagent Reinforcement Learning for Distributed Multirobot Problems｜Eduardo Sebastián; Thai Duong; Nikolay Atanasov; Eduardo Montijano; Carlos Sagüés｜vol.41 pp.4499-4517｜https://doi.org/10.1109/tro.2025.3582836
+- [2025] R-FAC: Resilient Value Function Factorization for Multirobot Efficient Search With Individual Failure Probabilities｜Hongliang Guo; Qi Kang; Wei-Yun Yau; Chee-Meng Chew; Daniela Rus｜vol.41 pp.3385-3401｜https://doi.org/10.1109/tro.2025.3567478
+- [2025] Simultaneous Task Allocation and Planning for Multirobots Under Hierarchical Temporal Logic Specifications｜Xusheng Luo; Changliu Liu｜vol.41 pp.5040-5059｜https://doi.org/10.1109/tro.2025.3598139
+- [2025] SlideSLAM: Sparse, Lightweight, Decentralized Metric-Semantic SLAM for Multirobot Navigation｜Xu Liu; Jiuzhou Lei; Ankit Prabhu; Yuezhan Tao; Igor Spasojevic; Pratik Chaudhari; Nikolay Atanasov; Vijay Kumar｜vol.41 pp.6529-6548｜https://doi.org/10.1109/tro.2025.3629786
+- [2025] Swarm-LIO2: Decentralized Efficient LiDAR-Inertial Odometry for Aerial Swarm Systems｜Fangcheng Zhu; Yunfan Ren; Longji Yin; Fanze Kong; Qingbo Liu; Ruize Xue; Wenyi Liu; Yixi Cai; Guozheng Lu; Haotian Li; Fu Zhang｜vol.41 pp.960-981｜https://doi.org/10.1109/tro.2024.3522155
+- [2025] Toward Scalable Multirobot Control: Fast Policy Learning in Distributed MPC｜Xinglong Zhang; Wei Pan; Cong Li; Xin Xu; Xiangke Wang; Ronghua Zhang; Dewen Hu｜vol.41 pp.1491-1512｜https://doi.org/10.1109/tro.2025.3531818
+- [2024] $D^{2}$SLAM: Decentralized and Distributed Collaborative Visual-Inertial SLAM System for Aerial Swarm｜Hao Xu; Peize Liu; Xinyi Chen; Shaojie Shen｜vol.40 pp.3445-3464｜https://doi.org/10.1109/tro.2024.3422003
+- [2024] A Distributed Outmost Push Approach for Multirobot Herding｜Shuai Zhang; Xiaokang Lei; Mengyuan Duan; Xingguang Peng; Jia Pan｜vol.40 pp.1706-1723｜https://doi.org/10.1109/tro.2024.3359528
+- [2024] Automated Microrobotic Manipulation Using Reconfigurable Magnetic Microswarms｜Jialin Jiang; Lidong Yang; Bo Hao; Tiantian Xu; Xinyu Wu; Li Zhang｜vol.40 pp.3676-3694｜https://doi.org/10.1109/tro.2024.3428429
+- [2024] Distributed Matching-By-Clone Hungarian-Based Algorithm for Task Allocation of Multiagent Systems｜Arezoo Samiei; Liang Sun｜vol.40 pp.851-863｜https://doi.org/10.1109/tro.2023.3335656
+- [2024] Heterogeneous Policy Networks for Composite Robot Team Communication and Coordination｜Esmaeil Seraj; Rohan Paleja; Luis Pimentel; Kin Man Lee; Zheyuan Wang; Daniel Martin; Matthew Sklar; John Zhang; Zahi Kakish; Matthew Gombolay｜vol.40 pp.3833-3849｜https://doi.org/10.1109/tro.2024.3431829
+- [2024] High-Speed Motion Planning for Aerial Swarms in Unknown and Cluttered Environments｜Charbel Toumieh; Dario Floreano｜vol.40 pp.3642-3656｜https://doi.org/10.1109/tro.2024.3429193
+- [2024] Multirobot Adversarial Resilience Using Control Barrier Functions｜Matthew Cavorsi; Lorenzo Sabattini; Stephanie Gil｜vol.40 pp.797-815｜https://doi.org/10.1109/tro.2023.3341570
+- [2024] Predictive Multi-Agent-Based Planning and Landing Controller for Reactive Dual-Arm Manipulation｜Riddhiman Laha; Marvin Becker; Jonathan Vorndamme; Juraj Vrabel; Luis F.C. Figueredo; Matthias A. Müller; Sami Haddadin｜vol.40 pp.864-885｜https://doi.org/10.1109/tro.2023.3341689
+- [2024] Safe Multiagent Motion Planning Under Uncertainty for Drones Using Filtered Reinforcement Learning｜Sleiman Safaoui; Abraham P. Vinod; Ankush Chakrabarty; Rien Quirynen; Nobuyuki Yoshikawa; Stefano Di Cairano｜vol.40 pp.2529-2542｜https://doi.org/10.1109/tro.2024.3387010
+- [2023] A Multirobot System for 3-D Surface Reconstruction With Centralized and Distributed Architectures｜Guillaume Hardouin; Julien Moras; Fabio Morbidi; Julien Marzat; El Mustapha Mouaddib｜vol.39 no.4 pp.2623-2638｜https://doi.org/10.1109/tro.2023.3258641
+- [2023] Distributed Differential Dynamic Programming Architectures for Large-Scale Multiagent Control｜Augustinos D. Saravanos; Yuichiro Aoyama; Hongchang Zhu; Evangelos A. Theodorou｜vol.39 no.6 pp.4387-4407｜https://doi.org/10.1109/tro.2023.3319894
+- [2023] Distributed Multirobot Task Assignment via Consensus ADMM｜Ola Shorinwa; Ravi N. Haksar; Patrick Washington; Mac Schwager｜vol.39 no.3 pp.1781-1800｜https://doi.org/10.1109/tro.2022.3228132
+- [2023] DLSC: Distributed Multi-Agent Trajectory Planning in Maze-Like Dynamic Environments Using Linear Safe Corridor｜Jungwon Park; Yunwoo Lee; Inkyu Jang; H. Jin Kim｜vol.39 no.5 pp.3739-3758｜https://doi.org/10.1109/tro.2023.3279903
+- [2023] Hypergraph-Based Multi-robot Task and Motion Planning｜James Motes; Tan Chen; Timothy Bretl; Marco Morales Aguirre; Nancy M. Amato｜vol.39 no.5 pp.4166-4186｜https://doi.org/10.1109/tro.2023.3297011
+- [2023] KT-BT: A Framework for Knowledge Transfer Through Behavior Trees in Multirobot Systems｜Sanjay Sarma Oruganti Venkata; Ramviyas Parasuraman; Ramana Pidaparti｜vol.39 no.5 pp.4114-4130｜https://doi.org/10.1109/tro.2023.3290449
+- [2023] Long-Horizon Multi-Robot Rearrangement Planning for Construction Assembly｜Valentin N. Hartmann; Andreas Orthey; Danny Driess; Ozgur S. Oguz; Marc Toussaint｜vol.39 no.1 pp.239-252｜https://doi.org/10.1109/tro.2022.3198020
+- [2023] Multi-Robot Pickup and Delivery via Distributed Resource Allocation｜Andrea Camisa; Andrea Testa; Giuseppe Notarstefano｜vol.39 no.2 pp.1106-1118｜https://doi.org/10.1109/tro.2022.3216801
+- [2023] Near-Optimal Multi-Robot Motion Planning with Finite Sampling｜Dror Dayan; Kiril Solovey; Marco Pavone; Dan Halperin｜vol.39 no.5 pp.3422-3436｜https://doi.org/10.1109/tro.2023.3281152
+- [2023] Offline Time-Independent Multiagent Path Planning｜Keisuke Okumura; François Bonnet; Yasumasa Tamura; Xavier Défago｜vol.39 no.4 pp.2720-2737｜https://doi.org/10.1109/tro.2023.3258690
+- [2023] Robust Multi-Robot Active Target Tracking Against Sensing and Communication Attacks｜Lifeng Zhou; Vijay Kumar｜vol.39 no.3 pp.1768-1780｜https://doi.org/10.1109/tro.2022.3233341
+- [2023] Robust Task Scheduling for Heterogeneous Robot Teams Under Capability Uncertainty｜Bo Fu; William Smith; Denise M. Rizzo; Matthew Castanier; Maani Ghaffari; Kira Barton｜vol.39 no.2 pp.1087-1105｜https://doi.org/10.1109/tro.2022.3216068
+- [2022] A Decentralized Multirobot Spatiotemporal Multitask Assignment Approach for Perimeter Defense｜Shridhar Velhal; Suresh Sundaram; Narasimhan Sundararajan｜vol.38 no.5 pp.3085-3096｜https://doi.org/10.1109/tro.2022.3158198
+- [2022] A Hierarchical Coordination Framework for Joint Perception-Action Tasks in Composite Robot Teams｜Esmaeil Seraj; Letian Chen; Matthew C. Gombolay｜vol.38 no.1 pp.139-158｜https://doi.org/10.1109/tro.2021.3096069
+- [2022] A Resilient and Energy-Aware Task Allocation Framework for Heterogeneous Multirobot Systems｜Gennaro Notomista; Siddharth Mayya; Yousef Emam; Christopher Kroninger; Addison Bohannon; Seth Hutchinson; Magnus Egerstedt｜vol.38 no.1 pp.159-179｜https://doi.org/10.1109/tro.2021.3102379
+- [2022] Active Exploitation of Redundancies in Reconfigurable Multirobot Systems｜Thomas M. Roehr｜vol.38 no.1 pp.180-196｜https://doi.org/10.1109/tro.2021.3118284
+- [2022] Byzantine Resilient Distributed Learning in Multirobot Systems｜Jiani Li; Waseem Abbas; Mudassir Shabbir; Xenofon Koutsoukos｜vol.38 no.6 pp.3550-3563｜https://doi.org/10.1109/tro.2022.3178296
+- [2022] Crowd Vetting: Rejecting Adversaries via Collaboration With Application to Multirobot Flocking｜Frederik Mallmann-Trenn; Matthew Cavorsi; Stephanie Gil｜vol.38 no.1 pp.5-24｜https://doi.org/10.1109/tro.2021.3089033
+- [2022] Detection of Nonrandom Sign-Based Behavior for Resilient Coordination of Robotic Swarms｜Paul J Bonczek; Rahul Peddi; Shijie Gao; Nicola Bezzo｜vol.38 no.1 pp.92-109｜https://doi.org/10.1109/tro.2021.3139592
+- [2022] Distributed Attack-Robust Submodular Maximization for Multirobot Planning｜Lifeng Zhou; Vasileios Tzoumas; George J. Pappas; Pratap Tokekar｜vol.38 no.5 pp.3097-3112｜https://doi.org/10.1109/tro.2022.3161765
+- [2022] Distributed Motion Coordination for Multirobot Systems Under LTL Specifications｜Pian Yu; Dimos V. Dimarogonas｜vol.38 no.2 pp.1047-1062｜https://doi.org/10.1109/tro.2021.3088764
+- [2022] Dynamic Resilient Containment Control in Multirobot Systems｜Matteo Santilli; Mauro Franceschelli; Andrea Gasparri｜vol.38 no.1 pp.57-70｜https://doi.org/10.1109/tro.2021.3057220
+- [2022] Generalized Assignment for Multi-Robot Systems via Distributed Branch-And-Price｜Andrea Testa; Giuseppe Notarstefano｜vol.38 no.3 pp.1990-2001｜https://doi.org/10.1109/tro.2021.3120046
+- [2022] Kimera-Multi: Robust, Distributed, Dense Metric-Semantic SLAM for Multi-Robot Systems｜Yulun Tian; Yun Chang; Fernando Herrera Arias; Carlos Nieto-Granda; Jonathan P. How; Luca Carlone｜vol.38 no.4 pp.2022-2038｜https://doi.org/10.1109/tro.2021.3137751
+- [2022] Mean Field Behavior of Collaborative Multiagent Foragers｜Daniel Jarne Ornia; Pedro J. Zufiria; Manuel Mazo Jr｜vol.38 no.4 pp.2151-2165｜https://doi.org/10.1109/tro.2022.3152691
+- [2022] Multirobot Field of View Control With Adaptive Decentralization｜Matteo Santilli; Pratik Mukherjee; Ryan K. Williams; Andrea Gasparri｜vol.38 no.4 pp.2131-2150｜https://doi.org/10.1109/tro.2022.3142660
+- [2022] Neural-Swarm2: Planning and Control of Heterogeneous Multirotor Swarms Using Learned Interactions｜Guanya Shi; Wolfgang Honig; Xichen Shi; Yisong Yue; Soon-Jo Chung｜vol.38 no.2 pp.1063-1079｜https://doi.org/10.1109/tro.2021.3098436
+- [2022] Omni-Swarm: A Decentralized Omnidirectional Visual–Inertial–UWB State Estimation System for Aerial Swarms｜Hao Xu; Yichen Zhang; Boyu Zhou; Luqi Wang; Xinjie Yao; Guotao Meng; Shaojie Shen｜vol.38 no.6 pp.3374-3394｜https://doi.org/10.1109/tro.2022.3182503
+- [2022] Resilient Active Information Acquisition With Teams of Robots｜Brent Schlotfeldt; Vasileios Tzoumas; George J. Pappas｜vol.38 no.1 pp.244-261｜https://doi.org/10.1109/tro.2021.3082212
+- [2022] Resilient and Consistent Multirobot Cooperative Localization With Covariance Intersection｜Tsang-Kai Chang; Kenny Chen; Ankur Mehta｜vol.38 no.1 pp.197-208｜https://doi.org/10.1109/tro.2021.3104965
+- [2022] Resilient Consensus in Robot Swarms With Periodic Motion and Intermittent Communication｜Xi Yu; David Saldana; Daigo Shishika; M. Ani Hsieh｜vol.38 no.1 pp.110-125｜https://doi.org/10.1109/tro.2021.3088765
+- [2022] Resilient Monitoring in Heterogeneous Multi-Robot Systems Through Network Reconfiguration｜Ragesh Kumar Ramachandran; Pietro Pierpaoli; Magnus Egerstedt; Gaurav S. SSukhatme｜vol.38 no.1 pp.126-138｜https://doi.org/10.1109/tro.2021.3128313
+- [2022] Resilient Supervisory Multiagent Systems｜Kleio Baxevani; Ashkan Zehfroosh; Herbert G. Tanner｜vol.38 no.1 pp.229-243｜https://doi.org/10.1109/tro.2021.3108074
+- [2022] Resilient Trajectory Propagation in Multirobot Networks｜James Usevitch; Dimitra Panagou｜vol.38 no.1 pp.42-56｜https://doi.org/10.1109/tro.2021.3127076
+- [2022] Risk-Aware Submodular Optimization for Multirobot Coordination｜Lifeng Zhou; Pratap Tokekar｜vol.38 no.5 pp.3064-3084｜https://doi.org/10.1109/tro.2022.3158227
+- [2022] Temporal Logic Task Allocation in Heterogeneous Multirobot Systems｜Xusheng Luo; Michael M. Zavlanos｜vol.38 no.6 pp.3602-3621｜https://doi.org/10.1109/tro.2022.3181948
+- [2021] A Decentralized Cluster Formation Containment Framework for Multirobot Systems｜Junyan Hu; Parijat Bhowmick; Inmo Jang; Farshad Arvin; Alexander Lanzon｜vol.37 no.6 pp.1936-1955｜https://doi.org/10.1109/tro.2021.3071615
+- [2021] A Sequential Composition Framework for Coordinating Multirobot Behaviors｜Pietro Pierpaoli; Anqi Li; Mohit Srinivasan; Xiaoyi Cai; Samuel Coogan; Magnus Egerstedt｜vol.37 no.3 pp.864-876｜https://doi.org/10.1109/tro.2020.3036628
+- [2021] An Abstraction-Free Method for Multirobot Temporal Logic Optimal Control Synthesis｜Xusheng Luo; Yiannis Kantaros; Michael M. Zavlanos｜vol.37 no.5 pp.1487-1507｜https://doi.org/10.1109/tro.2021.3061983
+- [2021] Game-Theoretic Planning for Self-Driving Cars in Multivehicle Competitive Scenarios｜Mingyu Wang; Zijian Wang; John Talbot; J. Christian Gerdes; Mac Schwager｜vol.37 no.4 pp.1313-1325｜https://doi.org/10.1109/tro.2020.3047521
+- [2021] Multiagent Planning and Control for Swarm Herding in 2-D Obstacle Environments Under Bounded Inputs｜Vishnu S. Chipade; Dimitra Panagou｜vol.37 no.6 pp.1956-1972｜https://doi.org/10.1109/tro.2021.3072026
+- [2021] Multirobot Collaborative Monocular SLAM Utilizing Rendezvous｜Youngseok Jang; Changsuk Oh; Yunwoo Lee; H. Jin Kim｜vol.37 no.5 pp.1469-1486｜https://doi.org/10.1109/tro.2021.3058502
+- [2021] On Provably Safe and Live Multirobot Coordination With Online Goal Posting｜Anna Mannucci; Lucia Pallottino; Federico Pecora｜vol.37 no.6 pp.1973-1991｜https://doi.org/10.1109/tro.2021.3075371
+- [2020] Adaptive Multirobot Formation Planning to Enclose and Track a Target With Motion and Visibility Constraints｜Gonzalo López-Nicolás; Miguel Aranda; Youcef Mezouar｜vol.36 no.1 pp.142-156｜https://doi.org/10.1109/tro.2019.2943059
+- [2020] Information Correlated Lévy Walk Exploration and Distributed Mapping Using a Swarm of Robots｜Ragesh K. Ramachandran; Zahi Kakish; Spring Berman｜vol.36 no.5 pp.1422-1441｜https://doi.org/10.1109/tro.2020.2991612
+- [2020] Multirobot Coordination With Counting Temporal Logics｜Yunus Emre Sahin; Petter Nilsson; Necmiye Ozay｜vol.36 no.4 pp.1189-1206｜https://doi.org/10.1109/tro.2019.2957669
+- [2020] Random-Finite-Set-Based Distributed Multirobot SLAM｜Lin Gao; Giorgio Battistelli; Luigi Chisci｜vol.36 no.6 pp.1758-1777｜https://doi.org/10.1109/tro.2020.3001664
+- [2020] Robots in the Huddle: Upfront Computation to Reduce Global Communication at Run Time in Multirobot Task Allocation｜Changjoo Nam; Dylan A. Shell｜vol.36 no.1 pp.125-141｜https://doi.org/10.1109/tro.2019.2937468
+- [2019] An SMT-Based Approach to Motion Planning for Multiple Robots With Complex Constraints｜Frank Imeson; Stephen L. Smith｜vol.35 no.3 pp.669-684｜https://doi.org/10.1109/tro.2019.2896401
+- [2019] Fault Detection in a Swarm of Physical Robots Based on Behavioral Outlier Detection｜Danesh Tarapore; Jon Timmis; Anders Lyhne Christensen｜vol.35 no.6 pp.1516-1522｜https://doi.org/10.1109/tro.2019.2929015
+- [2018] Agile Coordination and Assistive Collision Avoidance for Quadrotor Swarms Using Virtual Structures｜Dingjiang Zhou; Zijian Wang; Mac Schwager｜vol.34 no.4 pp.916-923｜https://doi.org/10.1109/tro.2018.2857477
+- [2018] Coordinated Search With Multiple Robots Arranged in Line Formations｜Andreas Kolling; Alexander Kleiner; Stefano Carpin｜vol.34 no.2 pp.459-473｜https://doi.org/10.1109/tro.2017.2776305
+- [2018] Fast Scheduling of Robot Teams Performing Tasks With Temporospatial Constraints｜Matthew C. Gombolay; Ronald J. Wilcox; Julie A. Shah｜vol.34 no.1 pp.220-239｜https://doi.org/10.1109/tro.2018.2795034
+- [2018] Multirobot Data Gathering Under Buffer Constraints and Intermittent Communication｜Meng Guo; Michael M. Zavlanos｜vol.34 no.4 pp.1082-1097｜https://doi.org/10.1109/tro.2018.2830370
+- [2018] Point-Wise Fusion of Distributed Gaussian Process Experts (FuDGE) Using a Fully Decentralized Robot Team Operating in Communication-Devoid Environment｜Kshitij Tiwari; Sungmoon Jeong; Nak Young Chong｜vol.34 no.3 pp.820-828｜https://doi.org/10.1109/tro.2018.2794535
+- [2018] Trajectory Planning for Quadrotor Swarms｜Wolfgang Honig; James A. Preiss; T. K. Satish Kumar; Gaurav S. Sukhatme; Nora Ayanian｜vol.34 no.4 pp.856-869｜https://doi.org/10.1109/tro.2018.2853613
+- [2017] A Distributed Version of the Hungarian Method for Multirobot Assignment｜Smriti Chopra; Giuseppe Notarstefano; Matthew Rice; Magnus Egerstedt｜vol.33 no.4 pp.932-947｜https://doi.org/10.1109/tro.2017.2693377
+- [2017] A General Framework for Synchronizing a Team of Robots Under Communication Constraints｜Jose-Miguel Diaz-Banez; Luis Evaristo Caraballo; Mario Alberto Lopez; Sergey Bereg; Ivan Maza; Anibal Ollero｜vol.33 no.3 pp.748-755｜https://doi.org/10.1109/tro.2017.2676123
+- [2017] An Online Scalable Approach to Unified Multirobot Cooperative Localization and Object Tracking｜Aamir Ahmad; Guilherme Lawless; Pedro Lima｜vol.33 no.5 pp.1184-1199｜https://doi.org/10.1109/tro.2017.2715342
+- [2017] Bounded Control Law for Global Connectivity Maintenance in Cooperative Multirobot Systems｜Andrea Gasparri; Lorenzo Sabattini; Giovanni Ulivi｜vol.33 no.3 pp.700-717｜https://doi.org/10.1109/tro.2017.2664883
+- [2017] Concurrent Control of Mobility and Communication in Multirobot Systems｜James Stephan; Jonathan Fink; Vijay Kumar; Alejandro Ribeiro｜vol.33 no.5 pp.1248-1254｜https://doi.org/10.1109/tro.2017.2705119
+- [2017] Fault-Tolerant Rendezvous of Multirobot Systems｜Hyongju Park; Seth A. Hutchinson｜vol.33 no.3 pp.565-582｜https://doi.org/10.1109/tro.2017.2658604
+- [2017] Probabilistic and Distributed Control of a Large-Scale Swarm of Autonomous Agents｜Saptarshi Bandyopadhyay; Soon-Jo Chung; Fred Y. Hadaegh｜vol.33 no.5 pp.1103-1123｜https://doi.org/10.1109/tro.2017.2705044
+- [2016] Distributed Coverage Estimation and Control for Multirobot Persistent Tasks｜Jose Manuel Palacios-Gasos; Eduardo Montijano; Carlos Sagues; Sergio Llorente｜vol.32 no.6 pp.1444-1460｜https://doi.org/10.1109/tro.2016.2602383
+- [2016] Global Planning for Multi-Robot Communication Networks in Complex Environments｜Yiannis Kantaros; Michael M. Zavlanos｜vol.32 no.5 pp.1045-1061｜https://doi.org/10.1109/tro.2016.2593045
+- [2016] Movement Coordination in Human–Robot Teams: A Dynamical Systems Approach｜Tariq Iqbal; Samantha Rack; Laurel D. Riek｜vol.32 no.4 pp.909-919｜https://doi.org/10.1109/tro.2016.2570240
+- [2016] Optimal Multirobot Path Planning on Graphs: Complete Algorithms and Effective Heuristics｜Jingjin Yu; Steven M. LaValle｜vol.32 no.5 pp.1163-1177｜https://doi.org/10.1109/tro.2016.2593448
+- [2015] Distributed Data Fusion for Multirobot Search｜Geoffrey A. Hollinger; Srinivas Yerramalli; Sanjiv Singh; Urbashi Mitra; Gaurav S. Sukhatme｜vol.31 no.1 pp.55-66｜https://doi.org/10.1109/tro.2014.2378411
+- [2015] Implementation of Coordinated Complex Dynamic Behaviors in Multirobot Systems｜Lorenzo Sabattini; Cristian Secchi; Matteo Cocetti; Alessio Levratti; Cesare Fantuzzi｜vol.31 no.4 pp.1018-1032｜https://doi.org/10.1109/tro.2015.2452774
+- [2015] Internal Force Analysis and Load Distribution for Cooperative Multi-Robot Manipulation｜Sebastian Erhart; Sandra Hirche｜vol.31 no.5 pp.1238-1243｜https://doi.org/10.1109/tro.2015.2459412
+- [2015] Multirobot Rendezvous Planning for Recharging in Persistent Tasks｜Neil Mathew; Stephen L. Smith; Steven L. Waslander｜vol.31 no.1 pp.128-142｜https://doi.org/10.1109/tro.2014.2380593
+- [2015] Occlusion-Based Cooperative Transport with a Swarm of Miniature Mobile Robots｜Jianing Chen; Melvin Gauci; Wei Li; Andreas Kolling; Roderich Gros｜vol.31 no.2 pp.307-321｜https://doi.org/10.1109/tro.2015.2400731
+- [2015] Provably-Good Distributed Algorithm for Constrained Multi-Robot Task Assignment for Grouped Tasks｜Lingzhi Luo; Nilanjan Chakraborty; Katia Sycara｜vol.31 no.1 pp.19-30｜https://doi.org/10.1109/tro.2014.2370831
+- [2013] Active Visual Planning for Mobile Robot Teams Using Hierarchical POMDPs｜Shiqi Zhang; Mohan Sridharan; Christian Washington｜vol.29 no.4 pp.975-985｜https://doi.org/10.1109/tro.2013.2252252
+- [2013] Constrained Interaction and Coordination in Proximity-Limited Multiagent Systems｜Ryan K. Williams; Gaurav S. Sukhatme｜vol.29 no.4 pp.930-944｜https://doi.org/10.1109/tro.2013.2257578
+- [2013] Distributed Control of Multirobot Systems With Global Connectivity Maintenance｜Lorenzo Sabattini; Cristian Secchi; Nikhil Chopra; Andrea Gasparri｜vol.29 no.5 pp.1326-1332｜https://doi.org/10.1109/tro.2013.2267971
+- [2013] Epipolar Visual Servoing for Multirobot Distributed Consensus｜Eduardo Montijano; Johan Thunberg; Xiaoming Hu; Carlos Sagues｜vol.29 no.5 pp.1212-1225｜https://doi.org/10.1109/tro.2013.2271101
+- [2013] IQ-ASyMTRe: Forming Executable Coalitions for Tightly Coupled Multirobot Tasks｜Yu Zhang; Lynne E. Parker｜vol.29 no.2 pp.400-416｜https://doi.org/10.1109/tro.2012.2228135
+- [2013] Swarm Coordination Based on Smoothed Particle Hydrodynamics Technique｜Luciano C. A. Pimenta; Guilherme A. S. Pereira; Nathan Michael; Renato C. Mesquita; Mateus M. Bosque; Luiz Chaimowicz; Vijay Kumar｜vol.29 no.2 pp.383-399｜https://doi.org/10.1109/tro.2012.2234294
+- [2012] Multirobot Coordination With Periodic Connectivity: Theory and Experiments｜Geoffrey A. Hollinger; Sanjiv Singh｜vol.28 no.4 pp.967-973｜https://doi.org/10.1109/tro.2012.2190178
+- [2010] Automatic Deployment of Distributed Teams of Robots From Temporal Logic Motion Specifications｜M. Kloetzer; C. Belta｜vol.26 no.1 pp.48-61｜https://doi.org/10.1109/tro.2009.2035776
+- [2010] Coordinated Kinematic Control of Compliantly Coupled Multirobot Systems in an Array Format｜Y. Kim; M.A. Minor｜vol.26 no.1 pp.173-180｜https://doi.org/10.1109/tro.2009.2035739
+- [2010] Decentralized Feedback Controllers for Multiagent Teams in Environments With Obstacles｜Nora Ayanian; Vijay Kumar｜vol.26 no.5 pp.878-887｜https://doi.org/10.1109/tro.2010.2062070
+
+## C. 多机器人 × 时序逻辑/形式化规约（B 的子集，单列便于核对）（6 条）
+
+- [2025] Simultaneous Task Allocation and Planning for Multirobots Under Hierarchical Temporal Logic Specifications｜Xusheng Luo; Changliu Liu｜vol.41 pp.5040-5059｜https://doi.org/10.1109/tro.2025.3598139
+- [2022] Distributed Motion Coordination for Multirobot Systems Under LTL Specifications｜Pian Yu; Dimos V. Dimarogonas｜vol.38 no.2 pp.1047-1062｜https://doi.org/10.1109/tro.2021.3088764
+- [2022] Temporal Logic Task Allocation in Heterogeneous Multirobot Systems｜Xusheng Luo; Michael M. Zavlanos｜vol.38 no.6 pp.3602-3621｜https://doi.org/10.1109/tro.2022.3181948
+- [2021] An Abstraction-Free Method for Multirobot Temporal Logic Optimal Control Synthesis｜Xusheng Luo; Yiannis Kantaros; Michael M. Zavlanos｜vol.37 no.5 pp.1487-1507｜https://doi.org/10.1109/tro.2021.3061983
+- [2020] Multirobot Coordination With Counting Temporal Logics｜Yunus Emre Sahin; Petter Nilsson; Necmiye Ozay｜vol.36 no.4 pp.1189-1206｜https://doi.org/10.1109/tro.2019.2957669
+- [2010] Automatic Deployment of Distributed Teams of Robots From Temporal Logic Motion Specifications｜M. Kloetzer; C. Belta｜vol.26 no.1 pp.48-61｜https://doi.org/10.1109/tro.2009.2035776
+
+## D. 2024–2026 年 T-RO 中含多机器人/规划关键词的全部标题（用于查漏）
+
+共 206 条。
+- [2026] 4CNet: A Diffusion Approach to Map Prediction for Decentralized Multirobot Exploration｜vol.42 pp.1371-1388｜https://doi.org/10.1109/tro.2026.3666133
+- [2026] <b>DynaHMRC: Decentralized Heterogeneous Multi-Robot Collaboration for Dynamic Tasks with Large Language Models</b>｜pp.1-20｜https://doi.org/10.1109/tro.2026.3740789
+- [2026] A New Approach to Motion Planning in 3-D for a Dubins Vehicle: Special Case on a Sphere｜vol.42 pp.2068-2086｜https://doi.org/10.1109/tro.2026.3688102
+- [2026] A Novel Model for 3-D Motion Planning for a Generalized Dubins Vehicle With Pitch and Yaw Rate Constraints｜vol.42 pp.2786-2805｜https://doi.org/10.1109/tro.2026.3707233
+- [2026] A Shared Control Framework for Mobile Robots with Planning-Level Intention Prediction｜pp.1-18｜https://doi.org/10.1109/tro.2026.3749823
+- [2026] A Singularity-Free Vector-Field-Based Framework for Safe Distributed Motion Coordination of Multirobot Systems｜vol.42 pp.3513-3532｜https://doi.org/10.1109/tro.2026.3723179
+- [2026] Adaptive Shared Autonomy With Haptic Feedback for Multi-DoF Robot Swarm Control｜vol.42 pp.2972-2989｜https://doi.org/10.1109/tro.2026.3712459
+- [2026] Adaptive-Interaction-Based Online Reconfiguration of Cable-Driven Parallel Robots｜vol.42 pp.39-59｜https://doi.org/10.1109/tro.2025.3636241
+- [2026] An Analysis of Constraint-Based Multiagent Pathfinding Algorithms｜vol.42 pp.362-381｜https://doi.org/10.1109/tro.2025.3641865
+- [2026] AnyUser: Translating Sketched User Intent Into Domestic Robots｜vol.42 pp.1921-1941｜https://doi.org/10.1109/tro.2026.3686173
+- [2026] Behavior-Controllable Stable Dynamics Models on Riemannian Configuration Manifolds｜vol.42 pp.713-733｜https://doi.org/10.1109/tro.2025.3647763
+- [2026] C$^{*}$: A Coverage Path Planning Algorithm for Unknown Environments Using Rapidly Covering Graphs｜vol.42 pp.1233-1253｜https://doi.org/10.1109/tro.2026.3661719
+- [2026] Census-Based Population Autonomy For Distributed Robotic Teaming｜pp.1-19｜https://doi.org/10.1109/tro.2026.3742238
+- [2026] Cooperative Geometry-Aware Collision Avoidance for Heterogeneous Robots via Negotiation on Separating Hyperplanes｜vol.42 pp.4140-4160｜https://doi.org/10.1109/tro.2026.3742236
+- [2026] Corrections to “Characterizing Trust and Resilience in Distributed Consensus for Cyberphysical Systems”｜vol.42 pp.1128-1129｜https://doi.org/10.1109/tro.2025.3645896
+- [2026] Cross-Behavior Learning With Object Flow Prediction for Robotic Manipulation｜vol.42 pp.2631-2647｜https://doi.org/10.1109/tro.2026.3701576
+- [2026] Curvature-Constrained Vector Field for Motion Planning of Nonholonomic Robots｜vol.42 pp.455-474｜https://doi.org/10.1109/tro.2025.3644358
+- [2026] db-ECBS: Interaction-Aware Multirobot Kinodynamic Motion Planning｜vol.42 pp.244-260｜https://doi.org/10.1109/tro.2025.3637148
+- [2026] Deep Learning-Based Process Control of Microrobot Swarms Guided by Phase Diagrams｜vol.42 pp.1997-2015｜https://doi.org/10.1109/tro.2026.3686187
+- [2026] Denoising Multirobot Trajectories｜vol.42 pp.4099-4118｜https://doi.org/10.1109/tro.2026.3742231
+- [2026] Distributed Secure Learning Control for Large-scale Multirobots under Stealthy Actuator Attacks｜pp.1-22｜https://doi.org/10.1109/tro.2026.3737565
+- [2026] DreamWaQ++: Obstacle-Aware Quadrupedal Locomotion With Resilient Multimodal Reinforcement Learning｜vol.42 pp.819-836｜https://doi.org/10.1109/tro.2026.3653774
+- [2026] Edge Nearest Neighbor: Neighbor-Finding Revisited in Sampling-Based Motion Planning｜vol.42 pp.1982-1996｜https://doi.org/10.1109/tro.2026.3686266
+- [2026] Embodied Robot Manipulation in the Era of Foundation Models: Planning and Learning Perspectives｜vol.42 pp.3924-3943｜https://doi.org/10.1109/tro.2026.3734032
+- [2026] Ergodic Trajectory Planning With Dynamic Sensor Footprints｜vol.42 pp.3686-3705｜https://doi.org/10.1109/tro.2026.3731532
+- [2026] Expanding the Workspace of Electromagnetic Navigation Systems Using Dynamic Feedback for Single- and Multi-Agent Control｜pp.1-20｜https://doi.org/10.1109/tro.2026.3738468
+- [2026] Fast and Scalable Game-Theoretic Trajectory Planning With Intentional Uncertainties｜vol.42 pp.2478-2498｜https://doi.org/10.1109/tro.2026.3697183
+- [2026] Fault-Tolerant Multimodal Localization of Multirobots on Matrix Lie Groups｜vol.42 pp.2459-2477｜https://doi.org/10.1109/tro.2026.3699440
+- [2026] Flying Co-Stereo: Enabling Long-Range Aerial Dense Mapping via Collaborative Stereo Vision of Dynamic-Baseline｜vol.42 pp.951-970｜https://doi.org/10.1109/tro.2026.3658293
+- [2026] Formal Specification and Control Synthesis of Autonomous Robots Using Rulebooks｜vol.42 pp.1330-1350｜https://doi.org/10.1109/tro.2026.3663976
+- [2026] From Local Odometry to Global Awareness: A Two-Stage Filter-Based Distributed Odometry for Multirobot Systems｜vol.42 pp.3864-3883｜https://doi.org/10.1109/tro.2026.3731535
+- [2026] G-raph Hand: A Reconfigurable Anthropomorphic Hand With Hybrid Control and Lightweight Closure-Guided In-Hand Manipulation｜vol.42 pp.3215-3234｜https://doi.org/10.1109/tro.2026.3721782
+- [2026] Hidden Markov Model-Based Shared Autonomy for Grip Strength Regulation in sEMG Driven Robot Hand Control｜vol.42 pp.2249-2268｜https://doi.org/10.1109/tro.2026.3696049
+- [2026] Human-in-the-Loop Multirobot Information Gathering With Inverse Submodular Maximization｜vol.42 pp.3944-3963｜https://doi.org/10.1109/tro.2026.3738463
+- [2026] Hybrid System Planning Using a Mixed-Integer ADMM Heuristic and Hybrid Zonotopes｜pp.1-20｜https://doi.org/10.1109/tro.2026.3744513
+- [2026] IA-TIGRIS: An Incremental and Adaptive Sampling-Based Planner for Online Informative Path Planning｜vol.42 pp.1695-1713｜https://doi.org/10.1109/tro.2026.3672542
+- [2026] ID(O): Mapping Data Quantization for Bathymetric Collaborative SLAM｜vol.42 pp.525-544｜https://doi.org/10.1109/tro.2025.3641755
+- [2026] Interagent Beliefs for Learning to Communicate in Large-Scale Multirobot Visual Object Search｜vol.42 pp.1729-1748｜https://doi.org/10.1109/tro.2026.3677944
+- [2026] Kinematically Constrained Marching for Optimal Reeds–Shepp Nonholonomic Path Planning on 2-D Cartesian Grids｜vol.42 pp.2215-2230｜https://doi.org/10.1109/tro.2026.3695992
+- [2026] Large-Scale Multirobot Task Planning Using Efficient Hierarchical Reinforcement Learning｜vol.42 pp.2146-2165｜https://doi.org/10.1109/tro.2026.3686265
+- [2026] Lazy-DaSH: A Lazy Approach for Hypergraph-Based Multirobot Task and Motion Planning｜vol.42 pp.3198-3214｜https://doi.org/10.1109/tro.2026.3714647
+- [2026] LECTP: Lightweight and Efficient Cooperative Trajectory Planning for Multi-CAV at Unsignalized Intersections｜vol.42 pp.3841-3860｜https://doi.org/10.1109/tro.2026.3734325
+- [2026] Look as You Leap: Planning Simultaneous Motion and Perception for High-DoF Robots｜vol.42 pp.3666-3685｜https://doi.org/10.1109/tro.2026.3731487
+- [2026] MA-APD: Multiagent Asynchronous Probability-Decomposed Policy Gradient for Time-Constrained Moving Target Search｜vol.42 pp.2952-2971｜https://doi.org/10.1109/tro.2026.3710426
+- [2026] MoCom: Motion-Based Inter-MAV Visual Communication Using Event Vision and Spiking Neural Networks｜vol.42 pp.1680-1694｜https://doi.org/10.1109/tro.2026.3677077
+- [2026] Multirobot Target Monitoring and Encirclement via Triggered Distributed Feedback Optimization｜vol.42 pp.2596-2610｜https://doi.org/10.1109/tro.2026.3686280
+- [2026] Narrow Passage Path Planning via Homotopy-Preserving Collision Constraint Interpolation｜vol.42 pp.322-341｜https://doi.org/10.1109/tro.2025.3641759
+- [2026] Navigating Uncertainty: Diffusion-Based User Intention Estimation for Wheelchair Assistance｜vol.42 pp.80-97｜https://doi.org/10.1109/tro.2025.3637101
+- [2026] Normalizing Flow-Enhanced Message Passing for Multirobot Collaborative Localization｜pp.1-20｜https://doi.org/10.1109/tro.2026.3750685
+- [2026] Online Approach to Near Time-Optimal Task-Space Trajectory Planning｜vol.42 pp.637-652｜https://doi.org/10.1109/tro.2025.3641869
+- [2026] PAFIMv2: Real-Time Multi-Source 3D Sound Source Tracking on a Drone Swarm｜pp.1-20｜https://doi.org/10.1109/tro.2026.3747648
+- [2026] Parallel-Elastic Actuation With Reactive Latch Elevates Robotic Hopping Performance: Jump Height and Continuity｜vol.42 pp.2521-2540｜https://doi.org/10.1109/tro.2026.3701316
+- [2026] PushingBots: Collaborative Pushing via Neural Accelerated Combinatorial Hybrid Optimization｜vol.42 pp.579-599｜https://doi.org/10.1109/tro.2025.3647767
+- [2026] Real-Time Dual-Arm Cooperative Manipulation Under Multiple Constraints: A Two-Stage Sampling MPC Approach｜vol.42 pp.1942-1960｜https://doi.org/10.1109/tro.2026.3686224
+- [2026] riMESA: Consensus ADMM for Real-World Collaborative SLAM｜vol.42 pp.3550-3569｜https://doi.org/10.1109/tro.2026.3706569
+- [2026] RPT*: Global Planning with Probabilistic Terminals for Target Search in Complex Environments｜pp.1-19｜https://doi.org/10.1109/tro.2026.3749200
+- [2026] Sampling-Based Coordination-Informed Multiobjective Multirobot Reinforcement Learning｜vol.42 pp.3570-3589｜https://doi.org/10.1109/tro.2026.3723950
+- [2026] SANDO: Safe Autonomous Trajectory Planning for Dynamic Unknown Environments｜vol.42 pp.3964-3983｜https://doi.org/10.1109/tro.2026.3738474
+- [2026] Stable Kinematics for Multirobot Collaborative Transporting System With a Deformable Sheet｜vol.42 pp.837-853｜https://doi.org/10.1109/tro.2026.3653870
+- [2026] Stratified Topological Autonomy for Long-Range Coordination (STALC)｜vol.42 pp.2269-2288｜https://doi.org/10.1109/tro.2026.3686241
+- [2026] Temporal Cascading of Planning and Control for Quadrotor MPC｜vol.42 pp.3626-3645｜https://doi.org/10.1109/tro.2026.3726670
+- [2026] The Power of Persuasion: How Social Robots Influence Our Decisions in Collaborative Activities｜vol.42 pp.495-508｜https://doi.org/10.1109/tro.2025.3644350
+- [2026] Trajectory Prediction via Bayesian Intention Inference Under Unknown Goals and Kinematics｜vol.42 pp.3290-3303｜https://doi.org/10.1109/tro.2026.3723948
+- [2026] Ultrafast Sampling-Based Kinodynamic Planning via Differential Flatness｜vol.42 pp.4021-4040｜https://doi.org/10.1109/tro.2026.3737703
+- [2026] UniConFlow: A Unified Constrained Flow-Matching Framework for Certified Motion Planning｜pp.1-20｜https://doi.org/10.1109/tro.2026.3744509
+- [2026] URGE: Efficient Decentralized Multirobot Exploration Guided by Unknown Regions Under Limited Communication｜vol.42 pp.3028-3047｜https://doi.org/10.1109/tro.2026.3714659
+- [2026] Visibility-Aware Cooperative Tracking With Decentralized LiDAR-Based Aerial Swarms｜vol.42 pp.3388-3407｜https://doi.org/10.1109/tro.2026.3723180
+- [2025] A Body-Scale Robotic Skin Using Distributed Multimodal Sensing Modules: Design, Evaluation, and Application｜vol.41 pp.96-109｜https://doi.org/10.1109/tro.2024.3502204
+- [2025] A Coordinated Approach to Control Mechanical and Computing Resources in Mobile Robots｜vol.41 pp.347-363｜https://doi.org/10.1109/tro.2024.3492345
+- [2025] A Learning-Based Method for Computing Self-Motion Manifolds of Redundant Robots for Real-Time Fault-Tolerant Motion Planning｜vol.41 pp.2879-2893｜https://doi.org/10.1109/tro.2025.3559404
+- [2025] A Multilevel Similarity Approach for Single-View Object Grasping: Matching, Planning, and Fine-Tuning｜vol.41 pp.5966-5985｜https://doi.org/10.1109/tro.2025.3588720
+- [2025] A Versatile Neural Network Configuration Space Planning and Control Strategy for Modular Soft Robot Arms｜vol.41 pp.4269-4282｜https://doi.org/10.1109/tro.2025.3582807
+- [2025] Accelerated Reeds–Shepp and Underspecified Reeds–Shepp Algorithms for Mobile Robot Path Planning｜vol.41 pp.2691-2708｜https://doi.org/10.1109/tro.2025.3554406
+- [2025] Anytime Probabilistically Constrained Provably Convergent Online Belief Space Planning｜vol.41 pp.6707-6727｜https://doi.org/10.1109/tro.2025.3610176
+- [2025] Asymmetric Information Enhanced Mapping Framework for Multirobot Exploration Based on Deep Reinforcement Learning｜vol.41 pp.6250-6266｜https://doi.org/10.1109/tro.2025.3619045
+- [2025] Baseline Policy Adapting and Abstraction of Shared Autonomy for High-Level Robot Operations｜vol.41 pp.4574-4587｜https://doi.org/10.1109/tro.2025.3588455
+- [2025] Behavior Cloning-Based Active Scene Recognition via Generated Expert Data With Revision and Prediction for Domestic Robots｜vol.41 pp.4180-4194｜https://doi.org/10.1109/tro.2025.3582814
+- [2025] Can Not Touch This: Real-Time, Safe Motion Planning and Control for Manipulators Under Uncertainty｜vol.41 pp.4719-4740｜https://doi.org/10.1109/tro.2025.3584557
+- [2025] CAT-ORA: Collision-Aware Time-Optimal Formation Reshaping for Efficient Robot Coordination in 3-D Environments｜vol.41 pp.2950-2969｜https://doi.org/10.1109/tro.2025.3547296
+- [2025] CCRobot-S: A Robotic Cable-Climbing Squad Collaborating for Fast Inspection and Heavy-Duty Maintenance｜vol.41 pp.6155-6175｜https://doi.org/10.1109/tro.2025.3619048
+- [2025] Co-Optimizing Reconfigurable Environments and Policies for Decentralized Multiagent Navigation｜vol.41 pp.4741-4760｜https://doi.org/10.1109/tro.2025.3588449
+- [2025] Communication- and Computation-Efficient Distributed Submodular Optimization in Robot Mesh Networks｜vol.41 pp.3480-3499｜https://doi.org/10.1109/tro.2025.3567540
+- [2025] Concurrent-Allocation Task Execution for Multirobot Path-Crossing-Minimal Navigation in Obstacle Environments｜vol.41 pp.6287-6306｜https://doi.org/10.1109/tro.2025.3626654
+- [2025] Contact Planning for Multilegged Robots Under Constraints Through Parallel MCTS｜vol.41 pp.6102-6122｜https://doi.org/10.1109/tro.2025.3619054
+- [2025] Containment Control of Multirobot Systems With Nonuniform Time-Varying Delays｜vol.41 pp.1657-1672｜https://doi.org/10.1109/tro.2025.3539195
+- [2025] Continuous Sculpting: Persistent Swarm Shape Formation Adaptable to Local Environmental Changes｜vol.41 pp.1019-1038｜https://doi.org/10.1109/tro.2024.3502199
+- [2025] Corrections to “On-Manifold Strategies for Reactive Dynamical System Modulation With Nonconvex Obstacles”｜vol.41 pp.1138-1138｜https://doi.org/10.1109/tro.2025.3530224
+- [2025] CoverLib: Classifiers-Equipped Experience Library by Iterative Problem Distribution Coverage Maximization for Domain-Tuned Motion Planning｜vol.41 pp.2911-2930｜https://doi.org/10.1109/tro.2025.3552346
+- [2025] Deadlock-Aware Control for Multirobot Coordination With Multiple Safety Constraints｜vol.41 pp.5209-5228｜https://doi.org/10.1109/tro.2025.3600159
+- [2025] Distributed Coverage Control for Time-Varying Spatial Processes｜vol.41 pp.1602-1617｜https://doi.org/10.1109/tro.2025.3539168
+- [2025] Distributed Multirobot Multitarget Tracking Using Heterogeneous Limited-Range Sensors｜vol.41 pp.1755-1772｜https://doi.org/10.1109/tro.2025.3543303
+- [2025] DREAM: Decentralized Real-Time Asynchronous Probabilistic Trajectory Planning for Collision-Free Multirobot Navigation in Cluttered Environments｜vol.41 pp.573-592｜https://doi.org/10.1109/tro.2024.3509015
+- [2025] Dynamic Charging Rendezvous and Motion Planning for a Multi-AGV Team Including a Mobile Charging Host｜vol.41 pp.5344-5359｜https://doi.org/10.1109/tro.2025.3603501
+- [2025] Efficient Decentralized Parallel Task Allocation for Multiple Robots｜vol.41 pp.6006-6023｜https://doi.org/10.1109/tro.2025.3613566
+- [2025] FAPP: Fast and Adaptive Perception and Planning for UAVs in Dynamic Cluttered Environments｜vol.41 pp.871-886｜https://doi.org/10.1109/tro.2024.3522187
+- [2025] Formulating the Unicycle on the Sphere Path Planning Problem as a Linear Time-Varying System｜vol.41 pp.3335-3347｜https://doi.org/10.1109/tro.2025.3567525
+- [2025] GCBF+: A Neural Graph Control Barrier Function Framework for Distributed Safe Multiagent Control｜vol.41 pp.1533-1552｜https://doi.org/10.1109/tro.2025.3530348
+- [2025] HARMONIOUS—Human-Like Reactive Motion Control and Multimodal Perception for Humanoid Robots｜vol.41 pp.378-393｜https://doi.org/10.1109/tro.2024.3502216
+- [2025] Help Me Through: Imitation Learning Based Active View Planning to Avoid SLAM Tracking Failures｜vol.41 pp.4236-4252｜https://doi.org/10.1109/tro.2025.3582817
+- [2025] Heterogeneous Collaborative Pursuit via Coverage Control Driven by Fokker–Planck Equations｜vol.41 pp.3649-3668｜https://doi.org/10.1109/tro.2025.3559420
+- [2025] Heterogeneous Multirobot Task Allocation for Long-Endurance Missions in Dynamic Scenarios｜vol.41 pp.6494-6513｜https://doi.org/10.1109/tro.2025.3626651
+- [2025] Human-Aware Physical Human–Robot Collaborative Transportation and Manipulation With Multiple Aerial Robots｜vol.41 pp.762-781｜https://doi.org/10.1109/tro.2024.3502508
+- [2025] Human-Like Robot Action Policy Through Game-Theoretic Intent Inference for Human–Robot Collaboration｜vol.41 pp.5411-5430｜https://doi.org/10.1109/tro.2025.3603556
+- [2025] iDb-A*: Iterative Search and Optimization for Optimal Kinodynamic Motion Planning｜vol.41 pp.2031-2049｜https://doi.org/10.1109/tro.2024.3502505
+- [2025] iKalibr: Unified Targetless Spatiotemporal Calibration for Resilient Integrated Inertial Systems｜vol.41 pp.1618-1638｜https://doi.org/10.1109/tro.2025.3532506
+- [2025] Informative Path Planning for Active Regression With Gaussian Processes via Sparse Optimization｜vol.41 pp.2184-2199｜https://doi.org/10.1109/tro.2025.3548865
+- [2025] Inspection Planning Under Execution Uncertainty｜vol.41 pp.2406-2423｜https://doi.org/10.1109/tro.2025.3548528
+- [2025] Integrating One-Shot View Planning With a Single Next-Best View via Long-Tail Multiview Sampling｜vol.41 pp.394-414｜https://doi.org/10.1109/tro.2024.3507993
+- [2025] Integration of Robot and Scene Kinematics for Sequential Mobile Manipulation Planning｜vol.41 pp.5679-5699｜https://doi.org/10.1109/tro.2025.3605261
+- [2025] Large-Scale Multirobot Coverage Path Planning on Grids With Path Deconfliction｜vol.41 pp.3348-3367｜https://doi.org/10.1109/tro.2025.3567476
+- [2025] Learning-Based Motion Planning Leveraging Multivariate Deep Evidential Regression｜vol.41 pp.5816-5834｜https://doi.org/10.1109/tro.2025.3613568
+- [2025] LPAC: Learnable Perception-Action-Communication Loops With Applications to Coverage Control｜vol.41 pp.5986-6005｜https://doi.org/10.1109/tro.2025.3619047
+- [2025] Model Predictive Inferential Control of Neural State-Space Models for Autonomous Vehicle Motion Planning｜vol.41 pp.3202-3222｜https://doi.org/10.1109/tro.2025.3566198
+- [2025] Motion Planning Diffusion: Learning and Adapting Robot Motion Planning With Diffusion Models｜vol.41 pp.4881-4901｜https://doi.org/10.1109/tro.2025.3593109
+- [2025] Multirobot Persistent Monitoring: Minimizing Latency and Number of Robots With Recharging Constraints｜vol.41 pp.236-252｜https://doi.org/10.1109/tro.2024.3502497
+- [2025] Object-Centric Kinodynamic Planning for Nonprehensile Robot Rearrangement Manipulation｜vol.41 pp.5761-5780｜https://doi.org/10.1109/tro.2025.3613532
+- [2025] Online Multirobot Coordination and Cooperation With Task Precedence Relationships｜vol.41 pp.5854-5874｜https://doi.org/10.1109/tro.2025.3613558
+- [2025] Optimal On-the-Fly Route Planning With Rich Transportation Requests｜vol.41 pp.4041-4056｜https://doi.org/10.1109/tro.2025.3577010
+- [2025] Passivity-Based Control of Distributed Teleoperation With Velocity/Force Manipulability Optimization｜vol.41 pp.647-665｜https://doi.org/10.1109/tro.2024.3508192
+- [2025] Physics-Informed Multiagent Reinforcement Learning for Distributed Multirobot Problems｜vol.41 pp.4499-4517｜https://doi.org/10.1109/tro.2025.3582836
+- [2025] Physics-Informed Neural Mapping and Motion Planning in Unknown Environments｜vol.41 pp.2200-2212｜https://doi.org/10.1109/tro.2025.3548495
+- [2025] Primitive-Swarm: An Ultra-Lightweight and Scalable Planner for Large-Scale Aerial Swarms｜vol.41 pp.3629-3648｜https://doi.org/10.1109/tro.2025.3573667
+- [2025] Probabilistic Path Planning for Wheel-Legged Rover in Dense Environment Based on Extended MDP and Configuration Topology Analysis｜vol.41 pp.2512-2532｜https://doi.org/10.1109/tro.2025.3546789
+- [2025] quasi-Dynamic Crowd Vetting: Collaborative Detection of Malicious Robots in Dynamic Communication Networks｜vol.41 pp.5533-5549｜https://doi.org/10.1109/tro.2025.3608702
+- [2025] R-FAC: Resilient Value Function Factorization for Multirobot Efficient Search With Individual Failure Probabilities｜vol.41 pp.3385-3401｜https://doi.org/10.1109/tro.2025.3567478
+- [2025] Reactive Human-to-Robot Dexterous Handovers for Anthropomorphic Hand｜vol.41 pp.742-761｜https://doi.org/10.1109/tro.2024.3508194
+- [2025] Real-Time Coordination of Multiple Robotic Arms With Reactive Trajectory Modulation｜vol.41 pp.200-219｜https://doi.org/10.1109/tro.2024.3502223
+- [2025] Real-Time Multilevel Terrain-Aware Path Planning for Ground Mobile Robots in Large-Scale Rough Terrains｜vol.41 pp.4159-4179｜https://doi.org/10.1109/tro.2025.3577015
+- [2025] Real-Time Sampling-Based Safe Motion Planning for Robotic Manipulators in Dynamic Environments｜vol.41 pp.5287-5306｜https://doi.org/10.1109/tro.2025.3598119
+- [2025] Relative Localizability and Localization for Multirobot Systems｜vol.41 pp.2931-2949｜https://doi.org/10.1109/tro.2025.3544103
+- [2025] Representation of Human arm Dynamic Intents With an Electrical Impedance Tomography (EIT)-Driven Musculoskeletal Model for Human–Robot Interaction｜vol.41 pp.3278-3296｜https://doi.org/10.1109/tro.2025.3567547
+- [2025] Riemannian Optimization for Active Mapping With Robot Teams｜vol.41 pp.1077-1097｜https://doi.org/10.1109/tro.2025.3526295
+- [2025] Robust and Scalable Multi-Robot Localization Using Stereo UWB Arrays｜vol.41 pp.5645-5662｜https://doi.org/10.1109/tro.2025.3587854
+- [2025] Robust-Locomotion-By-Logic: Perturbation-Resilient Bipedal Locomotion via Signal Temporal Logic Guided Model Predictive Control｜vol.41 pp.4300-4321｜https://doi.org/10.1109/tro.2025.3582820
+- [2025] SA-TP$^{2}$: A Safety-Aware Trajectory Prediction and Planning Model for Autonomous Driving｜vol.41 pp.5267-5286｜https://doi.org/10.1109/tro.2025.3600144
+- [2025] Safe and Dynamically Feasible Motion Planning Using Control Lyapunov and Barrier Functions｜vol.41 pp.6440-6459｜https://doi.org/10.1109/tro.2025.3626614
+- [2025] Shared Control in pHRI: Integrating Local Trajectory Replanning and Cooperative Game Theory｜vol.41 pp.1263-1277｜https://doi.org/10.1109/tro.2025.3532510
+- [2025] Simultaneous Task Allocation and Planning for Multirobots Under Hierarchical Temporal Logic Specifications｜vol.41 pp.5040-5059｜https://doi.org/10.1109/tro.2025.3598139
+- [2025] SlideSLAM: Sparse, Lightweight, Decentralized Metric-Semantic SLAM for Multirobot Navigation｜vol.41 pp.6529-6548｜https://doi.org/10.1109/tro.2025.3629786
+- [2025] Stable Object Placement Planning From Contact Point Robustness｜vol.41 pp.3669-3683｜https://doi.org/10.1109/tro.2025.3577049
+- [2025] State Estimation for Continuum Multirobot Systems on SE(3)｜vol.41 pp.905-925｜https://doi.org/10.1109/tro.2024.3521859
+- [2025] Strategic Decision-Making in Multiagent Domains: A Weighted Constrained Potential Dynamic Game Approach｜vol.41 pp.2749-2764｜https://doi.org/10.1109/tro.2025.3552325
+- [2025] Swarm-LIO2: Decentralized Efficient LiDAR-Inertial Odometry for Aerial Swarm Systems｜vol.41 pp.960-981｜https://doi.org/10.1109/tro.2024.3522155
+- [2025] Tactile-Reactive Roller Grasper｜vol.41 pp.1938-1955｜https://doi.org/10.1109/tro.2025.3543324
+- [2025] To Lead or to Follow? Adaptive Robot Task Planning in Human–Robot Collaboration｜vol.41 pp.4215-4235｜https://doi.org/10.1109/tro.2025.3582816
+- [2025] Topo-Geometrically Distinct Path Computation Using Neighborhood-Augmented Graph, and Its Application to Path Planning for a Tethered Robot in 3-D｜vol.41 pp.20-41｜https://doi.org/10.1109/tro.2024.3492386
+- [2025] Toward Predicting Collective Performance in Multirobot Teams｜vol.41 pp.5229-5245｜https://doi.org/10.1109/tro.2025.3600164
+- [2025] Toward Scalable Multirobot Control: Fast Policy Learning in Distributed MPC｜vol.41 pp.1491-1512｜https://doi.org/10.1109/tro.2025.3531818
+- [2025] URPlanner: A Universal Paradigm for Collision-Free Robotic Motion Planning Based on Deep Reinforcement Learning｜vol.41 pp.5169-5188｜https://doi.org/10.1109/tro.2025.3600138
+- [2025] Whole-Body Integrated Motion Planning for Aerial Manipulators｜vol.41 pp.6661-6679｜https://doi.org/10.1109/tro.2025.3626619
+- [2024] $D^{2}$SLAM: Decentralized and Distributed Collaborative Visual-Inertial SLAM System for Aerial Swarm｜vol.40 pp.3445-3464｜https://doi.org/10.1109/tro.2024.3422003
+- [2024] A Distributed Auction Algorithm for Task Assignment With Robot Coalitions｜vol.40 pp.4787-4804｜https://doi.org/10.1109/tro.2024.3475209
+- [2024] A Distributed Outmost Push Approach for Multirobot Herding｜vol.40 pp.1706-1723｜https://doi.org/10.1109/tro.2024.3359528
+- [2024] A Human–Robot Collaboration Controller Utilizing Confidence for Disagreement Adjustment｜vol.40 pp.2081-2097｜https://doi.org/10.1109/tro.2024.3370025
+- [2024] A Networked Multiagent System for Mobile Wireless Infrastructure on Demand｜vol.40 pp.4598-4614｜https://doi.org/10.1109/tro.2024.3463493
+- [2024] A Robot Web for Distributed Many-Device Localization｜vol.40 pp.121-138｜https://doi.org/10.1109/tro.2023.3324127
+- [2024] A Shared Autonomy System for Precise and Efficient Remote Underwater Manipulation｜vol.40 pp.4147-4159｜https://doi.org/10.1109/tro.2024.3431830
+- [2024] Anytime Replanning of Robot Coverage Paths for Partially Unknown Environments｜vol.40 pp.4190-4206｜https://doi.org/10.1109/tro.2024.3454417
+- [2024] Automated Microrobotic Manipulation Using Reconfigurable Magnetic Microswarms｜vol.40 pp.3676-3694｜https://doi.org/10.1109/tro.2024.3428429
+- [2024] Continuous-Time Control Synthesis Under Nested Signal Temporal Logic Specifications｜vol.40 pp.2272-2286｜https://doi.org/10.1109/tro.2024.3353081
+- [2024] CS-BRM: A Probabilistic RoadMap for Consistent Belief Space Planning With Reachability Guarantees｜vol.40 pp.1630-1649｜https://doi.org/10.1109/tro.2024.3355375
+- [2024] Delayed Self-Reinforcement to Reduce Deformation During Decentralized Flexible-Object Transport｜vol.40 pp.999-1018｜https://doi.org/10.1109/tro.2023.3343997
+- [2024] Design, Control, and Motion Planning for a Root-Perching Rotor-Distributed Manipulator｜vol.40 pp.660-676｜https://doi.org/10.1109/tro.2023.3327634
+- [2024] Distributed Coverage Hole Prevention for Visual Environmental Monitoring With Quadcopters Via Nonsmooth Control Barrier Functions｜vol.40 pp.1546-1565｜https://doi.org/10.1109/tro.2023.3347132
+- [2024] Distributed Matching-By-Clone Hungarian-Based Algorithm for Task Allocation of Multiagent Systems｜vol.40 pp.851-863｜https://doi.org/10.1109/tro.2023.3335656
+- [2024] Enabling Versatility and Dexterity of the Dual-Arm Manipulators: A General Framework Toward Universal Cooperative Manipulation｜vol.40 pp.2024-2045｜https://doi.org/10.1109/tro.2024.3370048
+- [2024] Exploiting Trust for Resilient Hypothesis Testing With Malicious Robots｜vol.40 pp.3514-3536｜https://doi.org/10.1109/tro.2024.3415235
+- [2024] Fast Kinodynamic Planning on the Constraint Manifold With Deep Neural Networks｜vol.40 pp.277-297｜https://doi.org/10.1109/tro.2023.3326922
+- [2024] Fast Path Planning Through Large Collections of Safe Boxes｜vol.40 pp.3795-3811｜https://doi.org/10.1109/tro.2024.3434168
+- [2024] Guaranteed Encapsulation of Targets With Unknown Motion by a Minimalist Robotic Swarm｜vol.40 pp.816-830｜https://doi.org/10.1109/tro.2023.3339536
+- [2024] Heterogeneous Policy Networks for Composite Robot Team Communication and Coordination｜vol.40 pp.3833-3849｜https://doi.org/10.1109/tro.2024.3431829
+- [2024] Heterogeneous Targets Trapping With Swarm Robots by Using Adaptive Density-Based Interaction｜vol.40 pp.2729-2748｜https://doi.org/10.1109/tro.2024.3392078
+- [2024] High-Speed Motion Planning for Aerial Swarms in Unknown and Cluttered Environments｜vol.40 pp.3642-3656｜https://doi.org/10.1109/tro.2024.3429193
+- [2024] Human–Robot Cooperative Piano Playing With Learning-Based Real-Time Music Accompaniment｜vol.40 pp.4650-4669｜https://doi.org/10.1109/tro.2024.3484633
+- [2024] Impact-Aware Planning and Control for Aerial Robots With Suspended Payloads｜vol.40 pp.2478-2497｜https://doi.org/10.1109/tro.2024.3381555
+- [2024] Improving the Collision Tolerance of High-Speed Industrial Robots via Impact-Aware Path Planning and Series Clutched Actuation｜vol.40 pp.4825-4841｜https://doi.org/10.1109/tro.2024.3475208
+- [2024] Input Decoupling of Lagrangian Systems via Coordinate Transformation: General Characterization and Its Application to Soft Robotics｜vol.40 pp.2098-2110｜https://doi.org/10.1109/tro.2024.3370089
+- [2024] Latent Space Planning for Multiobject Manipulation With Environment-Aware Relational Classifiers｜vol.40 pp.1724-1739｜https://doi.org/10.1109/tro.2024.3360956
+- [2024] LeTac-MPC: Learning Model Predictive Control for Tactile-Reactive Grasping｜vol.40 pp.4376-4395｜https://doi.org/10.1109/tro.2024.3463470
+- [2024] Line Coverage With Multiple Robots: Algorithms and Experiments｜vol.40 pp.1664-1683｜https://doi.org/10.1109/tro.2024.3355802
+- [2024] Low-Cost and Easy-to-Build Soft Robotic Skin for Safe and Contact-Rich Human–Robot Collaboration｜vol.40 pp.2327-2338｜https://doi.org/10.1109/tro.2024.3378174
+- [2024] Magnetorheological-Actuators: An Enabling Technology for Fast, Safe, and Practical Collaborative Robots｜vol.40 pp.1261-1272｜https://doi.org/10.1109/tro.2023.3341573
+- [2024] Majorization Minimization Methods for Distributed Pose Graph Optimization｜vol.40 pp.22-42｜https://doi.org/10.1109/tro.2023.3324818
+- [2024] Motion Planning and Inertia-Based Control for Impact Aware Manipulation｜vol.40 pp.2201-2216｜https://doi.org/10.1109/tro.2023.3319895
+- [2024] Motion Planning for Multiple Heterogeneous Magnetic Robots Under Global Input｜vol.40 pp.697-713｜https://doi.org/10.1109/tro.2023.3339529
+- [2024] Multi-robot Relative Pose Estimation and IMU Preintegration Using Passive UWB Transceivers｜vol.40 pp.2410-2429｜https://doi.org/10.1109/tro.2024.3370027
+- [2024] Multiagent Reinforcement Learning: Rollout and Policy Iteration for POMDP With Application to Multirobot Problems｜vol.40 pp.2003-2023｜https://doi.org/10.1109/tro.2023.3347128
+- [2024] Multirobot Adversarial Resilience Using Control Barrier Functions｜vol.40 pp.797-815｜https://doi.org/10.1109/tro.2023.3341570
+- [2024] Multivehicle Perimeter Defense in Conical Environments｜vol.40 pp.1439-1456｜https://doi.org/10.1109/tro.2024.3351556
+- [2024] Neurosymbolic Motion and Task Planning for Linear Temporal Logic Tasks｜vol.40 pp.2749-2768｜https://doi.org/10.1109/tro.2024.3392079
+- [2024] On-Manifold Strategies for Reactive Dynamical System Modulation With Nonconvex Obstacles｜vol.40 pp.2390-2409｜https://doi.org/10.1109/tro.2024.3378179
+- [2024] Online Multicontact Receding Horizon Planning via Value Function Approximation｜vol.40 pp.2791-2810｜https://doi.org/10.1109/tro.2024.3392154
+- [2024] Performance-Guided Rotating Magnetic Field Control in Large Workspaces With Reconfigurable Electromagnetic Actuation System｜vol.40 pp.4117-4131｜https://doi.org/10.1109/tro.2024.3453768
+- [2024] Predictive Multi-Agent-Based Planning and Landing Controller for Reactive Dual-Arm Manipulation｜vol.40 pp.864-885｜https://doi.org/10.1109/tro.2023.3341689
+- [2024] Receding Horizon Re-Ordering of Multi-Agent Execution Schedules｜vol.40 pp.1356-1372｜https://doi.org/10.1109/tro.2023.3344051
+- [2024] Regret-Based Sampling of Pareto Fronts for Multiobjective Robot Planning Problems｜vol.40 pp.3778-3794｜https://doi.org/10.1109/tro.2024.3428990
+- [2024] Safe Multiagent Motion Planning Under Uncertainty for Drones Using Filtered Reinforcement Learning｜vol.40 pp.2529-2542｜https://doi.org/10.1109/tro.2024.3387010
+- [2024] Safe Set-Based Trajectory Planning for Robotic Manipulators｜vol.40 pp.3082-3096｜https://doi.org/10.1109/tro.2024.3400975
+- [2024] Shared Autonomy of a Robotic Manipulator for Grasping Under Human Intent Uncertainty Using POMDPs｜vol.40 pp.332-350｜https://doi.org/10.1109/tro.2023.3334631
+- [2024] Simplified Continuous High-Dimensional Belief Space Planning With Adaptive Probabilistic Belief-Dependent Constraints｜vol.40 pp.1684-1705｜https://doi.org/10.1109/tro.2023.3341625
+- [2024] Soft Robot Employing a Series of Pneumatic Actuators and Distributed Balloons: Modeling, Evaluation, and Applications｜vol.40 pp.3933-3949｜https://doi.org/10.1109/tro.2024.3444069
+- [2024] Spectral Sparsification for Communication-Efficient Collaborative Rotation and Translation Estimation｜vol.40 pp.257-276｜https://doi.org/10.1109/tro.2023.3327635
+- [2024] Statistically Distinct Plans for Multiobjective Task Assignment｜vol.40 pp.2217-2232｜https://doi.org/10.1109/tro.2024.3359530
+- [2024] Task and Motion Planning for Execution in the Real｜vol.40 pp.3356-3371｜https://doi.org/10.1109/tro.2024.3418550
+- [2024] Trajectory Planning and Tracking of Multiple Objects on a Soft Robotic Table Using a Hierarchical Search on Time-Varying Potential Fields｜vol.40 pp.351-363｜https://doi.org/10.1109/tro.2023.3337291
+- [2024] Using Implicit Behavior Cloning and Dynamic Movement Primitive to Facilitate Reinforcement Learning for Robot Motion Planning｜vol.40 pp.4733-4749｜https://doi.org/10.1109/tro.2024.3468770

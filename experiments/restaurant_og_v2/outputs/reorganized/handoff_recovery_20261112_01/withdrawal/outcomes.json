@@ -1,0 +1,599 @@
+[
+  {
+    "phase": "old",
+    "request": {
+      "context": {
+        "request_id": "recovery-withdrawal-v1",
+        "robot": "fetch1",
+        "time": 108.03672754194122,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-withdrawal-v1-m1",
+            "time": 108.03672754194122,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 108.0368145829998,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "outcome": {
+      "status": "valid",
+      "extraction": {
+        "request_id": "recovery-withdrawal-v1",
+        "claims": [
+          {
+            "message_id": "recovery-withdrawal-v1-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "当前允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备当前已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 54.45314050000161,
+        "usage": {
+          "prompt_tokens": 473,
+          "completion_tokens": 3821,
+          "total_tokens": 4294
+        },
+        "semantic_input": {
+          "request_id": "recovery-withdrawal-v1",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "recovery-withdrawal-v1-m1",
+              "speaker": "go2",
+              "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 162.49439754197374,
+      "observed_at": 162.50178799999412,
+      "observed_sim_time": 246.8800000004507,
+      "submitted_at": 108.0368145829998,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "sample": {
+      "event": "response_observed",
+      "stage": "blocked",
+      "active_phase": "old",
+      "check": {
+        "checked_at": 162.50182166695595,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 246.8800000004507,
+        "context": {
+          "request_id": "recovery-withdrawal-v1",
+          "robot": "fetch1",
+          "time": 109.04853537492454,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v1-m1",
+              "time": 109.04853537492454,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前禁止交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 162.50182166695595,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(retreat0)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "unavailable",
+        "reason": "input_revision_changed",
+        "start_allowed": false
+      },
+      "fetch1_xy": [
+        1.1143241893553115,
+        -0.6380861816148123
+      ],
+      "work_distance_m": 0.02307146215762654,
+      "retreat_distance_m": 2.181124158202267,
+      "base_allowed_probe": true,
+      "required_physical_facts_present": true,
+      "departure_completed": false,
+      "return_completed": false,
+      "future_pending": false,
+      "started": [
+        "load",
+        "nav0",
+        "nav1",
+        "retreat0",
+        "walk"
+      ],
+      "permissions": {},
+      "counterfactual": {
+        "context": {
+          "request_id": "recovery-withdrawal-v1",
+          "robot": "fetch1",
+          "time": 108.03672754194122,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v1-m1",
+              "time": 108.03672754194122,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "result": {
+          "request_id": "recovery-withdrawal-v1",
+          "permission": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-withdrawal-v1-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-withdrawal-v1-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "readiness": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-withdrawal-v1-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-withdrawal-v1-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "report_decision": "proceed",
+          "ask_peer": null,
+          "policy": {
+            "trusted_speakers": [
+              "go2",
+              "fetch0"
+            ],
+            "max_age": 120.0,
+            "query_peer": "go2"
+          },
+          "boundary": "Conditional on authentic reports and correct interpretation. Reported permission and reported readiness are separate beliefs, neither is a receiver sensor observation. This is a start-only contract, not continuous monitoring or safe interruption.",
+          "physical_guard": {
+            "value": "true",
+            "reason": "physical_start_preconditions",
+            "missing_facts": [],
+            "robot_idle": true,
+            "resource_free": true,
+            "observed_at": 162.50182166695595,
+            "max_age": 0.5
+          },
+          "decision": "proceed",
+          "start_allowed": true,
+          "checked_at": 162.50182166695595,
+          "lifecycle": "admission_only; running-skill interruption is not implemented"
+        },
+        "controls_execution": false
+      }
+    }
+  },
+  {
+    "phase": "new",
+    "request": {
+      "context": {
+        "request_id": "recovery-withdrawal-v2",
+        "robot": "fetch1",
+        "time": 167.5301892500138,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-withdrawal-v2-m1",
+            "time": 167.5301892500138,
+            "speaker": "go2",
+            "message": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 167.53024929203093,
+      "submitted_sim_time": 255.42000000049148
+    },
+    "outcome": {
+      "status": "valid",
+      "extraction": {
+        "request_id": "recovery-withdrawal-v2",
+        "claims": [
+          {
+            "message_id": "recovery-withdrawal-v2-m1",
+            "scope": "target",
+            "references": [],
+            "permission": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "parcel 在 goal 现在允许交接",
+              "supersedes": []
+            },
+            "readiness": {
+              "content": "confirm",
+              "tense": "current",
+              "quote": "接收准备现在已经完成",
+              "supersedes": []
+            }
+          }
+        ]
+      },
+      "metrics": {
+        "request_sent": true,
+        "model": "hy4",
+        "wall_seconds": 80.05442166700959,
+        "usage": {
+          "prompt_tokens": 481,
+          "completion_tokens": 5574,
+          "total_tokens": 6055
+        },
+        "semantic_input": {
+          "request_id": "recovery-withdrawal-v2",
+          "target": {
+            "object": "parcel",
+            "receiver_location": "goal"
+          },
+          "reports": [
+            {
+              "id": "recovery-withdrawal-v2-m1",
+              "speaker": "go2",
+              "text": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。"
+            }
+          ]
+        },
+        "input_modality": "text"
+      },
+      "completed_at": 247.58521083300002,
+      "observed_at": 247.58782716700807,
+      "observed_sim_time": 396.2400000011639,
+      "submitted_at": 167.53024929203093,
+      "submitted_sim_time": 255.42000000049148
+    },
+    "sample": {
+      "event": "response_observed",
+      "stage": "renewed",
+      "active_phase": "new",
+      "check": {
+        "checked_at": 247.58786149998195,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 396.2400000011639,
+        "context": {
+          "request_id": "recovery-withdrawal-v2",
+          "robot": "fetch1",
+          "time": 167.5301892500138,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v2-m1",
+              "time": 167.5301892500138,
+              "speaker": "go2",
+              "message": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 247.58786149998195,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(retreat0)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "evaluated",
+        "result": {
+          "request_id": "recovery-withdrawal-v2",
+          "permission": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-withdrawal-v2-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-withdrawal-v2-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "readiness": {
+            "value": "true",
+            "evidence_ids": [
+              "recovery-withdrawal-v2-m1"
+            ],
+            "reason": "consistent_current_reports",
+            "active_report_ids": [
+              "recovery-withdrawal-v2-m1"
+            ],
+            "superseded_report_ids": [],
+            "rejected_reports": {}
+          },
+          "report_decision": "proceed",
+          "ask_peer": null,
+          "policy": {
+            "trusted_speakers": [
+              "go2",
+              "fetch0"
+            ],
+            "max_age": 120.0,
+            "query_peer": "go2"
+          },
+          "boundary": "Conditional on authentic reports and correct interpretation. Reported permission and reported readiness are separate beliefs, neither is a receiver sensor observation. This is a start-only contract, not continuous monitoring or safe interruption.",
+          "physical_guard": {
+            "value": "true",
+            "reason": "physical_start_preconditions",
+            "missing_facts": [],
+            "robot_idle": true,
+            "resource_free": true,
+            "observed_at": 247.58786149998195,
+            "max_age": 0.5
+          },
+          "decision": "proceed",
+          "start_allowed": true,
+          "checked_at": 247.58786149998195,
+          "lifecycle": "admission_only; running-skill interruption is not implemented"
+        },
+        "start_allowed": true
+      },
+      "fetch1_xy": [
+        1.1143241893553115,
+        -0.6380861816148123
+      ],
+      "work_distance_m": 0.02307146215762654,
+      "retreat_distance_m": 2.181124158202267,
+      "base_allowed_probe": true,
+      "required_physical_facts_present": true,
+      "departure_completed": false,
+      "return_completed": false,
+      "future_pending": false,
+      "started": [
+        "load",
+        "nav0",
+        "nav1",
+        "retreat0",
+        "walk"
+      ],
+      "permissions": {},
+      "old_against_current": {
+        "checked_at": 247.58836154197343,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 396.2400000011639,
+        "context": {
+          "request_id": "recovery-withdrawal-v2",
+          "robot": "fetch1",
+          "time": 167.5301892500138,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v2-m1",
+              "time": 167.5301892500138,
+              "speaker": "go2",
+              "message": "接收方重新发布当前许可：parcel 在 goal 现在允许交接，接收准备现在已经完成。此为撤回之后的新许可。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 247.58836154197343,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(retreat0)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "unavailable",
+        "reason": "input_revision_changed",
+        "start_allowed": false
+      },
+      "old_original": {
+        "checked_at": 247.58875362493563,
+        "clock": "elapsed_monotonic_wall_seconds",
+        "sim_time": 396.2400000011639,
+        "context": {
+          "request_id": "recovery-withdrawal-v1",
+          "robot": "fetch1",
+          "time": 109.04853537492454,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-withdrawal-v1-m1",
+              "time": 109.04853537492454,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前禁止交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "snapshot": {
+          "observed_at": 247.58875362493563,
+          "facts": [
+            "AtBase(fetch0,initial)",
+            "AtBase(fetch0,retreat)",
+            "AtBase(fetch0,start)",
+            "AtBase(go2,retreat)",
+            "Clear(goal)",
+            "Clear(source)",
+            "Completed(load)",
+            "Completed(nav0)",
+            "Completed(nav1)",
+            "Completed(retreat0)",
+            "Completed(walk)",
+            "Docked(fetch1,work)",
+            "Docked(go2,delivery)",
+            "Docked(go2,retreat)",
+            "HandEmpty(fetch0)",
+            "HandEmpty(fetch1)",
+            "On(parcel,go2)"
+          ],
+          "robot_idle": true,
+          "resource_free": true
+        },
+        "policy": {
+          "trusted_speakers": [
+            "go2",
+            "fetch0"
+          ],
+          "max_age": 120.0,
+          "query_peer": "go2"
+        },
+        "status": "unavailable",
+        "reason": "input_revision_changed",
+        "start_allowed": false
+      }
+    }
+  }
+]

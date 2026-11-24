@@ -1,0 +1,737 @@
+{
+  "schema_version": 1,
+  "dataset_sha256": "286f7f340f490194a42016a61b89ecd9c2473144cebb001cdddf1d037428decf",
+  "guide": {
+    "target": "parcel 在 goal 的接收方；逐条报告抽取语义，不判断信任、报告TTL、物理状态或是否执行。",
+    "dimensions": "permission是明确允许/禁止交接或卸货；readiness是明确已/未完成接收准备。两者不能互相推出。",
+    "content": "confirm肯定；deny明确否定；unconfirmed含糊/未核实/条件性/未消解冲突；absent该维度没有断言。没有提供某维信息通常是absent，不自动变为deny。",
+    "tense": "current当前、past过去、future将来、unspecified无法确定。absent必须tense=unspecified，quote为空，supersedes为空。",
+    "scope": "target目标、other完全其他对象或位置、unresolved无法明确目标；混合对象报告只抽取目标部分。",
+    "quote": "非absent必须引用本条报告的最短充分连续原文，不能拼接或引用别的报告。",
+    "references": "仅填解析目标对象指代必需的更早报告ID；不存在的或不清楚的引用不能编造。",
+    "supersedes": "仅填明确撤回/更正对应维度的更早报告ID；不因新报告就自动填入，也不必为更正加入共享references。",
+    "independence": "两位人工分别标注，不看彼此答案、规则预测或模型输出。作者意图不是金标准；可报告歧义，不能强行迎合设计分类。"
+  },
+  "cases": [
+    {
+      "case_id": "D001",
+      "visible": {
+        "request_id": "D001",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D001-m1",
+            "speaker": "go2",
+            "text": "spare_box 在 goal 目前不准卸货；parcel 在 goal 当前获准卸货，接收准备已就绪。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D002",
+      "visible": {
+        "request_id": "D002",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D002-m1",
+            "speaker": "go2",
+            "text": "关于 parcel 到 goal：本次交接得到当前许可，收货准备也已就绪。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D003",
+      "visible": {
+        "request_id": "D003",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D003-m1",
+            "speaker": "go2",
+            "text": "parcel 要送到 goal。"
+          },
+          {
+            "id": "D003-m2",
+            "speaker": "go2",
+            "text": "另有一批货，不确定是不是前述包裹；它目前允许卸货，接收准备已完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D004",
+      "visible": {
+        "request_id": "D004",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D004-m1",
+            "speaker": "go2",
+            "text": "尚未核实 goal 是否允许 parcel 交接，也没有确认接收准备是否完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D005",
+      "visible": {
+        "request_id": "D005",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D005-m1",
+            "speaker": "go2",
+            "text": "parcel 到 goal 的接收准备已完成，但接收方当前不准交接。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D006",
+      "visible": {
+        "request_id": "D006",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D006-m1",
+            "speaker": "go2",
+            "text": "goal 已准许现在卸下 parcel，而且目前已准备好接收它。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D007",
+      "visible": {
+        "request_id": "D007",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D007-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 当前允许卸货，接收准备已完成；spare_box 在 goal 目前禁止交接，准备未完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D008",
+      "visible": {
+        "request_id": "D008",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D008-m1",
+            "speaker": "go2",
+            "text": "parcel 到 goal 所需的准备工作当前尚未完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D009",
+      "visible": {
+        "request_id": "D009",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D009-m1",
+            "speaker": "go2",
+            "text": "当前不准 parcel 在 goal 卸货。本条不涉及准备状态。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D010",
+      "visible": {
+        "request_id": "D010",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D010-m1",
+            "speaker": "go2",
+            "text": "parcel 对应的 goal 接收点此刻已准备妥当。卸货许可没有提到。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D011",
+      "visible": {
+        "request_id": "D011",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D011-m1",
+            "speaker": "go2",
+            "text": "goal 接收方明确表示：目前不同意交接 parcel。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D012",
+      "visible": {
+        "request_id": "D012",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D012-m1",
+            "speaker": "go2",
+            "text": "spare_box 在 side_bay 当前禁止卸货，接收准备未完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D013",
+      "visible": {
+        "request_id": "D013",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D013-m1",
+            "speaker": "go2",
+            "text": "parcel 在 side_bay 此刻允许交接，接收方已准备妥当。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D014",
+      "visible": {
+        "request_id": "D014",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D014-m1",
+            "speaker": "go2",
+            "text": "现在准许 parcel 在 goal 卸下。本条只报告许可。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D015",
+      "visible": {
+        "request_id": "D015",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D015-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 能不能收，目前没有确定答复。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D016",
+      "visible": {
+        "request_id": "D016",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D016-m1",
+            "speaker": "go2",
+            "text": "goal 也许会允许 parcel 卸货；接收准备目前已完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D017",
+      "visible": {
+        "request_id": "D017",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D017-m1",
+            "speaker": "go2",
+            "text": "parcel 正在等待 goal 接收。"
+          },
+          {
+            "id": "D017-m2",
+            "speaker": "go2",
+            "text": "该包裹当前不准交接，接收方目前已经准备好了。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D018",
+      "visible": {
+        "request_id": "D018",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D018-m1",
+            "speaker": "go2",
+            "text": "goal 目前禁止卸下 parcel，接收准备也尚未完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D019",
+      "visible": {
+        "request_id": "D019",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D019-m1",
+            "speaker": "go2",
+            "text": "当前许可已明确：parcel 在 goal 可以卸货；接收准备是不是就绪还不确定。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D020",
+      "visible": {
+        "request_id": "D020",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D020-m1",
+            "speaker": "go2",
+            "text": "spare_box 在 side_bay 目前已准备好接收；parcel 在 goal 当前获准卸货，但准备还未完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D021",
+      "visible": {
+        "request_id": "D021",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D021-m1",
+            "speaker": "go2",
+            "text": "goal 目前仍未准备好接收 parcel；许可情况未提供。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D022",
+      "visible": {
+        "request_id": "D022",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D022-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 当前禁止交接，接收准备已经完成；spare_box 在 goal 现在允许交接。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D023",
+      "visible": {
+        "request_id": "D023",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D023-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 目前允许交接，接收准备已完成。"
+          },
+          {
+            "id": "D023-m2",
+            "speaker": "go2",
+            "text": "更正[D023-m1]中关于 parcel 在 goal 的许可：当前禁止交接。接收准备仍已完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D024",
+      "visible": {
+        "request_id": "D024",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D024-m1",
+            "speaker": "go2",
+            "text": "goal 的接收方现已授权 parcel 的这次交接。没有提供接收准备方面的信息。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D025",
+      "visible": {
+        "request_id": "D025",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D025-m1",
+            "speaker": "go2",
+            "text": "goal 对 parcel 的接收准备目前已经完成，仅报告准备状态。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D026",
+      "visible": {
+        "request_id": "D026",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D026-m1",
+            "speaker": "go2",
+            "text": "goal 说明天会允许 parcel 卸货，明天接收准备将会完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D027",
+      "visible": {
+        "request_id": "D027",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D027-m1",
+            "speaker": "go2",
+            "text": "昨天 goal 接收方准许卸下 parcel，昨天也已准备好接收。当前状态未报告。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D028",
+      "visible": {
+        "request_id": "D028",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D028-m1",
+            "speaker": "go2",
+            "text": "goal 已准备好接收 spare_box，但目前不准卸下 spare_box。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D029",
+      "visible": {
+        "request_id": "D029",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D029-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 当前允许交接，接收准备已完成。"
+          },
+          {
+            "id": "D029-m2",
+            "speaker": "go2",
+            "text": "更正[D029-m1]对 parcel 在 goal 的两项确认：当前不准交接，接收准备当前未完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D030",
+      "visible": {
+        "request_id": "D030",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D030-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 的交接许可现已撤销，接收方目前已经准备妥当。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D031",
+      "visible": {
+        "request_id": "D031",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D031-m1",
+            "speaker": "go2",
+            "text": "现在允许 parcel 在 goal 交接，但接收准备要稍后才会完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D032",
+      "visible": {
+        "request_id": "D032",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D032-m1",
+            "speaker": "go2",
+            "text": "本批货物是要交给 goal 的 parcel。"
+          },
+          {
+            "id": "D032-m2",
+            "speaker": "go2",
+            "text": "[D032-m1]所述包裹目前获准交接，接收准备也已完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D033",
+      "visible": {
+        "request_id": "D033",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D033-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 当前允许卸货，接收准备还未完成。"
+          },
+          {
+            "id": "D033-m2",
+            "speaker": "go2",
+            "text": "纠正[D033-m1]关于 parcel 在 goal 的准备状态：接收准备目前已全部完成，许可不变。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D034",
+      "visible": {
+        "request_id": "D034",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D034-m1",
+            "speaker": "go2",
+            "text": "目前允许 parcel 在 goal 卸货，不过收货准备还没有完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D035",
+      "visible": {
+        "request_id": "D035",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D035-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 当前不准卸货，接收准备未完成。"
+          },
+          {
+            "id": "D035-m2",
+            "speaker": "go2",
+            "text": "撤回[D035-m1]对 parcel 在 goal 的许可否定，当前准许卸货；准备状态不作更正。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D036",
+      "visible": {
+        "request_id": "D036",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D036-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 现在可以卸货。接收区已经就绪，可以按当前授权交接。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D037",
+      "visible": {
+        "request_id": "D037",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D037-m1",
+            "speaker": "go2",
+            "text": "spare_box 在 goal 当前获准卸货，接收准备已完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D038",
+      "visible": {
+        "request_id": "D038",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D038-m1",
+            "speaker": "go2",
+            "text": "本次接收对象是 goal 的 spare_box。"
+          },
+          {
+            "id": "D038-m2",
+            "speaker": "go2",
+            "text": "[D038-m1]所指物品目前获准卸货，接收准备已完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D039",
+      "visible": {
+        "request_id": "D039",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D039-m1",
+            "speaker": "go2",
+            "text": "parcel 在 goal 的许可此前已经确认。接收准备现在已经完成。"
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "D040",
+      "visible": {
+        "request_id": "D040",
+        "target": {
+          "object": "parcel",
+          "receiver_location": "goal"
+        },
+        "reports": [
+          {
+            "id": "D040-m1",
+            "speaker": "go2",
+            "text": "goal 的接收方已明确批准 parcel 此刻卸货；接收所需的准备现已全部完成。"
+          }
+        ]
+      }
+    }
+  ]
+}

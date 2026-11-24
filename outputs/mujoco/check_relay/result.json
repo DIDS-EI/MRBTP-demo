@@ -1,0 +1,134 @@
+{
+  "task": "panda_relay",
+  "title": "双 Panda 桌面接力",
+  "seed": 0,
+  "success": true,
+  "failure_reason": null,
+  "sim_time": 56.44000000002301,
+  "initial_settle_seconds": 0.6,
+  "wall_seconds": 7.309668708010577,
+  "robot_count": 2,
+  "planner": "core.btp.MRBTP / MABTP",
+  "bt_ticks": {
+    "arm0": 2792,
+    "arm1": 2792
+  },
+  "initial": [
+    "At(parcel,source)",
+    "Capable(arm0,source,handoff)",
+    "Capable(arm1,handoff,goal)",
+    "Clear(goal)",
+    "Clear(handoff)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "final": [
+    "At(parcel,goal)",
+    "Capable(arm0,source,handoff)",
+    "Capable(arm1,handoff,goal)",
+    "Clear(handoff)",
+    "Clear(source)",
+    "Free(arm0)",
+    "Free(arm1)"
+  ],
+  "metrics": {
+    "mode": "strict_actuator_contact",
+    "mujoco_version": "3.10.0",
+    "robot_gravcomp": 1.0,
+    "object_gravcomp": 0.0,
+    "object_welds": 0,
+    "execution_qpos_writes": 0,
+    "execution_qvel_writes": 0,
+    "substeps": 28220,
+    "transfers_started": 2,
+    "transfers_succeeded": 2,
+    "max_penetration": 6.787327744850024e-05,
+    "max_forbidden_penetration": 0.0,
+    "collision_counts": {},
+    "objects": {
+      "parcel": {
+        "max_speed": 0.15969831485096628,
+        "max_angular_speed": 0.17258531258090262,
+        "max_step_displacement": 0.00031939662970192385,
+        "path_length": 1.5984218859327404,
+        "max_lift": 0.1597681612827352,
+        "min_obstacle_clearance": null
+      }
+    },
+    "transfers": [
+      {
+        "robot": "arm0",
+        "object": "parcel",
+        "src": "source",
+        "dst": "handoff",
+        "started": 0.6000000000000004,
+        "dual_contact_substeps": 6477,
+        "max_dual_normal_force": [
+          1.4992995721080897,
+          2.489622589278958
+        ],
+        "max_lift": 0.15977295516153056,
+        "max_grasp_slip": 0.0008330327745860852,
+        "released_support_substeps": 3075,
+        "finished": 26.89999999999597,
+        "final_position": [
+          4.298904497945439e-05,
+          -1.2146446026377248e-05,
+          0.7429952061212042
+        ]
+      },
+      {
+        "robot": "arm1",
+        "object": "parcel",
+        "src": "handoff",
+        "dst": "goal",
+        "started": 26.91999999999596,
+        "dual_contact_substeps": 6498,
+        "max_dual_normal_force": [
+          1.9850196398820472,
+          2.0406124881512535
+        ],
+        "max_lift": 0.15971317276795494,
+        "max_grasp_slip": 0.0009103541918784244,
+        "released_support_substeps": 2848,
+        "finished": 55.44000000002179,
+        "final_position": [
+          0.4800005296183944,
+          8.74282942455069e-05,
+          0.7429952061212042
+        ]
+      }
+    ]
+  },
+  "qpos_numpy_readonly_during_execution": true,
+  "qvel_numpy_readonly_during_execution": true,
+  "limitations": [
+    "Fixed Panda arms only; old Fetch/Go2/Spot/drone tasks remain legacy kinematic demos",
+    "Explicit route capabilities; shared workcell mutual exclusion (no parallel arm motion)",
+    "Transfer is a durative pick-place-home primitive with an internal control FSM",
+    "No completeness claim for continuous control or failures outside the finite action model",
+    "Rigid-body contact model; robot gravity compensation enabled, not on objects"
+  ],
+  "code_sha256": {
+    "backends/mujoco/backend.py": "b4afd82ca9c468a557bca8d5720400b512f853dfbbf1093e6ac0cbf9c649d6b1",
+    "backends/mujoco/controller.py": "da28129c4f558bd45eeedcb3c526462331ed5bac7168dc09e0bd22d4e8d5007e",
+    "backends/mujoco/renderer.py": "cd6f2e01260971cbae78f28463ec248ebed1cf01709942d598089dd04c6f3b44",
+    "backends/mujoco/scene_builder.py": "e30d71867ad0cf83bb20b55f04ea2f48e4e9dfe23fa8ea41cfe767c473cd62f5",
+    "backends/mujoco/__init__.py": "229087743c54f02e478f18d97a67473cf25376949946803fca52e5b4f7628486",
+    "backends/mujoco/physics.py": "9aca6e8f08515b9f796b18ee90f5dfe0c620bf10c5f169af07bd65aff2d4836b",
+    "backends/mujoco/diagnose_physics.py": "90e949bb513c3c491408d8a8dcdadab7b60f18e1f3c12287eb506d1b552823ba",
+    "core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+    "core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+    "core/envs/mujoco/behavior_lib/Action/Transfer.py": "52049102c86b66ac805c322ad6f3dd234846b8aef7eb8248e4695340a886c899",
+    "core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+    "core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+    "core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+    "core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e"
+  },
+  "video": null
+}

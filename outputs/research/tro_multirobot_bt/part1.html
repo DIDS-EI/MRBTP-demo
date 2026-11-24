@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>T-RO 多机器人行为树 / 行为规划 文献调研（2026-11）</title>
+<style>
+:root{
+  --bg:#0d1117; --card:#161b22; --card2:#1c2330; --tx:#e6edf3; --mut:#8b949e;
+  --line:#30363d; --cyan:#39c5cf; --blue:#58a6ff; --amber:#e3b341;
+  --red:#f85149; --green:#3fb950; --purple:#bc8cff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 90px}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+h1{font-size:30px;line-height:1.35;margin:0 0 10px;letter-spacing:.3px}
+h2{font-size:21px;margin:52px 0 18px;padding-bottom:10px;border-bottom:1px solid var(--line);letter-spacing:.3px}
+h2 .num{color:var(--mut);font-size:14px;font-weight:500;margin-right:12px;font-variant-numeric:tabular-nums}
+h3{font-size:16px;margin:26px 0 10px;color:var(--tx)}
+p{margin:10px 0 14px}
+small,.mut{color:var(--mut)}
+.hero{background:linear-gradient(135deg,#161b22 0%,#1b2333 60%,#171d2b 100%);
+  border:1px solid var(--line);border-radius:14px;padding:30px 32px;margin-bottom:8px}
+.hero .kicker{color:var(--cyan);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:12px}
+.hero .sub{color:var(--mut);font-size:14px;margin-top:12px;line-height:1.8}
+.statbar{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 0}
+.stat{background:#11161e;border:1px solid var(--line);border-radius:9px;padding:10px 16px;min-width:126px}
+.stat b{display:block;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--mut);letter-spacing:.5px}
+.stat.c1 b{color:var(--cyan)} .stat.c2 b{color:var(--blue)}
+.stat.c3 b{color:var(--amber)} .stat.c4 b{color:var(--red)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:20px 22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.tag{display:inline-block;font-size:11px;padding:2px 9px;border-radius:20px;border:1px solid var(--line);
+  color:var(--mut);margin-right:6px;white-space:nowrap}
+.tag.tro{color:var(--cyan);border-color:#1c5b60;background:#10262a}
+.tag.ral{color:var(--purple);border-color:#4b3663;background:#22182e}
+.tag.other{color:var(--mut)}
+.tag.ea{color:var(--amber);border-color:#5c4a1b;background:#2a2314}
+.tag.bt{color:var(--blue);border-color:#254b7a;background:#132338}
+.tag.real{color:var(--green);border-color:#1d5228;background:#112417}
+.tag.gap{color:var(--red);border-color:#6b2926;background:#2a1616}
+.lead{font-size:17px;line-height:1.85;border-left:3px solid var(--cyan);padding:4px 0 4px 18px;margin:18px 0 24px}
+.kcard{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--blue);
+  border-radius:9px;padding:16px 18px}
+.kcard .no{font-size:11px;color:var(--mut);letter-spacing:1.5px}
+.kcard b.t{display:block;font-size:15px;margin:5px 0 8px;line-height:1.5}
+.kcard p{margin:0;font-size:13px;color:#c2cbd4;line-height:1.72}
+.kcard.cy{border-left-color:var(--cyan)} .kcard.am{border-left-color:var(--amber)}
+.kcard.rd{border-left-color:var(--red)} .kcard.gr{border-left-color:var(--green)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;line-height:1.65}
+th{background:#1b222c;color:#c9d4de;font-weight:600;white-space:nowrap}
+td{background:#131a22}
+tr:nth-child(even) td{background:#161d26}
+.tbl-note{font-size:12px;color:var(--mut);margin-top:-4px}
+.svgbox{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:18px;overflow-x:auto}
+svg{display:block;min-width:660px;width:100%;height:auto}
+.timeline{position:relative;padding-left:26px;margin-top:18px}
+.timeline:before{content:"";position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl{position:relative;margin-bottom:14px}
+.tl:before{content:"";position:absolute;left:-23px;top:9px;width:9px;height:9px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--blue)}
+.tl.hot:before{border-color:var(--amber)} .tl.gap:before{border-color:var(--red)}
+.tl .yr{font-variant-numeric:tabular-nums;color:var(--cyan);font-size:12px;letter-spacing:1px}
+.tl .tx{font-size:13.5px;color:#c9d4de}
+.numbox{background:#11161e;border:1px solid var(--line);border-radius:9px;padding:14px 18px;margin:12px 0;font-size:13px}
+.numbox .h{color:var(--amber);font-size:12px;letter-spacing:1px;margin-bottom:8px}
+.numbox code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#a5d6ff;font-size:12.5px}
+.calc{background:#101a1d;border-left:3px solid var(--cyan);padding:12px 16px;margin:12px 0;font-size:13.5px}
+.calc b{color:var(--cyan)}
+.warn{background:#241818;border:1px solid #5c2b28;border-radius:9px;padding:14px 18px;font-size:13px;margin:14px 0}
+.warn b{color:var(--red)}
+.ok{background:#122018;border:1px solid #265238;border-radius:9px;padding:14px 18px;font-size:13px;margin:14px 0}
+.ok b{color:var(--green)}
+.foot{margin-top:60px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.toc{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.toc a{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;color:var(--mut);background:#11161e}
+.toc a:hover{color:var(--blue);border-color:var(--blue);text-decoration:none}
+@media print{
+  :root{--bg:#fff;--card:#fff;--card2:#f6f8fa;--tx:#111;--mut:#555;--line:#ccc}
+  body{background:#fff;color:#111}
+  .hero{background:#f6f8fa} .card,.kcard,td,th,.svgbox{background:#fff}
+  th{background:#f0f2f5} tr:nth-child(even) td{background:#fafbfc}
+  a{color:#0550ae}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="hero">
+  <div class="kicker">Verified Literature Survey · IEEE Transactions on Robotics</div>
+  <h1>T-RO 上的多机器人行为树与行为规划：经典、最新与空白</h1>
+  <div class="sub">
+    面向一篇 T-RO 扩刊投稿的 related work 与新颖性定位。检索日期 2026-11-10。<br>
+    四条并行检索线 + Crossref 全量题录回源核验 + arXiv 官方 API 逐条核对；每条文献标注 venue 口径、证据 URL 与核实状态。
+  </div>
+  <div class="statbar">
+    <div class="stat c1"><b>3333</b><span>Crossref T-RO 题录（分母）</span></div>
+    <div class="stat c2"><b>4</b><span>标题含 Behavior Tree 的 T-RO 论文</span></div>
+    <div class="stat c3"><b>160</b><span>本报告的文献总表条目</span></div>
+    <div class="stat c4"><b>0</b><span>「四者同时成立」的 T-RO 论文</span></div>
+  </div>
+  <div class="toc">
+    <a href="#s1">1 结论</a><a href="#s2">2 口径</a><a href="#s3">3 核心发现</a>
+    <a href="#s4">4 领域地图</a><a href="#s5">5 时间线</a><a href="#s6">6 数值走读</a>
+    <a href="#s7">7 奠基</a><a href="#s8">8 近期 T-RO</a><a href="#s9">9 应用域</a>
+    <a href="#s10">10 开放问题</a><a href="#s11">11 引用可靠性</a><a href="#s12">12 总表</a>
+  </div>
+</div>
+
+<h2 id="s1"><span class="num">01</span>TL;DR</h2>
+<div class="lead">
+T-RO 正刊上以<strong>行为树（Behavior Tree, BT）为题</strong>的论文，在我们可核验的 2010–2026 全量题录中<strong>只有 4 篇</strong>；其中唯一明确以多机器人 BT 为题的是 <em>KT-BT</em>（39(5):4114-4130, 2023），它做的是机器人之间的知识／子树迁移与通信范围实验，<strong>不做「从任务目标自动综合多机 BT」</strong>，也不给 soundness/completeness。T-RO 上「多机器人行为规划」的论文并不少（124 条标题命中），但主线是 MILP／拍卖／层次 LTL／MARL／超图 TAMP，<strong>不用 BT 作为策略表示</strong>。因此空白不在「多机器人规划」，而在
+<strong>「BT 作为可执行策略的自动综合 + 形式化保证 + 物理多机闭环」这个交集</strong>。
+</div>
+<div class="warn">
+<b>先划清已实现 vs 只是计划。</b> 本报告里「已做实」指有物理机器人闭环且带受控统计；「半落地」指仿真闭环带定量对照，或真机但无统计；「仅概念／演示」指无闭环或无定量。据此判定：到 2026-11，<b>T-RO 上没有任何一篇论文同时满足「多机 BT 规划 + 形式化完备性 + 物理多机闭环 + 受控统计」</b>。用户自己的 MRBTP 满足前两项中的「BT 规划 + sound/complete + 受控统计」，但发表于 AAAI 2025、真机明确列为 future work，不属于 T-RO，也不满足物理闭环。
+</div>
+
+<h2 id="s2"><span class="num">02</span>口径界定：三种含义不能混着读</h2>
+<div class="grid3">
+  <div class="card" style="border-top:3px solid var(--cyan)">
+    <span class="tag tro">[TRO]</span><span class="tag ea">[TRO-EA]</span>
+    <h3>A · 严格口径：T-RO 正刊</h3>
+    <p class="mut">正式发表在 <em>IEEE Transactions on Robotics</em>、有卷(期):页码。Early Access（尚未编卷）单列 [TRO-EA]，不与正刊混算。前身 <em>IEEE Trans. on Robotics and Automation</em>（2004 前）计入经典背景但不计入「4 篇」的统计。</p>
+    <p class="mut">本报告 160 条中：正刊 96 条、Early Access 2 条。</p>
+  </div>
+  <div class="card" style="border-top:3px solid var(--purple)">
+    <span class="tag ral">[RAL]</span><span class="tag other">[OTHER]</span>
+    <h3>B · 邻近 venue：最易错标</h3>
+    <p class="mut"><em>IEEE Robotics and Automation Letters</em>（RA-L）、<em>IEEE Trans. on Automation Science and Engineering</em>（TASE）、ICRA / IROS / CASE / CCTA / ISR、AAAI / IJCAI、Autonomous Robots、arXiv 预印本。</p>
+    <p class="mut">机器人 BT 的奠基链条几乎全在这一层。「Communicating Intent as Behaviour Trees」是 ICRA 2024，IKT-BT 是 IEEE Trans. Cybernetics 2025，Co-Pick／Co-Install 是 TASE 2026——都不是 T-RO。</p>
+  </div>
+  <div class="card" style="border-top:3px solid var(--amber)">
+    <span class="tag bt">主题</span><span class="tag gap">易混</span>
+    <h3>C · 广义主题：多机器人行为规划</h3>
+    <p class="mut">MRTA／任务分配、LTL／STL 规约综合、TAMP、分布式 MARL、拍卖与 coalition、失败恢复与重规划。与 BT 交叉但不等价：<strong>用 BT 当执行框架</strong> ≠ <strong>自动综合一棵 BT 作为规划结果</strong>。</p>
+    <p class="mut">T-RO 上这一类论文很多；把它们当作「BT 论文」是本次调研最常见的理解偏差。</p>
+  </div>
+</div>
+<h3>本报告用到的严格定义</h3>
+<table>
+<tr><th style="width:150px">术语</th><th>定义</th><th>不属于的情形</th></tr>
+<tr><td>行为树论文</td><td>题名或方法核心显式使用 Behavior Tree / Behaviour Tree 作为控制或策略表示</td><td>只在相关工作里提一句 BT；用有限状态机／行为网络／任务图替代</td></tr>
+<tr><td>行为树规划</td><td>给定目标与可解释动作模型，自动<strong>生成／综合</strong> BT（BT Expansion、MRBTP 一类），并讨论 soundness / completeness</td><td>人工写死一棵 BT 再在上层做任务分配；用 BT 仅仅执行别的规划器输出的动作</td></tr>
+<tr><td>多机器人行为规划</td><td>显式为 ≥2 台机器人生成／分配高层行为序列，含异质能力或协作约束</td><td>单机双臂、单机多分支并行、纯低层轨迹／编队控制、多机定位与 SLAM</td></tr>
+<tr><td>物理多机闭环</td><td>≥2 台真实机器人在同一实验中闭环执行，有观测—决策—执行回路</td><td>硬件在环仿真、单机真机、真人参与但无第二台机器人、纯 PoC 无统计</td></tr>
+</table>
+<div class="numbox">
+<div class="h">关于「4 篇」这个数字的分母（必须写清）</div>
+数据源为 Crossref REST API <code>/journals/1552-3098/works</code>（ISSN 1552-3098 = IEEE Transactions on Robotics），
+抓取范围 <code>2010-01-01 ~ 2026-11-10</code>，按 DOI 去重后 <b>3333 条</b>题录。在其中做<b>标题正串匹配</b>
+<code>behaviou?r tree(s)</code>，命中 <b>4 条</b>（4/3333 ≈ 0.12%）；标题同时命中「多机器人类词」与「规划／协同类词」的有 <b>124 条</b>（≈3.7%）；2024 年及以后含多机器人／规划关键词的题录 <b>206 条</b>。
+<br><span class="mut">分母的边界：①只含已注册 DOI 的题录，未注册 DOI 的 Early Access 可能缺失；②不含 2004–2009 年卷；③标题匹配会漏掉题名不用 behavior tree 字样、但正文确实用 BT 的论文。因此「4 篇」是<strong>题名含 BT 的 T-RO 论文数</strong>，不是「T-RO 上所有涉及 BT 的论文总数」。同理 124 条是题名命中数，不是主题论文总数。</span>
+</div>
+
+<h2 id="s3"><span class="num">03</span>六条核心结论</h2>
+<div class="grid2">
+  <div class="kcard cy"><div class="no">01 / 结构性事实</div><b class="t">T-RO 正刊的 BT 论文是「四篇定律」</b>
+    <p>2017 Colledanchise &amp; Ögren（33(2):372-389，混合系统形式化）、2022 Handling Concurrency（38(4):2557-2576，单机并发）、2023 Pezzato（39(2):1050-1069，主动推理 + BT，单机）、2023 KT-BT（39(5):4114-4130，多机知识迁移）。四篇均由 Crossref DOI 题录一手确认。</p></div>
+  <div class="kcard"><div class="no">02 / 唯一多机 BT 论文</div><b class="t">KT-BT 是「共享知识」，不是「综合规划」</b>
+    <p>query-response-update + stringBT，在 40 台 Unity 仿真中研究知识同质性与通信范围（100–1000 units）；给的是知识同质性分析，不是任务规划完备性。作者把真机明确列为 future work。它是对位「意图／知识共享」最该引的 T-RO 论文，但不能据此说 T-RO 已有「多机 BT 规划」。</p></div>
+  <div class="kcard am"><div class="no">03 / 真机的分布</div><b class="t">BT 类 T-RO 论文的真机实验全是单机</b>
+    <p>Handling Concurrency 用 iCub 与 Panda（单机多分支并发）；Pezzato 在真实零售环境验证单机移动操作臂。反倒是 T-RO 上有物理多机闭环的论文（R-FAC、PushingBots、Cooperative Geometry-Aware、Long-Horizon Rearrangement、Energy-aware information gathering）几乎都不用 BT。</p></div>
+  <div class="kcard"><div class="no">04 / 数量级对比</div><b class="t">T-RO 的多机器人规划主线不用 BT</b>
+    <p>124 条题名命中的机制类论文以 MILP／拍卖、层次 LTL、MARL、超图 TAMP 为主。2025–2026 代表：Heterogeneous MRTA（41:6494-6513）、Simultaneous TAP under H-LTL（41:5040-5059）、R-FAC（41:3385-3401）、Large-Scale HRL Task Planning（42:2146-2165）、Lazy-DaSH（42:3198-3214）、DynaHMRC（EA）。</p></div>
+  <div class="kcard rd"><div class="no">05 / 空白的精确位置</div><b class="t">四者交集为空</b>
+    <p>「多机 BT 自动综合」＋「soundness/completeness」＋「物理多机闭环」＋「受控统计」在 T-RO 上没有一篇同时成立。MRBTP 占第一、第二与第四项（AAAI 2025，纯仿真）；KT-BT 占第一项的近邻与第四项（T-RO 2023，纯仿真）。这个交集才是扩刊可站的位置，而不是笼统的「多机器人规划」。</p></div>
+  <div class="kcard gr"><div class="no">06 / 引用卫生</div><b class="t">最常见的错标是 venue，不是年份</b>
+    <p>arXiv Comments 里写「submitted to T-RO」「2nd round review at T-RO」不等于正刊；RA-L、TASE、ICRA、IROS、IEEE Trans. Cybernetics 被反复误写成 T-RO。arXiv:2301.08038 至今仍在审、arXiv:2405.16137 只是投稿；详见第 11 章的已纠正清单。</p></div>
+</div>
+
+<h2 id="s4"><span class="num">04</span>领域地图：T-RO 上「BT × 验证强度」的空位</h2>
+<p class="mut">横轴是策略表示，纵轴是验证强度。实线框为 T-RO 正刊，虚线框为其他 venue。红色虚线区域是四者交集为空的空白带。</p>
+<div class="svgbox">
+<svg viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system,PingFang SC,Microsoft YaHei,sans-serif">
+  <rect x="0" y="0" width="900" height="470" fill="#161b22"/>
+  <!-- axes -->
+  <line x1="90" y1="410" x2="860" y2="410" stroke="#8b949e" stroke-width="1.5"/>
+  <line x1="90" y1="410" x2="90" y2="40" stroke="#8b949e" stroke-width="1.5"/>
+  <text x="472" y="447" fill="#8b949e" font-size="12" text-anchor="middle">策略表示 →　行为树（BT）　　　　　　　　　｜　　　　　　　　　其它：MILP / LTL / MARL / 超图 TAMP</text>
+  <text x="24" y="235" fill="#8b949e" font-size="12" transform="rotate(-90 24 235)" text-anchor="middle">验证强度 →</text>
+  <text x="104" y="60" fill="#8b949e" font-size="11">物理多机闭环 + 受控统计</text>
+  <text x="104" y="195" fill="#8b949e" font-size="11">多机仿真 + 定量对照</text>
+  <text x="104" y="330" fill="#8b949e" font-size="11">单机真机 / 理论分析</text>
+  <line x1="90" y1="160" x2="860" y2="160" stroke="#30363d" stroke-dasharray="4 5"/>
+  <line x1="90" y1="290" x2="860" y2="290" stroke="#30363d" stroke-dasharray="4 5"/>
+  <line x1="450" y1="410" x2="450" y2="40" stroke="#30363d" stroke-dasharray="4 5"/>
+  <!-- empty gap -->
+  <rect x="128" y="48" width="300" height="104" rx="9" fill="#2a1616" fill-opacity=".55" stroke="#f85149" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text x="278" y="88" fill="#f85149" font-size="13" text-anchor="middle" font-weight="600">空白区：无 T-RO 论文</text>
+  <text x="278" y="110" fill="#f8a9a4" font-size="11.5" text-anchor="middle">多机 BT 规划 + 形式化保证</text>
+  <text x="278" y="128" fill="#f8a9a4" font-size="11.5" text-anchor="middle">+ 物理多机闭环 + 受控统计</text>
+  <!-- TRO BT nodes -->
+  <g stroke="#39c5cf" fill="#10262a" stroke-width="1.6">
+    <rect x="118" y="322" width="176" height="52" rx="7"/>
+    <rect x="118" y="252" width="176" height="52" rx="7"/>
+    <rect x="118" y="182" width="176" height="52" rx="7"/>
+  </g>
+  <text x="206" y="340" fill="#e6edf3" font-size="11" text-anchor="middle">Colledanchise &amp; Ögren 2017</text>
+  <text x="206" y="357" fill="#8b949e" font-size="10" text-anchor="middle">33(2) · BT 理论 / 单机</text>
+  <text x="206" y="270" fill="#e6edf3" font-size="11" text-anchor="middle">Handling Concurrency 2022</text>
+  <text x="206" y="287" fill="#8b949e" font-size="10" text-anchor="middle">38(4) · 单机真机并发</text>
+  <text x="206" y="200" fill="#e6edf3" font-size="11" text-anchor="middle">Pezzato 2023</text>
+  <text x="206" y="217" fill="#8b949e" font-size="10" text-anchor="middle">39(2) · 主动推理 / 单机真机</text>
+  <!-- KT-BT -->
+  <rect x="306" y="176" width="152" height="60" rx="7" fill="#132338" stroke="#58a6ff" stroke-width="1.8"/>
+  <text x="382" y="196" fill="#e6edf3" font-size="11" text-anchor="middle">KT-BT 2023</text>
+  <text x="382" y="212" fill="#8b949e" font-size="10" text-anchor="middle">39(5) · 40 台仿真</text>
+  <text x="382" y="228" fill="#58a6ff" font-size="10" text-anchor="middle">唯一多机 BT 正刊</text>
+  <!-- MRBTP (other venue, dashed) -->
+  <rect x="306" y="238" width="152" height="54" rx="7" fill="#22182e" stroke="#bc8cff" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <text x="382" y="257" fill="#e6edf3" font-size="11" text-anchor="middle">MRBTP 2025（AAAI）</text>
+  <text x="382" y="273" fill="#bc8cff" font-size="10" text-anchor="middle">多机 BT 规划 + 完备性</text>
+  <text x="382" y="287" fill="#8b949e" font-size="9.5" text-anchor="middle">纯仿真 · 非 T-RO</text>
+  <!-- other-venue BT cluster -->
+  <rect x="118" y="90" width="176" height="48" rx="7" fill="#22182e" stroke="#bc8cff" stroke-dasharray="6 4"/>
+  <text x="206" y="108" fill="#e6edf3" font-size="10.5" text-anchor="middle">ISR 2016 / CASE 2023</text>
+  <text x="206" y="125" fill="#bc8cff" font-size="10" text-anchor="middle">多机 BT（会议，无统计闭环）</text>
+  <!-- right side TRO non-BT -->
+  <g fill="#16202b" stroke="#e3b341" stroke-width="1.4">
+    <rect x="500" y="58" width="158" height="54" rx="7"/>
+    <rect x="676" y="58" width="158" height="54" rx="7"/>
+    <rect x="500" y="182" width="158" height="54" rx="7"/>
+    <rect x="676" y="182" width="158" height="54" rx="7"/>
+    <rect x="500" y="310" width="158" height="54" rx="7"/>
+  </g>
+  <text x="579" y="77" fill="#e6edf3" font-size="10.5" text-anchor="middle">R-FAC 2025 · 41:3385</text>
+  <text x="579" y="94" fill="#e3b341" font-size="10" text-anchor="middle">MARL + 真机 PoC</text>
+  <text x="755" y="77" fill="#e6edf3" font-size="10.5" text-anchor="middle">PushingBots 2026 · 42:579</text>
+  <text x="755" y="94" fill="#e3b341" font-size="10" text-anchor="middle">组合优化 + hardware</text>
+  <text x="579" y="201" fill="#e6edf3" font-size="10.5" text-anchor="middle">H-LTL STAP 2025</text>
+  <text x="579" y="218" fill="#8b949e" font-size="10" text-anchor="middle">41:5040 · 仿真完备性</text>
+  <text x="755" y="201" fill="#e6edf3" font-size="10.5" text-anchor="middle">Hetero. MRTA 2025</text>
+  <text x="755" y="218" fill="#8b949e" font-size="10" text-anchor="middle">41:6494 · MILP 仿真</text>
+  <text x="579" y="329" fill="#e6edf3" font-size="10.5" text-anchor="middle">Neurosymbolic LTL 2024</text>
+  <text x="579" y="346" fill="#8b949e" font-size="10" text-anchor="middle">40:2749 · 单机真机</text>
+  <!-- legend -->
+  <g font-size="10.5">
+    <rect x="500" y="388" width="14" height="10" fill="#10262a" stroke="#39c5cf"/>
+    <text x="520" y="397" fill="#8b949e">实线 = T-RO 正刊</text>
+    <rect x="640" y="388" width="14" height="10" fill="#22182e" stroke="#bc8cff" stroke-dasharray="4 3"/>
+    <text x="660" y="397" fill="#8b949e">虚线 = 其它 venue</text>
+    <rect x="778" y="388" width="14" height="10" fill="#2a1616" stroke="#f85149"/>
+    <text x="798" y="397" fill="#8b949e">红 = 空白</text>
+  </g>
+</svg>
+</div>
+<p class="tbl-note">图注：位置依据题录与摘要判定，非精确量化坐标；「真机」栏的口径见第 2 章。「PushingBots」DOI 年份 2025、编入 2026 卷 42，属跨年编卷，需按 IEEE Xplore 正式页复核。</p>
+
+<h2 id="s5"><span class="num">05</span>时间线：BT 从会议走向 T-RO，规划主线另起一支</h2>
+<div class="timeline">
+  <div class="tl"><div class="yr">2014 · ICRA / ISR</div><div class="tx">Marzinotto 等给出 BT 统一形式化；Colledanchise 等提出 blended reactive planning。<span class="mut">奠基全在会议，不在 T-RO。</span></div></div>
+  <div class="tl"><div class="yr">2016 · ISR</div><div class="tx"><em>The Advantages of Using Behavior Trees in Multi-Robot Systems</em>：首次明确把单机 BT 扩到多机器人，用 fallback 与冗余做容错；与 arXiv:1502.02960 是同一工作的会议版／预印本。</div></div>
+  <div class="tl hot"><div class="yr">2017 · T-RO 33(2)</div><div class="tx">Colledanchise &amp; Ögren：证明 BT 泛化顺序行为组合、包容架构与决策树。<span class="tag tro">T-RO 第 1 篇 BT</span></div></div>
+  <div class="tl"><div class="yr">2021 · AAAI</div><div class="tx">BT Expansion：STRIPS 式动作模型自动综合单机 BT，给出 soundness / completeness —— MRBTP 的直接前身。</div></div>
+  <div class="tl hot"><div class="yr">2022 · T-RO 38(4)</div><div class="tx">Handling Concurrency in Behavior Trees（Colledanchise &amp; Natale）：Concurrent BT 与同步 decorator，单机 iCub / Panda 验证。<span class="tag tro">T-RO 第 2 篇</span></div></div>
+  <div class="tl hot"><div class="yr">2023 · T-RO 39(2) / 39(5)</div><div class="tx">Pezzato 主动推理 + BT（单机真机零售环境）；<strong>KT-BT</strong> 多机 BT 知识迁移（40 台仿真、通信范围实验）。<span class="tag tro">T-RO 第 3、4 篇</span> 同年 CASE 2023 的 Distributed BT、CCTA 2023 的拍卖 + BT 均在会议。</div></div>
+  <div class="tl"><div class="yr">2024 · ICRA / 预印本</div><div class="tx">Heppner 等 BT 能力建模 + 运行时拍卖动态 MRTA；<em>Communicating Intent as Behaviour Trees</em>（ICRA 2024，与意图共享最像但非 T-RO）；LLM-as-BT-Planner、IIBT 类部分可观测 BT 预印本出现。</div></div>
+  <div class="tl hot"><div class="yr">2025 · AAAI + T-RO 卷 41</div><div class="tx"><strong>MRBTP</strong>（AAAI 2025 Oral）：跨树扩展 + 意图共享 + LLM 子树预规划，sound/complete，纯仿真。T-RO 同年的主线是 <em>H-LTL 同步分配与规划</em>（41:5040）、<em>异质长时 MRTA</em>（41:6494）、<em>R-FAC 韧性搜索</em>（41:3385）。</div></div>
+  <div class="tl gap"><div class="yr">2026 · T-RO 卷 42 / Early Access</div><div class="tx">Lazy-DaSH（42:3198 超图 TAMP）、大规模分层 MARL 任务规划（42:2146）、4CNet 扩散模型探索（42:1371）、DynaHMRC（LLM 异质多机协作，Early Access）、Cooperative Geometry-Aware（EA，异构协同避碰）。<span class="mut">BT 仍不是主线表示。</span></div></div>
+</div>
+
+<h2 id="s6"><span class="num">06</span>数值走读：把三组数字代入算到底</h2>
+<p class="mut">三组对照叠加：①期刊级分母（决定「有没有人做」）；②方法级对照表（决定「差在哪、机理是什么」）；③规模与通信代价（决定「能声称什么、不能声称什么」）。所有数字标注来源等级。</p>
+
+<div class="numbox">
+<div class="h">组 ①　期刊级分母 · 一手 Crossref 题录（可复算）</div>
+<code>3333</code> 条 T-RO 题录（2010–2026，DOI 去重）→ 题名含 <code>behaviou?r tree</code> 的 <code>4</code> 条 → <b>4 / 3333 = 0.120%</b>。
+<br>题名同时含多机词 + 规划词的 <code>124</code> 条 → <b>124 / 3333 = 3.72%</b>；二者之比约 <b>31 : 1</b>。
+<br>2024 年及以后含多机／规划关键词的题录 <code>206</code> 条，占全部 3333 条的 <b>6.18%</b>。
+<br><span class="mut">能支撑的判断：BT 在 T-RO 是稀有表示，但「多机器人规划」是稳定活跃的主题。因此「T-RO 上没人做多机器人规划」是错的；「T-RO 上没人做多机器人 BT 规划」才接近事实，且要加上「自动综合 + 形式化保证」的限定。分母边界见第 2 章，不能把 4/3333 读成「T-RO 只有 4 篇论文用到 BT」。</span>
+</div>
+
+<div class="numbox">
+<div class="h">组 ②　方法级对照 · MRBTP Table 1（一手 arXiv HTML v1，仓库管理场景）</div>
+<code>4 robots · 500 trials 平均 · α = 动作空间冗余比例（α=1 完全异质，α=0 完全同质）</code>
+<table style="margin:10px 0 4px">
+<tr><th>方法</th><th>α = 1（完全异质）</th><th>α ≈ 0.5</th><th>α = 0（完全同质）</th></tr>
+<tr><td>BT-Expansion（单机 BT 规划基线）</td><td>SR 100%</td><td>SR 12.4%</td><td><strong style="color:var(--red)">SR 4.6%</strong></td></tr>
+<tr><td>MRBTP（跨树扩展 + 意图共享）</td><td>SR 100%</td><td>SR 100%</td><td><strong style="color:var(--green)">SR 100%</strong></td></tr>
+</table>
+<span class="mut">SR = 考虑动作失败概率后成功完成任务的百分比。来源：<code>https://arxiv.org/html/2502.18072v1</code> Table 1，一手；HTML 表格线性化后 TS/RS 列对齐有歧义，需回看 AAAI 正式 PDF 复核，本报告只取 SR 列。</span>
+</div>
+<div class="calc">
+<b>代入算一次：</b>在 α=0（所有机器人动作空间完全相同）时，BT-Expansion 为每台机器人独立回链生成 BT，
+同一目标条件会被多台机器人的动作反复展开，却<strong>没有跨树的 fallback／备份结构与意图共享</strong>；
+冗余动作互相抢占、阻塞，成功率掉到 4.6%。换算成 500 trials：约 <b>23 次成功 / 500 次</b>。
+MRBTP 的跨树扩展把「谁能做这个动作」变成跨树的支持分支，意图共享避免重复执行，成功率 100%，
+即 <b>500 / 500</b>，差 <b>95.4 个百分点、约 21.7 倍</b>。
+<br><b>机理落点：</b>差距不是来自更强的搜索或更大的模型，而是来自<strong>把「动作空间重叠」从冲突源变成冗余备份</strong>——这正是跨树依赖需要被显式表示的原因。
+<br><b>边界：</b>这是 MiniGrid 多机改造的纯符号仿真，动作是离散宏动作；不能据此推断物理执行、通信时延或长时动作中断下的行为。
+</div>
+
+<div class="numbox">
+<div class="h">组 ③　规模与通信代价 · KT-BT（一手，T-RO 39(5):4114-4130, 2023 的 arXiv HTML 全文表格）</div>
+<code>固定 40 台机器人 · 20 trials 平均 · 50000 iterations · 目标组合 (25,25,25,25) · 通信范围 100/200/500/800/1000 units</code>
+<br>Fig. 12 图注：<code>Average percentage of targets collected over time over 20 trials</code>；
+Fig. 13 图注：<code>Efficiency of collecting 99% of targets averaged over 20 trials</code>。
+<br>定性结果（一手）：KT-BT 组<strong>初期落后</strong>于 BL2 基线，因为 query-response 过程引入延迟；后期反超。通信范围从 100 增到 1000 时，目标回收率逐步逼近 BL1（通信范围越小 query loss 越高）。
+</div>
+<div class="calc">
+<b>这三组数字合起来否定了两类 related work 说法：</b>
+<br>① 不能写「T-RO 上多机 BT 缺乏定量评估」——KT-BT 已有 40 台、20 trials、50000 iterations 的受控仿真统计；
+<br>② 不能写「首次考虑意图共享的通信开销」——KT-BT 把通信范围当核心自变量（100→1000）并统计 query loss。
+<br><b>仍然可以写的是：</b>T-RO 上尚缺「从任务目标自动综合多机 BT 并证明 soundness/completeness」，
+以及「BT 规划在物理多机闭环上的验证」。另外，KT-BT 正式排版版 Table VI 标题为 <em>RESULTS OF THE SCALABILITY EXPERIMENTS</em>，与 arXiv HTML 版 Table VI（通信范围）<strong>编号不一致</strong>；二手 PDF 摘录里的迭代次数（17620 / 10480 / 9560 / 8070 / 7500）标「二手解析 · 待核实」，引用前须回看 IEEE Xplore 正式 PDF，禁止照抄表号。
+</div>

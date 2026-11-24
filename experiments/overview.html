@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>experiments 总览 · 两个机器人实验工程</title>
+<style>
+:root{color-scheme:dark;--bg:#101821;--card:#192733;--line:#334957;--text:#e7eff5;--muted:#a1b4c0;--accent:#78d7c4;--amber:#e5b86c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 -apple-system,"PingFang SC",sans-serif}
+main{max-width:1180px;margin:auto;padding:46px 24px}
+h1{font-size:38px;margin:0 0 6px}
+h2{font-size:25px;margin:38px 0 12px;border-left:5px solid var(--accent);padding-left:12px}
+h3{font-size:19px;margin:26px 0 8px}
+p,li{color:var(--muted)}
+a{color:var(--accent)}
+small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#16232d;color:var(--text)}
+td code,li code,p code{color:#9cd7c9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin:20px 0}
+.notice{border-left:4px solid var(--amber);background:#24313b;padding:16px;border-radius:8px}
+pre{background:#0d1821;padding:15px;border-radius:8px;overflow:auto;font:12.5px/1.6 ui-monospace,monospace;color:#cfe3ea}
+.badge{display:inline-block;background:#237968;color:#fff;border-radius:6px;padding:2px 9px;font-size:12px;margin-left:8px}
+.badge.old{background:#4a5b68}
+@media(max-width:720px){main{padding:24px 12px}h1{font-size:28px}table{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<small>MUJOCO MULTI-ROBOT EXPERIMENTS / OVERVIEW</small>
+<h1>experiments 总览：两个独立机器人实验工程</h1>
+<p>本目录下是两个互不影响、各自带源码/场景/结果页/视频的 MuJoCo 多机器人工程。当前对外展示的是 <b>restaurant_og_v2</b>。</p>
+
+<div class="notice"><b>两个工程</b>
+<ul>
+<li><b>restaurant_v1</b><span class="badge old">早期草案</span>：自建 8 桌餐厅模型，中央工作单元 + 三个送餐任务（182.36 / 147.28 / 92.12 仿真秒，8/8 专项测试通过）。只有餐厅，没有家庭花园与 R1 Pro。结果页：<code>restaurant_v1/outputs/index.html</code></li>
+<li><b>restaurant_og_v2</b><span class="badge">当前正式版</span>：真实 OG 素材（restaurant_brunch 餐厅 + rs_garden 家庭花园），结果页共 8 个项目卡片。结果页：<code>restaurant_og_v2/outputs/index.html</code></li>
+</ul>
+</div>
+
+<h2>一、restaurant_og_v2 结果页的 8 个项目</h2>
+<table>
+<tr><th>#</th><th>项目</th><th>视频位置</th><th>运动 / 操作控制代码</th></tr>
+<tr><td>01</td><td>双 Fetch + Go2 分区送餐</td><td><code>outputs/og_fetch_go2/video.mp4</code></td><td><code>runtime.py</code> 调度 + <code>baseline/backends/mujoco_hetero/fetch.py</code>（FetchController，差速轮/导航/IK）与 <code>legged.py</code>（LeggedController，四足慢爬）</td></tr>
+<tr><td>02</td><td>三臂 Franka 分站备餐接力</td><td><code>outputs/og_triple_franka/video.mp4</code></td><td><code>baseline/backends/mujoco/controller.py</code>（PandaController，固定臂 IK + 夹爪）</td></tr>
+<tr><td>03</td><td>Spot 越 3cm 门槛 + Fetch 卸货</td><td><code>outputs/og_spot_fetch/video.mp4</code></td><td><code>legged.py</code>（Spot 四足）+ <code>fetch.py</code></td></tr>
+<tr><td>04</td><td>双 Fetch + X2 物流分拣配送</td><td><code>outputs/og_fetch_x2/video.mp4</code></td><td><code>drone.py</code>（DroneController，四旋翼）+ <code>fetch.py</code></td></tr>
+<tr><td>05</td><td>R1 Pro 全向底座＋双臂抓起、搬运、放下</td><td><code>r1pro_demo/video.mp4</code></td><td><code>r1pro_demo/run_demo.py</code>（least_squares 双臂 IK + 位置伺服，唯一 mj_step 时钟）</td></tr>
+<tr><td>06</td><td>Spot 提杆送到屋门，R1 前向导航接力入客厅</td><td><code>home_r1_spot/armed_delivery/video.mp4</code></td><td><code>home_r1_spot/armed_delivery.py</code> 调度；<code>spot_mobile_controller.py</code>（原机械臂 IK + 单旋转夹爪 + 转向/朝向行走）与 <code>r1_mobile_controller.py</code>（先转向再沿机身朝向前进 + 双臂 IK + 夹爪）</td></tr>
+<tr><td>SPOT 卡</td><td>原夹爪 Spot：抓杆、持物前进与转向、放桌</td><td><code>home_r1_spot/spot_controller_test/video.mp4</code></td><td><code>spot_mobile_controller.py</code> + <code>test_spot_mobile_controller.py</code></td></tr>
+<tr><td>R1 卡</td><td>R1 Pro：朝向导航、转弯持物与双指放置</td><td><code>home_r1_spot/r1_handle_test/video.mp4</code></td><td><code>r1_mobile_controller.py</code> + <code>test_r1_handle.py</code>、<code>test_r1_mobile_controller.py</code></td></tr>
+</table>
+<p>页面底部还有一段非卡片说明：<code>og_dual_franka</code>（双臂 Franka）仅编译场景与每机动作模型，未在 OG 场景重复执行物理，产物在 <code>outputs/og_dual_franka/</code>。</p>
+
+<h2>二、目录结构</h2>
+<div class="notice"><b>v2 新开发入口已统一分层：</b><code>robots/</code>（模型与六类控制器）、<code>scenes/</code>（场景）、<code>planning/</code>（路径）、<code>sim/</code>（唯一物理时钟）、<code>tasks/</code>（六任务）、<code>demos/</code>（两控制器验证）、<code>rendering/</code>、<code>reports/</code>、<code>tests/</code>。<p><a href="restaurant_og_v2/outputs/architecture.html">打开新架构与运行入口导览</a> · <a href="restaurant_og_v2/README.md">查看当前 README</a></p>下方旧目录和视频代码映射保留用于历史证据溯源，原成果页不变，新运行只写 <code>outputs/reorganized/</code>。</div>
+<h3>restaurant_og_v2（原视频对应的保留目录）</h3>
+<pre>restaurant_og_v2/
+├── report.py                 # 生成 outputs/index.html（全部卡片）
+├── armed_report.py           # 注入两套独立控制器卡、替换 06 卡、生成 armed_controllers.html
+├── runtime.py                # 四个餐厅任务的物理执行入口
+├── build.py                  # MJCF 编译、OG 素材导入、静态检查
+├── concurrent_world.py       # 多机共享同一 MuJoCo 时钟
+├── navigation.py             # 静态碰撞几何 A*（餐厅与家庭共用）
+├── interfaces.py / og_assets.py / behavior_lib/ / scenes/tasks.json
+├── baseline/backends/mujoco_hetero/
+│   ├── fetch.py              # FetchController（差速轮 + 臂 IK）
+│   ├── legged.py             # LeggedController（Go2 / Spot 四足）
+│   ├── drone.py              # DroneController（X2 旋翼）
+│   └── world.py / backend.py / scene.py / test_*.py
+├── r1pro_demo/               # 05：run_demo.py、build_scene.py、render_scene.py、r1pro_scene.xml
+├── home_r1_spot/             # 06 及两套独立控制器
+│   ├── armed_delivery.py / armed_delivery_scene.py
+│   ├── spot_mobile_controller.py / r1_mobile_controller.py
+│   ├── render_armed_delivery.py / render_doorstep.py / render_expanded.py
+│   ├── test_spot_mobile_controller.py / test_r1_mobile_controller.py
+│   ├── test_r1_handle.py / test_r1_garden_relay.py / test_doorstep.py / test_expanded.py
+│   ├── armed_delivery/       # 06 正式产物（scene.xml、result.json、trajectory.npz、bt_trace.json、video.mp4）
+│   ├── spot_controller_test/ # SPOT 卡产物
+│   ├── r1_handle_test/       # R1 卡产物
+│   ├── r1_controller_test/   # R1 导航回归产物
+│   ├── doorstep/             # 历史版（推杆 + 升降台），不在结果页
+│   └── expanded/             # 更早期家庭双机会合基线
+└── outputs/
+    ├── index.html            # 主结果页
+    ├── armed_controllers.html# 两套独立控制器演示入口
+    └── og_fetch_go2/ og_triple_franka/ og_spot_fetch/ og_fetch_x2/ og_dual_franka/</pre>
+
+<h3>restaurant_v1（早期草案）</h3>
+<pre>restaurant_v1/
+├── baseline/                 # 代码与配置快照（core 规划器、behavior_lib）
+├── scenes/restaurant.json    # 8 桌餐厅布局、三个任务、相机
+├── interfaces.py             # 观测/运动/行为树/安全门槛协议
+├── build.py                  # MJCF 编译 + 符号规划 + 静态渲染
+├── runtime.py                # 真实物理 + 每机 BT 执行（run(task_id)）
+├── render.py                 # 只读回放已验证轨迹
+├── test_suite.py             # 8 项餐厅专项测试
+├── report.py                 # 生成 outputs/index.html
+├── COPY_MANIFEST.json        # 白名单、源路径与 SHA256
+└── outputs/
+    ├── index.html
+    ├── restaurant_go2_service/    video.mp4 → legged.py + fetch.py
+    ├── restaurant_spot_return/    video.mp4 → legged.py + fetch.py
+    └── restaurant_drone_service/  video.mp4 → drone.py  + fetch.py</pre>
+
+<h2>三、视频索引与"跑的是哪份控制代码"</h2>
+<table>
+<tr><th>视频</th><th>大小</th><th>对应的运动控制代码</th></tr>
+<tr><td><code>restaurant_og_v2/outputs/og_fetch_go2/video.mp4</code></td><td>28M</td><td>fetch.py + legged.py</td></tr>
+<tr><td><code>restaurant_og_v2/outputs/og_triple_franka/video.mp4</code></td><td>16M</td><td>fetch.py（固定臂）</td></tr>
+<tr><td><code>restaurant_og_v2/outputs/og_spot_fetch/video.mp4</code></td><td>100M</td><td>legged.py + fetch.py</td></tr>
+<tr><td><code>restaurant_og_v2/outputs/og_fetch_x2/video.mp4</code></td><td>35M</td><td>drone.py + fetch.py</td></tr>
+<tr><td><code>restaurant_og_v2/r1pro_demo/video.mp4</code></td><td>1.8M</td><td>r1pro_demo/run_demo.py</td></tr>
+<tr><td><code>restaurant_og_v2/home_r1_spot/armed_delivery/video.mp4</code></td><td>282M</td><td>spot_mobile_controller.py + r1_mobile_controller.py</td></tr>
+<tr><td><code>restaurant_og_v2/home_r1_spot/spot_controller_test/video.mp4</code></td><td>13M</td><td>spot_mobile_controller.py</td></tr>
+<tr><td><code>restaurant_og_v2/home_r1_spot/r1_handle_test/video.mp4</code></td><td>5.8M</td><td>r1_mobile_controller.py</td></tr>
+<tr><td><code>restaurant_v1/outputs/restaurant_go2_service/video.mp4</code></td><td>23M</td><td>v1 fetch.py + legged.py</td></tr>
+<tr><td><code>restaurant_v1/outputs/restaurant_spot_return/video.mp4</code></td><td>30M</td><td>v1 legged.py + fetch.py</td></tr>
+<tr><td><code>restaurant_v1/outputs/restaurant_drone_service/video.mp4</code></td><td>17M</td><td>v1 drone.py + fetch.py</td></tr>
+</table>
+<p>所有视频都是<b>只读回放已验证轨迹</b>：渲染脚本只恢复记录的 <code>qpos/qvel/ctrl</code> 做前向计算，不重跑控制器、不推进物理。每个产物目录里的 <code>video_metadata.json</code> 绑定了场景/结果/轨迹/视频的 SHA256。</p>
+
+<h2>四、复现命令</h2>
+<pre>PY=/Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python
+
+# v2 四个餐厅任务
+ROOT=.../restaurant_og_v2
+$PY -B "$ROOT/runtime.py" --task og_fetch_go2
+$PY -B "$ROOT/render.py" --task og_fetch_go2 --video
+
+# v2 05
+$PY -B "$ROOT/r1pro_demo/run_demo.py" --seconds 23
+
+# v2 06 与两套控制器
+$PY -B "$ROOT/home_r1_spot/armed_delivery.py" --seconds 4300
+$PY -B "$ROOT/home_r1_spot/render_armed_delivery.py" --source relay
+$PY -B "$ROOT/home_r1_spot/test_spot_mobile_controller.py"
+$PY -B "$ROOT/home_r1_spot/test_r1_handle.py"
+
+# 生成页面
+$PY -B "$ROOT/report.py"
+
+# v1
+ROOT=.../restaurant_v1
+$PY -B $ROOT/runtime.py --all
+$PY -B $ROOT/render.py --task restaurant_go2_service --video
+$PY -B $ROOT/report.py</pre>
+
+<h2>五、边界说明</h2>
+<div class="notice">
+<ul>
+<li>移动底盘多为位置伺服或差速轮/四足近似，不是原厂轮系或整机动力学验证。</li>
+<li>场景碰撞大量来自原 OG 视觉 mesh 的测量代理，不是逐件精确碰撞。</li>
+<li>v2 的 06 与两套控制器卡是真实接触夹持：无吸附、无焊接、无运行期物体位姿改写。历史 <code>home_r1_spot/doorstep/</code> 版本使用改装推杆与门口升降台，已不在结果页展示。</li>
+<li>结果页只发布通过物理验收与哈希校验的产物；源码或场景变动后需重跑物理并重新生成视频。</li>
+</ul>
+</div>
+
+<p><a href="restaurant_og_v2/outputs/index.html">打开 v2 结果页</a> · <a href="restaurant_og_v2/outputs/armed_controllers.html">打开独立控制器演示页</a> · <a href="restaurant_v1/outputs/index.html">打开 v1 结果页</a></p>
+</main>
+</body>
+</html>

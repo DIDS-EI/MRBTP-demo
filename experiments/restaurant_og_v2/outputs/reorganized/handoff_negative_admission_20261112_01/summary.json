@@ -1,0 +1,44 @@
+{
+  "results": [
+    {
+      "case": "withdrawal",
+      "negative_passed": true,
+      "no_unload_start": true,
+      "negative_cause_samples": 61,
+      "model_attempts": 1,
+      "errors": [],
+      "failure_reason": null
+    },
+    {
+      "case": "expiry",
+      "negative_passed": true,
+      "no_unload_start": true,
+      "negative_cause_samples": 62,
+      "model_attempts": 1,
+      "errors": [],
+      "failure_reason": null
+    },
+    {
+      "case": "physical_departure",
+      "negative_passed": true,
+      "no_unload_start": true,
+      "negative_cause_samples": 52,
+      "model_attempts": 1,
+      "errors": [],
+      "failure_reason": null
+    }
+  ],
+  "model_attempts": 3,
+  "all_negative_controls_passed": true,
+  "frozen_sources_history_unchanged": true,
+  "result_sha256": {
+    "withdrawal": "180f69557c231319123063bec12b972c9063d569b68c32dd29c1a0d9a20dac3a",
+    "expiry": "43f9793a357a78aa2b61e930b9bd1009ee379c67cd74740c47ea2f2a1419272e",
+    "physical_departure": "d9c7e90829a7e2d4a2b2318d99dcbd3d25502d7067f018e2fa4983075a154583"
+  },
+  "limits": [
+    "Three controlled single trials, not population safety evaluation.",
+    "Fast returns before expiry or departure count as unsuccessful coverage, not delayed artificially.",
+    "Old/new report binding failure is not a new model interpretation of the withdrawal."
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "audit": "passed",
+  "model_attempts": 3,
+  "controls": [
+    {
+      "case": "withdrawal",
+      "negative_passed": true,
+      "no_unload_start": true,
+      "status": "valid",
+      "reason": null,
+      "api_wall_seconds": 31.29856874991674,
+      "simulation_advanced_seconds": 46.260000000220884,
+      "causal_samples_verified": 61,
+      "errors": [],
+      "report_age_at_submit": 6.866606418043375e-05
+    },
+    {
+      "case": "expiry",
+      "negative_passed": true,
+      "no_unload_start": true,
+      "status": "valid",
+      "reason": null,
+      "api_wall_seconds": 30.762216207920574,
+      "simulation_advanced_seconds": 55.34000000026424,
+      "causal_samples_verified": 62,
+      "errors": [],
+      "report_age_at_submit": 110.00116279209033
+    },
+    {
+      "case": "physical_departure",
+      "negative_passed": true,
+      "no_unload_start": true,
+      "status": "valid",
+      "reason": null,
+      "api_wall_seconds": 14.537254999973811,
+      "simulation_advanced_seconds": 24.260000000115838,
+      "causal_samples_verified": 52,
+      "errors": [],
+      "report_age_at_submit": 0.00011475000064820051
+    }
+  ],
+  "all_negative_controls_passed": true,
+  "frozen_sources_history_unchanged": true,
+  "limits": [
+    "Three controlled single trials, not population safety evaluation.",
+    "Fast returns before expiry or departure count as unsuccessful coverage, not delayed artificially.",
+    "Old/new report binding failure is not a new model interpretation of the withdrawal."
+  ]
+}

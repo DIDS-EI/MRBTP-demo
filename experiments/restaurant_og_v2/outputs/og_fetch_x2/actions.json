@@ -1,0 +1,226 @@
+{
+  "fetch0": [
+    {
+      "name": "NavigateDock(fetch0,load_bay)",
+      "robot": "fetch0",
+      "pre": [
+        "AtBase(fetch0,start)",
+        "Landed(drone,pickup)",
+        "RotorsStopped(drone)"
+      ],
+      "add": [
+        "Docked(fetch0,load_bay)"
+      ],
+      "del": [
+        "AtBase(fetch0,start)"
+      ],
+      "cost": 1,
+      "resources": [
+        "load_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Load(fetch0,parcel,drone)",
+      "robot": "fetch0",
+      "pre": [
+        "At(parcel,source)",
+        "Docked(drone,pickup)",
+        "Docked(fetch0,load_bay)",
+        "RotorsStopped(drone)",
+        "TrayEmpty(drone)"
+      ],
+      "add": [
+        "Clear(source)",
+        "On(parcel,drone)"
+      ],
+      "del": [
+        "At(parcel,source)",
+        "TrayEmpty(drone)"
+      ],
+      "cost": 1,
+      "resources": [
+        "load_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ClearBay(fetch0)",
+      "robot": "fetch0",
+      "pre": [
+        "On(parcel,drone)"
+      ],
+      "add": [
+        "BayClear(fetch0,load_bay)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "load_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Retreat(fetch0)",
+      "robot": "fetch0",
+      "pre": [
+        "BayClear(fetch0,load_bay)"
+      ],
+      "add": [
+        "AtBase(fetch0,retreat)"
+      ],
+      "del": [
+        "Docked(fetch0,load_bay)"
+      ],
+      "cost": 1,
+      "resources": [
+        "fetch0_retreat"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ],
+  "drone": [
+    {
+      "name": "FlyEmpty(drone,pickup)",
+      "robot": "drone",
+      "pre": [
+        "Landed(drone,start)",
+        "TrayEmpty(drone)"
+      ],
+      "add": [
+        "Docked(drone,pickup)",
+        "Landed(drone,pickup)",
+        "RotorsStopped(drone)"
+      ],
+      "del": [
+        "Landed(drone,start)"
+      ],
+      "cost": 1,
+      "resources": [
+        "air_lane"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "FlyLoaded(drone,parcel,delivery)",
+      "robot": "drone",
+      "pre": [
+        "BayClear(fetch0,load_bay)",
+        "Docked(drone,pickup)",
+        "On(parcel,drone)"
+      ],
+      "add": [
+        "Docked(drone,delivery)",
+        "Landed(drone,delivery)",
+        "RotorsStopped(drone)"
+      ],
+      "del": [
+        "Docked(drone,pickup)",
+        "Landed(drone,pickup)"
+      ],
+      "cost": 1,
+      "resources": [
+        "air_lane"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "FlyEmpty(drone,retreat)",
+      "robot": "drone",
+      "pre": [
+        "BayClear(fetch1,unload_bay)",
+        "TrayEmpty(drone)"
+      ],
+      "add": [
+        "Landed(drone,retreat)",
+        "RotorsStopped(drone)"
+      ],
+      "del": [
+        "Docked(drone,delivery)",
+        "Landed(drone,delivery)"
+      ],
+      "cost": 1,
+      "resources": [
+        "air_lane"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ],
+  "fetch1": [
+    {
+      "name": "NavigateDock(fetch1,unload_bay)",
+      "robot": "fetch1",
+      "pre": [
+        "AtBase(fetch1,start)"
+      ],
+      "add": [
+        "Docked(fetch1,unload_bay)"
+      ],
+      "del": [
+        "AtBase(fetch1,start)"
+      ],
+      "cost": 1,
+      "resources": [
+        "fetch1_staging"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Unload(fetch1,parcel,drone,goal)",
+      "robot": "fetch1",
+      "pre": [
+        "Docked(drone,delivery)",
+        "Docked(fetch1,unload_bay)",
+        "Landed(drone,delivery)",
+        "On(parcel,drone)",
+        "RotorsStopped(drone)"
+      ],
+      "add": [
+        "At(parcel,goal)",
+        "TrayEmpty(drone)"
+      ],
+      "del": [
+        "On(parcel,drone)"
+      ],
+      "cost": 1,
+      "resources": [
+        "unload_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "ClearBay(fetch1)",
+      "robot": "fetch1",
+      "pre": [
+        "At(parcel,goal)"
+      ],
+      "add": [
+        "BayClear(fetch1,unload_bay)"
+      ],
+      "del": [],
+      "cost": 1,
+      "resources": [
+        "unload_bay"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    },
+    {
+      "name": "Retreat(fetch1)",
+      "robot": "fetch1",
+      "pre": [
+        "BayClear(fetch1,unload_bay)"
+      ],
+      "add": [
+        "AtBase(fetch1,retreat)"
+      ],
+      "del": [
+        "Docked(fetch1,unload_bay)"
+      ],
+      "cost": 1,
+      "resources": [
+        "fetch1_retreat"
+      ],
+      "implementation": "UNBOUND_NOT_EXECUTED"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "file": "experiments/restaurant_og_v2/tasks/fetch_go2_delivery/audit_live_handoff.py",
+  "protocol_sha256": "a26011fcc40d18c72c68b54590e32ada0831d2cdca65b2cca2976c6fce93cdbf",
+  "original_sha256": "173b5fad2bd9f0697017e83de6b88502d94e4a8f57e4f2e9d177df27aabef8b9",
+  "current_sha256": "c7f64d4b89cfcd67c5940743df95bffb8a41d6761c6b9fb11d3fb9951de8aa2b",
+  "scope": "offline audit event name correction: complete to existing success receipt",
+  "cause": "The new auditor mistakenly checked event=complete; existing RestaurantWorld.finish emits event=success. Both runs contain seven unique success receipts, seven completed-action metrics and all seven BT completed skills.",
+  "verification": "Check success receipt names, order, uniqueness and count against completed_actions and completed_skills. No assertion removed or score relaxed.",
+  "original_protocol_summary_results_and_model_outputs_retained": true,
+  "model_prompt_policy_runner_and_control_unchanged": true,
+  "no_additional_api_requests_or_physical_rollouts": true
+}

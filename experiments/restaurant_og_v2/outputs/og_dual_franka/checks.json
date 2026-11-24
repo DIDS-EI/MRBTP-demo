@@ -1,0 +1,40 @@
+{
+  "task": "og_dual_franka",
+  "validation": "STATIC_COMPILE_AND_DESIGN_ONLY",
+  "physics_steps": 0,
+  "rollout_success": null,
+  "robots": 2,
+  "tree_blueprints": 2,
+  "og_instances": 13,
+  "geoms": 238,
+  "actuators": 16,
+  "start_to_work_distance_m": {
+    "arm0": 0.0,
+    "arm1": 0.0
+  },
+  "initial_penetrations_gt_2mm": [],
+  "symbolic_design_check": {
+    "mode": "offline symbolic design consistency only, no BT execution or physical success",
+    "all_actions_reachable": true,
+    "goal_reachable": true,
+    "rounds": [
+      [
+        "PickPlace(arm0,parcel,source,handoff)",
+        "PrepareReceive(arm1)"
+      ],
+      [
+        "ClearHandoff(arm0)"
+      ],
+      [
+        "ReturnHome(arm0)",
+        "PickPlace(arm1,parcel,handoff,goal)"
+      ],
+      [
+        "ReturnHome(arm1)"
+      ]
+    ],
+    "missing_goal": []
+  },
+  "fetch_base": "not applicable; fixed dual Panda",
+  "asset_files_exist": true
+}

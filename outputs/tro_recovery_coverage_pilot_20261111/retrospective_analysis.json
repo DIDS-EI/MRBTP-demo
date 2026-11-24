@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-11",
+  "question": "在有限离线规划预算下，应该预生成哪些跨机器人替代路径，才能用可接受的构造成本，获得有价值的免重规划恢复能力？",
+  "stage": "A0_retrospective_and_model_gate",
+  "scope": {
+    "new_planner_runs": 0,
+    "new_controller_runs": 0,
+    "new_task_instances": 0,
+    "source_code_analysis": false,
+    "source_code_edits": false,
+    "manuscript_edits": false,
+    "actions": [
+      "只读重分析两个既有 summary 的逐格成本账本",
+      "只读检查既有 manifest 的 grounded STRIPS 动作表",
+      "对合法首次 token 获取及持有者失效状态检查事实阻断归纳不变式",
+      "给出研究模型与强基线的纸面要求"
+    ],
+    "not_claimed": [
+      "新算法已实现",
+      "选择性备份已经有效",
+      "任意故障时机的控制器实验保证",
+      "完整端到端墙钟或物理恢复延迟",
+      "新颖性或 TRO 贡献已成立"
+    ]
+  },
+  "sources": [
+    {
+      "path": "outputs/tro_unified_benchmark/matrix_seed0_v1/summary.json",
+      "sha256": "c3d1938fb0677208ce45647dd4c0cd17edb366aec3e8ee490dbea65b7fe2a189",
+      "unchanged_after_analysis": true
+    },
+    {
+      "path": "outputs/tro_unified_benchmark/matrix_seed7_v1/summary.json",
+      "sha256": "fbf9561949cff2d6f6fb94c84f43139b4a62c1ec58be794494b6b086fdcbed3e",
+      "unchanged_after_analysis": true
+    },
+    {
+      "path": "outputs/tro_unified_benchmark/matrix_seed0_v1/manifest.json",
+      "sha256": "d8467a440eee29d5f681aaff1483522016c4a1828a67ef2887b7d0df413211f4",
+      "unchanged_after_analysis": true
+    }
+  ],
+  "research_model": {
+    "first_target": "给定共享的、预声明的故障前配置及故障事件，评估固定预生成工件和执行规则的免重规划恢复能力；不直接求任意时机故障的统一鲁棒赢域。",
+    "assumptions": [
+      "已知确定动作、完全观察、正的有界动作时长",
+      "可靠共享状态；至多一次完全可见的机器人永久退出",
+      "退出机器人在飞动作取消且无效果；已经提交的效果不自动回滚",
+      "目标按真实状态验收；前提必须真实满足",
+      "先固定执行规则与意图共享配置，以隔离备用结构选择的影响"
+    ],
+    "scenario": "e=(q,i)，q 包含真实状态、控制器状态、在飞动作及剩余时长，i 是失效机器人；当前矩阵只提供边界1故障轨迹。",
+    "common_evaluation_set": "所有方法使用同一预声明配置集合；不能各自选取有利的正常轨迹快照。",
+    "covered": "应用故障并取消失效者在飞动作后，仅使用预生成工件，在声明的执行规则与预算下有限达到真实目标，期间不调用任务规划器。",
+    "allowed_runtime_selection": "从已生成的候选执行者或分支中按当前健康状态选择，不自动算作重规划；该权限也授予强基线。",
+    "conditional_coverage": "在完整存活动作域仍可解的共同故障情形中，报告免重规划完成比例；未知单列，不能直接判无解。",
+    "unconditional_success": "另行报告预声明故障集合中的全部任务完成情况与真正无解情形；不能用条件覆盖掩盖正常策略进入不可恢复状态。",
+    "offline_budget": "应覆盖生成、实际 BT 构造和方法要求的验证成本；原实验5秒工件调用期限不等于这一完整离线预算。",
+    "offline_cost_formula": "C0=sum(planning_seconds+construction_seconds for costs entries with generation==0)",
+    "recovery_cost_formula": "Cr=sum(planning_seconds+construction_seconds for costs entries with generation>0)",
+    "recorded_total_formula": "直接使用 metrics.charged_compute_seconds，并逐对相减后汇总；不得用分组中位数之差替代配对差。",
+    "physical_latency": "逻辑时钟在规划期间暂停，first_post_fault_finish 也可能来自未受影响的动作，因此不能作为物理接替延迟或新接替动作开始时刻。"
+  },
+  "retrospective_results": {
+    "cases_per_seed": 144,
+    "no_failure_cells": 48,
+    "recoverable_failure_cells": 24,
+    "unreachable_failure_cells": 72,
+    "initial_symbolic_inputs": 24,
+    "generated_initial_mr_artifacts_per_seed": 22,
+    "generated_initial_mr_expanded_conditions": {
+      "min": 9,
+      "median": 104.5,
+      "max": 4716
+    },
+    "main_budget_completion": {
+      "mrbtp_no_is": {"all_solvable": 64, "recoverable_failure_without_replan": 20},
+      "mrbtp_atomic_is": {"all_solvable": 64, "recoverable_failure_without_replan": 20},
+      "fd_plan_bt": {"all_solvable": 72, "recoverable_failure": 24, "recoverable_failure_without_replan": 0}
+    },
+    "common_successful_failure_cells": 20,
+    "structural_inputs_in_common_successful_failure_cells": 10,
+    "sampling_note": "两个哈希种子不是独立任务样本；20格含10种结构各两个时长，不进行独立样本推断。",
+    "timing_note": "只描述既有已计费项；排除项及硬预算限制沿用原记录，不称完整端到端费用或速度比。",
+    "seed0": {
+      "mr_no_is_offline_seconds_median": 0.7686792284948751,
+      "fd_bt_offline_seconds_median": 0.28827975000604056,
+      "fd_bt_recovery_seconds_median": 0.2479753960215021,
+      "paired_offline_premium_seconds_median": 0.4770811655325815,
+      "paired_recorded_total_delta_mr_no_is_minus_fd_bt_seconds": {
+        "min": 0.09198408602969721,
+        "median": 0.20681143464753404,
+        "max": 5.63232095586136
+      },
+      "mr_no_is_recorded_total_cheaper_equal_costlier": [0, 0, 20],
+      "mr_atomic_is_recorded_total_cheaper_equal_costlier": [0, 0, 20],
+      "mr_no_is_logical_faster_equal_slower": [10, 10, 0],
+      "mr_atomic_is_logical_faster_equal_slower": [8, 10, 2],
+      "planning_call_fraction_not_in_search_or_btml_seconds_median": 0.9944037057924584,
+      "break_even_proxy_above_one": 20
+    },
+    "seed7": {
+      "mr_no_is_offline_seconds_median": 0.6843990199849941,
+      "fd_bt_offline_seconds_median": 0.24086308351252228,
+      "fd_bt_recovery_seconds_median": 0.21708114602370188,
+      "paired_offline_premium_seconds_median": 0.44519291550386697,
+      "paired_recorded_total_delta_mr_no_is_minus_fd_bt_seconds": {
+        "min": -0.11792483401950449,
+        "median": 0.25826406295527704,
+        "max": 4.988802711945027
+      },
+      "mr_no_is_recorded_total_cheaper_equal_costlier": [2, 0, 18],
+      "mr_atomic_is_recorded_total_cheaper_equal_costlier": [2, 0, 18],
+      "mr_no_is_logical_faster_equal_slower": [10, 10, 0],
+      "mr_atomic_is_logical_faster_equal_slower": [8, 10, 2],
+      "planning_call_fraction_not_in_search_or_btml_seconds_median": 0.9964218180780474,
+      "break_even_proxy_above_one": 18
+    },
+    "cost_boundary": {
+      "proxy": "DeltaJ(p)=DeltaC0-p*(Cr_FD-Cr_MR)，忽略执行差异，只作初始投入与一次恢复调用成本的描述性边界。",
+      "p_star": "DeltaC0/(Cr_FD-Cr_MR)，分母必须为正。",
+      "limitation": "固定故障格的事后测量不等于已知故障概率下的期望成本；不据此声称最优决策、跨任务复用收益或因果机制。",
+      "timing_envelope_limitation": "search/btml 未覆盖的调用费用不能直接归因为进程启动，也不能从费用账本中删除；小输入的管线费用不能冒充备用搜索复杂度。"
+    }
+  },
+  "structural_baseline_gate": {
+    "checked": "对 manifest 的全部144格计算每个必需阶段是否有存活执行者，结果与冻结 summary 中的离线可达性分层逐格一致。",
+    "classification": {"no_failure_feasible": 48, "failure_feasible": 24, "failure_infeasible": 72},
+    "matches_frozen_oracle_all_144_cells": true,
+    "paper_baseline": "阶段依赖 DAG 加候选执行者，token 阶段保留同一执行者的 Step/Release 配对；失效后仅在候选中重新绑定，不调用任务规划器。",
+    "scope_of_argument": "固定边界1故障在首次可能完成之前发生；取消无效果，之后无进一步故障， surviving Step 的持有者也存活，因此可归还 token 并逐阶段推进。",
+    "representation": "给定现有显式链结构与执行者表，记录规模随阶段及候选执行者数线性增长；解析、构造、验证必须计费。",
+    "not_claimed": "该基线未实现或计时，未验证实际 BT 映射；不能声称它已在5秒预算内达到24/24，不能外推到不同前提、效果或任意故障时机。",
+    "implication": "仅对已有固定时机矩阵展示免重规划，不足以证明需要昂贵回归策略；后续必须包含不故意绑定失效执行者的强基线。"
+  },
+  "token_owner_failure_gate": {
+    "source": "既有 manifest 的动作模型，不是新增耗材任务，也不是已运行故障轨迹。",
+    "token_release_semantics": "Step 删除 free 并添加 spent_chain_stage_owner；只有同一 owner 的 Release 能消费该 spent 并添加 free。目标含 free。",
+    "inputs_checked": 12,
+    "legal_first_step_owner_failure_witnesses": 36,
+    "valid_inductive_goal_impossibility_certificates": 36,
+    "witnesses_with_no_enabled_actions": 30,
+    "witnesses_with_remaining_idle_work": 6,
+    "certificate": "V={free, failed_owner_availability} union all spent facts absent from the post-fault state；V 起初全假，每个能添加 V 中事实的动作都需要 V 中至少一个事实，故 V 永远全假；目标需要 free，因而不可达。",
+    "example": {
+      "case": "n2_l2_w2_k2_token_d1_none",
+      "committed_action": "Step(r0,C0S0)",
+      "failed_robot": 0,
+      "post_fault_state": ["P(available1)", "P(c0s0)", "P(seed0)", "P(seed1)", "P(spent_0_0_0)"],
+      "enabled_actions": []
+    },
+    "inflight_correspondence": "在持续动作契约中，Step 提交后 Release 在飞时退出，会取消 Release 且不施加效果，得到同一 token 被锁定的符号状态；这里只是语义对应，不冒称执行器实验。",
+    "hard_guarantee_boundary": "若允许任一首次 token 获取者在 Step 提交后、Release 完成前永久退出且必须在零故障时完成，则现有 token 子类无对所有此类故障时机统一保证完成的策略；扩大备份工件不能创造不存在的 Release 能力。",
+    "do_not_change_model_to_rescue": "本轮不新增其他机器人代为释放、故障自动释放或动作回滚。"
+  },
+  "first_stage_decision": {
+    "question_worth_measuring": true,
+    "selective_backup_method_validated": false,
+    "new_contribution_established": false,
+    "coverage_cost_curve_available": false,
+    "reason": "现有数据仅有单一 MR 初始工件和固定故障时机，未改变备份选择，不能形成恢复覆盖对离线预算的曲线。",
+    "next_minimal_target": "先在共同配置集合上建立阶段依赖 DAG 加候选执行者的强简单基线，区分仅换执行者即可接替的情形与需要不同前提或不同效果的完整替代续局；通过后才实现选择性生成。",
+    "continue_if": [
+      "找到真实已有任务中的可恢复情形，不能仅靠同结构换执行者覆盖",
+      "选择工件后能在同一配置集合上改变免重规划覆盖与完整离线构造代价的关系",
+      "与强基线相比得到保证覆盖、表示/构造成本或明确恢复代价的实质结果"
+    ],
+    "stop_or_downgrade_if": [
+      "候选执行者重绑定覆盖同一故障集合且更便宜",
+      "差异只来自禁用基线替换执行者或费用计时口径",
+      "想通过增加分支解决 token 持有者退出后完整动作域无解",
+      "只能得到一次故障的通用状态空间综合或已停止的阶段摘要构造"
+    ]
+  }
+}

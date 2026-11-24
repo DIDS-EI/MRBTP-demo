@@ -1,0 +1,39 @@
+{
+  "name": "r1_dual_arm",
+  "legacy_id": "r1pro_demo",
+  "scene": "r1_lab",
+  "backend": "native robots + ControlWorld (05 laboratory profile)",
+  "default_seconds": 23,
+  "run_limitation": "Preserves verified 05 finger/trajectory profile, not the corrected garden gripper configuration. All runtime control is in robots; sim owns stepping.",
+  "backend_sources": [
+    "tasks/r1_dual_arm/runner.py",
+    "robots/r1pro/dual_arm.py",
+    "robots/components/r1_dual_arm.py",
+    "sim/base_world.py"
+  ],
+  "media": {
+    "source": "r1pro_demo/video.mp4",
+    "manifest": "r1pro_demo/video_metadata.json",
+    "result": "r1pro_demo/result.json",
+    "scene": "r1pro_demo/r1pro_scene.xml",
+    "trajectory": "r1pro_demo/trajectory.npz",
+    "sha256": {
+      "source": "da0c95aafd4b1b487939bb144791e1e6f3c4e2316cb43d5e6ff19b0622f85cd5",
+      "manifest": "58ef15b6d6a4b989f7de8d20f40a46fb400e1b5b9f279e29afcc6ae18fbba7d2",
+      "result": "3abc27dd3e14ed414c2458a19c3e069deb70859b013ffa2b63b8fb268540effd",
+      "scene": "3a92e2c313a6cae2cfa463836be8956e0691544ba1290fc82164d750d50e152b",
+      "trajectory": "defac7acb84018e4326a1775742574be984aca380cd8ffe1c929a612bcfbe121"
+    }
+  },
+  "render": {
+    "fps": 12,
+    "speed": 1
+  },
+  "cargo_bodies": [
+    "left_object",
+    "right_object"
+  ],
+  "focus_bodies": [
+    "base_link"
+  ]
+}

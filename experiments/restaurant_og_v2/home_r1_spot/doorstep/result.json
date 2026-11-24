@@ -1,0 +1,310 @@
+{
+  "label": "PHYSICS PASS",
+  "success": true,
+  "scenario": "one free package: garden gate -> doorstep (powered pusher) -> real lift -> R1 arm -> living table",
+  "manifest": {
+    "scene": "/Users/yishuaicai/mywork/mrbtp-demo/experiments/restaurant_og_v2/home_r1_spot/doorstep/scene.xml",
+    "original_nonroof_bodies": 175,
+    "removed_visual_door_leaves": [
+      "door_ktydvs_0",
+      "door_lvgliq_0",
+      "gate_wvbxij_0"
+    ],
+    "removed_for_filming": [
+      "ceilings_dokjhl_0",
+      "ceilings_nchffa_0",
+      "ceilings_nzmqsb_0",
+      "ceilings_tsfxuu_0",
+      "ceilings_xizeag_0",
+      "roof_cpxkyn_0"
+    ],
+    "doorstep_platform": [
+      -1.45,
+      -7.48
+    ],
+    "living_table": [
+      -0.52,
+      1.1
+    ],
+    "spot_start": [
+      -2.6,
+      -14.0
+    ],
+    "spot_dock": [
+      -2.5,
+      -7.48
+    ],
+    "r1_start": [
+      -0.85,
+      0.75
+    ],
+    "r1_pick": [
+      -1.62,
+      -7.96
+    ],
+    "r1_table": [
+      -0.85,
+      1.1
+    ],
+    "note": "delivery configuration omits optional Spot manipulator; powered tray pusher transfers a free box; no attachment, teleport, or runtime pose edit",
+    "bodies": 233,
+    "geoms": 540
+  },
+  "paths": {
+    "spot_delivery": {
+      "waypoints": 48,
+      "length_m": 6.520766826071918,
+      "radius_m": 0.44,
+      "resolution_m": 0.08,
+      "blocked_cells": 55212,
+      "total_cells": 112500,
+      "segments_free": true
+    },
+    "spot_retreat": {
+      "waypoints": 11,
+      "length_m": 1.3699999999999992,
+      "radius_m": 0.44,
+      "resolution_m": 0.08,
+      "blocked_cells": 55212,
+      "total_cells": 112500,
+      "segments_free": true
+    },
+    "r1_pre": {
+      "waypoints": 50,
+      "length_m": 6.555517807099682,
+      "radius_m": 0.36,
+      "resolution_m": 0.08,
+      "blocked_cells": 50387,
+      "total_cells": 112500,
+      "segments_free": true
+    },
+    "r1_pick": {
+      "waypoints": 22,
+      "length_m": 2.88513431229813,
+      "radius_m": 0.36,
+      "resolution_m": 0.08,
+      "blocked_cells": 50387,
+      "total_cells": 112500,
+      "segments_free": true
+    },
+    "r1_carry": {
+      "waypoints": 71,
+      "length_m": 9.455517807099683,
+      "radius_m": 0.36,
+      "resolution_m": 0.08,
+      "blocked_cells": 50387,
+      "total_cells": 112500,
+      "segments_free": true
+    },
+    "adaptive_pick_path": {
+      "waypoints": 23,
+      "length_m": 2.987484668301284,
+      "radius_m": 0.36,
+      "resolution_m": 0.08,
+      "blocked_cells": 50387,
+      "total_cells": 112500,
+      "segments_free": true
+    },
+    "adaptive_carry_path": {
+      "waypoints": 72,
+      "length_m": 9.553577853612342,
+      "radius_m": 0.36,
+      "resolution_m": 0.08,
+      "blocked_cells": 50387,
+      "total_cells": 112500,
+      "segments_free": true
+    }
+  },
+  "initial": {
+    "base_link": [
+      -0.85,
+      0.75,
+      0.0
+    ],
+    "spot_body": [
+      -2.6,
+      -14.0,
+      0.46
+    ],
+    "spot_delivery_box": [
+      -2.0,
+      -14.0,
+      0.721
+    ]
+  },
+  "target": {
+    "doorstep": [
+      -1.45,
+      -7.48
+    ],
+    "living_table": [
+      -0.52,
+      1.1
+    ]
+  },
+  "simulated_seconds": 710.2819999970278,
+  "bt_status": {
+    "r1": "SUCCESS",
+    "spot": "SUCCESS"
+  },
+  "bt_index": {
+    "r1": 8,
+    "spot": 3
+  },
+  "behavior_trees": {
+    "r1": [
+      "r1_remote_room_to_entry",
+      "r1_actuator_yaw_demo",
+      "r1_wait_for_physically_unloaded_package",
+      "r1_entry_to_doorstep",
+      "r1_grasp_same_spot_package",
+      "r1_carry_package_into_living_room",
+      "r1_place_same_package_on_living_table",
+      "verify_same_box_living_table_supported"
+    ],
+    "spot": [
+      "spot_garden_gate_to_house_door",
+      "spot_push_package_to_real_doorstep",
+      "spot_freebase_yaw_demo_after_unload"
+    ]
+  },
+  "support_samples": {
+    "on_tray_initial": 400,
+    "on_door": 3026,
+    "on_living_table": 121,
+    "two_pad_lift": 127
+  },
+  "max_static_penetration_m": 0.0016990999660912998,
+  "spot_steps": 360,
+  "final": {
+    "t": 710.282,
+    "r1": [
+      -0.8500007519253815,
+      0.7500000107502279,
+      0.0
+    ],
+    "spot": [
+      -2.593409856949576,
+      -8.890097782160908,
+      0.4509529848812507
+    ],
+    "box": [
+      -0.6016570999360227,
+      1.0317954273787464,
+      0.7396890747651895
+    ],
+    "contacts": {
+      "tray": false,
+      "door": false,
+      "living": true,
+      "pads": [
+        false,
+        false
+      ]
+    },
+    "bt_status": {
+      "r1": "SUCCESS",
+      "spot": "SUCCESS"
+    },
+    "bt_index": {
+      "r1": 8,
+      "spot": 3
+    },
+    "bt_node": {
+      "r1": "verify_same_box_living_table_supported",
+      "spot": "spot_freebase_yaw_demo_after_unload"
+    },
+    "spot_steps": 360
+  },
+  "events": [
+    {
+      "t": 47.4,
+      "event": "r1_remote_room_to_entry_arrived"
+    },
+    {
+      "t": 47.96,
+      "event": "r1_physically_rotated_using_yaw_servo"
+    },
+    {
+      "t": 449.88,
+      "event": "spot_garden_gate_to_house_door_arrived"
+    },
+    {
+      "t": 449.9,
+      "event": "spot_pusher_started"
+    },
+    {
+      "t": 481.9,
+      "event": "spot_left_package_on_doorstep_and_retreating"
+    },
+    {
+      "t": 588.72,
+      "event": "spot_retreat_after_unload_arrived"
+    },
+    {
+      "t": 588.72,
+      "event": "doorstep_lift_started"
+    },
+    {
+      "t": 589.92,
+      "event": "spot_package_unloaded_and_lifted"
+    },
+    {
+      "t": 589.92,
+      "event": "r1_transfer_permission_granted"
+    },
+    {
+      "t": 589.94,
+      "event": "r1_visual_dock_to_measured_package",
+      "box_xy": [
+        -1.4784494960632086,
+        -7.705569772696698
+      ],
+      "stand_xy": [
+        -1.7334494960632085,
+        -8.075569772696698
+      ]
+    },
+    {
+      "t": 612.22,
+      "event": "r1_entry_to_doorstep_arrived"
+    },
+    {
+      "t": 612.24,
+      "event": "r1_grasp_start"
+    },
+    {
+      "t": 620.74,
+      "event": "r1_contact_adhesive_fingertips_activated"
+    },
+    {
+      "t": 627.54,
+      "event": "spot_physically_rotated_using_legged_controller"
+    },
+    {
+      "t": 634.26,
+      "event": "r1_package_grasp_and_lift_confirmed"
+    },
+    {
+      "t": 703.24,
+      "event": "r1_carry_package_into_living_room_arrived"
+    },
+    {
+      "t": 703.26,
+      "event": "r1_living_table_place_started"
+    },
+    {
+      "t": 709.28,
+      "event": "r1_package_released_on_living_table"
+    },
+    {
+      "t": 710.28,
+      "event": "same_package_sustained_on_living_table"
+    }
+  ],
+  "limitations": [
+    "Delivery-config Spot omits its optional original arm and uses a disclosed powered tray pusher and motorized doorstep lift, not a stock Spot gripper unload",
+    "R1 base is position servo x/y/yaw, not wheeled drive",
+    "garden mesh furniture collision uses measured box/trunk proxies"
+  ]
+}

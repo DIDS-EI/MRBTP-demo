@@ -1,0 +1,55 @@
+{
+  "robot": "spot",
+  "type": "ReactiveFallback",
+  "status": "DESIGN_NOT_RUNNING",
+  "children": [
+    {
+      "type": "GoalCondition",
+      "conditions": [
+        "At(parcel,goal)",
+        "TrayEmpty(spot)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(spot,retreat)"
+      ]
+    },
+    {
+      "type": "LocalSequence",
+      "children": [
+        {
+          "type": "GuardedPrimitive",
+          "action": "WalkLoaded(spot,parcel,delivery)",
+          "wait_for": [
+            "AtBase(spot,start)",
+            "On(parcel,spot)"
+          ],
+          "acquire": [
+            "ground_lane"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        },
+        {
+          "type": "GuardedPrimitive",
+          "action": "WalkEmpty(spot,retreat)",
+          "wait_for": [
+            "BayClear(fetch1,unload_bay)",
+            "TrayEmpty(spot)"
+          ],
+          "acquire": [
+            "ground_retreat"
+          ],
+          "cancel_on": [
+            "safety_fault",
+            "lease_lost",
+            "wrong_identity"
+          ],
+          "verify": "physical preserved-pre + add; del absent; then release resources"
+        }
+      ]
+    }
+  ]
+}

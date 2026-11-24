@@ -1,0 +1,290 @@
+{
+  "scenario": {
+    "id": "restaurant_drone_service",
+    "title": "隔离后厨空运 → 双Fetch装卸 → 8号桌出餐服务台",
+    "carrier": "drone",
+    "kind": "drone",
+    "description": "Fetch装载改装托盘，X2使用四旋翼推力爬升、跨过地面隔离区、降落并停桨，另一台Fetch卸货。货物靠实体托盘支撑，无weld。",
+    "robots": [
+      {
+        "id": "fetch0",
+        "kind": "fetch",
+        "base": [
+          0.02,
+          -0.62,
+          0
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "id": "drone",
+        "kind": "drone",
+        "base": [
+          0.25,
+          0,
+          0.361
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "fetch1",
+        "kind": "fetch",
+        "base": [
+          1.48,
+          -0.62,
+          0
+        ],
+        "yaw": 1.5707963267948966
+      }
+    ],
+    "ground_z": 0,
+    "pad_top": 0.36,
+    "cruise_z": 1.05,
+    "stations": {
+      "source": [
+        -0.2,
+        0,
+        0.55
+      ],
+      "goal": [
+        1.7,
+        0,
+        0.55
+      ]
+    },
+    "docks": {
+      "pickup": [
+        0.25,
+        0,
+        0.359
+      ],
+      "delivery": [
+        1.25,
+        0,
+        0.359
+      ]
+    },
+    "objects": [
+      {
+        "id": "parcel",
+        "half": [
+          0.02,
+          0.02,
+          0.02
+        ],
+        "mass": 0.04,
+        "initial": "source",
+        "rgba": [
+          0.95,
+          0.62,
+          0.15,
+          1
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "Load",
+        "robot": "fetch0",
+        "object": "parcel",
+        "source": "source",
+        "carrier": "drone",
+        "dock": "pickup"
+      },
+      {
+        "type": "FlyLoaded",
+        "robot": "drone",
+        "object": "parcel",
+        "source": "pickup",
+        "target": "delivery"
+      },
+      {
+        "type": "Unload",
+        "robot": "fetch1",
+        "object": "parcel",
+        "carrier": "drone",
+        "dock": "delivery",
+        "target": "goal"
+      }
+    ],
+    "initial": [
+      "At(parcel,source)",
+      "Clear(goal)",
+      "TrayEmpty(drone)",
+      "Docked(drone,pickup)",
+      "Ready(fetch0)",
+      "Ready(fetch1)",
+      "Ready(drone)"
+    ],
+    "goal": [
+      "At(parcel,goal)",
+      "Docked(drone,delivery)",
+      "TrayEmpty(drone)",
+      "Ready(fetch0)",
+      "Ready(fetch1)",
+      "Ready(drone)"
+    ],
+    "obstacles": [
+      {
+        "name": "separation_block",
+        "pos": [
+          0.75,
+          0,
+          0.25
+        ],
+        "half": [
+          0.1,
+          0.27,
+          0.25
+        ]
+      }
+    ],
+    "max_sim_time": 180,
+    "limitations": [
+      "中心上方载货盘为改装结构，不是原厂功能或实体吊钩",
+      "仅静风慢速轻载0.04kg，无空气动力地效或风场模型",
+      "Fetch驻车固定装卸，不模拟差速轮移动"
+    ],
+    "restaurant_task": {
+      "id": "restaurant_drone_service",
+      "baseline": "drone_airlift",
+      "name": "隔离后厨空运 → 双Fetch装卸 → 8号桌出餐服务台",
+      "service_table": "table8",
+      "robot_count": 3,
+      "station_labels": {
+        "source": "后厨装载台",
+        "goal": "8号桌出餐服务台"
+      },
+      "payload": "sealed_light_meal_box",
+      "initial_source": "parcel on source; X2 supported with rotors stopped",
+      "goal": [
+        "At(parcel,goal)",
+        "Docked(drone,delivery)",
+        "TrayEmpty(drone)",
+        "Ready(fetch0)",
+        "Ready(fetch1)",
+        "Ready(drone)"
+      ],
+      "verified_constraints": [
+        "Load/Unload前要求真实落台、支撑且四推力为零",
+        "实际载运足迹须保持在air_service隔离通道"
+      ],
+      "future": [
+        "把当前半径通道检查扩展为旋翼/机械臂三维扫掠体检查",
+        "不飞越就餐区，不将改装托盘表述为实体挂钩"
+      ]
+    },
+    "validation_status": "PHYSICS_VALIDATED_CENTRAL_WORKCELL__TABLE_NAV_PENDING"
+  },
+  "observed_initial": [
+    "At(parcel,source)",
+    "Clear(goal)",
+    "Docked(drone,pickup)",
+    "Ready(drone)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "TrayEmpty(drone)"
+  ],
+  "declared_initial": [
+    "At(parcel,source)",
+    "Clear(goal)",
+    "TrayEmpty(drone)",
+    "Docked(drone,pickup)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "Ready(drone)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Docked(drone,delivery)",
+    "Ready(drone)",
+    "Ready(fetch0)",
+    "Ready(fetch1)",
+    "TrayEmpty(drone)"
+  ],
+  "robot_count": 3,
+  "action_models": {
+    "fetch0": [
+      {
+        "name": "Load(fetch0,parcel,source,drone,pickup)",
+        "pre": [
+          "At(parcel,source)",
+          "Docked(drone,pickup)",
+          "Ready(drone)",
+          "Ready(fetch0)",
+          "TrayEmpty(drone)"
+        ],
+        "add": [
+          "Clear(source)",
+          "On(parcel,drone)"
+        ],
+        "del": [
+          "At(parcel,source)",
+          "TrayEmpty(drone)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "drone": [
+      {
+        "name": "FlyLoaded(drone,parcel,pickup,delivery)",
+        "pre": [
+          "Docked(drone,pickup)",
+          "On(parcel,drone)",
+          "Ready(drone)",
+          "Ready(fetch0)",
+          "Ready(fetch1)"
+        ],
+        "add": [
+          "Docked(drone,delivery)"
+        ],
+        "del": [
+          "Docked(drone,pickup)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "fetch1": [
+      {
+        "name": "Unload(fetch1,parcel,drone,delivery,goal)",
+        "pre": [
+          "Clear(goal)",
+          "Docked(drone,delivery)",
+          "On(parcel,drone)",
+          "Ready(drone)",
+          "Ready(fetch1)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "TrayEmpty(drone)"
+        ],
+        "del": [
+          "Clear(goal)",
+          "On(parcel,drone)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "planner": "copied core.btp.MRBTP/MABTP",
+  "restaurant_safety_preflight": {
+    "path_xy": [
+      [
+        0.25,
+        0.0
+      ],
+      [
+        1.25,
+        0.0
+      ]
+    ],
+    "carrier_radius_m": 0.32,
+    "nearest_restaurant_geometry": "restaurant_table4_top",
+    "minimum_centerline_clearance_after_radius_m": 0.73,
+    "initial_restaurant_contacts": [],
+    "route_clear": true,
+    "work_zone_free": true,
+    "rotors_stopped_initial": true,
+    "method": "2cm centerline sampling against fixed restaurant geom world AABBs; dynamic collision audit remains authoritative"
+  }
+}

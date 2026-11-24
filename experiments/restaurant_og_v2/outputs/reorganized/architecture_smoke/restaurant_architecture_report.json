@@ -1,0 +1,156 @@
+{
+  "mode": "native_restaurant_architecture",
+  "scenes": [
+    {
+      "task": "og_fetch_go2",
+      "status": "PASS",
+      "job_ticks": 100,
+      "physics_steps_with_jobs": 1000,
+      "same_state_control_samples": 3500,
+      "max_control_difference": 0.0,
+      "sim_time": 6.999999999999451,
+      "full_success": false,
+      "runtime_qpos_readonly": true,
+      "compute_control_calls": {
+        "fetch0": 3500,
+        "go2": 3500,
+        "fetch1": 3500
+      },
+      "job_phases": {
+        "fetch0": "drive",
+        "fetch1": "drive"
+      }
+    },
+    {
+      "task": "og_triple_franka",
+      "status": "PASS",
+      "job_ticks": 100,
+      "physics_steps_with_jobs": 1000,
+      "same_state_control_samples": 3500,
+      "max_control_difference": 4.440892098500626e-16,
+      "sim_time": 6.999999999999451,
+      "full_success": false,
+      "runtime_qpos_readonly": true,
+      "compute_control_calls": {
+        "arm0": 3500,
+        "arm1": 3500,
+        "arm2": 3500
+      },
+      "job_phases": {
+        "arm0": "approach"
+      }
+    },
+    {
+      "task": "og_spot_fetch",
+      "status": "PASS",
+      "job_ticks": 100,
+      "physics_steps_with_jobs": 1000,
+      "same_state_control_samples": 3500,
+      "max_control_difference": 0.0,
+      "sim_time": 6.999999999999451,
+      "full_success": false,
+      "runtime_qpos_readonly": true,
+      "compute_control_calls": {
+        "spot": 3500,
+        "fetch1": 3500
+      },
+      "job_phases": {
+        "spot": "walk",
+        "fetch1": "drive"
+      }
+    },
+    {
+      "task": "og_fetch_x2",
+      "status": "PASS",
+      "job_ticks": 100,
+      "physics_steps_with_jobs": 1000,
+      "same_state_control_samples": 3500,
+      "max_control_difference": 0.0,
+      "sim_time": 6.999999999999451,
+      "full_success": false,
+      "runtime_qpos_readonly": true,
+      "compute_control_calls": {
+        "fetch0": 3500,
+        "drone": 3500,
+        "fetch1": 3500
+      },
+      "job_phases": {
+        "drone": "ascend"
+      }
+    }
+  ],
+  "max_control_difference": 4.440892098500626e-16,
+  "short_run_complete_task_success_claimed": false,
+  "main_state_guard_calls": 14000,
+  "full_run": null,
+  "limitations": [
+    "四场景 100 个 20ms 作业周期只验证架构和短物理执行，不代表四任务全长成功。",
+    "Go2 50 周期仅验证第一步态导航动作的基座运动，不代表送餐完成。",
+    "只读 legacy 建景/初始化仍被场景 provider 使用，不是 legacy 执行代理。"
+  ],
+  "go2_navigation": {
+    "status": "PASS",
+    "job": {
+      "dock": "delivery",
+      "robot": "go2",
+      "type": "WalkEmpty",
+      "resources": [
+        "ground_lane"
+      ],
+      "name": "WalkEmpty(go2,delivery)"
+    },
+    "job_ticks": 50,
+    "physics_steps": 500,
+    "compute_guard_calls": 500,
+    "base_displacement_xyz_m": [
+      0.058500853688567195,
+      4.149617192996508e-09,
+      -0.0001491447863619655
+    ],
+    "base_displacement_xy_m": 0.05850085368856734,
+    "free_joint_qpos_delta": [
+      0.058500853688567195,
+      4.149617192996508e-09,
+      -0.0001491447863619655,
+      -4.967517142073774e-08,
+      2.0081833272288588e-08,
+      -0.0004695327336845187,
+      1.0629297238214369e-09
+    ],
+    "runtime_qpos_readonly": true,
+    "main_state_writes_by_commands_or_compute": 0,
+    "root_actuator_count": 0,
+    "full_navigation_success_claimed": false,
+    "navigation_plan": {
+      "time": 4.999999999999671,
+      "event": "navigation_plan",
+      "robot": "go2",
+      "action": "WalkEmpty(go2,delivery)",
+      "audit": {
+        "waypoints": 6,
+        "length_m": 0.601080157074543,
+        "radius_m": 0.3,
+        "resolution_m": 0.08,
+        "blocked_cells": 5070,
+        "total_cells": 21120,
+        "segments_free": true
+      },
+      "waypoints": [
+        [
+          0.85,
+          0.0
+        ]
+      ]
+    }
+  },
+  "frozen_sources": {
+    "status": "PASS",
+    "count": 153,
+    "before_sha256": "8222f5223858a3aa6c0f18d58c51790609b89f42f256c8dc3254c34e2e36e461",
+    "after_sha256": "8222f5223858a3aa6c0f18d58c51790609b89f42f256c8dc3254c34e2e36e461",
+    "unchanged": true
+  },
+  "tests_run": 8,
+  "tests_passed": true,
+  "status": "PASS"
+}

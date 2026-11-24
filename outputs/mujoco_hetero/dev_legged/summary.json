@@ -1,0 +1,115 @@
+{
+  "结论": "两类机器人均完成独立 nativeScene 的真实动力学站立、慢爬、载荷保持和停车。Spot 额外跨越低路障；其原小腿末端碰撞网格参与接触，不属于纯命名足球接触验收。",
+  "环境": {
+    "python": "/Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python",
+    "mujoco": "3.10.0",
+    "timestep_s": 0.002,
+    "控制日志采样周期_s": 0.05
+  },
+  "代码": [
+    "/Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/legged.py",
+    "/Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/test_legged.py"
+  ],
+  "控制方案": [
+    "世界系足端锚点与逐腿慢爬",
+    "支撑三角形内的质心转移",
+    "独立 MjData scratch 足端 IK",
+    "质心力与姿态力矩分配，腿部 J.T 力前馈",
+    "Go2 原 12 motor 关节 PD；Spot 原 12 position kp500 kv40",
+    "Spot 使用 spot_arm.xml，保留原机械臂及其 7 个 position actuator，通过 home 目标和关节重力前馈保持姿态"
+  ],
+  "接口": {
+    "构造": "LeggedController(model, data, prefix, kind='go2', terrain=None)",
+    "reset": "只重置控制器目标，不改实际状态；调用者负责初始化实际 home 并先 mj_forward",
+    "command": "世界坐标 target_xy 及 yaw 目标",
+    "update": "每步只写所属机器人 ctrl，仿真循环另行调用 mj_step",
+    "at_target": "实际根 body 世界位姿、线速度、角速度及步态状态共同判定",
+    "state": "实际位姿、关节、足端位置、命名足球接触法向力、ctrl 和目标等诊断",
+    "append_legged": "原模型 XML 前缀合并、绝对资产路径、保留原惯性与碰撞、添加足端 sites 和 0.08kg 托盘；pos 是原自由根 body 世界坐标",
+    "terrain": "None、height(x,y) callable，或 {'ground_z': 0, 'boxes': [{'x0': ..., 'x1': ..., 'y0': ..., 'y1': ..., 'height': ...}]}"
+  },
+  "约束检查": {
+    "原始惯量逐_body对比": "通过",
+    "自由根body世界位置": "通过",
+    "运行期实际qpos_qvel未被控制器改写": "通过",
+    "未使用mocap_xfrc_qfrc_applied人工重力补偿或基座约束": "通过",
+    "双机器人ctrl隔离": "通过",
+    "已验证前缀": ["", "robot_", "Go2/", "alpha/", "beta:"],
+    "零位移命令": "通过",
+    "机械臂替换为无臂模型": false
+  },
+  "验收": [
+    {
+      "案例": "Go2 平地",
+      "目标距离_m": 0.7,
+      "实际x位移_m": 0.7032301444050862,
+      "终点xy误差_m": 0.0032337431753044067,
+      "最终速度_mps": 0.000014040851224498548,
+      "停车保持_s": 5.05,
+      "最大roll_pitch_rad": [0.007891509191793078, 0.008630444064765963],
+      "z范围_m": [0.2573063529268013, 0.2699528196006834],
+      "最终命名足球法向力_N_FL_FR_RL_RR": [37.12032245362648, 37.27662244005791, 38.17354139747503, 37.879666786020806],
+      "逐足离地次数": [13, 13, 13, 13],
+      "站立5秒": true,
+      "载荷0_05kg全程保留": true,
+      "仅命名足球接触地形": true,
+      "结果": "go2_flat_final.json",
+      "日志": "go2_flat_final.jsonl"
+    },
+    {
+      "案例": "Spot 带臂平地",
+      "目标距离_m": 0.7,
+      "实际x位移_m": 0.7026111599496984,
+      "终点xy误差_m": 0.002702780043366879,
+      "最终速度_mps": 0.000021328315893513384,
+      "停车保持_s": 5.05,
+      "最大roll_pitch_rad": [0.01805128993468081, 0.009517663586844758],
+      "z范围_m": [0.444997066584224, 0.4599736479700396],
+      "最终命名足球法向力_N_FL_FR_HL_HR": [159.31157441361333, 159.8788789166124, 117.63464947144806, 117.25348067259893],
+      "逐足离地次数": [10, 10, 10, 10],
+      "站立5秒": true,
+      "载荷0_05kg全程保留": true,
+      "仅命名足球接触地形": false,
+      "结果": "spot_flat_final.json",
+      "日志": "spot_flat_final.jsonl"
+    },
+    {
+      "案例": "Spot 带臂低路障",
+      "低路障尺寸_m": {"高度": 0.03, "前进方向宽度": 0.12, "横向长度": 1.6},
+      "低路障x范围_m": [0.36, 0.48],
+      "目标距离_m": 0.9,
+      "实际x位移_m": 0.907738027199369,
+      "终点xy误差_m": 0.007790726103594347,
+      "最终速度_mps": 0.000028401896939906467,
+      "停车保持_s": 5.05,
+      "最大roll_pitch_rad": [0.02400596320838369, 0.01468423578139055],
+      "z范围_m": [0.44481983306833056, 0.46372500265596633],
+      "最终命名足球法向力_N_FL_FR_HL_HR": [158.44169673533625, 159.10376252999606, 118.7823072298739, 117.7508086474497],
+      "逐足离地次数": [14, 12, 12, 12],
+      "全部四足到达路障另一侧": true,
+      "站立5秒": true,
+      "载荷0_05kg全程保留": true,
+      "仅命名足球接触地形": false,
+      "结果": "spot_barrier_final.json",
+      "日志": "spot_barrier_final.jsonl"
+    }
+  ],
+  "接触限定与失败保留": {
+    "重要说明": "Spot 保留原足球软接触和小腿碰撞 mesh。末端 mesh 会触地/低路障并参与受力，不能宣称仅四个命名足球参与接触。没有删除网格、改摩擦或硬化足球来掩盖这一点。",
+    "平地末端mesh接触最大法向力_N": 180.58492218746957,
+    "低路障末端mesh接触最大法向力_N": 272.4965627935554,
+    "低路障末端mesh接触距最近足球中心最大距离_m": 0.05926051936580951,
+    "末端接触判定": "接触在命名足球所属同一小腿末端 body 上，且接触点距足球中心小于两倍足球半径；逐项位置和力写入日志",
+    "近端腿部或躯干触地样本": 0,
+    "保留严格仅足球验收失败": "spot_barrier_r03.json 和 spot_barrier_r03.jsonl；其行走、停车、载荷及跨越均完成，但原始严格非足球接触检查失败",
+    "最终all_pass范围": "按原模型接触集合允许上述末端mesh接触，不表示仅足球接触合格",
+    "未验证": ["高台阶", "任意未知地形", "运行中大角度转向", "真实硬件", "完整异构大场景动力学集成"],
+    "未生成视频": true
+  },
+  "复现命令": [
+    "PYTHONDONTWRITEBYTECODE=1 /Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python /Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/test_legged.py --contracts",
+    "PYTHONDONTWRITEBYTECODE=1 /Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python /Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/test_legged.py --kind go2 --tag reproduce",
+    "PYTHONDONTWRITEBYTECODE=1 /Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python /Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/test_legged.py --kind spot --tag reproduce",
+    "PYTHONDONTWRITEBYTECODE=1 /Users/yishuaicai/.workbuddy/binaries/python/envs/mujoco/bin/python /Users/yishuaicai/mywork/mrbtp-demo/backends/mujoco_hetero/test_legged.py --kind spot --obstacle --distance .9 --tag reproduce"
+  ]
+}

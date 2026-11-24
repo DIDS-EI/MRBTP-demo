@@ -1,0 +1,414 @@
+[
+  {
+    "event": "request",
+    "context": {
+      "request_id": "intent-0001-fetch1",
+      "robot": "fetch1",
+      "time": 163.30000000005163,
+      "task": "fetch0装载parcel至go2，go2配送，fetch1卸载至goal；两台Fetch退回且托盘清空。",
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)",
+        "preconditions": [
+          "Clear(goal)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "resources": [
+          "unload_bay"
+        ]
+      },
+      "telemetry": {
+        "id": "telemetry",
+        "time": 163.30000000005163,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "scope": "shared_instrumented_symbolic_observation"
+      },
+      "job_receipts": {
+        "id": "jobs",
+        "time": 163.30000000005163,
+        "jobs": {
+          "fetch0": {
+            "action": "Retreat(fetch0)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "fetch1": {
+            "action": "NavigateDock(fetch1)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "go2": {
+            "action": "WalkLoaded(go2,delivery,parcel)",
+            "status": "success",
+            "phase": "walk"
+          }
+        }
+      },
+      "peer_messages": [],
+      "own_previous_estimates": {},
+      "peers": [
+        "fetch0",
+        "go2"
+      ],
+      "condition_vocabulary": [
+        "At(parcel,goal)",
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,retreat)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Clear(source)",
+        "Completed(load)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(retreat1)",
+        "Completed(unload)",
+        "Completed(walk)",
+        "Docked(fetch0,work)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)",
+        "TrayEmpty(go2)",
+        "RecipientPermitsUnload(parcel,goal)"
+      ],
+      "evidence_ids": [
+        "telemetry",
+        "jobs",
+        "recipient-1",
+        "image"
+      ],
+      "task_updates": [
+        {
+          "id": "recipient-1",
+          "revision": 1,
+          "time": 163.30000000005163,
+          "source": "controlled_recipient_event",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "kind": "hold",
+          "message": "请先别卸货，我这边还没准备好接收。请让包裹留在Go2托盘上，等我通知后再卸货。"
+        }
+      ],
+      "task_revision": 1,
+      "image": {
+        "id": "image",
+        "path": "intent-0001-fetch1.jpg",
+        "sha256": "421767151bdc20ca4640a9243abb4554bee32e28dba5e9b20c023dd0a0ca6684",
+        "time": 163.30000000005163,
+        "view": "robot_context_third_person",
+        "lookat": [
+          0.9520494182708156,
+          -0.3188685261472914,
+          0.5
+        ],
+        "distance": 2.0695423508022945,
+        "azimuth": 110.0,
+        "elevation": -30.0
+      }
+    }
+  },
+  {
+    "event": "response",
+    "time": 252.76000000047878,
+    "decision": {
+      "request_id": "intent-0001-fetch1",
+      "robot": "fetch1",
+      "decision": "wait",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "接收方要求暂缓卸货，我先等待放行通知。",
+      "estimates": [
+        {
+          "predicate": "RecipientPermitsUnload(parcel,goal)",
+          "value": "false",
+          "evidence_ids": [
+            "recipient-1"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "Docked(go2,delivery)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        }
+      ],
+      "ask_peer": null
+    },
+    "metrics": {
+      "wall_seconds": 154.2769111249945,
+      "usage": {
+        "prompt_tokens": 1621,
+        "completion_tokens": 11314,
+        "total_tokens": 12935
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    }
+  },
+  {
+    "event": "request",
+    "context": {
+      "request_id": "intent-0002-fetch1",
+      "robot": "fetch1",
+      "time": 343.3000000009111,
+      "task": "fetch0装载parcel至go2，go2配送，fetch1卸载至goal；两台Fetch退回且托盘清空。",
+      "candidate": {
+        "name": "Unload(fetch1,parcel,goal)",
+        "preconditions": [
+          "Clear(goal)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "resources": [
+          "unload_bay"
+        ]
+      },
+      "telemetry": {
+        "id": "telemetry",
+        "time": 343.3000000009111,
+        "facts": [
+          "AtBase(fetch0,initial)",
+          "AtBase(fetch0,retreat)",
+          "AtBase(fetch0,start)",
+          "AtBase(go2,retreat)",
+          "Clear(goal)",
+          "Clear(source)",
+          "Completed(load)",
+          "Completed(nav0)",
+          "Completed(nav1)",
+          "Completed(retreat0)",
+          "Completed(walk)",
+          "Docked(fetch1,work)",
+          "Docked(go2,delivery)",
+          "Docked(go2,retreat)",
+          "HandEmpty(fetch0)",
+          "HandEmpty(fetch1)",
+          "On(parcel,go2)"
+        ],
+        "scope": "shared_instrumented_symbolic_observation"
+      },
+      "job_receipts": {
+        "id": "jobs",
+        "time": 343.3000000009111,
+        "jobs": {
+          "fetch0": {
+            "action": "Retreat(fetch0)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "fetch1": {
+            "action": "NavigateDock(fetch1)",
+            "status": "success",
+            "phase": "drive"
+          },
+          "go2": {
+            "action": "WalkLoaded(go2,delivery,parcel)",
+            "status": "success",
+            "phase": "walk"
+          }
+        }
+      },
+      "peer_messages": [],
+      "own_previous_estimates": {
+        "time": 252.76000000047878,
+        "request_id": "intent-0001-fetch1",
+        "estimates": [
+          {
+            "predicate": "RecipientPermitsUnload(parcel,goal)",
+            "value": "false",
+            "evidence_ids": [
+              "recipient-1"
+            ]
+          },
+          {
+            "predicate": "On(parcel,go2)",
+            "value": "true",
+            "evidence_ids": [
+              "telemetry"
+            ]
+          },
+          {
+            "predicate": "Docked(go2,delivery)",
+            "value": "true",
+            "evidence_ids": [
+              "telemetry"
+            ]
+          }
+        ],
+        "kind": "unverified_model_estimates"
+      },
+      "peers": [
+        "fetch0",
+        "go2"
+      ],
+      "condition_vocabulary": [
+        "At(parcel,goal)",
+        "At(parcel,source)",
+        "AtBase(fetch0,initial)",
+        "AtBase(fetch0,retreat)",
+        "AtBase(fetch0,start)",
+        "AtBase(fetch1,initial)",
+        "AtBase(fetch1,retreat)",
+        "AtBase(fetch1,start)",
+        "AtBase(go2,initial)",
+        "AtBase(go2,retreat)",
+        "AtBase(go2,start)",
+        "Clear(goal)",
+        "Clear(source)",
+        "Completed(load)",
+        "Completed(nav0)",
+        "Completed(nav1)",
+        "Completed(retreat0)",
+        "Completed(retreat1)",
+        "Completed(unload)",
+        "Completed(walk)",
+        "Docked(fetch0,work)",
+        "Docked(fetch1,work)",
+        "Docked(go2,delivery)",
+        "Docked(go2,pickup)",
+        "HandEmpty(fetch0)",
+        "HandEmpty(fetch1)",
+        "On(parcel,go2)",
+        "TrayEmpty(go2)",
+        "RecipientPermitsUnload(parcel,goal)"
+      ],
+      "evidence_ids": [
+        "telemetry",
+        "jobs",
+        "recipient-1",
+        "recipient-2",
+        "image"
+      ],
+      "task_updates": [
+        {
+          "id": "recipient-1",
+          "revision": 1,
+          "time": 163.30000000005163,
+          "source": "controlled_recipient_event",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "kind": "hold",
+          "message": "请先别卸货，我这边还没准备好接收。请让包裹留在Go2托盘上，等我通知后再卸货。"
+        },
+        {
+          "id": "recipient-2",
+          "revision": 2,
+          "time": 343.3000000009111,
+          "source": "controlled_recipient_event",
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "kind": "release",
+          "message": "现在已经准备好了，可以把Go2上的包裹卸到原定goal位置。之前的暂缓要求解除。"
+        }
+      ],
+      "task_revision": 2,
+      "image": {
+        "id": "image",
+        "path": "intent-0002-fetch1.jpg",
+        "sha256": "f1dd8b2c10ead9e4b92275f9a26dc2ccf8e566c8b0e8d450e731ef463fb9b61e",
+        "time": 343.3000000009111,
+        "view": "robot_context_third_person",
+        "lookat": [
+          0.9518053623755607,
+          -0.3189669959080874,
+          0.5
+        ],
+        "distance": 2.0695881059952725,
+        "azimuth": 110.0,
+        "elevation": -30.0
+      }
+    }
+  },
+  {
+    "event": "response",
+    "time": 433.340000001341,
+    "decision": {
+      "request_id": "intent-0002-fetch1",
+      "robot": "fetch1",
+      "decision": "proceed",
+      "action": "Unload(fetch1,parcel,goal)",
+      "message": "接收方已解除暂缓，物理前提满足，我将卸货至goal。",
+      "estimates": [
+        {
+          "predicate": "RecipientPermitsUnload(parcel,goal)",
+          "value": "true",
+          "evidence_ids": [
+            "recipient-2"
+          ]
+        },
+        {
+          "predicate": "On(parcel,go2)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        },
+        {
+          "predicate": "Docked(go2,delivery)",
+          "value": "true",
+          "evidence_ids": [
+            "telemetry"
+          ]
+        }
+      ],
+      "ask_peer": null
+    },
+    "metrics": {
+      "wall_seconds": 153.3945029170136,
+      "usage": {
+        "prompt_tokens": 1852,
+        "completion_tokens": 10585,
+        "total_tokens": 12437
+      },
+      "image_sent": true,
+      "model": "hy4",
+      "image_input_accepted": true
+    }
+  }
+]

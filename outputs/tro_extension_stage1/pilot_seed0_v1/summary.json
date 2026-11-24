@@ -1,0 +1,681 @@
+{
+  "schema_version": 1,
+  "status": "evidence_checks_passed",
+  "python": "3.11.9",
+  "py_trees": "2.2.3",
+  "hashseed": "0",
+  "head": "17e11b552897ab4503b923eeb09f17f554bf5bfa",
+  "fd": {
+    "path": "/Users/yishuaicai/mywork/mrbtp-demo/third_party/fast-downward-24.06",
+    "version": "release-24.06",
+    "search": "astar(lmcut())",
+    "commit": "0d5a6db49c2c06de85dc55bae82b4fd0c29917d7"
+  },
+  "scope": "normalized current-core real-state group, NOT full original MRBTP intention-sharing runtime; unit-cost classical team STRIPS, synchronous batches, no LLM/macros/joint actions",
+  "sources": {
+    "examples/tro_baseline_pilot/cases.py": "714ca879de4b616802c46123b60e902143141aa12c7dfca1d98c344281c0bfb5",
+    "examples/tro_baseline_pilot/execution.py": "1feb540991460f2d0c786a6a99f9abcf190f24613d78849b0c78e978b55a1786",
+    "examples/tro_baseline_pilot/external.py": "376fda7abd628bbd1292cd3d889ec3aef8ea40057eaf407648fd0f1a266f12ca",
+    "examples/tro_baseline_pilot/provenance.py": "006da0f3dc96d8a28e83c4da3da6fdf8bf33fb9e9cfe933aa33e1aee8a8d8f57",
+    "examples/tro_baseline_pilot/run.py": "41443e36426df5857da53b03aef0d3e50981553fee0b3d04bb358b00a94930fd",
+    "examples/concurrency_discrimination/bt.py": "7a2fe7f3788c6ee0b99390d5b983c0d9993e2b4e74d0610b794ab5ba63a77134",
+    "examples/concurrency_discrimination/coordination.py": "b0b4d9b69e9c1bcccc6cb6c48dee2dd0902e7551d0517fb249057f0247958614",
+    "examples/concurrency_discrimination/model.py": "0138c1fb387b1cee4b5b9d76314126681d8f2752565c1824f26a434642e555b5",
+    "examples/concurrency_discrimination/online.py": "f262b75be0cdce17b5fb6e565aec4b7e38811ee59275188be2eb260867dc3d12",
+    "examples/concurrency_discrimination/run.py": "da95a69ccff14fb8768c2dcbee7173d0ddd68fecf6313d118707363911ad200a",
+    "examples/concurrency_discrimination/run_minimal.py": "3e2f4552f750f9d255c941533e55ead180eeef315f598f0b53a6dc8e6e0d14eb",
+    "examples/concurrency_discrimination/test_minimal.py": "f7d5add47e159f6fce512515bc15bdd51c93619a495ff1807d12afaaa0382a91",
+    "examples/concurrency_discrimination/test_reference.py": "8b34e57bfb87eaf62860a7c994e389499b344a1f515ad7f6fd2a370180e0339d",
+    "examples/concurrency_discrimination/validation.py": "5359e98a50b1e337f4073edbcb92a1140e34e2956eca310a38b6829d5297ce50",
+    "core/btp/__init__.py": "f67f4e5d7a93c71aae7752444583962d5fa873d6f6088577f90c964b4fad948e",
+    "core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+    "core/btp/base/planning_agent.py": "2d8c3c008ab43db45d936aeaad3e0ccc5af2cf237f8245de54df141809057c65",
+    "core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+    "core/btp/composite_action.py": "f7462a4b759b6317548636909b4dc7ead3b6561318b618f2e04b31907c9cbc8c",
+    "core/btp/multi_robot.py": "891a8415d5f0f1d045541340dd1db6eb83ec7d887dd7c14ca93b14042f935f3e",
+    "core/btp/multi_robot_basic.py": "ae9100a0a4c614ad91ea0326b6f01ffdce4084c0ea8980603b5641fca28cfc20",
+    "core/btp/multi_robot_optimal.py": "0bd5e3e274e6fca903bc69619b3f33605c86c2d446fdb6aa5bd0585bc20b0d3a",
+    "core/btp/structure_sharing.py": "29f4cd67070855070b98245318fbc64cc61e3f12e1c850a20e1b625f27ca89e9"
+  },
+  "cases": [
+    {
+      "name": "independent_2",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 2,
+          "actions": 3,
+          "peak_batch": 2,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.0003665830008685589,
+            "initial_construction_seconds": 0.001681666006334126,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 2,
+          "actions": 3,
+          "peak_batch": 2,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.8799114999710582,
+            "initial_construction_seconds": 2.6082969270646572e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 2,
+          "actions": 3,
+          "peak_batch": 2,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.8799114999710582,
+            "initial_construction_seconds": 5.600001895800233e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    },
+    {
+      "name": "independent_4",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 2,
+          "actions": 5,
+          "peak_batch": 4,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.0007476659957319498,
+            "initial_construction_seconds": 0.004545749980024993,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 2,
+          "actions": 5,
+          "peak_batch": 4,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.17995149997295812,
+            "initial_construction_seconds": 2.762500662356615e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 2,
+          "actions": 5,
+          "peak_batch": 4,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.17995149997295812,
+            "initial_construction_seconds": 5.945796146988869e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    },
+    {
+      "name": "cross_support_2",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(free)",
+            "P(goal)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.00018866697791963816,
+            "initial_construction_seconds": 0.0012645000242628157,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(free)",
+            "P(goal)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.18057208304526284,
+            "initial_construction_seconds": 1.8584018107503653e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(free)",
+            "P(goal)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.18057208304526284,
+            "initial_construction_seconds": 4.8124988097697496e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    },
+    {
+      "name": "cross_support_4",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(goal)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.0003131250268779695,
+            "initial_construction_seconds": 0.001215500000398606,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(goal)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.19426729099359363,
+            "initial_construction_seconds": 2.2040971089154482e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(free)",
+            "P(goal)",
+            "P(open)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.19426729099359363,
+            "initial_construction_seconds": 0.00013333297101780772,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    },
+    {
+      "name": "resource_2",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 5,
+          "actions": 5,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.0004694999661296606,
+            "initial_construction_seconds": 0.0017564159934408963,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 5,
+          "actions": 5,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.18666008301079273,
+            "initial_construction_seconds": 2.279196633026004e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(done0)",
+            "P(done1)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 5,
+          "actions": 5,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.18666008301079273,
+            "initial_construction_seconds": 4.8084009904414415e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    },
+    {
+      "name": "resource_4",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 9,
+          "actions": 9,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.007434833969455212,
+            "initial_construction_seconds": 0.032495291030500084,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 9,
+          "actions": 9,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.18829454202204943,
+            "initial_construction_seconds": 4.3832988012582064e-05,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available0)",
+            "P(available1)",
+            "P(available2)",
+            "P(available3)",
+            "P(done0)",
+            "P(done1)",
+            "P(done2)",
+            "P(done3)",
+            "P(free)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 9,
+          "actions": 9,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": null,
+            "first_completion_tick": null,
+            "goal_tick": null
+          },
+          "costs": {
+            "initial_planning_seconds": 0.18829454202204943,
+            "initial_construction_seconds": 0.0001758339931257069,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    },
+    {
+      "name": "takeover_3",
+      "results": {
+        "mrbtp_core_real_state": {
+          "method": "mrbtp_core_real_state",
+          "status": "goal",
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(goal)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "replans": 0,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": 1,
+            "first_completion_tick": 2,
+            "goal_tick": 3
+          },
+          "costs": {
+            "initial_planning_seconds": 0.0003972090198658407,
+            "initial_construction_seconds": 0.0008814999600872397,
+            "recovery_including_construction_seconds": 0.0,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_native_dag": {
+          "method": "fd_native_dag",
+          "status": "goal",
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(goal)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "replans": 1,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": 1,
+            "first_completion_tick": 2,
+            "goal_tick": 3
+          },
+          "costs": {
+            "initial_planning_seconds": 0.1870751249953173,
+            "initial_construction_seconds": 2.0708015654236078e-05,
+            "recovery_including_construction_seconds": 0.18712158303242177,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        },
+        "fd_plan_bt": {
+          "method": "fd_plan_bt",
+          "status": "goal",
+          "final_state": [
+            "P(available1)",
+            "P(available2)",
+            "P(free)",
+            "P(goal)",
+            "P(provided)",
+            "P(ready)"
+          ],
+          "replans": 1,
+          "rounds": 3,
+          "actions": 3,
+          "peak_batch": 1,
+          "recovery": {
+            "event_tick": 1,
+            "first_completion_tick": 2,
+            "goal_tick": 3
+          },
+          "costs": {
+            "initial_planning_seconds": 0.1870751249953173,
+            "initial_construction_seconds": 9.029096690937877e-05,
+            "recovery_including_construction_seconds": 0.18324208300327882,
+            "note": "FD initial solve shared for identical-plan control, charged fully to both groups; MRBTP construction includes planning; no timing ranking from this smoke pilot"
+          }
+        }
+      },
+      "native_bt_observable_equal": true
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+ "id":"fetch_go2", "title":"双 Fetch + Go2 真实接力", "carrier":"go2", "kind":"go2",
+ "description":"驻车 Fetch 0 从矮料台取货、放入 Go2 实体托盘；Go2 自由基座逐腿慢爬 0.7m；驻车 Fetch 1 卸货放到目标台。",
+ "robots":[{"id":"fetch0","kind":"fetch","base":[-0.02,-0.62,0],"yaw":1.5707963267948966},{"id":"go2","kind":"go2","base":[0.25,0,0.39],"yaw":0},{"id":"fetch1","kind":"fetch","base":[1.10,-0.62,0],"yaw":1.5707963267948966}],
+ "ground_z":0.12,"lane":{"center":[0.65,0,0.06],"half":[1.2,0.32,0.06]},
+ "stations":{"source":[-0.22,0,0.55],"goal":[1.43,0,0.55]},
+ "docks":{"pickup":[0.25,0,0.39],"delivery":[0.95,0,0.39]},
+ "objects":[{"id":"parcel","half":[0.02,0.02,0.02],"mass":0.04,"initial":"source","rgba":[0.96,0.46,0.1,1]}],
+ "actions":[{"type":"Load","robot":"fetch0","object":"parcel","source":"source","carrier":"go2","dock":"pickup"},{"type":"WalkLoaded","robot":"go2","object":"parcel","source":"pickup","target":"delivery"},{"type":"Unload","robot":"fetch1","object":"parcel","carrier":"go2","dock":"delivery","target":"goal"}],
+ "initial":["At(parcel,source)","Clear(goal)","TrayEmpty(go2)","Docked(go2,pickup)","Ready(fetch0)","Ready(fetch1)","Ready(go2)"],
+ "goal":["At(parcel,goal)","Docked(go2,delivery)","TrayEmpty(go2)","Ready(fetch0)","Ready(fetch1)","Ready(go2)"],
+ "obstacles":[],"max_sim_time":240,
+ "limitations":["Fetch底座驻车固定，非差速轮导航","原尺寸Fetch，惯性按URDF质量归一化；碰撞为凸几何近似","Go2低速逐腿爬行，非RL跑步","平台通道高0.12m用于匹配Fetch装卸高度"]
+}

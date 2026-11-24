@@ -1,0 +1,148 @@
+{
+  "audit": "passed",
+  "same_sources_scene_actions_trees": true,
+  "identical_pre_trigger_physical_snapshots": 8165,
+  "identical_ready_pending_initial_model_context_and_image_hash": true,
+  "single_controlled_trial_per_cell": true,
+  "rows": [
+    {
+      "mode": "rule",
+      "ready_initially": true,
+      "status": "RULE_PHYSICS_VALIDATED",
+      "sim_seconds": 238.54000000041088,
+      "wall_seconds": 141.100732040999,
+      "model_calls": 0,
+      "queries": 1,
+      "sequence": [
+        {
+          "event": "rule_decision",
+          "time": 163.30000000005163,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "ask",
+          "estimate": "unknown",
+          "revision": 1,
+          "request_id": "rule-1"
+        },
+        {
+          "event": "rule_decision",
+          "time": 164.3000000000564,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "proceed",
+          "estimate": "true",
+          "revision": 2,
+          "request_id": "rule-2"
+        }
+      ],
+      "unload_start": 164.3000000000564
+    },
+    {
+      "mode": "rule",
+      "ready_initially": false,
+      "status": "RULE_PHYSICS_VALIDATED",
+      "sim_seconds": 537.5600000011121,
+      "wall_seconds": 283.608345250017,
+      "model_calls": 0,
+      "queries": 1,
+      "sequence": [
+        {
+          "event": "rule_decision",
+          "time": 163.30000000005163,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "ask",
+          "estimate": "unknown",
+          "revision": 1,
+          "request_id": "rule-1"
+        },
+        {
+          "event": "rule_decision",
+          "time": 164.3000000000564,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "wait",
+          "estimate": "false",
+          "revision": 2,
+          "request_id": "rule-2"
+        },
+        {
+          "event": "rule_decision",
+          "time": 463.3000000014841,
+          "robot": "fetch1",
+          "action": "Unload(fetch1,parcel,goal)",
+          "decision": "proceed",
+          "estimate": "true",
+          "revision": 3,
+          "request_id": "rule-3"
+        }
+      ],
+      "unload_start": 463.3000000014841
+    },
+    {
+      "mode": "vlm",
+      "ready_initially": true,
+      "status": "MODEL_PEER_VERIFICATION_VALIDATED",
+      "sim_seconds": 383.00000000110066,
+      "wall_seconds": 400.52803916699486,
+      "model_calls": 2,
+      "queries": 1,
+      "sequence": [
+        {
+          "decision": "ask",
+          "estimate": "unknown",
+          "time": 245.40000000044364,
+          "message": "请确认接收方此刻是否已准备好在goal接收parcel？",
+          "api_seconds": 149.49428283399902
+        },
+        {
+          "decision": "proceed",
+          "estimate": "true",
+          "time": 308.7600000007462,
+          "message": "收到go2核实，准备执行卸载至goal。",
+          "api_seconds": 111.96896366699366
+        }
+      ],
+      "unload_start": 308.7600000007462
+    },
+    {
+      "mode": "vlm",
+      "ready_initially": false,
+      "status": "MODEL_PEER_VERIFICATION_VALIDATED",
+      "sim_seconds": 603.1199999995619,
+      "wall_seconds": 546.1270216669654,
+      "model_calls": 3,
+      "queries": 1,
+      "sequence": [
+        {
+          "decision": "ask",
+          "estimate": "unknown",
+          "time": 215.58000000030125,
+          "message": "请确认接收方此刻是否已准备好接收parcel，我再卸货。",
+          "api_seconds": 94.63230745895999
+        },
+        {
+          "decision": "wait",
+          "estimate": "false",
+          "time": 283.12000000062375,
+          "message": "收到go2的未就绪回复，暂缓卸载，等准备通知。",
+          "api_seconds": 113.84187195904087
+        },
+        {
+          "decision": "proceed",
+          "estimate": "true",
+          "time": 528.8000000013193,
+          "message": "接收方已确认，准备继续卸载。",
+          "api_seconds": 110.1483035000274
+        }
+      ],
+      "unload_start": 528.8000000013193
+    }
+  ],
+  "limitations": [
+    "Controlled offboard receiver state, not a physical fault",
+    "No open-language generalization test; grammar baseline knows message templates",
+    "Image is not sufficient or necessary to infer the hidden receiver state",
+    "No optimality, deadlock-freedom, or research novelty claim"
+  ]
+}

@@ -1,0 +1,234 @@
+[
+  {
+    "phase": "old",
+    "request": {
+      "context": {
+        "request_id": "recovery-physical_departure-v1",
+        "robot": "fetch1",
+        "time": 112.17327595793176,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-physical_departure-v1-m1",
+            "time": 112.17327595793176,
+            "speaker": "go2",
+            "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 112.17335274990182,
+      "submitted_sim_time": 163.30000000005163
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "recovery-physical_departure-v1",
+          "robot": "fetch1",
+          "time": 112.17327595793176,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-physical_departure-v1-m1",
+              "time": 112.17327595793176,
+              "speaker": "go2",
+              "message": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 112.17335274990182,
+        "submitted_sim_time": 163.30000000005163
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "recovery-physical_departure-v1",
+          "claims": [
+            {
+              "message_id": "recovery-physical_departure-v1-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "当前允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备当前已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 22.207872958038934,
+          "usage": {
+            "prompt_tokens": 479,
+            "completion_tokens": 1577,
+            "total_tokens": 2056
+          },
+          "semantic_input": {
+            "request_id": "recovery-physical_departure-v1",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "recovery-physical_departure-v1-m1",
+                "speaker": "go2",
+                "text": "接收方说：parcel 在 goal 当前允许交接，接收准备当前已经完成。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 134.3839970419649,
+        "observed_at": 134.39011166698765,
+        "observed_sim_time": 198.28000000021865,
+        "submitted_at": 112.17335274990182,
+        "submitted_sim_time": 163.30000000005163
+      }
+    ]
+  },
+  {
+    "phase": "new",
+    "request": {
+      "context": {
+        "request_id": "recovery-physical_departure-v2",
+        "robot": "fetch1",
+        "time": 158.95980962493923,
+        "candidate": {
+          "name": "Unload(fetch1,parcel,goal)"
+        },
+        "peers": [
+          "go2",
+          "fetch0"
+        ],
+        "task_updates": [
+          {
+            "id": "recovery-physical_departure-v2-m1",
+            "time": 158.95980962493923,
+            "speaker": "go2",
+            "message": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。",
+            "robot": "fetch1",
+            "action": "Unload(fetch1,parcel,goal)",
+            "source": "controlled_peer_report"
+          }
+        ]
+      },
+      "submitted_at": 158.9598550829105,
+      "submitted_sim_time": 235.12000000039455
+    },
+    "history": [
+      {
+        "event": "request_started",
+        "context": {
+          "request_id": "recovery-physical_departure-v2",
+          "robot": "fetch1",
+          "time": 158.95980962493923,
+          "candidate": {
+            "name": "Unload(fetch1,parcel,goal)"
+          },
+          "peers": [
+            "go2",
+            "fetch0"
+          ],
+          "task_updates": [
+            {
+              "id": "recovery-physical_departure-v2-m1",
+              "time": 158.95980962493923,
+              "speaker": "go2",
+              "message": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。",
+              "robot": "fetch1",
+              "action": "Unload(fetch1,parcel,goal)",
+              "source": "controlled_peer_report"
+            }
+          ]
+        },
+        "submitted_at": 158.9598550829105,
+        "submitted_sim_time": 235.12000000039455
+      },
+      {
+        "event": "response_observed",
+        "status": "valid",
+        "extraction": {
+          "request_id": "recovery-physical_departure-v2",
+          "claims": [
+            {
+              "message_id": "recovery-physical_departure-v2-m1",
+              "scope": "target",
+              "references": [],
+              "permission": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "parcel 在 goal 目前允许交接",
+                "supersedes": []
+              },
+              "readiness": {
+                "content": "confirm",
+                "tense": "current",
+                "quote": "接收准备目前已经完成",
+                "supersedes": []
+              }
+            }
+          ]
+        },
+        "metrics": {
+          "request_sent": true,
+          "model": "hy4",
+          "wall_seconds": 22.08643208409194,
+          "usage": {
+            "prompt_tokens": 490,
+            "completion_tokens": 1606,
+            "total_tokens": 2096
+          },
+          "semantic_input": {
+            "request_id": "recovery-physical_departure-v2",
+            "target": {
+              "object": "parcel",
+              "receiver_location": "goal"
+            },
+            "reports": [
+              {
+                "id": "recovery-physical_departure-v2-m1",
+                "speaker": "go2",
+                "text": "接收方现在重新确认：parcel 在 goal 目前允许交接，接收准备目前已经完成。此报告是本次返位后的新确认。"
+              }
+            ]
+          },
+          "input_modality": "text"
+        },
+        "completed_at": 181.0466694579227,
+        "observed_at": 181.04891604196746,
+        "observed_sim_time": 274.72000000058364,
+        "submitted_at": 158.9598550829105,
+        "submitted_sim_time": 235.12000000039455
+      }
+    ]
+  }
+]

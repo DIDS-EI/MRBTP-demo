@@ -1,0 +1,487 @@
+{
+  "success": true,
+  "checks": {
+    "no_runtime_error": true,
+    "lift_at_least_12cm": true,
+    "simultaneous_bilateral_transport": true,
+    "simultaneous_pad_transport": true,
+    "slip_below_3mm": true,
+    "final_xy_error_below_1cm": true,
+    "final_height_error_below_3mm": true,
+    "supported_after_home": true,
+    "released_after_home": true,
+    "at_home": true,
+    "no_unexpected_robot_contacts": true,
+    "no_solver_warnings": true,
+    "no_equality": true
+  },
+  "mujoco_version": "3.10.0",
+  "source_xml": "/Users/yishuaicai/mywork/OmniEmbodiedAgent/mujoco_workspace/fetch_reach_mujoco/fetch.xml",
+  "base_approximation": "驻车固定根，无 base_x/base_y/base_yaw、无动力车轮",
+  "gravity_compensation": "仅 Fetch 各 body gravcomp=1；货物 gravcomp=0",
+  "inertia_approximation": "源几何分布按 Fetch URDF 质量归一化，非硬件辨识惯性",
+  "collision_approximation": "全部臂段胶囊，躯干/夹爪盒，底盘圆柱，指端 3mm pad",
+  "tcp_in_gripper": [
+    0.02,
+    0,
+    0
+  ],
+  "tcp_approach_axis": "+x 朝下",
+  "robot_mass_kg": 120.93420000000003,
+  "cargo_edge_m": 0.04,
+  "cargo_mass_kg": 0.04,
+  "base_world": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "source_base": [
+    0.62,
+    -0.12,
+    0.47000000000000003
+  ],
+  "target_base": [
+    0.62,
+    0.12,
+    0.47000000000000003
+  ],
+  "support_top_m": 0.45,
+  "lift_command_m": 0.125,
+  "ik_sites": {
+    "source": {
+      "requested": [
+        0.62,
+        -0.12,
+        0.47000000000000003
+      ],
+      "fk": [
+        0.619990963561787,
+        -0.119998300553748,
+        0.46999958020049437
+      ],
+      "q": [
+        0.001,
+        -0.20804820616068972,
+        -0.7453381204401778,
+        0.012150851138414196,
+        1.5461484214465189,
+        -0.012827233533153026,
+        0.7700552660628893,
+        -0.190597853405384
+      ],
+      "errors": [
+        9.204431800305107e-06,
+        8.735155954879683e-06
+      ]
+    },
+    "target": {
+      "requested": [
+        0.62,
+        0.12,
+        0.47000000000000003
+      ],
+      "fk": [
+        0.6199909635617872,
+        0.11999830055374804,
+        0.4699995802004947
+      ],
+      "q": [
+        0.001,
+        0.20804820616068972,
+        -0.7453381204401777,
+        -0.012150851138414229,
+        1.546148421446518,
+        0.01282723353315304,
+        0.7700552660628899,
+        0.19059785340538396
+      ],
+      "errors": [
+        9.204431800064238e-06,
+        8.735155955549454e-06
+      ]
+    },
+    "source_lift": {
+      "requested": [
+        0.62,
+        -0.12,
+        0.595
+      ],
+      "fk": [
+        0.619986040328378,
+        -0.11999516979787639,
+        0.5949895767042928
+      ],
+      "q": [
+        0.06400457688970837,
+        -0.20826759355419705,
+        -0.8630890383427521,
+        0.012577357045155233,
+        1.5248351317984303,
+        -0.01036647390010122,
+        0.9091049356615731,
+        -0.1923409193726713
+      ],
+      "errors": [
+        1.8078948469110338e-05,
+        1.0668360302619878e-05
+      ]
+    }
+  },
+  "collision_exclusions": [
+    "仅底座与套叠升降柱相邻对；两者对环境和其他臂段碰撞仍开启"
+  ],
+  "suggested_dock_top_m": 0.55,
+  "go2_nominal_tray_raise_m": 0.19,
+  "x2_nominal_tray_raise_m": 0.15,
+  "measured_max_lift_mm": 124.15944111640414,
+  "transport_max_slip_m": 0.0019586644216642948,
+  "transport_bilateral_fraction": 1.0,
+  "transport_pad_fraction": 1.0,
+  "final_xyz": [
+    0.6204367181820762,
+    0.1200730419142673,
+    0.4699914782969367
+  ],
+  "final_xy_error_m": 0.0004427842497151563,
+  "unexpected_contacts_N": {},
+  "violations": [],
+  "sim_seconds": 32.35999999999358,
+  "simulation_steps": 16180,
+  "control_updates": 1618,
+  "step_owner": "test_fetch.tick；每 .02s 控制更新后唯一执行 10 × .002s mj_step",
+  "state_columns": [
+    "time",
+    "tcp_x",
+    "tcp_y",
+    "tcp_z",
+    "cargo_x",
+    "cargo_y",
+    "cargo_z",
+    "cargo_quat_w",
+    "cargo_quat_x",
+    "cargo_quat_y",
+    "cargo_quat_z",
+    "cargo_in_tcp_x",
+    "cargo_in_tcp_y",
+    "cargo_in_tcp_z",
+    "torso_lift_joint",
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "upperarm_roll_joint",
+    "elbow_flex_joint",
+    "forearm_roll_joint",
+    "wrist_flex_joint",
+    "wrist_roll_joint",
+    "r_gripper_finger_joint",
+    "l_gripper_finger_joint",
+    "torso_lift_joint_velocity",
+    "shoulder_pan_joint_velocity",
+    "shoulder_lift_joint_velocity",
+    "upperarm_roll_joint_velocity",
+    "elbow_flex_joint_velocity",
+    "forearm_roll_joint_velocity",
+    "wrist_flex_joint_velocity",
+    "wrist_roll_joint_velocity",
+    "torso_lift_joint_ctrl",
+    "shoulder_pan_joint_ctrl",
+    "shoulder_lift_joint_ctrl",
+    "upperarm_roll_joint_ctrl",
+    "elbow_flex_joint_ctrl",
+    "forearm_roll_joint_ctrl",
+    "wrist_flex_joint_ctrl",
+    "wrist_roll_joint_ctrl",
+    "orientation_error_rad"
+  ],
+  "contact_columns": [
+    "right_normal_N",
+    "left_normal_N",
+    "right_pad_N",
+    "left_pad_N",
+    "table_support_N"
+  ],
+  "video_frames": 0,
+  "video_fps": null,
+  "render_warning": null,
+  "milestones": [
+    {
+      "phase": "settle",
+      "time": 0.5000000000000003,
+      "tcp": [
+        0.6338021090247355,
+        -1.5324423142304677e-20,
+        0.8552585169923701
+      ],
+      "cargo_xyz": [
+        0.620000000000002,
+        -0.12000000000040434,
+        0.4699914782969367
+      ],
+      "cargo_quat": [
+        1.0,
+        7.828691278537378e-18,
+        5.130826758122273e-19,
+        1.4208791528417587e-26
+      ],
+      "bilateral_normal_N": [
+        0.0,
+        0.0
+      ],
+      "finger_qpos": [
+        0.05,
+        0.05
+      ]
+    },
+    {
+      "phase": "approach",
+      "time": 5.199999999999649,
+      "tcp": [
+        0.6200053778268568,
+        -0.11998476874537399,
+        0.5950396083088969
+      ],
+      "cargo_xyz": [
+        0.620000000000002,
+        -0.12000000000040434,
+        0.4699914782969367
+      ],
+      "cargo_quat": [
+        1.0,
+        9.12768290867103e-18,
+        6.862231321163841e-21,
+        1.4208786538085335e-26
+      ],
+      "bilateral_normal_N": [
+        0.0,
+        0.0
+      ],
+      "finger_qpos": [
+        0.05000001296654949,
+        0.04999991153939014
+      ]
+    },
+    {
+      "phase": "descend",
+      "time": 8.759999999999595,
+      "tcp": [
+        0.6200021147141491,
+        -0.1200006066464327,
+        0.4700472880332316
+      ],
+      "cargo_xyz": [
+        0.620000000000002,
+        -0.12000000000040434,
+        0.4699914782969367
+      ],
+      "cargo_quat": [
+        1.0,
+        1.086426938902298e-17,
+        -2.657858903720274e-19,
+        1.4208974723525123e-26
+      ],
+      "bilateral_normal_N": [
+        0.0,
+        0.0
+      ],
+      "finger_qpos": [
+        0.04999998548290773,
+        0.05000000127226194
+      ]
+    },
+    {
+      "phase": "close",
+      "time": 11.160000000000396,
+      "tcp": [
+        0.6200000594808842,
+        -0.11999992390147711,
+        0.4700403181562311
+      ],
+      "cargo_xyz": [
+        0.6199999994967205,
+        -0.11999993889275505,
+        0.46999147837071087
+      ],
+      "cargo_quat": [
+        0.9999999999999812,
+        -1.0400314752736188e-07,
+        8.410868326909165e-10,
+        -1.5968416321456117e-07
+      ],
+      "bilateral_normal_N": [
+        13.155262639130594,
+        13.155281324465633
+      ],
+      "finger_qpos": [
+        0.02279323221514502,
+        0.022793259161419607
+      ]
+    },
+    {
+      "phase": "lift",
+      "time": 14.300000000001445,
+      "tcp": [
+        0.6199037689843049,
+        -0.11998091636000759,
+        0.5947518681522381
+      ],
+      "cargo_xyz": [
+        0.6199083169699635,
+        -0.11998085438744666,
+        0.5939437265025833
+      ],
+      "cargo_quat": [
+        0.9999999969697879,
+        2.503400463599777e-05,
+        7.3712206391803e-05,
+        -4.844148916168041e-07
+      ],
+      "bilateral_normal_N": [
+        13.155266431036418,
+        13.155277532537298
+      ],
+      "finger_qpos": [
+        0.022793268464731575,
+        0.02279322291181402
+      ]
+    },
+    {
+      "phase": "transfer",
+      "time": 19.020000000000337,
+      "tcp": [
+        0.6199155492188501,
+        0.11993469153091961,
+        0.5948232643346588
+      ],
+      "cargo_xyz": [
+        0.6200088851229438,
+        0.11993432639354416,
+        0.5928179886821425
+      ],
+      "cargo_quat": [
+        0.9999999854236213,
+        -2.4252513353567474e-05,
+        0.00016899369830507762,
+        -2.387731557108061e-06
+      ],
+      "bilateral_normal_N": [
+        13.155248217443965,
+        13.155295746110394
+      ],
+      "finger_qpos": [
+        0.02279297892024719,
+        0.02279351245630231
+      ]
+    },
+    {
+      "phase": "place",
+      "time": 23.139999999998054,
+      "tcp": [
+        0.6206329388879206,
+        0.12008253677108993,
+        0.47120636729094845
+      ],
+      "cargo_xyz": [
+        0.620537182823977,
+        0.12007501753911413,
+        0.46994150526151207
+      ],
+      "cargo_quat": [
+        0.999999997444482,
+        4.854386368907788e-05,
+        -4.919200438178661e-05,
+        -1.8294160552819152e-05
+      ],
+      "bilateral_normal_N": [
+        13.150521424612052,
+        13.160028314712278
+      ],
+      "finger_qpos": [
+        0.02278553147160729,
+        0.02280096929619057
+      ]
+    },
+    {
+      "phase": "release",
+      "time": 24.639999999997222,
+      "tcp": [
+        0.6200002540814128,
+        0.11999993547680096,
+        0.4700911188179397
+      ],
+      "cargo_xyz": [
+        0.6204367181820762,
+        0.1200730419142673,
+        0.4699914782969367
+      ],
+      "cargo_quat": [
+        0.9999999999330531,
+        9.52980330641978e-18,
+        -3.807697382193956e-19,
+        -1.1571175764523658e-05
+      ],
+      "bilateral_normal_N": [
+        0.0,
+        0.0
+      ],
+      "finger_qpos": [
+        0.05000000012884226,
+        0.049999999386734564
+      ]
+    },
+    {
+      "phase": "retreat",
+      "time": 27.779999999995482,
+      "tcp": [
+        0.6199910805967771,
+        0.11999868175107105,
+        0.5949273178620282
+      ],
+      "cargo_xyz": [
+        0.6204367181820762,
+        0.1200730419142673,
+        0.4699914782969367
+      ],
+      "cargo_quat": [
+        0.9999999999330531,
+        8.37812621944523e-18,
+        1.4058319575651189e-19,
+        -1.1571175764523658e-05
+      ],
+      "bilateral_normal_N": [
+        0.0,
+        0.0
+      ],
+      "finger_qpos": [
+        0.04999998531186116,
+        0.05000000238011375
+      ]
+    },
+    {
+      "phase": "home_stable",
+      "time": 32.35999999999358,
+      "tcp": [
+        0.6337976297288596,
+        2.3529180900588037e-06,
+        0.855242690032241
+      ],
+      "cargo_xyz": [
+        0.6204367181820762,
+        0.1200730419142673,
+        0.4699914782969367
+      ],
+      "cargo_quat": [
+        0.9999999999330531,
+        9.889160093931411e-18,
+        5.73663585588773e-19,
+        -1.1571175764523658e-05
+      ],
+      "bilateral_normal_N": [
+        0.0,
+        0.0
+      ],
+      "finger_qpos": [
+        0.05000001948686254,
+        0.049999895174193294
+      ]
+    }
+  ]
+}

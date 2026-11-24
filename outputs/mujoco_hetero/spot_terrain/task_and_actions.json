@@ -1,0 +1,180 @@
+{
+  "scenario": {
+    "id": "spot_terrain",
+    "title": "Spot 越障 + Fetch 卸货",
+    "carrier": "spot",
+    "kind": "spot",
+    "description": "带臂 Spot 的机械臂保持收拢，初态已载货，逐腿慢爬越过 3cm 高、12cm 宽路障；到达后驻车 Fetch 把货物卸到目标台。未实现 Spot 自主地面抓取。",
+    "robots": [
+      {
+        "id": "spot",
+        "kind": "spot",
+        "base": [
+          0,
+          0,
+          0.46
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "fetch1",
+        "kind": "fetch",
+        "base": [
+          1.02,
+          -0.7,
+          0
+        ],
+        "yaw": 1.5707963267948966
+      }
+    ],
+    "ground_z": 0,
+    "stations": {
+      "goal": [
+        1.45,
+        -0.32,
+        0.6
+      ]
+    },
+    "docks": {
+      "pickup": [
+        0,
+        0,
+        0.46
+      ],
+      "delivery": [
+        0.9,
+        0,
+        0.46
+      ]
+    },
+    "objects": [
+      {
+        "id": "parcel",
+        "half": [
+          0.02,
+          0.02,
+          0.02
+        ],
+        "mass": 0.04,
+        "initial": "carrier",
+        "rgba": [
+          0.1,
+          0.64,
+          0.78,
+          1
+        ]
+      }
+    ],
+    "actions": [
+      {
+        "type": "WalkLoaded",
+        "robot": "spot",
+        "object": "parcel",
+        "source": "pickup",
+        "target": "delivery"
+      },
+      {
+        "type": "Unload",
+        "robot": "fetch1",
+        "object": "parcel",
+        "carrier": "spot",
+        "dock": "delivery",
+        "target": "goal"
+      }
+    ],
+    "initial": [
+      "On(parcel,spot)",
+      "Clear(goal)",
+      "Docked(spot,pickup)",
+      "Ready(spot)",
+      "Ready(fetch1)"
+    ],
+    "goal": [
+      "At(parcel,goal)",
+      "Docked(spot,delivery)",
+      "TrayEmpty(spot)",
+      "Ready(spot)",
+      "Ready(fetch1)"
+    ],
+    "obstacles": [
+      {
+        "name": "low_barrier",
+        "pos": [
+          0.42,
+          0,
+          0.015
+        ],
+        "half": [
+          0.06,
+          0.8,
+          0.015
+        ]
+      }
+    ],
+    "max_sim_time": 240,
+    "limitations": [
+      "Spot从已载货初態开始，保留原臂但收拢，不宣称地面抓取",
+      "仅3cm低路障，不宣称高台阶通用越障",
+      "允许原模型同一小腿末端、靠近脚部的碰撞网格触地，记录其接触；禁止近端腿和躯干触地",
+      "Fetch底座固定，机械臂有显式重力补偿"
+    ]
+  },
+  "observed_initial": [
+    "Clear(goal)",
+    "Docked(spot,pickup)",
+    "On(parcel,spot)",
+    "Ready(fetch1)",
+    "Ready(spot)"
+  ],
+  "goal": [
+    "At(parcel,goal)",
+    "Docked(spot,delivery)",
+    "Ready(fetch1)",
+    "Ready(spot)",
+    "TrayEmpty(spot)"
+  ],
+  "robot_count": 2,
+  "actions": {
+    "spot": [
+      {
+        "name": "WalkLoaded(spot,parcel,pickup,delivery)",
+        "pre": [
+          "Docked(spot,pickup)",
+          "On(parcel,spot)",
+          "Ready(fetch1)",
+          "Ready(spot)"
+        ],
+        "add": [
+          "Docked(spot,delivery)"
+        ],
+        "del": [
+          "Docked(spot,pickup)"
+        ],
+        "cost": 1.0
+      }
+    ],
+    "fetch1": [
+      {
+        "name": "Unload(fetch1,parcel,spot,delivery,goal)",
+        "pre": [
+          "Clear(goal)",
+          "Docked(spot,delivery)",
+          "On(parcel,spot)",
+          "Ready(fetch1)",
+          "Ready(spot)"
+        ],
+        "add": [
+          "At(parcel,goal)",
+          "TrayEmpty(spot)"
+        ],
+        "del": [
+          "Clear(goal)",
+          "On(parcel,spot)"
+        ],
+        "cost": 1.0
+      }
+    ]
+  },
+  "planner": "core.btp.MRBTP/MABTP",
+  "duration_adapter": "local memory sequence for each primitive"
+}

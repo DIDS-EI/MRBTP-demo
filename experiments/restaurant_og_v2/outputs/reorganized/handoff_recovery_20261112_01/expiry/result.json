@@ -1,0 +1,136 @@
+{
+  "case": "expiry",
+  "recovery_success": true,
+  "physical_success": true,
+  "initial_negative_cause_verified": true,
+  "block_verified_at": 137.2941734159831,
+  "errors": [],
+  "failure_reason": null,
+  "model_attempts": 2,
+  "completed_skills": [
+    "load",
+    "nav0",
+    "nav1",
+    "retreat0",
+    "retreat1",
+    "unload",
+    "walk"
+  ],
+  "started_skills": [
+    "load",
+    "nav0",
+    "nav1",
+    "retreat0",
+    "retreat1",
+    "unload",
+    "walk"
+  ],
+  "intervention": {
+    "event": "aged_report",
+    "wall_time": 112.10922358289827,
+    "sim_time": 163.30000000005163,
+    "report_age_at_submit_seconds": 110
+  },
+  "sim_time": 389.26000000113055,
+  "wall_seconds": 280.2749562499812,
+  "metrics": {
+    "mode": "native_concurrent_actuator_contact",
+    "object_welds": 0,
+    "runtime_pose_write_guard": true,
+    "max_contact_penetration_m": 0.005000000000000018,
+    "max_forbidden_penetration_m": 0.0,
+    "forbidden_contacts": [],
+    "max_cargo_speed": 0.14724929501629122,
+    "completed_actions": [
+      {
+        "name": "NavigateDock(fetch1)",
+        "seconds": 25.17999999999448,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "NavigateDock(fetch0)",
+        "seconds": 33.640000000001585,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Load(fetch0,parcel)",
+        "seconds": 32.40000000001451,
+        "lift": 0.1592176154071595,
+        "dual_samples": 8468,
+        "max_slip": 0.003959004305095362,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Retreat(fetch0)",
+        "seconds": 42.2199999999016,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "WalkLoaded(go2,delivery,parcel)",
+        "seconds": 92.20000000003579,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Unload(fetch1,parcel,goal)",
+        "seconds": 35.32000000016865,
+        "lift": 0.23558630825507343,
+        "dual_samples": 9012,
+        "max_slip": 0.004203002994263367,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      },
+      {
+        "name": "Retreat(fetch1)",
+        "seconds": 37.90000000018097,
+        "lift": 0.0,
+        "dual_samples": 0,
+        "max_slip": 0.0,
+        "max_force_gap": 0.0,
+        "nav_distance": 0.0
+      }
+    ],
+    "bilateral_grasp_samples": 17480,
+    "max_grasp_slip_m": 0.004203002994263367,
+    "physics_steps": 194630,
+    "max_concurrent_jobs": 2,
+    "concurrent_samples": 194630,
+    "concurrent_frames": 33700
+  },
+  "qpos_readonly": true,
+  "qvel_readonly": true,
+  "artifact_sha256": {
+    "events.json": "46c346fbda94eb0bb19f6cdb7e0b70597d60f07caca009b6ab6ef297b2d82eaa",
+    "bt_trace.json": "d2c8e6417dfbc7ba5e0423a4e6feaef754fb9c7f513073484483f0695b029426",
+    "samples.json": "3dc4824fb16577bf5bd6fafa2c9f70aea690b260f2ab0434c93d6684948e6bcf",
+    "outcomes.json": "8e53d502439ac84c1457407aa0e18521cbbd9cc1e39f33623559a620798b582d",
+    "dispatches.json": "764afe7d3ccc1906aff5e00654359536a4da0066a303888ba9ae3933a2b8efd3",
+    "transitions.json": "5c9a8eb745af9ae49b348e7c0186467f9524307cd8a786ab419d4c43f3404d64",
+    "scenario.json": "550b9244fdaa45beba73e5deb3295507252b57347db15170c9af7a362aa195f6",
+    "base_trace.json": "432f7e369b8c0fed440cb76f4d542c5620257415ee90815f9405b0be1564a750",
+    "gate_trace.json": "5848acf171caf77b0feb2af425af3463b9fb39b429ca69f34359e38480520a69",
+    "ledger.json": "dc4ecef2e7d77cc076d254db2663515f0390504eac3bfb087464b27c360760f2",
+    "trajectory.npz": "97bceb3cc2940cc6a7cfa4901f71b94f23bad92c863a8cdcdead73fc4fcb4084"
+  },
+  "limits": [
+    "Renewal is a newly issued controlled report with a new request identity, not a retry.",
+    "All movement uses BT-authorized native jobs; localization is MuJoCo ground truth.",
+    "No current-action cancellation or autonomous recovery policy learned from data."
+  ]
+}

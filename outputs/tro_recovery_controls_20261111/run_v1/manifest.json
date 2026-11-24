@@ -1,0 +1,2833 @@
+{
+  "schema_version": 1,
+  "source_hashes": {
+    "core/__init__.py": "ecdb9d254ad0f522180e3c052814ceb4949c3a14df6b9eadee5e6b0bffdf1c2a",
+    "core/agents/__init__.py": "c21cd7ad51f28af70db0da37f61401b525ac916d25271870a4391c566ba34f36",
+    "core/agents/goal_provider.py": "f1044251c4a9fa339be64452712c356feaf0eea4490d3982d30113b800b6d9c4",
+    "core/behavior_tree/__init__.py": "8f4048ffb9b99996b7d50fa57e4118dbe5a17e62ae0bb81af5fd05df26a123a4",
+    "core/behavior_tree/base_nodes/Action.py": "3bcff440d0a4dd6dd06ab9ca5099acd62972dac9b9180d2e1cd177d0c828913a",
+    "core/behavior_tree/base_nodes/BehaviorNode.py": "cb96e702bbb92c55bb4c6aca1feb9e501130c218e0041c920c9657d035e423ef",
+    "core/behavior_tree/base_nodes/CompositeAction.py": "2bea11fdc3335dc47d7ad8efdd21b76c4030c3717e0dd0bd552db8b796171ad7",
+    "core/behavior_tree/base_nodes/CompositeCondition.py": "b423032fa566c90b10ce72f219f7ca1d5c39c1362674599ba8f50934716d01f4",
+    "core/behavior_tree/base_nodes/Condition.py": "efb3b73c85cef6a936e1be522ff9f7812c8181f40a0fd70a639187f6e57bff80",
+    "core/behavior_tree/base_nodes/Fallback.py": "0c599e23071a4aa22914eab4b567562f4635704d9ec3c4d0d51389fdbacde696",
+    "core/behavior_tree/base_nodes/Inverter.py": "df0a972a7d44ce53901afc1f754da6577c8925d61d1148a2534d6fdc0433bcf8",
+    "core/behavior_tree/base_nodes/Sequence.py": "043d26aebda5551b1274311d8dfa1d3e1e73cd32621c7e2669aebf069946b670",
+    "core/behavior_tree/base_nodes/__init__.py": "eaaebab90446fb8402146f013ff2f18b911b970f83aa100b4967bd33632d1ca5",
+    "core/behavior_tree/behavior_library.py": "ee070b8f8f17f4516ab1fbd3d9b3a69db87eddcda832b1273ddacd3be807fe6f",
+    "core/behavior_tree/behavior_tree.py": "9c5a7ac46c9f0eb0c6f3f6020a17927168932e1a84b84d63ec85a775d9e71d91",
+    "core/behavior_tree/btml/BTML.py": "42eb570f86a1cb083ec6eea4f92db095b44bdbe8f5d822c4eaf03ca50f2aed01",
+    "core/behavior_tree/btml/BTMLListener.py": "b4533f63840ab698d7b1a87acce036e9df43ac1d557d78209c911fff44ca5ffd",
+    "core/behavior_tree/btml/__init__.py": "60f5eb0e5f0a092757a8bd07a32b75ade34603061e0e54bfbae8a6cdccf06c52",
+    "core/behavior_tree/btml/grammar/BTMLLexer.py": "af816fc2c536c23a24db23a9ff010b95cf27a62b18b47e337ad2daf6b18eb2ba",
+    "core/behavior_tree/btml/grammar/BTMLLexerBase.py": "2b6f8320f2f51e4cf3f8ba7d13a7992c5a41b3ebd775d5ac4c6db265b7a1ae3f",
+    "core/behavior_tree/btml/grammar/BTMLParser.py": "c084488a02c9b214c4208feb69f312ab8e180696e5f42fb7655bc492ad9806fc",
+    "core/behavior_tree/btml/grammar/BTMLParserBase.py": "5ab7036674f2fe8a7e0961bf5db3189c225cbea65668d99a23c88703798f83d8",
+    "core/behavior_tree/btml/grammar/BTMLParserListener.py": "8f833ffc89bec417c341b8ebc16deea87e8f59b344b830ff86c7e6761db209dc",
+    "core/behavior_tree/btml/grammar/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/behavior_tree/btml/load_btml.py": "821c5aa1fe1c50b89c0acd482577abe44714c73b6c79ef0274298060a6091c50",
+    "core/behavior_tree/constants.py": "14a69b93811b41607d33ae43b79c0809b00b800c3c5d22e173555a17b47c90a1",
+    "core/behavior_tree/utils/__init__.py": "c9627ba4ca3dd1af6ff63fc8226de56b9f2162af81627ddb0b7d42bd9e060fc6",
+    "core/behavior_tree/utils/draw.py": "fb1e4e9d03a75c26b5b4a786bb16f2d3ac7323a3565bb8e8f2a008bacfb95688",
+    "core/behavior_tree/utils/load.py": "9da8e2ab297f5532aad7c0ce6c1dde45bf6b0ca425ed7569b29aa6e893676e2b",
+    "core/behavior_tree/utils/visitor.py": "c8328693331d8914620c5595a6ccc839c7b0565a72c7e4304cd88b2980580270",
+    "core/btp/__init__.py": "c31375fef93eb1073b4600f8dcaf85ef10d4be2be868f19f19029afe367a72e0",
+    "core/btp/base/__init__.py": "4645e82b4e6ada556a1ac91227cf96a5f815ef3d1502179b23291e2b1046897b",
+    "core/btp/base/planning_agent.py": "9ea2c7c033052fc9414dc11ae76803f1bac67c5e7cd3e42eccd958ad1f775d3e",
+    "core/btp/base/planning_condition.py": "7c44f252b952a4c4c524c4dfcc42f13f9791d7b56c5b1dba39281f62fadc2e80",
+    "core/btp/composite_action.py": "f7462a4b759b6317548636909b4dc7ead3b6561318b618f2e04b31907c9cbc8c",
+    "core/btp/multi_robot.py": "9a7dc41d6a7d1b6b92e69a2bed46b095afe495361654756f6965f269bb6e8686",
+    "core/btp/multi_robot_basic.py": "3d939a7cfe5e6845e55eb3b27e2823692b2d6b0ee99ea2f74ade5b2b7dcafe82",
+    "core/btp/multi_robot_optimal.py": "4f5f243782064a880d456fcb09c6b16adcfa475cbfc95f4e642d2347fbdd9e38",
+    "core/btp/scheduler.py": "5054b50c01e55e0a8f320264de4951794f6f89a845b489a3c6f24073274f5acc",
+    "core/btp/structure_sharing.py": "29f4cd67070855070b98245318fbc64cc61e3f12e1c850a20e1b625f27ca89e9",
+    "core/envs/__init__.py": "e5de04e69d52aa8e3b49cbf2f1197f5b3262d8f189721bd4555d06de165d49d8",
+    "core/envs/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/base/agent.py": "3f6837e400e842475af9413ecf9346cae38e8043281920898157e92f34f37ab9",
+    "core/envs/base/env.py": "6c0b7d13e93402f4c4c26a90855ad8f20d9b455baf97822437aed3dc02bb1979",
+    "core/envs/domains/__init__.py": "cfe43d16cc844ad77731e2dde13786de40b34df34062471230523f4bd15a738c",
+    "core/envs/domains/battlefield/behavior_lib/Action/Fortify.py": "37f5fb2bc3a04e2dba67dd1904f86035fdae3c1b209426fea7298b9032ad6c87",
+    "core/envs/domains/battlefield/behavior_lib/Action/GoBtwRoom.py": "ffa7b5f46c1730b30ed2e82e26b2fdd7ba86c61116a9514e2c28906aaa613e11",
+    "core/envs/domains/battlefield/behavior_lib/Action/GoToInRoom.py": "74587846193c4e90fad725e471a696f1e452dde1094aaa22364b66ce0193449a",
+    "core/envs/domains/battlefield/behavior_lib/Action/Scout.py": "1c969be61eb6ec6a6dac7fd0860e40efc13cf35c7ccdb371c445cc0fe49aed1e",
+    "core/envs/domains/battlefield/behavior_lib/Action/Secure.py": "fbda555b3306290c4cc7282b5d972cf50a0234f98210d416bf1a1507577044df",
+    "core/envs/domains/battlefield/behavior_lib/Action/Suppress.py": "249c89d5713ee0a2acf4c9d655d48618d7a0edae190f4faba09678df49e7ad71",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsFortified.py": "3e6a6cf7edfb5f41f4913f9529916d155b6ac757bfd58f2d092ec7cded30176c",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsScouted.py": "6f49681112cd09341392bec0cc1e49a7b7f10663872ea71690213ec988a34e59",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsSecured.py": "ec64a4bee494244896153f5be6c5030f311ec4f328fbe253ed075abd29569ec6",
+    "core/envs/domains/battlefield/behavior_lib/Condition/IsThreatCleared.py": "6f07bbdfdb036560b261af8de6ad6df2d867aed639221c23d02456d1b5c39508",
+    "core/envs/domains/home_service/behavior_lib/Action/GoBtwRoom.py": "1023f652603822f6136240a6136fd72ff05a7f847cd1a0aa9851430045912fc0",
+    "core/envs/domains/home_service/behavior_lib/Action/GoToInRoom.py": "8d7c5c2321320be78c087b8a54ef3ea168520a47386fab9e08fbf38fb5b1e721",
+    "core/envs/domains/home_service/behavior_lib/Action/Stock.py": "5f7ddc0af4c18cae0ed40bf0eafaab32cf7e94e94b9a8006a889a6a2c780aa24",
+    "core/envs/domains/home_service/behavior_lib/Action/Sweep.py": "ed4ac38ea6df79886962cf44bc899c7292c38e250220756f0fb7b3e04ca8534f",
+    "core/envs/domains/home_service/behavior_lib/Action/Tidy.py": "b37a9465e2394de2a984cd215a85c8c9e7e5ac46050b381ff1c7130fcf6f04b3",
+    "core/envs/domains/home_service/behavior_lib/Action/Wipe.py": "b731140cee4b1d61d320d501db0193f51dc4673abe0863a82e603b084bc9c2a5",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsClean.py": "ed5ce87a98e69862aa3ef008515c335f5629fbbb115d70a5861d448f4a20f442",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsStocked.py": "927f9e67b7f0cc234b0518428f2ab34a17ea4e7b8b17ff9c2d5d7575372b46f8",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsSwept.py": "577f71b4960dfe03f4171a7bc30095ea46b32d527173a8b03f4f41364f705027",
+    "core/envs/domains/home_service/behavior_lib/Condition/IsTidy.py": "d7ac3b8123fe288ca25b75fe02d659ba41cd54f33c818d86923658de7009e64e",
+    "core/envs/domains/virtualhome/__init__.py": "afe2bfe7170603f5e8768415c7cc490b99a63f88d6a1c6c78ee888e7f006e5f0",
+    "core/envs/domains/virtualhome/behavior_lib/Action/Close.py": "c3402e773d6a86b56cc135ca94120f6dfb264dd43b0ecc7666db56a9a694f79a",
+    "core/envs/domains/virtualhome/behavior_lib/Action/LeftGrab.py": "58c6fe581e62e784b351c7531320e1782f85bb7cf24a9dd69b7f6ffc7e84c59c",
+    "core/envs/domains/virtualhome/behavior_lib/Action/LeftPut.py": "3c35a0d045073f972f2fcf327d2d26dab67d9643d4d6fc3de50340037bbc7085",
+    "core/envs/domains/virtualhome/behavior_lib/Action/LeftPutIn.py": "2cbd2001f8482ec6e183b2784166a81353f53e272dfd7b5b9847471aff382a07",
+    "core/envs/domains/virtualhome/behavior_lib/Action/Open.py": "0da33bf7e3328438332d8487964863b3f217dc690b9b87107ba0a66eb7db7000",
+    "core/envs/domains/virtualhome/behavior_lib/Action/RightGrab.py": "4a7793913922d80d3ac12f0519c16813f205a124cbedf6c0620beb3663babae8",
+    "core/envs/domains/virtualhome/behavior_lib/Action/RightPut.py": "2d8ed7c4451e242a41c0cfb4472483a93f568a45a070fab18b43ccac05fccd85",
+    "core/envs/domains/virtualhome/behavior_lib/Action/RightPutIn.py": "4023e75827380855a746566b1d0634132339ebc7c6c3d5f8bd96b2013365af7a",
+    "core/envs/domains/virtualhome/behavior_lib/Action/SwitchOff.py": "9d492906d1b4633ce02330d0471a85429200081639e0eff7d40b843a19e43e5c",
+    "core/envs/domains/virtualhome/behavior_lib/Action/SwitchOn.py": "0f7f739f2a84a99aaedda75ab23c4af9f5d36ebd7c79a23c8deb442369dac573",
+    "core/envs/domains/virtualhome/behavior_lib/Action/Walk.py": "5b0baefd37a6b168827d6d6227c697de5accd6898bba84f41e703ba161fd7d33",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsClose.py": "744f8cd04f7d9bdd234a43b374e6b65a2dad79e7183461d8a075a1a60b7723a6",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsIn.py": "8bd0e535168d4619f72463593af64fc34c5833a03355e75c338a5eb1f7f99870",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsLeftHandEmpty.py": "82ecb844c636b1dd1b48639795db53525103ad8b32c5a75f3e460b0d9a88f5c8",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsLeftHandFull.py": "632651fc7cb5a525b025acf1916420482f5b6dd6e25301da1cb7ebca2ba55ddb",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsLeftHolding.py": "72cba1ac13900e3189bfc6b168d3173ec8ff789fa82733973cbbc15a51bc5aab",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsNear.py": "0656d86dc477c54a9c3b82ef74eed9ffef5930e245cd170ccf724ea8ce1d452c",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsOn.py": "8adb5e00d02a251fec3f2d6339b29cacf12b6c53850743391148b85e72a6d9b0",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsOpen.py": "9e3438a8ebc87eb6948d09df9aa603ecd18737720acf140006912a21e7fbc10a",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsRightHandEmpty.py": "bd88786b228be18c5adf9c2ff9b9b2cc995cc1df3a221a5cc5d6b234c69bdefd",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsRightHandFull.py": "5fb0be36d37fd6f01de83070c480b23cdb22586a6d181b4552315dc614b16ae0",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsRightHolding.py": "efab1446f3dbb32811222bf39f2363e94517526e64a97925db533533fca8b6fe",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsSwitchedOff.py": "0365a1bdd57cd6db1b959b8adff0e474c9ff9048b3be83deebc26b25d267a8fe",
+    "core/envs/domains/virtualhome/behavior_lib/Condition/IsSwitchedOn.py": "3b96c87a2b78d0b2ed71fb358588048cb6ba9c95deba057b35391f0cffc6b248",
+    "core/envs/domains/virtualhome/behavior_lib/FixAction/FinishTask.py": "25d7fb9d6ecde813eff3f31f3632cb4083d4793764fe6ee6a5d03285ef44229a",
+    "core/envs/domains/virtualhome/behavior_lib/FixAction/SelfAcceptTask.py": "7572fd8c9b57bdc91aa686ee7b7a319ed800a5b7d02dd6a5cd8cc35c488f0570",
+    "core/envs/domains/virtualhome/behavior_lib/FixCondition/IsSelfTask.py": "b31862373c548c605d16c3b21adf251c68f18164d74c1492370651525bd88c77",
+    "core/envs/domains/virtualhome/model.py": "04e4a80981a965350af93a5e8d0785347ab41cd846b441804be426e10f0a1a33",
+    "core/envs/domains/virtualhome/nodes.py": "c03d8a3cd5dbec9eff713a220d15932e6d7aa92749d50dafba68bf43b9ad3624",
+    "core/envs/gridenv/__init__.py": "baa42dbb68f6549906a567f50f4948b8e7f68cc961855ad3a50b52621a264634",
+    "core/envs/gridenv/minigrid/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/agent.py": "9dfd1fc6c2e3924455482e3f5124317e5aa714b53dba4cbace2ea3294950ebfb",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/GoBtwRoom.py": "94746923b80146bc5ad74325a9bdbcfbc6d9f973591fcad9d2651a5a7cf98738",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/GoToInRoom.py": "7be859c6bcae0dd548b83c54b74656b25d4510f29101b2ccb531e8c76a767921",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/PickUp.py": "e48bd5c7aa3bacf23c73a70437201757c9b304988bff6cc1bfbe5a7235c7121c",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/PutInRoom.py": "2f620ccfad7d937d864fdc2d6423aae2cb1603fde8b4ced293ab160aefcdf62f",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/PutNearInRoom.py": "be0638378bcab876bd66803c59439163bdc72c0b2065b772f0bc8d9dd347fa30",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/Toggle.py": "5bfaba93237aba04607acdf65f3733d5481f59296953131a64a5978cd4937515",
+    "core/envs/gridenv/minigrid/behavior_lib/Action/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/CanGoTo.py": "4421684056e76284b27207ff4b6848699d834a87254676d6c16bece65d0e1042",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/CanOpen.py": "2c96fd0d97460a9bc9b1723b9b5839b32f3db9bf522a7ffcd34137cf4d6311b1",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsClose.py": "7452760a63825e0d39da58879b5a7d1e20794dd43bf47e30dde089335efda80e",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsHandEmpty.py": "092a3db75af5fcbfbce72d8ba704b16a74d1d273045a2e2113576742a9383144",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsHolding.py": "245965e4ef30993319c9de22b1472790327197732b16161edc102ed25be08abc",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsInRoom.py": "d3eeb75f6a7da46329a53bf456ec89a9433335c24cd6e73c99f6947ffba29e9b",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsNear.py": "4e2b909cd19f37224c3edbec0f763d068ad12a0e3bf984795155b780ed84a635",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/IsOpen.py": "5c0d17550d814384d3ae76693087987df54aca73881bebedf8f40132b884157b",
+    "core/envs/gridenv/minigrid/behavior_lib/Condition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/FixAction/FinishTask.py": "bf497eba597c5edce407e759ca85004c2866d16d53c379f93eb44a552b273df7",
+    "core/envs/gridenv/minigrid/behavior_lib/FixAction/SelfAcceptTask.py": "ef7dd22b3672100ff8f386a1c77ed7c13a30ecc759d0496567b7e2866910de8a",
+    "core/envs/gridenv/minigrid/behavior_lib/FixAction/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/FixCondition/IsSelfTask.py": "8913b021520c18908dc1ee75ea4ba54ffebf815b4dbfa7f3e65c2828f4c3190e",
+    "core/envs/gridenv/minigrid/behavior_lib/FixCondition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/behavior_lib/base/Action.py": "8e96311bec18571ca98468e09e58198e5bb045ef9853e3ae3d17d3d760c9e660",
+    "core/envs/gridenv/minigrid/behavior_lib/base/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "core/envs/gridenv/minigrid/magrid.py": "cc8bd8fb09976aa02a2ed5a683ce179cc84688e36aecf29fedef1f012182289a",
+    "core/envs/gridenv/minigrid/magrid_env.py": "16e32731a351ee33e342d665868a0cb7ad5114f61a74da201c3a99de088f03df",
+    "core/envs/gridenv/minigrid/minigrid_env.py": "63812648245bdba2cdbd82e5ad5bd91cd1f3f2cd0382aa74853ea8e11e9a9a5d",
+    "core/envs/gridenv/minigrid/objects.py": "cb89195ae150fe547add2112e1fdac14d706a93959254330f6f3bab7779122b8",
+    "core/envs/gridenv/minigrid/planning_action.py": "1e2bbffe25b28d72f90a971ca191a37a94bbcf927f345452b36357cf71270bf5",
+    "core/envs/gridenv/minigrid/utils.py": "41c00263e95f925dceb24911b6f99043b86af3e168c29da76f5a7dda5d2cb945",
+    "core/envs/mujoco/__init__.py": "b16cf11dc3185e459488ec7b55687e7a10715387cc05f16a8bf34c54331573a2",
+    "core/envs/mujoco/behavior_lib/Action/Transfer.py": "26c089c2fd9c5dc72d0d8e1472ab6b69c211b1121d3169c825290ad5ab1df4fe",
+    "core/envs/mujoco/behavior_lib/Condition/At.py": "3f8f1efba26f42ded062fe630aebb8abdc39ca88e1fb8d354d1502f8c63ec67a",
+    "core/envs/mujoco/behavior_lib/Condition/Capable.py": "d81535886b056a3b0f26c7f00dd6776d775230576e4d109808f3630b40081ca4",
+    "core/envs/mujoco/behavior_lib/Condition/Clear.py": "74f0d1df23fde40283e6d9c46a6a6e7909371398bace5d2ad0e9d387aad4875e",
+    "core/envs/mujoco/behavior_lib/Condition/Free.py": "d65ad588095190fd95a9feb0b774014ac50d26fd112df4084ed5e6491d8aa43e",
+    "core/envs/mujoco/planning_action.py": "f6fb266a55fb7bb906023d537a8e2946f74789fcfec93f5c80c51d7d30840134",
+    "core/envs/mujoco_hetero/behavior_lib/Action/FlyLoaded.py": "3b45a5e14ab1c1df3623cf66369fca647f0b7e947899d9c3a7649b8e58686115",
+    "core/envs/mujoco_hetero/behavior_lib/Action/Load.py": "330262578523bec9a6abc120f891e81af791acab5ec08e52aa96c7abf44ed431",
+    "core/envs/mujoco_hetero/behavior_lib/Action/Unload.py": "1dcd889829d077b46175cfef6563ba6e34027fda882415c90cf8d3d44e97818a",
+    "core/envs/mujoco_hetero/behavior_lib/Action/WalkLoaded.py": "a3663151fab6496e7a37de0cf308e8f5d8525fc17240d7d28a432bbd759611a1",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/At.py": "75bdfbcded9d06c4abd9d778090a880b0ae8482f6de0ca00988d1f6f5816bfb6",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Clear.py": "2ad4a6c3cd2ba5f7aee1700d5b1200fd961e301b4bad392bc8d3685ccb3c4edb",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Docked.py": "abe72f6bb9e51d295e2fe7fda8ff0fab995555648d9d139b5831d8437067c4f7",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/On.py": "f585bf988163177ca8b4689a689caa70656d76b3fb8a148c600b13b11cb386b2",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/Ready.py": "1d5812eb4c81166c80bc170115d985d81b59811892e30b5b5caf4f61bff22b1b",
+    "core/envs/mujoco_hetero/behavior_lib/Condition/TrayEmpty.py": "3ce1f227c93c095f47a350ad6a9bf70d3cd5d1dfc17ecc66a0131e118893e2aa",
+    "core/envs/mujoco_hetero/models.py": "08af7438185c16316b0b91bcb805a7bce1f563e0fe305f433758d109e2dbb127",
+    "core/envs/mujoco_hetero/nodes.py": "29b168e5cdbc8d76b539b2fe5b42655085264bcc0c8f42a105cbc3ef00eae902",
+    "core/interfaces.py": "a3620e7e22e1825bd67b2265c07e68bd1807d8235a5983e1735049604fa42ad1",
+    "core/utils/__init__.py": "9107c54e94e07168d391e1c9ef8e5ab071355a5404004aafc4cb2b24932f4ea2",
+    "core/utils/any_tree_node.py": "591c91ce6108a4a8e0865892c76ecbe9f82b15578af71965ab504e3461ec2022",
+    "core/utils/astar.py": "fcf24c281a33c897176eb122ecb45b51bf273bccd76760e44635f679c77c16de",
+    "core/utils/composite_action_tools.py": "c45b6f6529960f6ba27c95b0ea2c37da4369c92db04d188cfc2b0969d210ce1a",
+    "core/utils/path.py": "1881d0bac2bfbdc88a01d1cdc786b968d4749180e13ea1b93cc8a3b4bcf54d37",
+    "core/utils/random.py": "d2ff3314e341be4440901d8e699d34d15d1424c7d2c214d8f327e6a0e76d2f76",
+    "core/utils/string_format.py": "fd4cb3b316a42f1758b81b2821634f2a37b63dccbd55841be8632615f7703e1b",
+    "core/utils/tools.py": "e2c293642049696cb45553fad30da8b205c35c321642c3aaf88be21ea405f7ff",
+    "examples/concurrency_discrimination/model.py": "0138c1fb387b1cee4b5b9d76314126681d8f2752565c1824f26a434642e555b5",
+    "examples/paper_reproduction/data/tasks/vh_half_25.json": "6ff52f8681f61a1eaa7886620e8d21ee401fec0c6ff0fc1b4ae1836cfddb7a92",
+    "examples/paper_reproduction/data/tasks/vh_hete_25.json": "d2486de55c845f2b714f43850e8571774ae86ccfade6b98388c36bf3e340199d",
+    "examples/paper_reproduction/data/tasks/vh_homo_25.json": "71849a4f0d7600b92b34ce7ceeaddd67c4b9d43768ec463e8b7c0dbe08846e25",
+    "examples/paper_reproduction/repro/__init__.py": "b46065ac84dfd981c952c533c0b9a2686b49cf035840fdbe0dd288e37f969f41",
+    "examples/paper_reproduction/repro/btp_adapter.py": "c1754d8f8ef9fb8381c034b36e57a55ac4c06551fe12acba0641cd6e511a9acc",
+    "examples/paper_reproduction/repro/core.py": "a98c9dc36aea8793fbae1a17f8f0d1758b5e021a27af74d3960adffd4d22c0ba",
+    "examples/paper_reproduction/repro/data_sources.py": "c3797b0f2b77b10f676fc530a57704c5eed674047998b306dcbf74007fba1895",
+    "examples/paper_reproduction/repro/domains.py": "4da5ca0947de274ffc11446d4691bcf4c119f5f878b5911d11f458efc5139d6b",
+    "examples/paper_reproduction/repro/duplicate_cases.py": "4d1047d68fa1e8fbd81bba0d824de99740e11dbab2c4115c30b5a4bb5f0f0b6e",
+    "examples/paper_reproduction/repro/duplicate_diagnostics.py": "bf1959dee96f9c57d55d154b18a20be533ba940e28166aa10a654e9458ea02fc",
+    "examples/paper_reproduction/repro/exp_deadlock_fix.py": "f7738e011c5a40132f9808742638077bb1dededf1509ccab902981d610fc1aea",
+    "examples/paper_reproduction/repro/exp_deadlock_probe.py": "f35e8a40af28c645ee0cfff3625c763f322d273f4c5ca693e1f76bac49ea203b",
+    "examples/paper_reproduction/repro/exp_duplicate_diagnosis.py": "386d3b338633db1519aaacc949d99bc01421c021d4f62b789c720e563da9fc0f",
+    "examples/paper_reproduction/repro/exp_efficiency_maxsteps.py": "fb0fbfb590de108e29eb92f6ac85dfb3a9a354119aa1594b7e84891899d4a980",
+    "examples/paper_reproduction/repro/exp_efficiency_structures.py": "d05dbc482c98d89a3c6e9669f636989e123a9560b75f8779419911e65431d8f2",
+    "examples/paper_reproduction/repro/exp_fig4.py": "9855cc9af17ec50ade2345ca252c05756fdbf98a474ad01b15f72c8bc8715b00",
+    "examples/paper_reproduction/repro/exp_r1_discriminate.py": "516a82ea4ec7715a610fcde0b24d70bb0121c7a6aa74e21f1b9178553cad251a",
+    "examples/paper_reproduction/repro/exp_r1_shared_bench.py": "b707461f1eec81ce12dde1f22c799ee34920d1bc095dc84d7eb27d77613db9bc",
+    "examples/paper_reproduction/repro/exp_robust_fixed15.py": "2118390e9e568356c47c6fee68ba189482e955d2245276f85b721eef27656f1c",
+    "examples/paper_reproduction/repro/exp_robust_fixed_classes.py": "5fd5243f9fe415e0dc66cccc76db4ab56da703bb284e39885da5e8b75246ff43",
+    "examples/paper_reproduction/repro/exp_robust_structures.py": "562eed8910c0a925fb9156a433a34c560badb4a13ff7e6d6dfe9dc030299769f",
+    "examples/paper_reproduction/repro/exp_table1.py": "ec0b656efe20105fd7567f173bcf2a498ca545c878f98bd2c024456d93db21d2",
+    "examples/paper_reproduction/repro/exp_table2.py": "108cbaefa93a6c0db6e11e569987089a34a0693c76067e34000ce5e1087b3440",
+    "examples/paper_reproduction/repro/exp_table3.py": "9ac145b6890c69fcffc47ebb7aece4c5e8aa4de65253e16377636d8dbfbb6e5c",
+    "examples/paper_reproduction/repro/exp_table4.py": "5de64bc1d88b47b8adadfddf4a02e3a31a24ea709d8df24d661a764a2ee93e22",
+    "examples/paper_reproduction/repro/legacy_runtime/__init__.py": "1884d7be855bc9b6413c3c7db39810c65dee50c2a38b462572702ef60bd02bb6",
+    "examples/paper_reproduction/repro/legacy_runtime/agent.py": "9e116a27f76d882192d1d29bd40b0da4351bdda8a74eb7d13416b0a87d407c1f",
+    "examples/paper_reproduction/repro/legacy_runtime/env.py": "0724db394b4eccdfcff410e541b804a0a726e51ef367aa6ba9f24ee521819a28",
+    "examples/paper_reproduction/repro/legacy_runtime/nodes.py": "bec02c0b77563168cc40c59e84b48216d03de98124621a27891cc95e842620b6",
+    "examples/paper_reproduction/repro/legacy_runtime/runtime.py": "dc38166bba0aefe7fb04e38128832ca7b2c6468c0ad6c4c2b4261b9602ceff04",
+    "examples/paper_reproduction/repro/report.py": "1af4cc3631597908525d4d596635ea83bd01b1e365570fa0417eb1d25b6a9907",
+    "examples/paper_reproduction/repro/report_duplicate_diagnosis.py": "5b99baeeb24d4c84f4399f2784d5b9fb601d2fdf875b70d85a6bc7fdda015eeb",
+    "examples/paper_reproduction/repro/run_all.py": "9a44cb71b6ce03ce18aa2aa1a04b9371ecdc4b323f486d6a4ba0ec43e7897b85",
+    "examples/paper_reproduction/repro/selftest.py": "8b29b792a4e04ccbc5d755550a7b8f925362e8aaed4ebd5b094381fb6b482384",
+    "examples/paper_reproduction/repro/summary.py": "3afa983821d95d7919e80fd6b9feed0f073c0bde7168d122aeea89ebbc2f6009",
+    "examples/paper_reproduction/repro/test_duplicate_diagnosis.py": "8e02c2bd09f6a066d27201eda69d88829e1935d369ae07029222f94ef3eef8b0",
+    "examples/paper_reproduction/repro/test_queue_dedup.py": "7434f9c6db9655507050ebc534256e08cbe667eac6320a9de7862839d9fde790",
+    "examples/paper_reproduction/repro/test_structure_sharing.py": "935c9d3321010ad414146b7f109e9cce237b46e2f678fd23d3af29da1920c427",
+    "examples/paper_reproduction/repro/verify_queue_dedup.py": "4c24c2b62c2a5f1bb1d5562bfcca3cf15c05e766f0a7a136e192f6672846cf7a",
+    "examples/paper_reproduction/repro/verify_structure_sharing.py": "85d3ce0397c731cd4087273b97e3aa6d02d59fc5297f5ebb62adc82b4e30d7b6",
+    "examples/paper_reproduction/repro/vh_common.py": "eab39ceede03dcba3eff4c8cb1b8252b87bb4db2585be8592a9742433ec219c7",
+    "examples/tro_baseline_pilot/external.py": "b9805ef9ce20feb2ee4e950bdd4f495c769c8ec9b9601cf21cb47f81f66265b6",
+    "examples/tro_unified_benchmark/audit_original_tasks.py": "5216867430f7729c373a5f55b60de5ff5e9be3eeedce3889847d5010d4663ff2",
+    "examples/tro_unified_benchmark/budget_check.py": "c97e07d6ffad422b595de6aed420d306f3256b8824da8a04426dbd3856e8dbde",
+    "examples/tro_unified_benchmark/cases.py": "bd64b311401afda490afd7c8b201d4757afd79072dfaa7870e8331328e234658",
+    "examples/tro_unified_benchmark/controllers.py": "c733bcc0017ebc250411da5bfce57ee00dae6fc5e55ca5d053d977425ba598a6",
+    "examples/tro_unified_benchmark/execution.py": "af573fb1fed1eaec531fdb683194b295cb0b86ee02e08dfea70cab90c0c201ac",
+    "examples/tro_unified_benchmark/rebinding.py": "1ae57d52512114e05d56a9fcd6415f9343adc441ed971995056b7741f73aee10",
+    "examples/tro_unified_benchmark/recovery_baselines.py": "9c9936139572f789837cd82fc81e27df6a25f6eeb72bff304b7ae1edbc88ead0",
+    "examples/tro_unified_benchmark/run.py": "a7dde9c3cfd4a7c4e1782e5a26f853a9ac4719e0240f637350af701b3fdb17eb",
+    "examples/tro_unified_benchmark/run_rebinding.py": "ab012b05a8f85b78a920803fccf8b77091c6e4e24b9e3a2ccdf5795b654082a1",
+    "examples/tro_unified_benchmark/run_recovery_baselines.py": "119972536ca1b94a9801a12b39755c1bdf50db01ea485567c7784b20422c55b2",
+    "examples/tro_unified_benchmark/summarize.py": "dc1a5bd19dbfb2653a44031237aec792962f718b3018eec9d3a735a34ebc5c53",
+    "examples/tro_unified_benchmark/test_benchmark.py": "bb0ec2f86d7f4914836d5b51c26cf68d6f10e907468b038f7ce26b696d11cebd",
+    "examples/tro_unified_benchmark/test_original_audit.py": "0f5b7170ae1eaf4818d4d5c497e569c16dbe499f2cc9fd3356401e208f9c773c",
+    "examples/tro_unified_benchmark/test_rebinding.py": "21a2c28681c8160b311661497236c050c9ae354f68e98eb8ef5eba8d9e10929b",
+    "examples/tro_unified_benchmark/test_recovery_baselines.py": "61d4e6b6a6a280525f7d08980628e772e4fc7946ff262dd4f0f6085fce0fc06f"
+  },
+  "reference_hashes": {
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/summary.json": "811ff608d524a5e1bb2e06e97a4aedfbabf235a799b23974cf4c66c3686926c5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/manifest.json": "508e88cea872850614bdaf53355c700178e2a9107355d2a600c920aa451d4429",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/warehouse_n4_p05_seed900/domain.json": "d9147a3743edc72283ccf900234bd1bbae074137d69fa6da105f082a023efc21",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/warehouse_n4_p05_seed900/fd_prefix_audit.json": "367d4e6cd53649426369d6396a1aa1a19c2e231c150989eb446ef6fcdf2e8c0a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/warehouse_n4_p05_seed900/native_audit.json": "71df5466db567b93f4198f7fa7ab28f5b05d2f93a7162569ede7cbb30f5ee052",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/vh_homo_2/domain.json": "252aca29dae7a91d32b77beff5ce8307294a5cc17028ab3eddafe648a626041a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/vh_homo_2/fd_prefix_audit.json": "ee974668779dc48efefece94b4a22e3a9141316bcce71886f936a9597ceef4b6",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/vh_homo_2/native_audit.json": "0e908e4c4559b52989a6ff2b15310bf01b9847a15f9b930b7e13c397e20daeb8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/vh_half_1/domain.json": "92e99a995a8fb95b2239f0d6db6f8da0b4b41dc8b9932c4d21fca43c2987e2fb",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/vh_half_1/fd_prefix_audit.json": "722be8f6afa56839dec2fd72a311b9f3eed139ec317cbdef056341c0f0dbaad0",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/vh_half_1/native_audit.json": "8194eabfe20312ec685e29f0af565d706dca5ae5a931308510b8b1c3aa1e1025",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0143/result.json": "861d8160cbc31106fb34d84f89291957e5034cb2301ea9efa0d2c1077873c625",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0143/mapping.json": "d29a3c362fa7218c510f985067545c11a5f4866d723324af0b6ba92a64086cd9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0143/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0144/result.json": "955191209df482d90f38a12f40b963408e86c1e8d2e2ed9bbc2687760be74ce9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0144/mapping.json": "75abe0e93c9d962cca1e36e44d59b212b23ad58835e278906280b32020481a83",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0144/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0110/result.json": "b829b02826f247a36dc8aa40f75091713151c3ba5031c6c192f02b6e3a8318d3",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0110/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0110/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0128/result.json": "3d885660216f9021b97922ecfe15036ed45ce7764d289c745dc85aae59dcc898",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0128/mapping.json": "a52e7cb037a09019e8c057077a9852a93dffe1916679101189ec3e811046d4d4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0128/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0117/result.json": "cbb9bb6d5314c3319e1c9a1cac7834ec029d55dc58cbb8e342ea6e4b267f859d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0117/mapping.json": "04ff056029e4fdae67a900ae4ea353b225001f7c2ffe781ed4af4d2743a828ff",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0117/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0121/result.json": "b30eb7df04f2503e13119fa556c08f099a45bcfb6b1e36c9dca1c7666c60d64b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0121/mapping.json": "04ff056029e4fdae67a900ae4ea353b225001f7c2ffe781ed4af4d2743a828ff",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0121/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0119/result.json": "253855d9c18eba0f11dac1cb3e1d1088e8d248268f7679094adb945106ec0223",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0119/mapping.json": "fdce4e7d52bbef0a489cd7730477a9bed1828e0e41cfbb9570949ce9a32ab086",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0119/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0126/result.json": "37ef728bd1277019a8d02ff4adb09b7466f450ad00ed4aee0d2ca706df97a600",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0126/mapping.json": "26ec9ba4e3bd725756ad653443c453f6778c223ace09b370bd293ad2b87e254c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0126/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0145/result.json": "e28ced8ab364dc3be0da93b05f0cb60ee533af2dfddeb24ff710387c67fefa0c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0145/mapping.json": "4b9307ccb942f78d2843e898627cd7b75ea0f4c5ab51c02a5f3c3ff37edb8ad4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0145/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0142/result.json": "af1ac0fcb767c044dbb796a753adeea84f26c208fc30475a6dc5e3426beec26d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0142/mapping.json": "67cc21181baa2445c43f73188f93ad5f9f9f4e1e640d2c3f8f7656c7aadcb267",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0142/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0118/result.json": "1934fc147a56cc855b195218afdc340974d1faf6648f5057a714a5435a130ad9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0118/mapping.json": "d5e9a297e4e733963cf19e80db3d503f28b466c913290be0172b32027d6be063",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0118/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0127/result.json": "3600825a764348b835eeabdedc60efedb8dec0277f4d510cee83149d2c725a59",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0127/mapping.json": "0580acddfcb96709f751cd35c5dc9bfb02da29585183cfd13c8f9089b8b08005",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0127/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0120/result.json": "94ad86efcb388a4b9650b0174ab150ff38d1030d467696d270e2b7dc8b19de2e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0120/mapping.json": "ae67cd63a5eb97aa6ee542fdaf96f87691630191c972f4b742928e09e2e900f4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0120/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0129/result.json": "9e0e695275f36c83ce86e6d0e62e22c82a374d2bb53d899710f4e78930454621",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0129/mapping.json": "c0428197aee66d4a4710aadc209d7a20dff2726d5bbbb94068c11d2f2a2e50f0",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0129/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0116/result.json": "225d2b3e01243be36013280e9c9ec7e15b8a264f60404bb152629a02eb9eb4f9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0116/mapping.json": "6c48c35c5549885a88b9efff6d119e169768da84e06615039f9fa9624bf08ca2",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0116/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0111/result.json": "253325ae571b406126b714a1e690a9aae0190cca678bcd57a3465b66c0b6a242",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0111/mapping.json": "e821826b17bc577e99c3719b7960686e0cc9d13ed5e70134fd8a61d1a6069a81",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0111/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0097/result.json": "4055ee528fa7799c056efcfa8544b7fe4bfb233306aa51fc9e81e37cf9bb366b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0097/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0097/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0063/result.json": "d1986a4af87cdf161fd3d0728cf304e93ee0e477988d0b515f5528a3af13855e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0063/mapping.json": "eb3f4e620ada0a242778843a79f64eb72bbf420d32d8284e8734e0795664c1bc",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0063/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0064/result.json": "13cc9dcd5c72bf38997814a5290a1fa94e57746ecffb09e1bd88e9e5449948ee",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0064/mapping.json": "b4fb196874914facc48272acc96c58e16a6a65fe407d7ec9832d438aca699f32",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0064/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0090/result.json": "3254ce2bea0bb1611f40ceec33ea7aeb16584b94f09b304614663af181290a26",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0090/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0090/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0052/result.json": "e78926cee4928ae553d24254940836d5c3a73f109d4e9ea55e678174d478ab5a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0052/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0052/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0099/result.json": "f01cfa606a8e33726b49c1282e73388a6b2b324c50382c86908709519750b07a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0099/mapping.json": "b880565ff7969e942448d3c2b606f9c9424e6817d7197e4182b8498706794ad5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0099/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0055/result.json": "102c88f56bbde03595b9363ad16943b699f9077a0abb29da5a02f6c5f1f345e3",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0055/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0055/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0001/result.json": "c5fcac37d85aaf4ef2861dc2eba4e0c4dec8fbec4ddb79f5315c9b9c1f5a6fc8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0001/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0001/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0039/result.json": "d6be3625a8ee3c50bebe2f767230ed4ece8565b5d0c7a9f41095e12c7059a1fc",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0039/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0039/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0006/result.json": "8a95ffa7043635354de18674dab7a0c1bda232cb226c96fd3d6baa95335a8e40",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0006/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0006/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0030/result.json": "c2cda587a79fd44865c6d4e77a3f11440324ae68cd37d7c83d62cc9fec0716e5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0030/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0030/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0008/result.json": "5fe08ff8eb97e3e6ca5f7b9073fdd6949650a9975e0c58d66d0c9793be803931",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0008/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0008/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0037/result.json": "1a85e3bb87554b58c1c0aeb47570fdb8bb55a5e30199dbc19c0b64f8fcefa991",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0037/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0037/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0054/result.json": "dc79130d1fecde7c7ae44a16060d3f184ed359772afcd4e22d3f512db8000f50",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0054/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0054/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0053/result.json": "767bcf7fc678f4cf1c88105500920ebe747e381e7d91a0196cbacb38deffee4f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0053/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0053/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0098/result.json": "478c19e8cf600639e9055fc8efad9babb05a60230013103c98b5a3a40a575dae",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0098/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0098/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0091/result.json": "2ff0fea934b2eabe47d998d49d781dd29b90cebcf2b503c53e57897333f49645",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0091/mapping.json": "7d4985a6570816b87dbe6aee95fa567e5da7584e94c2565001471ad58fde4b23",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0091/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0065/result.json": "296e91b0c22cae42d6352e2d31dc3b6b6c6b3de67f275eeb7c4b5d26f05ae02c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0065/mapping.json": "1516abc9f61d12485c6f9f4af390eee92e2390c5e65913687189ec1411bcffa4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0065/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0062/result.json": "79860de579c02ad51836cd51c01f31c0d235c7cc9af9210285e0645511b34026",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0062/mapping.json": "44e850f749519e12069f13d5dd9b11fe613343cb91b7c110974734de2620c236",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0062/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0096/result.json": "643de64c012a7c5fbfaf29abc9bf55cabf2251d5c342f282bdb5b7e968fcdb7b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0096/mapping.json": "34402bdc5bdbf3ec582aa70c3a991f01126d689092367ffb773b7497c6320267",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0096/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0009/result.json": "f2453c3f59c1e91c52d7f0fd529463abef664ba75cfa2f5e144088e26b904e35",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0009/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0009/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0036/result.json": "9a9807524611c04c7398fc365fea484d5c9c4b5710f326d5f024808141498f82",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0036/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0036/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0031/result.json": "e88b9266747d160c33e4176734668570daeeae1a0e3c750df2e8c329e848b37b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0031/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0031/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0038/result.json": "352beb6127c31583eade1013607f686b9f088b85222b4289c80a4e10acdeddf8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0038/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0038/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0007/result.json": "7363a1d4bd029491d47e7ffceef6907a76c7334886761b8fb4435a6dce9bbba9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0007/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0007/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0000/result.json": "66d7646467fa954bdb76914de207fa3290c188438d358b87ed0bd84cfacda1e5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0000/mapping.json": "18130c09a03dc5d07483d1d551223073afc92ab51ec7786f34414a6a247a4a66",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0000/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0022/result.json": "bd494b7bb20fcdc1167202940aba1cf6b24932f9e027657b43b789502313da91",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0022/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0022/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0025/result.json": "7eac6b39684062672f261c7331a9d77bfcc2e158d52324b8ce5c27cd58c41a3b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0025/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0025/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0013/result.json": "bf20ed9f46041ddff85b831b621d412d6a8ae57afd09d2ee58ca536f86d10809",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0013/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0013/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0014/result.json": "69bdec16b32707f1a9751873cc59bc9428bb5f886d31add1a22f90a970c7d172",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0014/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0014/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0040/result.json": "d478abce815e12d646401400a0570a7c07ce7f96a70e95efe1aaf40575a02ce9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0040/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0040/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0078/result.json": "e05a224c92a9eef5aa7a2a4a02ccc908ac61ce0842d181f2e00fa9746b739788",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0078/mapping.json": "352bc8dae66512cb40e4aed00bc46c1ed4d390d877ebf6d3fdb08083c2d5aca7",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0078/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0047/result.json": "9b9ff0ade0e1db0c6e57b5085cdc354b19a45ff69264be8f4db40275a201c269",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0047/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0047/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0085/result.json": "885167ba425d52bb09c1944b6452291645cfb2d1a44f7d4ee3cfe971db656af0",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0085/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0085/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0071/result.json": "a00ff2823b15a2650f2218a9749124640a49df7a3448f49c94330641b48846e5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0071/mapping.json": "a39bc02882277e8f2a5339bbe17b4f01fa5102851c0a032031b5aed710e3a994",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0071/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0049/result.json": "5a983f5a07040246fa0d752f66ae68dc54d08c5c8696c64f9d05772440f6e2dc",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0049/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0049/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0076/result.json": "af11855e0466f96b2d8c63e7136c9cd99074014bc0ed95892ed33d3edf641429",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0076/mapping.json": "b4fb196874914facc48272acc96c58e16a6a65fe407d7ec9832d438aca699f32",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0076/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0082/result.json": "ce54201459781b47e848014361de92463616143ac61d9d3feafad10205c81d32",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0082/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0082/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0015/result.json": "97ca52f25291f666b75325e05c1bd40404ff1cf5d5510caaa6cee2dc261a4bfe",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0015/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0015/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0012/result.json": "eb11217193ee08d96be48753e64616436171d80b66703221b651d3d128428706",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0012/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0012/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0024/result.json": "729a8a83a472be667f10c636392c68f1d762cea00ce10024411ff8f3ce9d1d7a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0024/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0024/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0023/result.json": "c24f683021d1318cf13bc6d790e0ada7244c7322950ae83c76daf25c93a03778",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0023/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0023/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0048/result.json": "0bf92377f1e7d24d99d4c8f0b356fab73ae929a971d8996d6eae4208af5c3cba",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0048/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0048/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0083/result.json": "7b985af0ae831bf7ba0c7c0e76fd6b7857894d5f1d76c2f51208e4eb8834b635",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0083/mapping.json": "94def10540f11b92f004331f417c8ab80dfd13ec8451aabe4d5b3eee8eefa54f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0083/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0077/result.json": "ff314c28b9abe654e821573491b4d5f1ee0b1df8ccff0d59fb947f629b4342a1",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0077/mapping.json": "1516abc9f61d12485c6f9f4af390eee92e2390c5e65913687189ec1411bcffa4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0077/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0070/result.json": "f88a83d3e12dad2e5821ca3f4dd3cd67228f1aaea42db752f19f9e4185d88b99",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0070/mapping.json": "42614dfd5ea6f0af4d5628ff2a0ba390fc69aca8bd9e887e59e6ee4277c283d1",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0070/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0084/result.json": "bc43ec5962d60b9f1697a56b907ba1791a661d46bb792393307a27a3d5ae761f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0084/mapping.json": "d3514049e63130afc284b83c854bcd7af20193dd02116d5821961f2738c72232",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0084/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0079/result.json": "25cccc0cbbe7e57b4738b4fb0e1254a1cef3570ca454b6c102e05ae075841e39",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0079/mapping.json": "38578a8916f4517727e21ed9f2dc2a1246235ead36bec0ba8e646dfe211bccf8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0079/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0046/result.json": "f4a4a1827bfbbe9f22920466fd7486c65da4dc21ebfaabdf62571c3550ad0f0c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0046/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0046/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0041/result.json": "f56a2e7753bfd027d1d4f2de20210169af411312137ee6342c5eef55e2bec7ac",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0041/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0041/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0133/result.json": "b0f8eeb1e5921565e94746c21af2daf113b5e1de7cbc52c5019db3aa424c9e5a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0133/mapping.json": "a67287dc001c0ec8ffc60de366ec2a79b2c7b366c7d3ebae3d82d4fcbc32eb38",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0133/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0134/result.json": "4a564a8ff1b36194eac7ed66a1efab38eca54be02a9ad0f2a262abbd66ebbdc7",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0134/mapping.json": "c5dd61c7a4f4aaa74976a3fe7e6f0e6b4bb38c8a9a56405832e858bf3a344515",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0134/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0102/result.json": "d77e736c6930973ebfc7862acc82e50a9078d5df317fc72bae8c81891e683c4c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0102/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0102/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0105/result.json": "912e4955e8b57cbc8cbb540532adea3b0c850771fa29849eea60fa1bebdb858f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0105/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0105/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0104/result.json": "a01d0cb801858234f5f8804bbb0514f1d2c56f34e97c74f22da23ef7bd32adf4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0104/mapping.json": "75abe0e93c9d962cca1e36e44d59b212b23ad58835e278906280b32020481a83",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0104/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0103/result.json": "eab6038c9be157e49d6356bf206d5968f133cebb75a355454f56f24e4ec34497",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0103/mapping.json": "d29a3c362fa7218c510f985067545c11a5f4866d723324af0b6ba92a64086cd9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0103/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0135/result.json": "b79072a2272d580ed602fd26de611a238e6de3970802fa4df140f5fdcb6dc7eb",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0135/mapping.json": "b880565ff7969e942448d3c2b606f9c9424e6817d7197e4182b8498706794ad5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0135/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0132/result.json": "70d4462a9223a6857509343e1dde41139df8dd3f6787c268c768f591f7da48ac",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0132/mapping.json": "a52e7cb037a09019e8c057077a9852a93dffe1916679101189ec3e811046d4d4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0132/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0114/result.json": "85f3a0ac39ac43453d9ddadbeaa2c0c7546474b7b84ad58c64aafe3d15ff9cba",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0114/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0114/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0113/result.json": "02e8326a0026c23c38d52760230638d440acd9da9fdabbd2caf76767a1c92169",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0113/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0113/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0125/result.json": "61d28cc924aa9adf17fe36060705d40b0a022ed498b8604cfe18b8dee83aa9df",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0125/mapping.json": "c0428197aee66d4a4710aadc209d7a20dff2726d5bbbb94068c11d2f2a2e50f0",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0125/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0122/result.json": "6864ba4e9cdb0000c67b6c19b346904ad3b4652fb388d7753916dde4ee7ce530",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0122/mapping.json": "d5e9a297e4e733963cf19e80db3d503f28b466c913290be0172b32027d6be063",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0122/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0140/result.json": "87fb1e03f0d0f4e773341dbd3c0a798bc34976b71859566c94c304b9e2c5a9d5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0140/mapping.json": "b5119b28a3b718896fea53634162afff3f6a8dc3999b274ef7840f6932056b19",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0140/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0123/result.json": "d9aa3582219759ac71ee16d76c2d1886d2e0af0c9d079e0db03e2aa9b8109b0a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0123/mapping.json": "fdce4e7d52bbef0a489cd7730477a9bed1828e0e41cfbb9570949ce9a32ab086",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0123/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0124/result.json": "70e99c8bb112b26bd37874a2e9db6f647b197e21784ff19bc08e7e02ae3e2c31",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0124/mapping.json": "ae67cd63a5eb97aa6ee542fdaf96f87691630191c972f4b742928e09e2e900f4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0124/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0112/result.json": "0be2e68930b91dde0a1715b800b4756f4e43c3294341645073094e97bfdbf927",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0112/mapping.json": "6c48c35c5549885a88b9efff6d119e169768da84e06615039f9fa9624bf08ca2",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0112/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0115/result.json": "1f3bb499360a62314dbec0023ca1c090591deb079cded25c4c1691d366415421",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0115/mapping.json": "e821826b17bc577e99c3719b7960686e0cc9d13ed5e70134fd8a61d1a6069a81",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0115/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0141/result.json": "1aa25961c7f1e3956465fe06c9d7313e4eb3637be4e334afe97779c910f18dbd",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0141/mapping.json": "4b9307ccb942f78d2843e898627cd7b75ea0f4c5ab51c02a5f3c3ff37edb8ad4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0141/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0146/result.json": "e379048c8a87b401b4e8d7828c012da61f945f4cf24ca399950cfd3baab4b2c3",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0146/mapping.json": "67cc21181baa2445c43f73188f93ad5f9f9f4e1e640d2c3f8f7656c7aadcb267",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0146/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0005/result.json": "76cbeacc0fa36b1a010c6818cc37796736e902d53ea226ec85d271ebd29c3d7e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0005/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0005/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0002/result.json": "b2239271c4c684bdc91b2a5446249a1b9ecd12ff347ecc195c41d050915c4db8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0002/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0002/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0034/result.json": "4464d9f4c053a96f1a308b0383aff3ef6da45388471ce30a40e3384018a008b2",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0034/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0034/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0033/result.json": "846e74f23893557de7593c93b3acc8e4a5f3ae7e5752b21456c4c1f6cdb27322",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0033/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0033/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0067/result.json": "81fcee5f801bee9eb8ff60aee07b0a23e673634abc0e8c56a9686049b03c41f6",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0067/mapping.json": "6b12e1b2eccb92b56175cd3a459f8a5b376771943801ab7f9f08a1dbeea7de41",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0067/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0093/result.json": "1711d3538914686dcbce4153720356af97f258d861d6416f742e74ce1cb743d9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0093/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0093/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0058/result.json": "43f21392fa8cabadaf6d07160041e85f352208d6d34fc258236eeca98c409509",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0058/mapping.json": "8a64bef816e0906adce385aa39af53b3962cf06ca2c0792591788794dafad441",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0058/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0094/result.json": "7fda2a0896d4491fe91bc208d4753a36aeba12d50632ba4733e87671b93ccfc6",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0094/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0094/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0060/result.json": "b8daa28b86bce9c873bf148c2fe28b07568f7e47af4a5d73a1e1687796c6e78e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0060/mapping.json": "b4fb196874914facc48272acc96c58e16a6a65fe407d7ec9832d438aca699f32",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0060/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0056/result.json": "714be8c7672383fc7db4f3c848ae0df824488c87de049bc3df00158754873278",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0056/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0056/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0069/result.json": "a8e856bdf3fc9f4d83d72e6dfcaede746064d210e33963fbff11ee347252784b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0069/mapping.json": "1516abc9f61d12485c6f9f4af390eee92e2390c5e65913687189ec1411bcffa4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0069/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0051/result.json": "8acbf0340e49392d79c0573f4ad1b2a92a7b51bba095b5b8c1fd570ca5d9d78a",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0051/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0051/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0032/result.json": "1e89c4626806463e4e543b09865ffc18da65c4845d45798a2251536758792201",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0032/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0032/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0035/result.json": "dd48042bcf2ca60fa6aa8fa4e0bcd751f367433075cf050bdee37cf007ffab56",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0035/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0035/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0003/result.json": "83cb15aaeb7aa0cdc19615ae44f0aaa675660f2b96e52c12e856af019b3891e0",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0003/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0003/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0004/result.json": "514534708e99ce6d0c84c3599b5e5a4889a6a71b392173e80ac6a559f1056d2c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0004/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0004/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0050/result.json": "1fb9bd56be918ec9ab0743843714dd4c0a169c367571fb5634446d36477fef39",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0050/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0050/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0057/result.json": "274dba2ea6796b87bc92ba65a55112f2e676b1e9311fa9677b8c90974c3fc466",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0057/mapping.json": "55ea821e770bb6527e41d456afd150553adbb9cf832b2e05e4c0c0bdc8e3ea43",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0057/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0068/result.json": "63e6b78a81647643700bcd392acc1d9cab6f2b1f1683718ed505d4f68d0d4203",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0068/mapping.json": "b4fb196874914facc48272acc96c58e16a6a65fe407d7ec9832d438aca699f32",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0068/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0061/result.json": "30bc5c2b416647852fb5fcf6818ce44266e7597ebc319cf4daa30de6345e2cce",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0061/mapping.json": "1516abc9f61d12485c6f9f4af390eee92e2390c5e65913687189ec1411bcffa4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0061/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0095/result.json": "7d5abe21c64b75aced7f0179b4b1b5dd9475667e8e17a910f6dd5be7b183858d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0095/mapping.json": "415dc75e560a59d782d37eacc76ed130143b10e315b8c490ede9cee1e418c997",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0095/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0092/result.json": "d1ebcba98f7756e2a50546c69d0d8ec653f3bc058c7266327fd8e238c3953c05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0092/mapping.json": "130399fc4a5c52bc4a8e99f36b1d5e27c17a67c9a9dc68385a2aa2a4156e8bd0",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0092/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0066/result.json": "35f5dc08f9e49b8834bbd257dc7f02157692842ca208c475e10193374616fa51",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0066/mapping.json": "f768e54dd00fabfe6f9218e571fff9aa28553a0d928b9566f040df9eb3dfd2a2",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0066/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0059/result.json": "980137c089c4a9c4f01469c836002ec0dfea36a80e832c08fe07a3e8833e5b04",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0059/mapping.json": "83c51c10f01c5e3105f2982efb8c5e4d3b1f19619d46975d3c9af11b9938d3be",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0059/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0044/result.json": "0a8a60839479e43151bedec4207e1e237aadb924a97646578a232dec914cab8e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0044/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0044/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0088/result.json": "6dd1537e2423b7d0169078792c3444b31343ea3186c5ff1473035cd6919656de",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0088/mapping.json": "82b4da9642f7331b0f12fabe2eeff4fa4bfa89f2aed55e578865620431ad2759",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0088/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0043/result.json": "4ff24a326320aedff33848d37eab2bf53769f1d4521719862d3acea29d49ccee",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0043/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0043/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0075/result.json": "43c6f1267331aa48427c38a4e259607727aa4cb09009a21dc1b4bb94e204c5a1",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0075/mapping.json": "066eca28e2e2fc75862dab2debe8ea35c2999dfee9958c8a0abca5cad8d48714",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0075/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0081/result.json": "7d901ace8a7ab1456bf4d2daaeb7b4bd9f1ff3fe769ef736a52a359100e4cb1c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0081/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0081/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0086/result.json": "bdfab8a405b77c82203649393f699dc61de3e0a6ac25e536bff254114418d7c8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0086/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0086/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0072/result.json": "52b952f48b9bc902cbaafabe87daa319c204a349aec7260562ab344b5d3c33ab",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0072/mapping.json": "b4fb196874914facc48272acc96c58e16a6a65fe407d7ec9832d438aca699f32",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0072/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0026/result.json": "87051831c4ec73033adf547a2dd8b0ea49bcc63e7ce63884797d5d5e9672cbf9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0026/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0026/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0019/result.json": "82f8252fa6c5c23a5df2354ebf022a6d5e1362c73c322e381c2fcb1cacb72363",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0019/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0019/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0021/result.json": "c41c79cd9280ccbb89b5fadfe279b2b9786d1c557ad8a6629e80bc857c287519",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0021/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0021/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0017/result.json": "9cb06e13ad41ae52ea1c766bbdc691e74723a0e7335eae5ba7c5eb2bd3232f5b",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0017/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0017/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0028/result.json": "a34b739dc48bc82a9a8314cf82d90defa61b2f1b9247d034a3a42fd3eb8f048c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0028/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0028/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0010/result.json": "e99d90cb67602436b8814a50db26c70d157ec374eb70bb2b8f37c241a0cc47d5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0010/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0010/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0073/result.json": "fdaf3670fe3953e5749b5fcd784baecdd00e70bac16ed83f4fa56e7894a1a3f3",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0073/mapping.json": "1516abc9f61d12485c6f9f4af390eee92e2390c5e65913687189ec1411bcffa4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0073/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0087/result.json": "3eefdc58d7126f960457dd415c404f06dc84f124bd83c1c9c205defb059f8d68",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0087/mapping.json": "eeff1a513b23e853d1877b5cc4762344a91c8930e4c431e166881f1d39e025e2",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0087/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0080/result.json": "b8a7a941cdc17415b2cb415cdaa520a6201bc8db021a875cd8b24593e9f5ccaa",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0080/mapping.json": "ae2ca607554a36aefae4b0ea524ed74d1546a13169540573fa615cfbeddfd066",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0080/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0074/result.json": "b34f76609a20b7955b17a962a4b07f72129ed64f4db21e7bf65b927233f9c4cf",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0074/mapping.json": "400efed114f635129837357a7e99b3083de51acbe16b7dae827b65eb090c509c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0074/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0089/result.json": "a100988c9beaae606d7ba8aceb1ce2c87b821c3f35610db81f89441a0fc5ec03",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0089/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0089/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0042/result.json": "cf1937604ed85a59ebb6b826d13bf112248bff601d5813b29842f394a7da102f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0042/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0042/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0045/result.json": "2cde549fbda670f66a37005772b104c4c2d21b0b7fc71f62bcc2ee1b9e0afecd",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0045/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0045/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0011/result.json": "19d31854440909da10a5d3d9bf54369a429e5a92d52b0fb5de4e302406c59747",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0011/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0011/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0016/result.json": "b1f1e3111fc60e813b13544b5196c301df9e5c585be80723de7f55a2ed8e39d8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0016/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0016/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0029/result.json": "b0a90c670f4e9b1bb4eb4ef9ee6a7bd57bbeb0645454beeaf14164022cb1df60",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0029/mapping.json": "ec69cf0b3c09708d962f2ead0ed906fb564b9ace55ca41706376ef09e9d20478",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0029/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0020/result.json": "9651b7d878bbae1449c02d1b5900ce1b2948b72b7419b12db371b50ab52c4ea9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0020/mapping.json": "1ed6c9cc8348d2ac8634d7d1431ec0d82571c2c776c47f423090b62b84cb108f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0020/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0027/result.json": "52808d4164aa62affdf65cf83d816230d67e9bfc069ebb3152c3ee4c164fa160",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0027/mapping.json": "dd4a274187d1df359bbed500a12eddd29f7828acb6f07053a25c78f082425a05",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0027/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0018/result.json": "f26f5720399ad35ef43dfeb7605ca33449b7b87dcec5b8a62069758cfa1fd129",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0018/mapping.json": "a40dcfa915f2815654d6bf0f17ead4412c8bd31242300b4309f7acb43ba3f899",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0018/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0137/result.json": "ebf422f9ed40e56f9e6193fc1c70d7b4d23e8435554fb24958cf4638bdea9486",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0137/mapping.json": "a67287dc001c0ec8ffc60de366ec2a79b2c7b366c7d3ebae3d82d4fcbc32eb38",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0137/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0108/result.json": "bd580dd4461cbe2f9230b483e879e2a4a95ebaae9d9196de9b2efb0d37858b24",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0108/mapping.json": "829b5aefc8bd96d90bddd1188fac85c94eb895dc0d4ecf5579b234628d8a65b8",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0108/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0130/result.json": "a804e7423258e6d4ad2cf15b0da226413d738be011d3f88c929923217af963c6",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0130/mapping.json": "26ec9ba4e3bd725756ad653443c453f6778c223ace09b370bd293ad2b87e254c",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0130/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0106/result.json": "fd34dabea02404f374b71f7ea4c61bb717f9b89c733fe7228b812823a18085e6",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0106/mapping.json": "e66f594a2f8433265dd5f3b0f4213233c6ec9ae6e60bed5e7524d231711dcf1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0106/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0139/result.json": "bf1523a66034a2beb5a92e4f0ad8587dce88c571b0618937294071050b75407f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0139/mapping.json": "b880565ff7969e942448d3c2b606f9c9424e6817d7197e4182b8498706794ad5",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0139/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0101/result.json": "4666708a970388909893c18bb084ff6454e6bf54a5466a612a2c58b4379098b9",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0101/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0101/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0100/result.json": "32c59f80e3d69a7b9848bae427faacce7256966d68aa630887bef6f07201bd23",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0100/mapping.json": "b5119b28a3b718896fea53634162afff3f6a8dc3999b274ef7840f6932056b19",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0100/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0107/result.json": "022153d79a6a8249142d128d192735c6660bff90d1d9d7083b8b35062b36acc4",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0107/mapping.json": "c977fa201e9394899fb30712a17bed08063d57727b9398119208459631e24326",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0107/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0138/result.json": "00bfb74a784f6009abff56812c6346a1fd144b7a82074cd1bb3f25cb4b232f76",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0138/mapping.json": "c5dd61c7a4f4aaa74976a3fe7e6f0e6b4bb38c8a9a56405832e858bf3a344515",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0138/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0131/result.json": "ece339c4fb083fbe9813378e4958ed10578805a9fc384b593377056e31c05f1f",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0131/mapping.json": "0580acddfcb96709f751cd35c5dc9bfb02da29585183cfd13c8f9089b8b08005",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0131/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0136/result.json": "0a8c2fe507b9248cdc136504fe02c48f0e62cfcb5055731923742edf90cd853e",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0136/mapping.json": "b5119b28a3b718896fea53634162afff3f6a8dc3999b274ef7840f6932056b19",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0136/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0109/result.json": "e7f5c13ddda9599ac1db2911cbb3a90f404385a442217252ee183bb49518b345",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0109/mapping.json": "219e73858d3c7535a05b0d5550a5b5e29f39f89f9e3f5074ee13948ebfe9ad1d",
+    "/Users/yishuaicai/mywork/mrbtp-demo/outputs/tro_original_recovery_audit_20261111/run_v2/oracle/call_0109/command.json": "65bd9bf3237ebdc3970a595f4f04af0e84cd3ac288ac832ce6858cf93c97a82d"
+  },
+  "fd": {
+    "commit": "0d5a6db49c2c06de85dc55bae82b4fd0c29917d7",
+    "binary_sha256": "cf0f69e5d38acf645073ac42e1618bab59e33f119b1430499e3439c3728763ed"
+  },
+  "hashseed": 0,
+  "protocol": {
+    "tasks": "three archived original tasks, no capability or action changes",
+    "evaluation": "same real state and failed robot; common quiescent serialized recovery, NOT continuation of original in-flight/BT progress",
+    "original_mr": "original preplanned BTML, fixed robot-order reactive tick through proposal leaves; no replan; native checkpoint results remain separate",
+    "regression": "generic backward regression of whole conjunction, no initial-state early stop or subset pruning; rank-ordered guarded py_trees BT",
+    "regression_budgets": [
+      32,
+      128,
+      512
+    ],
+    "per_failure_graph_seconds": 5,
+    "plan_library": "FD plans from even-index initial nominal plan prefixes; offline consistent executor rebinding, all suffix regressed guards; no probe lookup online",
+    "held_out": "exclude exact state/failed tuples used for construction; same tasks, not independent unseen-task generalization",
+    "failure_knowledge": "all methods know identities eligible for one permanent failure; libraries compiled for each identity",
+    "fairness": "coverage and measured pilot cost, not equal total compute or statistical speedup; graph cap and FD call budget differ",
+    "timing": "generation and actual py_trees construction charged, planner input/output included as wrapper measures; verification/manifest/snapshot IO excluded; symbolic durations not physical latency",
+    "native_probes": "native world states are imported as quiescent probes for ALL methods; no claim this cancels or preserves source in-flight actions"
+  },
+  "split": [
+    {
+      "task": "warehouse_n4_p05_seed900",
+      "probes": [
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)"
+          ],
+          "failed": 2,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)"
+          ],
+          "failed": 3,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-2)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-3)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-3)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-3)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-3)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-0)",
+            "IsClose(room-1)",
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(room-3)",
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-2)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-3)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-1)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 7
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 2,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 8
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsInRoom(package-0,room-0)",
+            "IsInRoom(package-1,room-2)",
+            "IsInRoom(package-2,room-1)",
+            "IsInRoom(package-3,room-0)",
+            "IsOpen(room-0)",
+            "IsOpen(room-1)",
+            "IsOpen(room-2)",
+            "IsOpen(room-3)"
+          ],
+          "failed": 3,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "vh_half_1",
+      "probes": [
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "unreachable",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "unreachable",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 30
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 30
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "unreachable",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 32
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,milk)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 32
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "unreachable",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 62
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsClose(fridge)",
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 62
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 72
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,fridge)",
+            "IsOpen(fridge)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,milk)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 72
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "task": "vh_homo_2",
+      "probes": [
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 0
+            },
+            {
+              "family": "native_mr_prefix",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,wine)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,wine)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,wine)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,wine)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 2
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 3
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 4
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-1)",
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 5
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,kitchentable)",
+            "IsOn(wine,kitchentable)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,kitchentable)",
+            "IsOn(wine,kitchentable)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "construction",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "fd_prefix",
+              "index": 6
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 30
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-0)",
+            "IsRightHandEmpty(agent-1)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 30
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 32
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 32
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,cupcake)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 61
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,cupcake)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 61
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 62
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandEmpty(agent-1)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 62
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 63
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 63
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 64
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,wine)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 64
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 93
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,wine)",
+            "IsNear(agent-1,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 93
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsNear(agent-1,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 94
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsNear(agent-1,cupcake)",
+            "IsRightHandEmpty(agent-1)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHolding(agent-0,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 94
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsNear(agent-1,cupcake)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHandFull(agent-1)",
+            "IsRightHolding(agent-0,cupcake)",
+            "IsRightHolding(agent-1,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 95
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandFull(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-0,wine)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsNear(agent-1,cupcake)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHandFull(agent-1)",
+            "IsRightHolding(agent-0,cupcake)",
+            "IsRightHolding(agent-1,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 95
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsNear(agent-1,cupcake)",
+            "IsOn(wine,kitchentable)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHandFull(agent-1)",
+            "IsRightHolding(agent-0,cupcake)",
+            "IsRightHolding(agent-1,cupcake)"
+          ],
+          "failed": 0,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 96
+            }
+          ]
+        },
+        {
+          "state": [
+            "IsLeftHandEmpty(agent-0)",
+            "IsLeftHandFull(agent-1)",
+            "IsLeftHolding(agent-1,wine)",
+            "IsNear(agent-0,kitchentable)",
+            "IsNear(agent-1,cupcake)",
+            "IsOn(wine,kitchentable)",
+            "IsRightHandFull(agent-0)",
+            "IsRightHandFull(agent-1)",
+            "IsRightHolding(agent-0,cupcake)",
+            "IsRightHolding(agent-1,cupcake)"
+          ],
+          "failed": 1,
+          "split": "held_out_state",
+          "source_status": "solved",
+          "origins": [
+            {
+              "family": "native_mr_prefix",
+              "index": 96
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

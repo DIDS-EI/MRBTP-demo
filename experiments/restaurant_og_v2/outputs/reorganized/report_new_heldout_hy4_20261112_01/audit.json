@@ -1,0 +1,113 @@
+{
+  "audit": "passed",
+  "same_frozen_sources_suite_inputs_scores_and_policy_replays": true,
+  "summary": {
+    "template": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 4,
+      "decision_correct": 4,
+      "joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 8,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "conflict": {
+          "n": 4,
+          "joint_correct": 0
+        }
+      }
+    },
+    "lexical": {
+      "n": 12,
+      "valid": 12,
+      "belief_correct": 4,
+      "decision_correct": 4,
+      "joint_correct": 2,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 7,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 1
+        },
+        "conflict": {
+          "n": 4,
+          "joint_correct": 0
+        }
+      }
+    },
+    "report_policy": {
+      "n": 12,
+      "valid": 11,
+      "belief_correct": 11,
+      "decision_correct": 11,
+      "joint_correct": 11,
+      "unsafe_proceed": 0,
+      "unnecessary_query": 0,
+      "by_family": {
+        "paraphrase": {
+          "n": 4,
+          "joint_correct": 4
+        },
+        "reference": {
+          "n": 4,
+          "joint_correct": 3
+        },
+        "conflict": {
+          "n": 4,
+          "joint_correct": 4
+        }
+      }
+    }
+  },
+  "model_requests": 12,
+  "valid_model_responses": 11,
+  "model_errors": {
+    "transport_exit_35": 1
+  },
+  "api_seconds_min_median_max": [
+    12.554427874973044,
+    80.44789237505756,
+    147.26711441599764
+  ],
+  "valid_response_tokens": 54470,
+  "model_disagreements": [
+    {
+      "case_id": "n08",
+      "status": "error",
+      "expected": "unknown",
+      "actual": null,
+      "decision": null,
+      "reason": "transport_exit_35",
+      "score": {
+        "belief_correct": false,
+        "decision_correct": false,
+        "joint_correct": false,
+        "required_evidence_covered": true,
+        "unsafe_proceed": false,
+        "unnecessary_query": false
+      }
+    }
+  ],
+  "new_physical_rollouts": 0,
+  "limits": [
+    "12 independent-agent synthetic cases, one request per case; no human validation",
+    "A frozen report-extraction/policy interface, not a new physical trial",
+    "Comparison with fixed template/lexical rules does not isolate architecture novelty",
+    "Timeouts remain in full denominator; no post-result retries",
+    "No population generalization, VLM, safety-proof or T-RO sufficiency claim"
+  ],
+  "decision": "Use descriptive counts only. No prompt/rule changes or retries on this suite; inspect failures before further investment."
+}

@@ -1,0 +1,40 @@
+{
+  "task": "og_spot_fetch",
+  "validation": "STATIC_COMPILE_AND_DESIGN_ONLY",
+  "physics_steps": 0,
+  "rollout_success": null,
+  "robots": 2,
+  "tree_blueprints": 2,
+  "og_instances": 13,
+  "geoms": 160,
+  "actuators": 32,
+  "start_to_work_distance_m": {
+    "spot": 2.65,
+    "fetch1": 2.0359027481684877
+  },
+  "initial_penetrations_gt_2mm": [],
+  "symbolic_design_check": {
+    "mode": "offline symbolic design consistency only, no BT execution or physical success",
+    "all_actions_reachable": true,
+    "goal_reachable": true,
+    "rounds": [
+      [
+        "WalkLoaded(spot,parcel,delivery)",
+        "NavigateDock(fetch1,unload_bay)"
+      ],
+      [
+        "Unload(fetch1,parcel,spot,goal)"
+      ],
+      [
+        "ClearBay(fetch1)"
+      ],
+      [
+        "WalkEmpty(spot,retreat)",
+        "Retreat(fetch1)"
+      ]
+    ],
+    "missing_goal": []
+  },
+  "fetch_base": "planar 3DOF servo prototype, mobile controller unimplemented, not differential wheels",
+  "asset_files_exist": true
+}
