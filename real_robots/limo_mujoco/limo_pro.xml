@@ -1,0 +1,158 @@
+<mujoco model="limo_pro">
+  <!--
+    松灵 AgileX LIMO PRO（四轮差速模式）MuJoCo 模型。
+    几何与关节取自官方 limo_ros2 的 limo_description/urdf/limo_four_diff.xacro
+    + limo_xacro.xacro（https://github.com/agilexrobotics/limo_ros2 ，commit dcc5a86）。
+    与官方 URDF 的差异：
+      1. 官方视觉网格是 .dae（MuJoCo 不支持），改为解析 .dae 按材质颜色拆分并简化为 OBJ
+         （见 build_colored_meshes.py），因此外观带官方配色。
+      2. 官方质量为 base 2.1557 kg + 4×0.5 kg = 4.16 kg；此处按 LIMO PRO 手册取整机 4.8 kg
+         （base 2.6 kg + 雷达/相机各 0.1 kg + 4×0.5 kg），惯量按包围盒/实心圆柱重新估算
+         （官方 inertia 数值明显偏大）。
+      3. Gazebo 的 diff_drive 插件、IMU/激光/深度相机插件未移植，改为四个轮子的速度伺服。
+      4. 官方 xacro 的激光雷达、深度相机位姿是 Gazebo 简化值，非实车安装位。
+    未建模：阿克曼 / 麦克纳姆 / 履带 三种模式（官方另有 limo_ackerman.xacro）。
+  -->
+  <compiler angle="radian" meshdir="meshes/colored" autolimits="true"/>
+
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="5"/>
+
+  <visual>
+    <global offwidth="1600" offheight="1000"/>
+    <quality shadowsize="4096"/>
+    <headlight ambient="0.22 0.22 0.24" diffuse="0.25 0.25 0.25" specular="0.05 0.05 0.05"/>
+  </visual>
+
+  <asset>
+    <!-- 官方 .dae（单位米、Z_UP）按材质颜色拆分的网格，见 build_colored_meshes.py -->
+    <mesh name="base_white" file="limo_base_250_250_250.obj"/>
+    <mesh name="base_black" file="limo_base_025_025_025.obj"/>
+    <mesh name="base_red" file="limo_base_255_000_000.obj"/>
+    <mesh name="base_green" file="limo_base_000_184_009.obj"/>
+    <mesh name="wheel" file="limo_wheel_051_051_051.obj"/>
+
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.35 0.42 0.52"
+             rgb2="0.75 0.79 0.84" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.42 0.45 0.48"
+             rgb2="0.36 0.39 0.42" width="512" height="512" mark="edge" markrgb="0.28 0.30 0.33"/>
+    <material name="floor" texture="grid" texrepeat="10 10" texuniform="true" reflectance="0.02"/>
+    <!-- 颜色取自官方 .dae 的 phong diffuse -->
+    <material name="body_white" rgba="0.98 0.98 0.98 1" specular="0.3" shininess="0.35"/>
+    <material name="body_black" rgba="0.098 0.098 0.098 1" specular="0.35" shininess="0.4"/>
+    <material name="body_red" rgba="1 0 0 1" specular="0.3" shininess="0.3"/>
+    <material name="body_green" rgba="0 0.72 0.035 1" emission="0.4"/>
+    <material name="tire" rgba="0.2 0.2 0.2 1" specular="0.15" shininess="0.2"/>
+    <material name="sensor" rgba="0.15 0.17 0.22 1" specular="0.4" shininess="0.5"/>
+  </asset>
+
+  <worldbody>
+    <light name="key" pos="0.6 -0.8 1.6" dir="-0.3 0.4 -1" directional="true"
+           diffuse="0.55 0.55 0.55" specular="0.2 0.2 0.2" castshadow="true"/>
+    <light name="fill" pos="-0.8 0.6 1.2" dir="0.4 -0.3 -1" directional="true"
+           diffuse="0.18 0.19 0.22" specular="0 0 0" castshadow="false"/>
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor"
+          condim="3" friction="0.9 0.005 0.0001"/>
+
+    <!-- base_footprint 在地面，base_link 高 0.15 m（官方 base_joint） -->
+    <body name="base_link" pos="0 0 0.15">
+      <freejoint name="base_free"/>
+      <!-- 手册整机 4.8 kg = 底盘 2.6 + 雷达 0.1 + 相机 0.1 + 4×0.5；质心/惯量按 322×220×251 mm 包围盒估算 -->
+      <inertial pos="0 0 -0.011" mass="2.6" diaginertia="0.0241 0.0361 0.0330"/>
+
+      <!-- 官方 visual：origin xyz="0 0 -0.15" rpy="0 0 1.57"（长边转到 x 轴） -->
+      <!-- 按官方 .dae 材质拆成 4 个颜色组：白车身 / 黑部件 / 红 / 绿指示灯 -->
+      <geom name="base_white" type="mesh" mesh="base_white" pos="0 0 -0.15"
+            euler="0 0 1.5708" material="body_white" contype="0" conaffinity="0" group="2"/>
+      <geom name="base_black" type="mesh" mesh="base_black" pos="0 0 -0.15"
+            euler="0 0 1.5708" material="body_black" contype="0" conaffinity="0" group="2"/>
+      <geom name="base_red" type="mesh" mesh="base_red" pos="0 0 -0.15"
+            euler="0 0 1.5708" material="body_red" contype="0" conaffinity="0" group="2"/>
+      <geom name="base_green" type="mesh" mesh="base_green" pos="0 0 -0.15"
+            euler="0 0 1.5708" material="body_green" contype="0" conaffinity="0" group="2"/>
+      <!-- 官方 collision：box 0.13×0.12×0.10（比实车小，仅作底盘与地面的兜底碰撞） -->
+      <geom name="base_collision" type="box" size="0.065 0.06 0.05" rgba="0.3 0.6 0.9 0.25"
+            contype="1" conaffinity="1" group="3"/>
+
+      <site name="base_footprint" pos="0 0 -0.15" size="0.005" rgba="1 0.2 0.2 1"/>
+
+      <!-- 激光雷达（EAI T-mini Pro）：官方 xacro 位姿是 Gazebo 占位值（在车体内部），
+           此处改到车顶前部雷达模型处（车顶相对 base_link 高 0.044 m，雷达在 x≈0.063）。
+           官方网格已自带雷达外壳，故不再叠加圆柱几何体，只保留 site 供传感器使用 -->
+      <body name="laser_link" pos="0.063 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="2e-5 2e-5 3e-5"/>
+        <site name="lidar" pos="0 0 0" size="0.004" rgba="0.2 1 0.4 1"/>
+      </body>
+
+      <!-- 深度相机（ORBBEC DaBai）：官方 xacro 位姿离地 0.45 m 悬空，此处改到车顶前部 -->
+      <body name="depth_camera_link" pos="0.09 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="1e-5 1e-5 1e-5"/>
+        <geom name="depth_camera_visual" type="box" size="0.01 0.03 0.0075" material="sensor"
+              contype="0" conaffinity="0" group="2"/>
+        <site name="depth_camera" pos="0 0 0" size="0.004" rgba="1 0.6 0.1 1"/>
+      </body>
+
+      <site name="imu" pos="0 0 -0.1" size="0.004" rgba="0.3 0.7 1 1"/>
+
+      <!-- 车轮：官方 wheelbase 0.2 / track 0.13 / wheel_vertical_offset -0.10 -->
+      <!-- 轮网格 y∈[-31, 43.7] mm（轴向沿 y），右轮 rpy="π 0 0" 镜像 -->
+      <body name="front_left_wheel_link" pos="0.1 0.065 -0.10">
+        <joint name="front_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001"/>
+        <inertial pos="0 0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522"/>
+        <geom name="front_left_wheel_visual" type="mesh" mesh="wheel" material="tire"
+              contype="0" conaffinity="0" group="2"/>
+        <geom name="front_left_wheel_collision" type="cylinder" size="0.0481 0.0373"
+              pos="0 0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3"
+              condim="3" friction="0.9 0.005 0.0001" group="3"/>
+      </body>
+
+      <body name="front_right_wheel_link" pos="0.1 -0.065 -0.10">
+        <joint name="front_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001"/>
+        <inertial pos="0 -0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522"/>
+        <geom name="front_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0"
+              material="tire" contype="0" conaffinity="0" group="2"/>
+        <geom name="front_right_wheel_collision" type="cylinder" size="0.0481 0.0373"
+              pos="0 -0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3"
+              condim="3" friction="0.9 0.005 0.0001" group="3"/>
+      </body>
+
+      <body name="rear_left_wheel_link" pos="-0.1 0.065 -0.10">
+        <joint name="rear_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001"/>
+        <inertial pos="0 0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522"/>
+        <geom name="rear_left_wheel_visual" type="mesh" mesh="wheel" material="tire"
+              contype="0" conaffinity="0" group="2"/>
+        <geom name="rear_left_wheel_collision" type="cylinder" size="0.0481 0.0373"
+              pos="0 0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3"
+              condim="3" friction="0.9 0.005 0.0001" group="3"/>
+      </body>
+
+      <body name="rear_right_wheel_link" pos="-0.1 -0.065 -0.10">
+        <joint name="rear_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001"/>
+        <inertial pos="0 -0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522"/>
+        <geom name="rear_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0"
+              material="tire" contype="0" conaffinity="0" group="2"/>
+        <geom name="rear_right_wheel_collision" type="cylinder" size="0.0481 0.0373"
+              pos="0 -0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3"
+              condim="3" friction="0.9 0.005 0.0001" group="3"/>
+      </body>
+    </body>
+  </worldbody>
+
+  <!-- 轮毂电机 4×14.4 W；四轮差速：左右轮同向为前进，差速转向 -->
+  <actuator>
+    <velocity name="front_left_motor" joint="front_left_wheel" kv="0.5"
+              ctrlrange="-31 31" forcerange="-6 6"/>
+    <velocity name="front_right_motor" joint="front_right_wheel" kv="0.5"
+              ctrlrange="-31 31" forcerange="-6 6"/>
+    <velocity name="rear_left_motor" joint="rear_left_wheel" kv="0.5"
+              ctrlrange="-31 31" forcerange="-6 6"/>
+    <velocity name="rear_right_motor" joint="rear_right_wheel" kv="0.5"
+              ctrlrange="-31 31" forcerange="-6 6"/>
+  </actuator>
+
+  <sensor>
+    <gyro name="imu_gyro" site="imu"/>
+    <accelerometer name="imu_acc" site="imu"/>
+    <framequat name="imu_quat" objtype="site" objname="imu"/>
+    <rangefinder name="lidar_front" site="lidar" cutoff="12"/>
+  </sensor>
+</mujoco>

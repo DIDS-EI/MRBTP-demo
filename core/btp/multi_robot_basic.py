@@ -14,7 +14,10 @@ condition is expanded by every agent in turn. Termination conditions:
 
 from __future__ import annotations
 
+import heapq
+import itertools
 import time
+from collections import deque
 from typing import Dict, List, Optional, Tuple
 
 from core.btp.base.planning_agent import PlanningAgent
@@ -23,6 +26,57 @@ from core.btp.structure_sharing import (
     build_groups, condition_is_shareable, make_template, replay,
 )
 from core.utils.tools import print_colored
+
+
+def additive_costs(start, action_lists) -> Dict:
+    """h_add literal costs from ``start`` under the delete relaxation (unit costs)."""
+    cost = {lit: 0 for lit in (start or ())}
+    actions = [a for actions in action_lists for a in actions]
+    changed = True
+    while changed:
+        changed = False
+        for a in actions:
+            if not all(p in cost for p in a.pre):
+                continue
+            c = 1 + sum(cost[p] for p in a.pre)
+            for lit in a.add:
+                if c < cost.get(lit, float("inf")):
+                    cost[lit] = c
+                    changed = True
+    return cost
+
+
+class _Worklist:
+    """C_U as a FIFO queue or as a priority queue on h_add(s0 -> c)."""
+
+    def __init__(self, order: str, start, action_lists):
+        self.order = order
+        if order == "fifo":
+            self._q = deque()
+        else:
+            if start is None:
+                raise ValueError("the hadd worklist needs the start state")
+            self._cost = additive_costs(start, action_lists)
+            self._q = []
+            self._tick = itertools.count()
+
+    def h(self, condition) -> float:
+        cost = self._cost
+        return sum(cost.get(lit, 10**9) for lit in condition)
+
+    def push(self, condition) -> None:
+        if self.order == "fifo":
+            self._q.append(condition)
+        else:
+            heapq.heappush(self._q, (self.h(condition), next(self._tick), condition))
+
+    def pop(self):
+        if self.order == "fifo":
+            return self._q.popleft()
+        return heapq.heappop(self._q)[2]
+
+    def __bool__(self) -> bool:
+        return bool(self._q)
 
 
 class MABTP:
@@ -36,11 +90,22 @@ class MABTP:
         max_time_limit: float = 20.0,
         queue_dedup: bool = True,
         structure_sharing: bool = True,
+        worklist: str = "fifo",
     ):
         self.verbose = verbose
         self.start = start
         self.env = env
         self.max_time_limit = max_time_limit
+
+        # Order of the worklist C_U. "fifo" is the breadth-first order of the
+        # paper. "hadd" pops the condition with the smallest additive
+        # goal-distance estimate h_add(s0 -> c) (FIFO among ties). The order
+        # changes which conditions are expanded first, and hence the ranks,
+        # but not the rank certificate: a premise is always expanded after
+        # the condition it was regressed from.
+        if worklist not in ("fifo", "hadd"):
+            raise ValueError(f"unknown worklist order {worklist!r}")
+        self.worklist = worklist
 
         # Paper Alg.2 line 13 writes ``CU <- CU ∪ Cnew`` with a set union, so
         # CU cannot contain two equal conditions. The FIFO queue used here is
@@ -81,7 +146,8 @@ class MABTP:
         goal = frozenset(goal)
         self.goal = goal
         self.expansion_order = {}
-        explored_condition_list = [goal]
+        worklist = _Worklist(self.worklist, self.start, action_lists)
+        worklist.push(goal)
         # Keep only the first enqueue of each distinct condition. Every agent
         # still expands the condition and still attaches its own branch to its
         # own tree; the dedup gate only prevents a second *queue entry*.
@@ -98,12 +164,12 @@ class MABTP:
                     if condition_set in pushed:
                         continue
                     pushed.add(condition_set)
-                explored_condition_list.append(condition_set)
+                worklist.push(condition_set)
 
-        while explored_condition_list:
+        while worklist:
             self.record_expanded_num += 1
 
-            condition = explored_condition_list.pop(0)
+            condition = worklist.pop()
             self.expansion_order.setdefault(condition, len(self.expansion_order))
             if self.verbose:
                 print_colored(f"C:{condition}", "green")

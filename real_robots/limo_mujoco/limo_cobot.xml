@@ -1,0 +1,215 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="limo_cobot">
+  <compiler angle="radian" meshdir="meshes/colored" autolimits="true" texturedir="meshes/colored" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="5" />
+  <visual>
+    <global offwidth="1600" offheight="1000" />
+    <quality shadowsize="4096" />
+    <headlight ambient="0.22 0.22 0.24" diffuse="0.25 0.25 0.25" specular="0.05 0.05 0.05" />
+  </visual>
+  <asset>
+    <mesh name="base_white" file="limo_base_250_250_250.obj" />
+    <mesh name="base_black" file="limo_base_025_025_025.obj" />
+    <mesh name="base_red" file="limo_base_255_000_000.obj" />
+    <mesh name="base_green" file="limo_base_000_184_009.obj" />
+    <mesh name="wheel" file="limo_wheel_051_051_051.obj" />
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.35 0.42 0.52" rgb2="0.75 0.79 0.84" width="512" height="512" />
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.42 0.45 0.48" rgb2="0.36 0.39 0.42" width="512" height="512" mark="edge" markrgb="0.28 0.30 0.33" />
+    <material name="floor" texture="grid" texrepeat="10 10" texuniform="true" reflectance="0.02" />
+    <material name="body_white" rgba="0.98 0.98 0.98 1" specular="0.3" shininess="0.35" />
+    <material name="body_black" rgba="0.098 0.098 0.098 1" specular="0.35" shininess="0.4" />
+    <material name="body_red" rgba="1 0 0 1" specular="0.3" shininess="0.3" />
+    <material name="body_green" rgba="0 0.72 0.035 1" emission="0.4" />
+    <material name="tire" rgba="0.2 0.2 0.2 1" specular="0.15" shininess="0.2" />
+    <material name="sensor" rgba="0.15 0.17 0.22 1" specular="0.4" shininess="0.5" />
+    <mesh name="arm_g_base" file="mycobot280_g_base.obj" />
+    <mesh name="arm_joint1" file="mycobot280_joint1.obj" />
+    <mesh name="arm_joint2" file="mycobot280_joint2.obj" />
+    <mesh name="arm_joint3" file="mycobot280_joint3.obj" />
+    <mesh name="arm_joint4" file="mycobot280_joint4.obj" />
+    <mesh name="arm_joint5" file="mycobot280_joint5.obj" />
+    <mesh name="arm_joint6" file="mycobot280_joint6.obj" />
+    <mesh name="arm_joint6_flange" file="mycobot280_joint6_flange.obj" />
+    <mesh name="arm_gripper_base" file="mycobot280_gripper_base.obj" />
+    <mesh name="arm_gripper_left1" file="mycobot280_gripper_left1.obj" />
+    <mesh name="arm_gripper_left2" file="mycobot280_gripper_left2.obj" />
+    <mesh name="arm_gripper_left3" file="mycobot280_gripper_left3.obj" />
+    <mesh name="arm_gripper_right1" file="mycobot280_gripper_right1.obj" />
+    <mesh name="arm_gripper_right2" file="mycobot280_gripper_right2.obj" />
+    <mesh name="arm_gripper_right3" file="mycobot280_gripper_right3.obj" />
+    <texture name="arm_tex_joint1" type="2d" file="joint1.png" />
+    <material name="arm_mat_joint1" texture="arm_tex_joint1" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint2" type="2d" file="joint2.png" />
+    <material name="arm_mat_joint2" texture="arm_tex_joint2" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint3" type="2d" file="joint3.png" />
+    <material name="arm_mat_joint3" texture="arm_tex_joint3" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint4" type="2d" file="joint4.png" />
+    <material name="arm_mat_joint4" texture="arm_tex_joint4" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint6" type="2d" file="joint6.png" />
+    <material name="arm_mat_joint6" texture="arm_tex_joint6" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint6_flange" type="2d" file="joint7.png" />
+    <material name="arm_mat_joint6_flange" texture="arm_tex_joint6_flange" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_g_base" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_joint5" rgba="0.95 0.95 0.96 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_base" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_left1" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_left2" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_left3" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_right1" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_right2" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_right3" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="0.6 -0.8 1.6" dir="-0.3 0.4 -1" directional="true" diffuse="0.55 0.55 0.55" specular="0.2 0.2 0.2" castshadow="true" />
+    <light name="fill" pos="-0.8 0.6 1.2" dir="0.4 -0.3 -1" directional="true" diffuse="0.18 0.19 0.22" specular="0 0 0" castshadow="false" />
+    <geom name="floor" type="plane" size="3 3 0.05" material="floor" condim="3" friction="0.9 0.005 0.0001" />
+    <body name="base_link" pos="0 0 0.15">
+      <freejoint name="base_free" />
+      <inertial pos="0 0 -0.011" mass="2.6" diaginertia="0.0241 0.0361 0.0330" />
+      <geom name="base_white" type="mesh" mesh="base_white" pos="0 0 -0.15" euler="0 0 1.5708" material="body_white" contype="0" conaffinity="0" group="2" />
+      <geom name="base_black" type="mesh" mesh="base_black" pos="0 0 -0.15" euler="0 0 1.5708" material="body_black" contype="0" conaffinity="0" group="2" />
+      <geom name="base_red" type="mesh" mesh="base_red" pos="0 0 -0.15" euler="0 0 1.5708" material="body_red" contype="0" conaffinity="0" group="2" />
+      <geom name="base_green" type="mesh" mesh="base_green" pos="0 0 -0.15" euler="0 0 1.5708" material="body_green" contype="0" conaffinity="0" group="2" />
+      <geom name="base_collision" type="box" size="0.065 0.06 0.05" rgba="0.3 0.6 0.9 0.25" contype="1" conaffinity="1" group="3" />
+      <site name="base_footprint" pos="0 0 -0.15" size="0.005" rgba="1 0.2 0.2 1" />
+      <body name="laser_link" pos="0.063 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="2e-5 2e-5 3e-5" />
+        <site name="lidar" pos="0 0 0" size="0.004" rgba="0.2 1 0.4 1" />
+      </body>
+      <body name="depth_camera_link" pos="0.09 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="1e-5 1e-5 1e-5" />
+        <geom name="depth_camera_visual" type="box" size="0.01 0.03 0.0075" material="sensor" contype="0" conaffinity="0" group="2" />
+        <site name="depth_camera" pos="0 0 0" size="0.004" rgba="1 0.6 0.1 1" />
+      </body>
+      <site name="imu" pos="0 0 -0.1" size="0.004" rgba="0.3 0.7 1 1" />
+      <body name="front_left_wheel_link" pos="0.1 0.065 -0.10">
+        <joint name="front_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="front_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="front_left_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" />
+      </body>
+      <body name="front_right_wheel_link" pos="0.1 -0.065 -0.10">
+        <joint name="front_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="front_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="front_right_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 -0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" />
+      </body>
+      <body name="rear_left_wheel_link" pos="-0.1 0.065 -0.10">
+        <joint name="rear_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="rear_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="rear_left_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" />
+      </body>
+      <body name="rear_right_wheel_link" pos="-0.1 -0.065 -0.10">
+        <joint name="rear_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="rear_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="rear_right_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 -0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" />
+      </body>
+      <body name="arm_mount" pos="-0.05 0 0.044">
+        <!-- myCobot 280 M5 + 自适应夹爪：官方 URDF 关节/限位/mimic，网格与贴图由官方 .dae 转换 -->
+        <body name="arm_g_base">
+          <inertial pos="0 -6.26373e-06 0.016" mass="0.1960" diaginertia="0.000214299 0.000384198 0.000565049" />
+          <geom name="arm_g_base_visual" type="mesh" mesh="arm_g_base" pos="0 0 -0.03" quat="0.707105 0 0 0.707108" material="arm_mat_g_base" contype="0" conaffinity="0" group="2" />
+          <body name="arm_joint1" pos="0 0 0" quat="1 0 0 0">
+            <inertial pos="7e-07 -0.003603 0.0365" mass="0.2361" diaginertia="0.000289158 0.000264191 0.000343672" />
+            <geom name="arm_joint1_visual" type="mesh" mesh="arm_joint1" pos="0 0 0" quat="0.707105 0 0 -0.707108" material="arm_mat_joint1" contype="0" conaffinity="0" group="2" />
+            <body name="arm_joint2" pos="0 0 0.13156" quat="1 0 0 0">
+              <joint name="arm_joint2_to_joint1" type="hinge" axis="0 0 1" range="-2.9321 2.9321" damping="0.3" armature="0.02" />
+              <inertial pos="0.0063058 0 0.0403483" mass="0.0939" diaginertia="7.73519e-05 8.80044e-05 4.67166e-05" />
+              <geom name="arm_joint2_visual" type="mesh" mesh="arm_joint2" pos="0 0 -0.06096" quat="0.707105 0 0 -0.707108" material="arm_mat_joint2" contype="0" conaffinity="0" group="2" />
+              <body name="arm_joint3" pos="0 0 0" quat="0.499998 0.500002 0.5 -0.5">
+                <joint name="arm_joint3_to_joint2" type="hinge" axis="0 0 1" range="-2.4434 2.4434" damping="0.3" armature="0.02" />
+                <inertial pos="0.024996 0 0.054" mass="0.1541" diaginertia="0.000342123 0.000352007 6.90614e-05" />
+                <geom name="arm_joint3_visual" type="mesh" mesh="arm_joint3" pos="0 0 0.03256" quat="0.707105 0 -0.707108 0" material="arm_mat_joint3" contype="0" conaffinity="0" group="2" />
+                <body name="arm_joint4" pos="-0.1104 0 0" quat="1 0 0 0">
+                  <joint name="arm_joint4_to_joint3" type="hinge" axis="0 0 1" range="-2.6179 2.6179" damping="0.3" armature="0.02" />
+                  <inertial pos="-0.024064 0 0.04676" mass="0.1268" diaginertia="0.000217476 0.000233058 5.50235e-05" />
+                  <geom name="arm_joint4_visual" type="mesh" mesh="arm_joint4" pos="0 0 0.03056" quat="0.707105 0 -0.707108 0" material="arm_mat_joint4" contype="0" conaffinity="0" group="2" />
+                  <body name="arm_joint5" pos="-0.096 0 0.06462" quat="0.707105 0 0 -0.707108">
+                    <joint name="arm_joint5_to_joint4" type="hinge" axis="0 0 1" range="-2.6179 2.6179" damping="0.3" armature="0.02" />
+                    <inertial pos="5.05e-07 -0.0262489 -0.0084649" mass="0.0426" diaginertia="2.1163e-05 1.65565e-05 1.51785e-05" />
+                    <geom name="arm_joint5_visual" type="mesh" mesh="arm_joint5" pos="0 0 -0.03356" quat="0.707105 -0.707108 0 0" material="arm_mat_joint5" contype="0" conaffinity="0" group="2" />
+                    <body name="arm_joint6" pos="0 -0.07318 0" quat="0.499998 0.5 -0.5 0.500002">
+                      <joint name="arm_joint6_to_joint5" type="hinge" axis="0 0 1" range="-2.7052 2.7925" damping="0.3" armature="0.02" />
+                      <inertial pos="0 0.00675 0.02856" mass="0.0843" diaginertia="4.55157e-05 3.3287e-05 3.29511e-05" />
+                      <geom name="arm_joint6_visual" type="mesh" mesh="arm_joint6" pos="0 0 -0.038" quat="1 0 0 0" material="arm_mat_joint6" contype="0" conaffinity="0" group="2" />
+                      <body name="arm_joint6_flange" pos="0 0.0456 0" quat="0.707105 -0.707108 0 0">
+                        <joint name="arm_joint6output_to_joint6" type="hinge" axis="0 0 1" range="-3.14159 3.14159" damping="0.3" armature="0.02" />
+                        <inertial pos="0 0 0.00685" mass="0.0075" diaginertia="1.03882e-06 1.03882e-06 1.84304e-06" />
+                        <geom name="arm_joint6_flange_visual" type="mesh" mesh="arm_joint6_flange" pos="0 0 -0.012" quat="1 0 0 0" material="arm_mat_joint6_flange" contype="0" conaffinity="0" group="2" />
+                        <body name="arm_gripper_base" pos="0 0 0.034" quat="0.7042 0.710001 0 0">
+                          <inertial pos="0 -0.00120339 0.02425" mass="0.0682" diaginertia="3.6738e-05 3.38451e-05 4.11325e-05" />
+                          <geom name="arm_gripper_base_visual" type="mesh" mesh="arm_gripper_base" pos="0 0 -0.012" quat="1 0 0 0" material="arm_mat_gripper_base" contype="0" conaffinity="0" group="2" />
+                          <body name="arm_gripper_left3" pos="-0.012 0.005 0" quat="1 0 0 0">
+                            <joint name="arm_gripper_controller" type="hinge" axis="0 0 1" range="-0.74 0.15" damping="0.3" armature="0.02" />
+                            <inertial pos="-0.0216756 3.66949e-05 0.0113" mass="0.0028" diaginertia="2.68445e-07 4.79439e-07 7.36206e-07" />
+                            <geom name="arm_gripper_left3_visual" type="mesh" mesh="arm_gripper_left3" pos="0.012 0.0025 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left3" contype="0" conaffinity="0" group="2" />
+                            <body name="arm_gripper_left1" pos="-0.027 0.016 0" quat="1 0 0 0">
+                              <joint name="arm_gripper_left3_to_gripper_left1" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="0.3" armature="0.02" />
+                              <inertial pos="-0.0324619 0.0374218 0.0038" mass="0.0109" diaginertia="3.46718e-06 9.31161e-07 3.62174e-06" />
+                              <geom name="arm_gripper_left1_visual" type="mesh" mesh="arm_gripper_left1" pos="0.039 -0.0133 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left1" contype="0" conaffinity="0" group="2" />
+                            </body>
+                          </body>
+                          <body name="arm_gripper_left2" pos="-0.005 0.027 0" quat="1 0 0 0">
+                            <joint name="arm_gripper_base_to_gripper_left2" type="hinge" axis="0 0 1" range="-0.8 0.5" damping="0.3" armature="0.02" />
+                            <inertial pos="-0.0194804 0.0269752 0.0038" mass="0.0065" diaginertia="5.34653e-07 9.12812e-07 1.0155e-06" />
+                            <geom name="arm_gripper_left2_visual" type="mesh" mesh="arm_gripper_left2" pos="0.005 -0.0195 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left2" contype="0" conaffinity="0" group="2" />
+                          </body>
+                          <body name="arm_gripper_right3" pos="0.012 0.005 0" quat="1 0 0 0">
+                            <joint name="arm_gripper_base_to_gripper_right3" type="hinge" axis="0 0 1" range="-0.15 0.7" damping="0.3" armature="0.02" />
+                            <inertial pos="0.0204854 0.000207523 0.0113" mass="0.0028" diaginertia="2.77563e-07 4.83185e-07 7.48947e-07" />
+                            <geom name="arm_gripper_right3_visual" type="mesh" mesh="arm_gripper_right3" pos="-0.012 0.0025 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right3" contype="0" conaffinity="0" group="2" />
+                            <body name="arm_gripper_right1" pos="0.027 0.016 0" quat="1 0 0 0">
+                              <joint name="arm_gripper_right3_to_gripper_right1" type="hinge" axis="0 0 1" range="-0.5 0.5" damping="0.3" armature="0.02" />
+                              <inertial pos="0.031247 0.0377937 0.0038" mass="0.0109" diaginertia="3.46717e-06 9.31148e-07 3.62171e-06" />
+                              <geom name="arm_gripper_right1_visual" type="mesh" mesh="arm_gripper_right1" pos="-0.039 -0.0133 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right1" contype="0" conaffinity="0" group="2" />
+                            </body>
+                          </body>
+                          <body name="arm_gripper_right2" pos="0.005 0.027 0" quat="1 0 0 0">
+                            <joint name="arm_gripper_base_to_gripper_right2" type="hinge" axis="0 0 1" range="-0.5 0.8" damping="0.3" armature="0.02" />
+                            <inertial pos="0.0183729 0.0271612 0.0038" mass="0.0065" diaginertia="5.50188e-07 9.13912e-07 1.02783e-06" />
+                            <geom name="arm_gripper_right2_visual" type="mesh" mesh="arm_gripper_right2" pos="-0.005 -0.0195 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right2" contype="0" conaffinity="0" group="2" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <equality>
+    <joint name="mimic_gripper_base_to_gripper_left2" joint1="arm_gripper_controller" joint2="arm_gripper_base_to_gripper_left2" polycoef="0 1 0 0 0" />
+    <joint name="mimic_gripper_left3_to_gripper_left1" joint1="arm_gripper_controller" joint2="arm_gripper_left3_to_gripper_left1" polycoef="0 -1 0 0 0" />
+    <joint name="mimic_gripper_base_to_gripper_right3" joint1="arm_gripper_controller" joint2="arm_gripper_base_to_gripper_right3" polycoef="0 -1 0 0 0" />
+    <joint name="mimic_gripper_base_to_gripper_right2" joint1="arm_gripper_controller" joint2="arm_gripper_base_to_gripper_right2" polycoef="0 -1 0 0 0" />
+    <joint name="mimic_gripper_right3_to_gripper_right1" joint1="arm_gripper_controller" joint2="arm_gripper_right3_to_gripper_right1" polycoef="0 1 0 0 0" />
+  </equality>
+  <actuator>
+    <velocity name="front_left_motor" joint="front_left_wheel" kv="0.5" ctrlrange="-31 31" forcerange="-6 6" />
+    <velocity name="front_right_motor" joint="front_right_wheel" kv="0.5" ctrlrange="-31 31" forcerange="-6 6" />
+    <velocity name="rear_left_motor" joint="rear_left_wheel" kv="0.5" ctrlrange="-31 31" forcerange="-6 6" />
+    <velocity name="rear_right_motor" joint="rear_right_wheel" kv="0.5" ctrlrange="-31 31" forcerange="-6 6" />
+    <position name="arm_joint2_to_joint1" joint="arm_joint2_to_joint1" kp="8" ctrlrange="-2.9321 2.9321" forcerange="-3 3" />
+    <position name="arm_joint3_to_joint2" joint="arm_joint3_to_joint2" kp="8" ctrlrange="-2.4434 2.4434" forcerange="-3 3" />
+    <position name="arm_joint4_to_joint3" joint="arm_joint4_to_joint3" kp="8" ctrlrange="-2.6179 2.6179" forcerange="-3 3" />
+    <position name="arm_joint5_to_joint4" joint="arm_joint5_to_joint4" kp="8" ctrlrange="-2.6179 2.6179" forcerange="-3 3" />
+    <position name="arm_joint6_to_joint5" joint="arm_joint6_to_joint5" kp="8" ctrlrange="-2.7052 2.7925" forcerange="-3 3" />
+    <position name="arm_joint6output_to_joint6" joint="arm_joint6output_to_joint6" kp="8" ctrlrange="-3.14159 3.14159" forcerange="-3 3" />
+    <position name="arm_gripper_controller" joint="arm_gripper_controller" kp="8" ctrlrange="-0.74 0.15" forcerange="-3 3" />
+  </actuator>
+  <sensor>
+    <gyro name="imu_gyro" site="imu" />
+    <accelerometer name="imu_acc" site="imu" />
+    <framequat name="imu_quat" objtype="site" objname="imu" />
+    <rangefinder name="lidar_front" site="lidar" cutoff="12" />
+  </sensor>
+  <keyframe>
+    <key name="home" qpos="0 0 0.15 1 0 0 0 0 0 0 0 0 -0.9 -1.1 0 0.9 0 0 0 0 0 0 0" ctrl="0 0 0 0 0 -0.9 -1.1 0 0.9 0 0" />
+  </keyframe>
+</mujoco>

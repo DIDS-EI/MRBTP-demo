@@ -59,7 +59,13 @@ RULES = ("serial", "rank_chain", "leader_gate", "gate_rank", "bt_gate", "bt_gate
 # psi_is: as pred_progress, but the non-leader candidate is selected by the
 #         robot's planned BT ticked on the state predicted from running actions
 #         (atomic intention sharing); the σΨ admission test is still enforced.
-EXTRA_RULES = ("pred_leader", "pred_progress", "pred_noprogress", "psi_is")
+# psi_action_candidates: as pred_progress, but a non-leader candidate is any
+#         action of a stored branch that changes the predicted state; its guard
+#         need not hold. noprogress_action_candidates: its ablation without
+#         the potential test.
+EXTRA_RULES = ("pred_leader", "pred_progress", "pred_noprogress", "psi_is",
+               "psi_action_candidates", "noprogress_action_candidates")
+ACTION_CANDIDATE_RULES = ("psi_action_candidates", "noprogress_action_candidates")
 
 
 def potential(policy: RankedPolicy, state: State) -> Optional[int]:
@@ -100,18 +106,26 @@ def simulate(policy: RankedPolicy, durations: dict[str, int], rule: str, *,
              horizon: Optional[int] = None, randomize: bool = False,
              perturb_at: Optional[int] = None,
              perturb_add: frozenset[str] = frozenset(),
-             perturb_del: frozenset[str] = frozenset()) -> dict[str, Any]:
+             perturb_del: frozenset[str] = frozenset(),
+             initial_state: Optional[State] = None,
+             detect_cycles: bool = False) -> dict[str, Any]:
     if rule not in RULES + EXTRA_RULES:
         raise ValueError(rule)
     if (delay or loss) and rule != "rank_chain":
         raise ValueError("delay/loss only model the rank_chain protocol")
+    if detect_cycles and (rule not in ("pred_progress", "pred_noprogress")
+                          + ACTION_CANDIDATE_RULES
+                          or randomize or delay or loss or perturb_at is not None):
+        raise ValueError("cycle certificate requires deterministic predicted-rule execution")
+    seen_configurations = {}
+    repeated_configuration = None
     case, goal = policy.case, policy.goal
     rng = random.Random(seed)
     n = case.robots
     dmax = max(durations.values())
     if horizon is None:
         horizon = min(4000, 4 * (len(policy.branches) + 2) * (dmax + delay) + 50)
-    state: State = case.start
+    state: State = case.start if initial_state is None else frozenset(initial_state)
     flights: list[Flight] = []
     pending: dict[int, tuple[Branch, int]] = {}  # robot -> (branch, start time)
     next_id = 0
@@ -189,6 +203,18 @@ def simulate(policy: RankedPolicy, durations: dict[str, int], rule: str, *,
                 break
             t += 1
             continue
+        if detect_cycles and repeated_configuration is None:
+            running = tuple((f.action.name, f.branch.index if f.branch else None,
+                             f.finish - t, f.leader) for f in sorted(flights, key=lambda x: x.id))
+            leader_index = None if locked is None else locked.index
+            key = (state, running, leader_index)
+            if key in seen_configurations:
+                first = seen_configurations[key]
+                repeated_configuration = dict(first_tick=first, repeat_tick=t,
+                    period_ticks=t-first, state=sorted(state), running=running,
+                    locked_branch=leader_index, locked_rank=None if locked is None else locked.rank)
+            else:
+                seen_configurations[key] = t
         # 3. dispatch
         busy = {f.robot for f in (x.action for x in flights)}
         if rule == "serial":
@@ -309,14 +335,18 @@ def simulate(policy: RankedPolicy, durations: dict[str, int], rule: str, *,
                         pool = ([b for b in policy.branches if b.action.name == selected.name]
                                 if selected is not None else [])
                     for b in pool:
-                        if (b.robot != robot or not b.guard <= pred
-                                or not b.action.pre <= state or b.target <= pred
+                        if rule in ACTION_CANDIDATE_RULES:
+                            candidate_enabled = apply_effects(pred, b.action) != pred
+                        else:
+                            candidate_enabled = b.guard <= pred and not b.target <= pred
+                        if (b.robot != robot or not candidate_enabled
+                                or not b.action.pre <= state
                                 or any(interferes(b.action, f.action) for f in flights)
                                 or interferes(b.action, locked.action)):
                             continue
                         if rule == "pred_leader":
                             blocked = bool(b.action.delete & locked.guard)
-                        elif rule == "pred_noprogress":
+                        elif rule in ("pred_noprogress", "noprogress_action_candidates"):
                             blocked = False
                         else:
                             blocked = not progresses(apply_effects(pred, b.action), locked)
@@ -382,6 +412,7 @@ def simulate(policy: RankedPolicy, durations: dict[str, int], rule: str, *,
                 phase_ranks=phase_ranks, phase_ranks_strictly_decreasing=phases_decreasing,
                 bound=bound,
                 bound_exceeded=int(makespan is None or makespan > bound),
+                repeated_configuration=repeated_configuration,
                 **log, events=events)
 
 

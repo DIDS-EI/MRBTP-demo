@@ -19,6 +19,7 @@ import time
 from pathlib import Path
 
 from examples.mr_bench.search import Space, fd_optimal
+from .evidence import provenance
 from .ranked import PlanningTimeout, RankedPolicy
 from .tasks import random_case
 
@@ -61,7 +62,7 @@ def run_case(seed: int, robots: int, size_name: str, limit: float,
         policy = RankedPolicy(case, time_limit=limit)
         row.update(ct_status="ok", ct_seconds=policy.planning_seconds,
                    expanded=policy.expanded, branches=len(policy.branches),
-                   btml_nodes=btml_nodes(policy))
+                   btml_nodes=btml_nodes(policy), rank_certificate=policy.rank_certificate)
     except PlanningTimeout:
         row.update(ct_status="timeout", ct_seconds=time.perf_counter() - started,
                    expanded=None, branches=None, btml_nodes=None)
@@ -103,6 +104,26 @@ def summarize(rows: list[dict]) -> dict:
     return out
 
 
+def pooled_summary(rows: list[dict]) -> dict:
+    out = {}
+    for robots in sorted({r["robots"] for r in rows}):
+        subset = [r for r in rows if r["robots"] == robots]
+        ok = [r for r in subset if r["ct_status"] == "ok"]
+        fd = [r for r in subset if r["fd_status"] == "solved"]
+        out[str(robots)] = dict(
+            attempts=len(subset), ct_solved=len(ok), fd_solved=len(fd),
+            ct_p50_s=quantile([r["ct_seconds"] for r in ok], .5) if ok else None,
+            ct_p90_s=quantile([r["ct_seconds"] for r in ok], .9) if ok else None,
+            fd_p50_s=quantile([r["fd_seconds"] for r in fd], .5) if fd else None,
+            fd_p90_s=quantile([r["fd_seconds"] for r in fd], .9) if fd else None,
+            expanded=statistics.mean(r["expanded"] for r in ok) if ok else None,
+            branches=statistics.mean(r["branches"] for r in ok) if ok else None,
+            btml_nodes=statistics.mean(r["btml_nodes"] for r in ok) if ok else None,
+            optimal_length_min=min((r["fd_h"] for r in fd), default=None),
+            optimal_length_max=max((r["fd_h"] for r in fd), default=None))
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -121,7 +142,9 @@ def main(argv=None) -> int:
                 rows.append(run_case(1000 + seed, robots, size, args.limit,
                                      args.fd_limit))
             print(f"[{time.time()-started:6.1f}s] n={robots} {size}", flush=True)
-    report = dict(teams=list(TEAMS), sizes=list(SIZES), rows=rows,
+    report = dict(provenance=provenance(), teams=list(TEAMS), sizes=list(SIZES), rows=rows,
+                  total_attempts=len(rows), pooled=pooled_summary(rows),
+                  quantile_definition="sorted samples at floor(q*(N-1))",
                   summary=summarize(rows), seconds=time.time() - started)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(report, indent=1))

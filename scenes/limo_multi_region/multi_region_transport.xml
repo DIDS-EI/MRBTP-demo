@@ -1,0 +1,922 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="multi_region_transport">
+  <!-- 多区域协作搬运场景：A/B 斜对且不连通，C 居中并与 A、B 各通过一个门洞连通；两辆带臂车只能在 A/B 区内活动，一辆搬运车可穿梭三区。
+ 由 build_scene.py 生成，车辆模型来自 real_robots/limo_mujoco/（limo_pro.xml / limo_cobot.xml）。-->
+  <compiler angle="radian" autolimits="true" meshdir="../../real_robots/limo_mujoco/meshes/colored" texturedir="../../real_robots/limo_mujoco/meshes/colored" />
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="5" />
+  <visual>
+    <global offwidth="1600" offheight="1000" />
+    <quality shadowsize="4096" />
+    <headlight ambient="0.25 0.25 0.27" diffuse="0.3 0.3 0.3" specular="0.05 0.05 0.05" />
+  </visual>
+  <asset>
+    <mesh name="base_white" file="limo_base_250_250_250.obj" />
+    <mesh name="base_black" file="limo_base_025_025_025.obj" />
+    <mesh name="base_red" file="limo_base_255_000_000.obj" />
+    <mesh name="base_green" file="limo_base_000_184_009.obj" />
+    <mesh name="wheel" file="limo_wheel_051_051_051.obj" />
+    <texture name="skybox" type="skybox" builtin="gradient" rgb1="0.35 0.42 0.52" rgb2="0.75 0.79 0.84" width="512" height="512" />
+    <texture name="grid" type="2d" builtin="checker" rgb1="0.42 0.45 0.48" rgb2="0.36 0.39 0.42" width="512" height="512" mark="edge" markrgb="0.28 0.30 0.33" />
+    <material name="floor" texture="grid" texrepeat="10 10" texuniform="true" reflectance="0.02" />
+    <material name="body_white" rgba="0.98 0.98 0.98 1" specular="0.3" shininess="0.35" />
+    <material name="body_black" rgba="0.098 0.098 0.098 1" specular="0.35" shininess="0.4" />
+    <material name="body_red" rgba="1 0 0 1" specular="0.3" shininess="0.3" />
+    <material name="body_green" rgba="0 0.72 0.035 1" emission="0.4" />
+    <material name="tire" rgba="0.2 0.2 0.2 1" specular="0.15" shininess="0.2" />
+    <material name="sensor" rgba="0.15 0.17 0.22 1" specular="0.4" shininess="0.5" />
+    <mesh name="arm_g_base" file="mycobot280_g_base.obj" />
+    <mesh name="arm_joint1" file="mycobot280_joint1.obj" />
+    <mesh name="arm_joint2" file="mycobot280_joint2.obj" />
+    <mesh name="arm_joint3" file="mycobot280_joint3.obj" />
+    <mesh name="arm_joint4" file="mycobot280_joint4.obj" />
+    <mesh name="arm_joint5" file="mycobot280_joint5.obj" />
+    <mesh name="arm_joint6" file="mycobot280_joint6.obj" />
+    <mesh name="arm_joint6_flange" file="mycobot280_joint6_flange.obj" />
+    <mesh name="arm_gripper_base" file="mycobot280_gripper_base.obj" />
+    <mesh name="arm_gripper_left1" file="mycobot280_gripper_left1.obj" />
+    <mesh name="arm_gripper_left2" file="mycobot280_gripper_left2.obj" />
+    <mesh name="arm_gripper_left3" file="mycobot280_gripper_left3.obj" />
+    <mesh name="arm_gripper_right1" file="mycobot280_gripper_right1.obj" />
+    <mesh name="arm_gripper_right2" file="mycobot280_gripper_right2.obj" />
+    <mesh name="arm_gripper_right3" file="mycobot280_gripper_right3.obj" />
+    <texture name="arm_tex_joint1" type="2d" file="joint1.png" />
+    <material name="arm_mat_joint1" texture="arm_tex_joint1" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint2" type="2d" file="joint2.png" />
+    <material name="arm_mat_joint2" texture="arm_tex_joint2" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint3" type="2d" file="joint3.png" />
+    <material name="arm_mat_joint3" texture="arm_tex_joint3" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint4" type="2d" file="joint4.png" />
+    <material name="arm_mat_joint4" texture="arm_tex_joint4" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint6" type="2d" file="joint6.png" />
+    <material name="arm_mat_joint6" texture="arm_tex_joint6" specular="0.3" shininess="0.3" />
+    <texture name="arm_tex_joint6_flange" type="2d" file="joint7.png" />
+    <material name="arm_mat_joint6_flange" texture="arm_tex_joint6_flange" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_g_base" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_joint5" rgba="0.95 0.95 0.96 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_base" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_left1" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_left2" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_left3" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_right1" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_right2" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="arm_mat_gripper_right3" rgba="0.9804 0.9804 0.9804 1" specular="0.3" shininess="0.3" />
+    <material name="fence" rgba="0.96 0.96 0.97 1" specular="0.2" shininess="0.2" />
+    <material name="region_A" rgba="0.95 0.72 0.45 1" specular="0.05" shininess="0.1" />
+    <material name="region_B" rgba="0.80 0.72 0.93 1" specular="0.05" shininess="0.1" />
+    <material name="region_C_mid" rgba="0.78 0.80 0.82 1" specular="0.05" shininess="0.1" />
+    <material name="region_C_nw" rgba="0.78 0.80 0.82 1" specular="0.05" shininess="0.1" />
+    <material name="region_C_se" rgba="0.78 0.80 0.82 1" specular="0.05" shininess="0.1" />
+    <material name="block_red" rgba="0.85 0.12 0.12 1" specular="0.3" shininess="0.3" />
+    <material name="block_green" rgba="0.15 0.75 0.25 1" specular="0.3" shininess="0.3" />
+    <material name="block_blue" rgba="0.15 0.35 0.9 1" specular="0.3" shininess="0.3" />
+  </asset>
+  <worldbody>
+    <light name="key" pos="0.6 -0.8 1.6" dir="-0.3 0.4 -1" directional="true" diffuse="0.55 0.55 0.55" specular="0.2 0.2 0.2" castshadow="true" />
+    <light name="fill" pos="-0.8 0.6 1.2" dir="0.4 -0.3 -1" directional="true" diffuse="0.18 0.19 0.22" specular="0 0 0" castshadow="false" />
+    <geom name="floor" type="plane" size="4 4 0.05" material="floor" condim="3" friction="0.9 0.005 0.0001" />
+    <!-- 区域地面标记（纯视觉，不参与碰撞） -->
+    <geom name="region_A" type="box" pos="-1 -0.5 0.001" size="0.5 0.7 0.001" material="region_A" contype="0" conaffinity="0" group="2" />
+    <geom name="region_B" type="box" pos="1 0.5 0.001" size="0.5 0.7 0.001" material="region_B" contype="0" conaffinity="0" group="2" />
+    <geom name="region_C_mid" type="box" pos="0 0 0.001" size="0.5 1.2 0.001" material="region_C_mid" contype="0" conaffinity="0" group="2" />
+    <geom name="region_C_nw" type="box" pos="-1 0.7 0.001" size="0.5 0.5 0.001" material="region_C_nw" contype="0" conaffinity="0" group="2" />
+    <geom name="region_C_se" type="box" pos="1 -0.7 0.001" size="0.5 0.5 0.001" material="region_C_se" contype="0" conaffinity="0" group="2" />
+    <!-- 目标区：三个方块最终要集中到这里 -->
+    <site name="goal" type="cylinder" pos="-1.15 -1 0.004" size="0.18 0.002" rgba="1 0.85 0.2 0.55" />
+    <!-- 白色围栏：外边界 + 内部划分 -->
+    <geom name="fence_north" type="box" pos="0 1.2 0.15" size="1.51 0.01 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_south" type="box" pos="0 -1.2 0.15" size="1.51 0.01 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_west" type="box" pos="-1.5 0 0.15" size="0.01 1.21 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_east" type="box" pos="1.5 0 0.15" size="0.01 1.21 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_A_C_lower" type="box" pos="-0.5 -0.925 0.15" size="0.01 0.285 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_A_C_upper" type="box" pos="-0.5 0.025 0.15" size="0.01 0.185 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_C_B_lower" type="box" pos="0.5 -0.025 0.15" size="0.01 0.185 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_C_B_upper" type="box" pos="0.5 0.925 0.15" size="0.01 0.285 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_A_top" type="box" pos="-1 0.2 0.15" size="0.51 0.01 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <geom name="fence_B_bottom" type="box" pos="1 -0.2 0.15" size="0.51 0.01 0.15" material="fence" contype="1" conaffinity="1" friction="0.6 0.01 0.001" />
+    <!-- 门禁：只挡带臂车（车体 contype 含 bit1），搬运车与方块可自由通过 -->
+    <geom name="gate_A_C" type="box" pos="-0.5 -0.4 0.3" size="0.01 0.25 0.3" rgba="1 0.3 0.3 0.15" contype="2" conaffinity="2" group="4" />
+    <geom name="gate_B_C" type="box" pos="0.5 0.4 0.3" size="0.01 0.25 0.3" rgba="1 0.3 0.3 0.15" contype="2" conaffinity="2" group="4" />
+    <!-- 方块 -->
+    <body name="block_red" pos="-0.85 -0.25 0.01">
+      <freejoint name="block_red_joint" />
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1.33333e-06 1.33333e-06 1.33333e-06" />
+      <geom name="block_red_geom" type="box" size="0.01 0.01 0.01" material="block_red" contype="17" conaffinity="17" friction="1.0 0.01 0.001" solref="0.01 1" group="2" />
+    </body>
+    <body name="block_green" pos="-0.85 -0.75 0.01">
+      <freejoint name="block_green_joint" />
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1.33333e-06 1.33333e-06 1.33333e-06" />
+      <geom name="block_green_geom" type="box" size="0.01 0.01 0.01" material="block_green" contype="17" conaffinity="17" friction="1.0 0.01 0.001" solref="0.01 1" group="2" />
+    </body>
+    <body name="block_blue" pos="0.85 0.95 0.01">
+      <freejoint name="block_blue_joint" />
+      <inertial pos="0 0 0" mass="0.02" diaginertia="1.33333e-06 1.33333e-06 1.33333e-06" />
+      <geom name="block_blue_geom" type="box" size="0.01 0.01 0.01" material="block_blue" contype="17" conaffinity="17" friction="1.0 0.01 0.001" solref="0.01 1" group="2" />
+    </body>
+    <body name="carrier_base_link" pos="0 0 0.15" quat="0.707107 0 0 0.707107">
+      <freejoint name="carrier_base_free" />
+      <inertial pos="0 0 -0.011" mass="2.6" diaginertia="0.0241 0.0361 0.0330" />
+      <geom name="carrier_base_white" type="mesh" mesh="base_white" pos="0 0 -0.15" euler="0 0 1.5708" material="body_white" contype="0" conaffinity="0" group="2" />
+      <geom name="carrier_base_black" type="mesh" mesh="base_black" pos="0 0 -0.15" euler="0 0 1.5708" material="body_black" contype="0" conaffinity="0" group="2" />
+      <geom name="carrier_base_red" type="mesh" mesh="base_red" pos="0 0 -0.15" euler="0 0 1.5708" material="body_red" contype="0" conaffinity="0" group="2" />
+      <geom name="carrier_base_green" type="mesh" mesh="base_green" pos="0 0 -0.15" euler="0 0 1.5708" material="body_green" contype="0" conaffinity="0" group="2" />
+      <geom name="carrier_base_collision" type="box" size="0.065 0.07 0.05" rgba="0.3 0.6 0.9 0.25" contype="1" conaffinity="1" group="3" />
+      <site name="carrier_base_footprint" pos="0 0 -0.15" size="0.005" rgba="1 0.2 0.2 1" />
+      <body name="carrier_laser_link" pos="0.063 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="2e-5 2e-5 3e-5" />
+        <site name="carrier_lidar" pos="0 0 0" size="0.004" rgba="0.2 1 0.4 1" />
+      </body>
+      <body name="carrier_depth_camera_link" pos="0.09 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="1e-5 1e-5 1e-5" />
+        <geom name="carrier_depth_camera_visual" type="box" size="0.01 0.03 0.0075" material="sensor" contype="0" conaffinity="0" group="2" />
+        <site name="carrier_depth_camera" pos="0 0 0" size="0.004" rgba="1 0.6 0.1 1" />
+      </body>
+      <site name="carrier_imu" pos="0 0 -0.1" size="0.004" rgba="0.3 0.7 1 1" />
+      <body name="carrier_front_left_wheel_link" pos="0.1 0.065 -0.10">
+        <joint name="carrier_front_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="carrier_front_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="carrier_front_left_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" contype="1" conaffinity="1" />
+      </body>
+      <body name="carrier_front_right_wheel_link" pos="0.1 -0.065 -0.10">
+        <joint name="carrier_front_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="carrier_front_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="carrier_front_right_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 -0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" contype="1" conaffinity="1" />
+      </body>
+      <body name="carrier_rear_left_wheel_link" pos="-0.1 0.065 -0.10">
+        <joint name="carrier_rear_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="carrier_rear_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="carrier_rear_left_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" contype="1" conaffinity="1" />
+      </body>
+      <body name="carrier_rear_right_wheel_link" pos="-0.1 -0.065 -0.10">
+        <joint name="carrier_rear_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.5" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="carrier_rear_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <geom name="carrier_rear_right_wheel_collision" type="cylinder" size="0.0481 0.0373" pos="0 -0.0063 0" euler="1.5708 0 0" rgba="0.9 0.5 0.2 0.3" condim="3" friction="0.9 0.005 0.0001" group="3" contype="1" conaffinity="1" />
+      </body>
+      <geom name="carrier_tray" type="box" pos="0 0 0.055" size="0.14 0.16 0.005" rgba="0.55 0.57 0.60 1" contype="17" conaffinity="17" friction="1.6 0.01 0.001" />
+      <geom name="carrier_tray_rim_front" type="box" pos="0.1375 0 0.0725" size="0.005 0.16 0.0125" rgba="0.42 0.44 0.47 1" contype="17" conaffinity="17" friction="1.6 0.01 0.001" />
+      <geom name="carrier_tray_rim_rear" type="box" pos="-0.1375 0 0.0725" size="0.005 0.16 0.0125" rgba="0.42 0.44 0.47 1" contype="17" conaffinity="17" friction="1.6 0.01 0.001" />
+      <geom name="carrier_tray_rim_left" type="box" pos="0 0.1575 0.0725" size="0.14 0.005 0.0125" rgba="0.42 0.44 0.47 1" contype="17" conaffinity="17" friction="1.6 0.01 0.001" />
+      <geom name="carrier_tray_rim_right" type="box" pos="0 -0.1575 0.0725" size="0.14 0.005 0.0125" rgba="0.42 0.44 0.47 1" contype="17" conaffinity="17" friction="1.6 0.01 0.001" />
+    </body>
+    <body name="armA_base_link" pos="-1 -0.5 0.15" quat="1 0 0 0">
+      <freejoint name="armA_base_free" />
+      <inertial pos="0 0 -0.011" mass="2.6" diaginertia="0.0241 0.0361 0.0330" />
+      <geom name="armA_base_white" type="mesh" mesh="base_white" pos="0 0 -0.15" euler="0 0 1.5708" material="body_white" contype="0" conaffinity="0" group="2" />
+      <geom name="armA_base_black" type="mesh" mesh="base_black" pos="0 0 -0.15" euler="0 0 1.5708" material="body_black" contype="0" conaffinity="0" group="2" />
+      <geom name="armA_base_red" type="mesh" mesh="base_red" pos="0 0 -0.15" euler="0 0 1.5708" material="body_red" contype="0" conaffinity="0" group="2" />
+      <geom name="armA_base_green" type="mesh" mesh="base_green" pos="0 0 -0.15" euler="0 0 1.5708" material="body_green" contype="0" conaffinity="0" group="2" />
+      <geom name="armA_base_collision" type="box" size="0.065 0.07 0.05" rgba="0.3 0.6 0.9 0.25" contype="3" conaffinity="3" group="3" />
+      <site name="armA_base_footprint" pos="0 0 -0.15" size="0.005" rgba="1 0.2 0.2 1" />
+      <body name="armA_laser_link" pos="0.063 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="2e-5 2e-5 3e-5" />
+        <site name="armA_lidar" pos="0 0 0" size="0.004" rgba="0.2 1 0.4 1" />
+      </body>
+      <body name="armA_depth_camera_link" pos="0.09 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="1e-5 1e-5 1e-5" />
+        <geom name="armA_depth_camera_visual" type="box" size="0.01 0.03 0.0075" material="sensor" contype="0" conaffinity="0" group="2" />
+        <site name="armA_depth_camera" pos="0 0 0" size="0.004" rgba="1 0.6 0.1 1" />
+      </body>
+      <site name="armA_imu" pos="0 0 -0.1" size="0.004" rgba="0.3 0.7 1 1" />
+      <body name="armA_front_left_wheel_link" pos="0.1 0.065 -0.10">
+        <joint name="armA_front_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armA_front_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armA_front_left_wheel_link_roller_0" pos="0.0401 0.0063 0" quat="0.92388 -0.382683 0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_1" pos="0.0347276 0.0063 0.02005" quat="0.897879 -0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_2" pos="0.02005 0.0063 0.0347276" quat="0.822664 -0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_3" pos="2.45542e-18 0.0063 0.0401" quat="0.707107 -0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_4" pos="-0.02005 0.0063 0.0347276" quat="0.568527 -0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_5" pos="-0.0347276 0.0063 0.02005" quat="0.440243 -0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_6" pos="-0.0401 0.0063 4.91083e-18" quat="0.382683 -0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_7" pos="-0.0347276 0.0063 -0.02005" quat="0.440243 -0.803087 0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_8" pos="-0.02005 0.0063 -0.0347276" quat="0.568527 -0.621876 0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_9" pos="-7.36625e-18 0.0063 -0.0401" quat="0.707107 -0.5 0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_10" pos="0.02005 0.0063 -0.0347276" quat="0.822664 -0.429766 0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_left_wheel_link_roller_11" pos="0.0347276 0.0063 -0.02005" quat="0.897879 -0.393765 0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_left_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_left_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armA_front_right_wheel_link" pos="0.1 -0.065 -0.10">
+        <joint name="armA_front_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armA_front_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armA_front_right_wheel_link_roller_0" pos="0.0401 -0.0063 0" quat="0.92388 0.382683 -0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_1" pos="0.0347276 -0.0063 0.02005" quat="0.897879 0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_2" pos="0.02005 -0.0063 0.0347276" quat="0.822664 0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_3" pos="2.45542e-18 -0.0063 0.0401" quat="0.707107 0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_4" pos="-0.02005 -0.0063 0.0347276" quat="0.568527 0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_5" pos="-0.0347276 -0.0063 0.02005" quat="0.440243 0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_6" pos="-0.0401 -0.0063 4.91083e-18" quat="0.382683 0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_7" pos="-0.0347276 -0.0063 -0.02005" quat="0.440243 0.803087 0.401544 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_8" pos="-0.02005 -0.0063 -0.0347276" quat="0.568527 0.621876 0.53856 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_9" pos="-7.36625e-18 -0.0063 -0.0401" quat="0.707107 0.5 0.5 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_10" pos="0.02005 -0.0063 -0.0347276" quat="0.822664 0.429766 0.372188 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_front_right_wheel_link_roller_11" pos="0.0347276 -0.0063 -0.02005" quat="0.897879 0.393765 0.196883 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_front_right_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_front_right_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armA_rear_left_wheel_link" pos="-0.1 0.065 -0.10">
+        <joint name="armA_rear_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armA_rear_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armA_rear_left_wheel_link_roller_0" pos="0.0401 0.0063 0" quat="0.92388 0.382683 -0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_1" pos="0.0347276 0.0063 0.02005" quat="0.897879 0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_2" pos="0.02005 0.0063 0.0347276" quat="0.822664 0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_3" pos="2.45542e-18 0.0063 0.0401" quat="0.707107 0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_4" pos="-0.02005 0.0063 0.0347276" quat="0.568527 0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_5" pos="-0.0347276 0.0063 0.02005" quat="0.440243 0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_6" pos="-0.0401 0.0063 4.91083e-18" quat="0.382683 0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_7" pos="-0.0347276 0.0063 -0.02005" quat="0.440243 0.803087 0.401544 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_8" pos="-0.02005 0.0063 -0.0347276" quat="0.568527 0.621876 0.53856 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_9" pos="-7.36625e-18 0.0063 -0.0401" quat="0.707107 0.5 0.5 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_10" pos="0.02005 0.0063 -0.0347276" quat="0.822664 0.429766 0.372188 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_left_wheel_link_roller_11" pos="0.0347276 0.0063 -0.02005" quat="0.897879 0.393765 0.196883 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_left_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_left_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armA_rear_right_wheel_link" pos="-0.1 -0.065 -0.10">
+        <joint name="armA_rear_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armA_rear_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armA_rear_right_wheel_link_roller_0" pos="0.0401 -0.0063 0" quat="0.92388 -0.382683 0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_1" pos="0.0347276 -0.0063 0.02005" quat="0.897879 -0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_2" pos="0.02005 -0.0063 0.0347276" quat="0.822664 -0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_3" pos="2.45542e-18 -0.0063 0.0401" quat="0.707107 -0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_4" pos="-0.02005 -0.0063 0.0347276" quat="0.568527 -0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_5" pos="-0.0347276 -0.0063 0.02005" quat="0.440243 -0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_6" pos="-0.0401 -0.0063 4.91083e-18" quat="0.382683 -0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_7" pos="-0.0347276 -0.0063 -0.02005" quat="0.440243 -0.803087 0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_8" pos="-0.02005 -0.0063 -0.0347276" quat="0.568527 -0.621876 0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_9" pos="-7.36625e-18 -0.0063 -0.0401" quat="0.707107 -0.5 0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_10" pos="0.02005 -0.0063 -0.0347276" quat="0.822664 -0.429766 0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armA_rear_right_wheel_link_roller_11" pos="0.0347276 -0.0063 -0.02005" quat="0.897879 -0.393765 0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armA_rear_right_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armA_rear_right_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armA_arm_mount" pos="-0.02 0 0.014">
+        <body name="armA_arm_g_base">
+          <inertial pos="0 -6.26373e-06 0.016" mass="0.1960" diaginertia="0.000214299 0.000384198 0.000565049" />
+          <geom name="armA_arm_g_base_visual" type="mesh" mesh="arm_g_base" pos="0 0 -0.03" quat="0.707105 0 0 0.707108" material="arm_mat_g_base" contype="0" conaffinity="0" group="2" />
+          <body name="armA_arm_joint1" pos="0 0 0" quat="1 0 0 0">
+            <inertial pos="7e-07 -0.003603 0.0365" mass="0.2361" diaginertia="0.000289158 0.000264191 0.000343672" />
+            <geom name="armA_arm_joint1_visual" type="mesh" mesh="arm_joint1" pos="0 0 0" quat="0.707105 0 0 -0.707108" material="arm_mat_joint1" contype="0" conaffinity="0" group="2" />
+            <body name="armA_arm_joint2" pos="0 0 0.13156" quat="1 0 0 0">
+              <joint name="armA_arm_joint2_to_joint1" type="hinge" axis="0 0 1" range="-2.9321 2.9321" damping="0.3" armature="0.02" />
+              <inertial pos="0.0063058 0 0.0403483" mass="0.0939" diaginertia="7.73519e-05 8.80044e-05 4.67166e-05" />
+              <geom name="armA_arm_joint2_visual" type="mesh" mesh="arm_joint2" pos="0 0 -0.06096" quat="0.707105 0 0 -0.707108" material="arm_mat_joint2" contype="0" conaffinity="0" group="2" />
+              <body name="armA_arm_joint3" pos="0 0 0" quat="0.499998 0.500002 0.5 -0.5">
+                <joint name="armA_arm_joint3_to_joint2" type="hinge" axis="0 0 1" range="-2.4434 2.4434" damping="0.3" armature="0.02" />
+                <inertial pos="0.024996 0 0.054" mass="0.1541" diaginertia="0.000342123 0.000352007 6.90614e-05" />
+                <geom name="armA_arm_joint3_visual" type="mesh" mesh="arm_joint3" pos="0 0 0.03256" quat="0.707105 0 -0.707108 0" material="arm_mat_joint3" contype="0" conaffinity="0" group="2" />
+                <body name="armA_arm_joint4" pos="-0.1104 0 0" quat="1 0 0 0">
+                  <joint name="armA_arm_joint4_to_joint3" type="hinge" axis="0 0 1" range="-2.6179 2.6179" damping="0.3" armature="0.02" />
+                  <inertial pos="-0.024064 0 0.04676" mass="0.1268" diaginertia="0.000217476 0.000233058 5.50235e-05" />
+                  <geom name="armA_arm_joint4_visual" type="mesh" mesh="arm_joint4" pos="0 0 0.03056" quat="0.707105 0 -0.707108 0" material="arm_mat_joint4" contype="0" conaffinity="0" group="2" />
+                  <body name="armA_arm_joint5" pos="-0.096 0 0.06462" quat="0.707105 0 0 -0.707108">
+                    <joint name="armA_arm_joint5_to_joint4" type="hinge" axis="0 0 1" range="-2.6179 2.6179" damping="0.3" armature="0.02" />
+                    <inertial pos="5.05e-07 -0.0262489 -0.0084649" mass="0.0426" diaginertia="2.1163e-05 1.65565e-05 1.51785e-05" />
+                    <geom name="armA_arm_joint5_visual" type="mesh" mesh="arm_joint5" pos="0 0 -0.03356" quat="0.707105 -0.707108 0 0" material="arm_mat_joint5" contype="0" conaffinity="0" group="2" />
+                    <body name="armA_arm_joint6" pos="0 -0.07318 0" quat="0.499998 0.5 -0.5 0.500002">
+                      <joint name="armA_arm_joint6_to_joint5" type="hinge" axis="0 0 1" range="-2.7052 2.7925" damping="0.3" armature="0.02" />
+                      <inertial pos="0 0.00675 0.02856" mass="0.0843" diaginertia="4.55157e-05 3.3287e-05 3.29511e-05" />
+                      <geom name="armA_arm_joint6_visual" type="mesh" mesh="arm_joint6" pos="0 0 -0.038" quat="1 0 0 0" material="arm_mat_joint6" contype="0" conaffinity="0" group="2" />
+                      <body name="armA_arm_joint6_flange" pos="0 0.0456 0" quat="0.707105 -0.707108 0 0">
+                        <joint name="armA_arm_joint6output_to_joint6" type="hinge" axis="0 0 1" range="-3.14159 3.14159" damping="0.3" armature="0.02" />
+                        <inertial pos="0 0 0.00685" mass="0.0075" diaginertia="1.03882e-06 1.03882e-06 1.84304e-06" />
+                        <geom name="armA_arm_joint6_flange_visual" type="mesh" mesh="arm_joint6_flange" pos="0 0 -0.012" quat="1 0 0 0" material="arm_mat_joint6_flange" contype="0" conaffinity="0" group="2" />
+                        <body name="armA_arm_gripper_base" pos="0 0 0.034" quat="0.7042 0.710001 0 0">
+                          <inertial pos="0 -0.00120339 0.02425" mass="0.0682" diaginertia="3.6738e-05 3.38451e-05 4.11325e-05" />
+                          <geom name="armA_arm_gripper_base_visual" type="mesh" mesh="arm_gripper_base" pos="0 0 -0.012" quat="1 0 0 0" material="arm_mat_gripper_base" contype="0" conaffinity="0" group="2" />
+                          <body name="armA_arm_gripper_left3" pos="-0.012 0.005 0" quat="1 0 0 0">
+                            <joint name="armA_arm_gripper_controller" type="hinge" axis="0 0 1" range="-1.0 0.5" damping="0.3" armature="0.02" />
+                            <inertial pos="-0.0216756 3.66949e-05 0.0113" mass="0.0028" diaginertia="2.68445e-07 4.79439e-07 7.36206e-07" />
+                            <geom name="armA_arm_gripper_left3_visual" type="mesh" mesh="arm_gripper_left3" pos="0.012 0.0025 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left3" contype="0" conaffinity="0" group="2" />
+                            <body name="armA_arm_gripper_left1" pos="-0.027 0.016 0" quat="1 0 0 0">
+                              <joint name="armA_arm_gripper_left3_to_gripper_left1" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                              <inertial pos="-0.0324619 0.0374218 0.0038" mass="0.0109" diaginertia="3.46718e-06 9.31161e-07 3.62174e-06" />
+                              <geom name="armA_arm_gripper_left1_visual" type="mesh" mesh="arm_gripper_left1" pos="0.039 -0.0133 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left1" contype="0" conaffinity="0" group="2" />
+                              <geom name="armA_arm_gripper_left1_collision" type="sphere" pos="0.0135482 0.0499861 -0.0169922" size="0.014" rgba="0.9 0.5 0.2 0.3" contype="17" conaffinity="17" group="3" friction="2.0 0.01 0.001" />
+                            </body>
+                          </body>
+                          <body name="armA_arm_gripper_left2" pos="-0.005 0.027 0" quat="1 0 0 0">
+                            <joint name="armA_arm_gripper_base_to_gripper_left2" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                            <inertial pos="-0.0194804 0.0269752 0.0038" mass="0.0065" diaginertia="5.34653e-07 9.12812e-07 1.0155e-06" />
+                            <geom name="armA_arm_gripper_left2_visual" type="mesh" mesh="arm_gripper_left2" pos="0.005 -0.0195 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left2" contype="0" conaffinity="0" group="2" />
+                          </body>
+                          <body name="armA_arm_gripper_right3" pos="0.012 0.005 0" quat="1 0 0 0">
+                            <joint name="armA_arm_gripper_base_to_gripper_right3" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                            <inertial pos="0.0204854 0.000207523 0.0113" mass="0.0028" diaginertia="2.77563e-07 4.83185e-07 7.48947e-07" />
+                            <geom name="armA_arm_gripper_right3_visual" type="mesh" mesh="arm_gripper_right3" pos="-0.012 0.0025 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right3" contype="0" conaffinity="0" group="2" />
+                            <body name="armA_arm_gripper_right1" pos="0.027 0.016 0" quat="1 0 0 0">
+                              <joint name="armA_arm_gripper_right3_to_gripper_right1" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                              <inertial pos="0.031247 0.0377937 0.0038" mass="0.0109" diaginertia="3.46717e-06 9.31148e-07 3.62171e-06" />
+                              <geom name="armA_arm_gripper_right1_visual" type="mesh" mesh="arm_gripper_right1" pos="-0.039 -0.0133 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right1" contype="0" conaffinity="0" group="2" />
+                              <geom name="armA_arm_gripper_right1_collision" type="sphere" pos="-0.0158823 0.0501767 -0.016798" size="0.014" rgba="0.9 0.5 0.2 0.3" contype="17" conaffinity="17" group="3" friction="2.0 0.01 0.001" />
+                            </body>
+                          </body>
+                          <body name="armA_arm_gripper_right2" pos="0.005 0.027 0" quat="1 0 0 0">
+                            <joint name="armA_arm_gripper_base_to_gripper_right2" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                            <inertial pos="0.0183729 0.0271612 0.0038" mass="0.0065" diaginertia="5.50188e-07 9.13912e-07 1.02783e-06" />
+                            <geom name="armA_arm_gripper_right2_visual" type="mesh" mesh="arm_gripper_right2" pos="-0.005 -0.0195 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right2" contype="0" conaffinity="0" group="2" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="armB_base_link" pos="1 0.5 0.15" quat="6.12323e-17 0 0 1">
+      <freejoint name="armB_base_free" />
+      <inertial pos="0 0 -0.011" mass="2.6" diaginertia="0.0241 0.0361 0.0330" />
+      <geom name="armB_base_white" type="mesh" mesh="base_white" pos="0 0 -0.15" euler="0 0 1.5708" material="body_white" contype="0" conaffinity="0" group="2" />
+      <geom name="armB_base_black" type="mesh" mesh="base_black" pos="0 0 -0.15" euler="0 0 1.5708" material="body_black" contype="0" conaffinity="0" group="2" />
+      <geom name="armB_base_red" type="mesh" mesh="base_red" pos="0 0 -0.15" euler="0 0 1.5708" material="body_red" contype="0" conaffinity="0" group="2" />
+      <geom name="armB_base_green" type="mesh" mesh="base_green" pos="0 0 -0.15" euler="0 0 1.5708" material="body_green" contype="0" conaffinity="0" group="2" />
+      <geom name="armB_base_collision" type="box" size="0.065 0.07 0.05" rgba="0.3 0.6 0.9 0.25" contype="3" conaffinity="3" group="3" />
+      <site name="armB_base_footprint" pos="0 0 -0.15" size="0.005" rgba="1 0.2 0.2 1" />
+      <body name="armB_laser_link" pos="0.063 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="2e-5 2e-5 3e-5" />
+        <site name="armB_lidar" pos="0 0 0" size="0.004" rgba="0.2 1 0.4 1" />
+      </body>
+      <body name="armB_depth_camera_link" pos="0.09 0 0.052">
+        <inertial pos="0 0 0" mass="0.1" diaginertia="1e-5 1e-5 1e-5" />
+        <geom name="armB_depth_camera_visual" type="box" size="0.01 0.03 0.0075" material="sensor" contype="0" conaffinity="0" group="2" />
+        <site name="armB_depth_camera" pos="0 0 0" size="0.004" rgba="1 0.6 0.1 1" />
+      </body>
+      <site name="armB_imu" pos="0 0 -0.1" size="0.004" rgba="0.3 0.7 1 1" />
+      <body name="armB_front_left_wheel_link" pos="0.1 0.065 -0.10">
+        <joint name="armB_front_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armB_front_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armB_front_left_wheel_link_roller_0" pos="0.0401 0.0063 0" quat="0.92388 -0.382683 0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_1" pos="0.0347276 0.0063 0.02005" quat="0.897879 -0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_2" pos="0.02005 0.0063 0.0347276" quat="0.822664 -0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_3" pos="2.45542e-18 0.0063 0.0401" quat="0.707107 -0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_4" pos="-0.02005 0.0063 0.0347276" quat="0.568527 -0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_5" pos="-0.0347276 0.0063 0.02005" quat="0.440243 -0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_6" pos="-0.0401 0.0063 4.91083e-18" quat="0.382683 -0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_7" pos="-0.0347276 0.0063 -0.02005" quat="0.440243 -0.803087 0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_8" pos="-0.02005 0.0063 -0.0347276" quat="0.568527 -0.621876 0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_9" pos="-7.36625e-18 0.0063 -0.0401" quat="0.707107 -0.5 0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_10" pos="0.02005 0.0063 -0.0347276" quat="0.822664 -0.429766 0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_left_wheel_link_roller_11" pos="0.0347276 0.0063 -0.02005" quat="0.897879 -0.393765 0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_left_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_left_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armB_front_right_wheel_link" pos="0.1 -0.065 -0.10">
+        <joint name="armB_front_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armB_front_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armB_front_right_wheel_link_roller_0" pos="0.0401 -0.0063 0" quat="0.92388 0.382683 -0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_1" pos="0.0347276 -0.0063 0.02005" quat="0.897879 0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_2" pos="0.02005 -0.0063 0.0347276" quat="0.822664 0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_3" pos="2.45542e-18 -0.0063 0.0401" quat="0.707107 0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_4" pos="-0.02005 -0.0063 0.0347276" quat="0.568527 0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_5" pos="-0.0347276 -0.0063 0.02005" quat="0.440243 0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_6" pos="-0.0401 -0.0063 4.91083e-18" quat="0.382683 0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_7" pos="-0.0347276 -0.0063 -0.02005" quat="0.440243 0.803087 0.401544 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_8" pos="-0.02005 -0.0063 -0.0347276" quat="0.568527 0.621876 0.53856 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_9" pos="-7.36625e-18 -0.0063 -0.0401" quat="0.707107 0.5 0.5 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_10" pos="0.02005 -0.0063 -0.0347276" quat="0.822664 0.429766 0.372188 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_front_right_wheel_link_roller_11" pos="0.0347276 -0.0063 -0.02005" quat="0.897879 0.393765 0.196883 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_front_right_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_front_right_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armB_rear_left_wheel_link" pos="-0.1 0.065 -0.10">
+        <joint name="armB_rear_left_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armB_rear_left_wheel_visual" type="mesh" mesh="wheel" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armB_rear_left_wheel_link_roller_0" pos="0.0401 0.0063 0" quat="0.92388 0.382683 -0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_1" pos="0.0347276 0.0063 0.02005" quat="0.897879 0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_2" pos="0.02005 0.0063 0.0347276" quat="0.822664 0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_3" pos="2.45542e-18 0.0063 0.0401" quat="0.707107 0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_4" pos="-0.02005 0.0063 0.0347276" quat="0.568527 0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_5" pos="-0.0347276 0.0063 0.02005" quat="0.440243 0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_6" pos="-0.0401 0.0063 4.91083e-18" quat="0.382683 0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_7" pos="-0.0347276 0.0063 -0.02005" quat="0.440243 0.803087 0.401544 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_8" pos="-0.02005 0.0063 -0.0347276" quat="0.568527 0.621876 0.53856 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_9" pos="-7.36625e-18 0.0063 -0.0401" quat="0.707107 0.5 0.5 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_10" pos="0.02005 0.0063 -0.0347276" quat="0.822664 0.429766 0.372188 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_left_wheel_link_roller_11" pos="0.0347276 0.0063 -0.02005" quat="0.897879 0.393765 0.196883 -0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_left_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_left_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armB_rear_right_wheel_link" pos="-0.1 -0.065 -0.10">
+        <joint name="armB_rear_right_wheel" type="hinge" axis="0 1 0" damping="0.002" armature="0.001" />
+        <inertial pos="0 -0.0063 0" mass="0.38" diaginertia="0.000522 0.000578 0.000522" />
+        <geom name="armB_rear_right_wheel_visual" type="mesh" mesh="wheel" euler="3.1416 0 0" material="tire" contype="0" conaffinity="0" group="2" />
+        <body name="armB_rear_right_wheel_link_roller_0" pos="0.0401 -0.0063 0" quat="0.92388 -0.382683 0 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_0_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_0_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_1" pos="0.0347276 -0.0063 0.02005" quat="0.897879 -0.393765 -0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_1_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_1_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_2" pos="0.02005 -0.0063 0.0347276" quat="0.822664 -0.429766 -0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_2_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_2_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_3" pos="2.45542e-18 -0.0063 0.0401" quat="0.707107 -0.5 -0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_3_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_3_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_4" pos="-0.02005 -0.0063 0.0347276" quat="0.568527 -0.621876 -0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_4_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_4_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_5" pos="-0.0347276 -0.0063 0.02005" quat="0.440243 -0.803087 -0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_5_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_5_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_6" pos="-0.0401 -0.0063 4.91083e-18" quat="0.382683 -0.92388 -1.13143e-16 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_6_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_6_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_7" pos="-0.0347276 -0.0063 -0.02005" quat="0.440243 -0.803087 0.401544 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_7_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_7_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_8" pos="-0.02005 -0.0063 -0.0347276" quat="0.568527 -0.621876 0.53856 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_8_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_8_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_9" pos="-7.36625e-18 -0.0063 -0.0401" quat="0.707107 -0.5 0.5 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_9_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_9_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_10" pos="0.02005 -0.0063 -0.0347276" quat="0.822664 -0.429766 0.372188 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_10_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_10_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+        <body name="armB_rear_right_wheel_link_roller_11" pos="0.0347276 -0.0063 -0.02005" quat="0.897879 -0.393765 0.196883 0">
+          <inertial pos="0 0 0" mass="0.01" diaginertia="4e-06 4e-06 2e-06" />
+          <joint name="armB_rear_right_wheel_link_roller_11_joint" type="hinge" axis="0 0 1" damping="0.0005" armature="1e-5" />
+          <geom name="armB_rear_right_wheel_link_roller_11_geom" type="capsule" size="0.008 0.014" rgba="0.22 0.23 0.26 1" contype="2" conaffinity="1" friction="1.8 0.01 0.001" group="3" />
+        </body>
+      </body>
+      <body name="armB_arm_mount" pos="-0.02 0 0.014">
+        <body name="armB_arm_g_base">
+          <inertial pos="0 -6.26373e-06 0.016" mass="0.1960" diaginertia="0.000214299 0.000384198 0.000565049" />
+          <geom name="armB_arm_g_base_visual" type="mesh" mesh="arm_g_base" pos="0 0 -0.03" quat="0.707105 0 0 0.707108" material="arm_mat_g_base" contype="0" conaffinity="0" group="2" />
+          <body name="armB_arm_joint1" pos="0 0 0" quat="1 0 0 0">
+            <inertial pos="7e-07 -0.003603 0.0365" mass="0.2361" diaginertia="0.000289158 0.000264191 0.000343672" />
+            <geom name="armB_arm_joint1_visual" type="mesh" mesh="arm_joint1" pos="0 0 0" quat="0.707105 0 0 -0.707108" material="arm_mat_joint1" contype="0" conaffinity="0" group="2" />
+            <body name="armB_arm_joint2" pos="0 0 0.13156" quat="1 0 0 0">
+              <joint name="armB_arm_joint2_to_joint1" type="hinge" axis="0 0 1" range="-2.9321 2.9321" damping="0.3" armature="0.02" />
+              <inertial pos="0.0063058 0 0.0403483" mass="0.0939" diaginertia="7.73519e-05 8.80044e-05 4.67166e-05" />
+              <geom name="armB_arm_joint2_visual" type="mesh" mesh="arm_joint2" pos="0 0 -0.06096" quat="0.707105 0 0 -0.707108" material="arm_mat_joint2" contype="0" conaffinity="0" group="2" />
+              <body name="armB_arm_joint3" pos="0 0 0" quat="0.499998 0.500002 0.5 -0.5">
+                <joint name="armB_arm_joint3_to_joint2" type="hinge" axis="0 0 1" range="-2.4434 2.4434" damping="0.3" armature="0.02" />
+                <inertial pos="0.024996 0 0.054" mass="0.1541" diaginertia="0.000342123 0.000352007 6.90614e-05" />
+                <geom name="armB_arm_joint3_visual" type="mesh" mesh="arm_joint3" pos="0 0 0.03256" quat="0.707105 0 -0.707108 0" material="arm_mat_joint3" contype="0" conaffinity="0" group="2" />
+                <body name="armB_arm_joint4" pos="-0.1104 0 0" quat="1 0 0 0">
+                  <joint name="armB_arm_joint4_to_joint3" type="hinge" axis="0 0 1" range="-2.6179 2.6179" damping="0.3" armature="0.02" />
+                  <inertial pos="-0.024064 0 0.04676" mass="0.1268" diaginertia="0.000217476 0.000233058 5.50235e-05" />
+                  <geom name="armB_arm_joint4_visual" type="mesh" mesh="arm_joint4" pos="0 0 0.03056" quat="0.707105 0 -0.707108 0" material="arm_mat_joint4" contype="0" conaffinity="0" group="2" />
+                  <body name="armB_arm_joint5" pos="-0.096 0 0.06462" quat="0.707105 0 0 -0.707108">
+                    <joint name="armB_arm_joint5_to_joint4" type="hinge" axis="0 0 1" range="-2.6179 2.6179" damping="0.3" armature="0.02" />
+                    <inertial pos="5.05e-07 -0.0262489 -0.0084649" mass="0.0426" diaginertia="2.1163e-05 1.65565e-05 1.51785e-05" />
+                    <geom name="armB_arm_joint5_visual" type="mesh" mesh="arm_joint5" pos="0 0 -0.03356" quat="0.707105 -0.707108 0 0" material="arm_mat_joint5" contype="0" conaffinity="0" group="2" />
+                    <body name="armB_arm_joint6" pos="0 -0.07318 0" quat="0.499998 0.5 -0.5 0.500002">
+                      <joint name="armB_arm_joint6_to_joint5" type="hinge" axis="0 0 1" range="-2.7052 2.7925" damping="0.3" armature="0.02" />
+                      <inertial pos="0 0.00675 0.02856" mass="0.0843" diaginertia="4.55157e-05 3.3287e-05 3.29511e-05" />
+                      <geom name="armB_arm_joint6_visual" type="mesh" mesh="arm_joint6" pos="0 0 -0.038" quat="1 0 0 0" material="arm_mat_joint6" contype="0" conaffinity="0" group="2" />
+                      <body name="armB_arm_joint6_flange" pos="0 0.0456 0" quat="0.707105 -0.707108 0 0">
+                        <joint name="armB_arm_joint6output_to_joint6" type="hinge" axis="0 0 1" range="-3.14159 3.14159" damping="0.3" armature="0.02" />
+                        <inertial pos="0 0 0.00685" mass="0.0075" diaginertia="1.03882e-06 1.03882e-06 1.84304e-06" />
+                        <geom name="armB_arm_joint6_flange_visual" type="mesh" mesh="arm_joint6_flange" pos="0 0 -0.012" quat="1 0 0 0" material="arm_mat_joint6_flange" contype="0" conaffinity="0" group="2" />
+                        <body name="armB_arm_gripper_base" pos="0 0 0.034" quat="0.7042 0.710001 0 0">
+                          <inertial pos="0 -0.00120339 0.02425" mass="0.0682" diaginertia="3.6738e-05 3.38451e-05 4.11325e-05" />
+                          <geom name="armB_arm_gripper_base_visual" type="mesh" mesh="arm_gripper_base" pos="0 0 -0.012" quat="1 0 0 0" material="arm_mat_gripper_base" contype="0" conaffinity="0" group="2" />
+                          <body name="armB_arm_gripper_left3" pos="-0.012 0.005 0" quat="1 0 0 0">
+                            <joint name="armB_arm_gripper_controller" type="hinge" axis="0 0 1" range="-1.0 0.5" damping="0.3" armature="0.02" />
+                            <inertial pos="-0.0216756 3.66949e-05 0.0113" mass="0.0028" diaginertia="2.68445e-07 4.79439e-07 7.36206e-07" />
+                            <geom name="armB_arm_gripper_left3_visual" type="mesh" mesh="arm_gripper_left3" pos="0.012 0.0025 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left3" contype="0" conaffinity="0" group="2" />
+                            <body name="armB_arm_gripper_left1" pos="-0.027 0.016 0" quat="1 0 0 0">
+                              <joint name="armB_arm_gripper_left3_to_gripper_left1" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                              <inertial pos="-0.0324619 0.0374218 0.0038" mass="0.0109" diaginertia="3.46718e-06 9.31161e-07 3.62174e-06" />
+                              <geom name="armB_arm_gripper_left1_visual" type="mesh" mesh="arm_gripper_left1" pos="0.039 -0.0133 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left1" contype="0" conaffinity="0" group="2" />
+                              <geom name="armB_arm_gripper_left1_collision" type="sphere" pos="0.0135482 0.0499861 -0.0169922" size="0.014" rgba="0.9 0.5 0.2 0.3" contype="17" conaffinity="17" group="3" friction="2.0 0.01 0.001" />
+                            </body>
+                          </body>
+                          <body name="armB_arm_gripper_left2" pos="-0.005 0.027 0" quat="1 0 0 0">
+                            <joint name="armB_arm_gripper_base_to_gripper_left2" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                            <inertial pos="-0.0194804 0.0269752 0.0038" mass="0.0065" diaginertia="5.34653e-07 9.12812e-07 1.0155e-06" />
+                            <geom name="armB_arm_gripper_left2_visual" type="mesh" mesh="arm_gripper_left2" pos="0.005 -0.0195 -0.012" quat="1 0 0 0" material="arm_mat_gripper_left2" contype="0" conaffinity="0" group="2" />
+                          </body>
+                          <body name="armB_arm_gripper_right3" pos="0.012 0.005 0" quat="1 0 0 0">
+                            <joint name="armB_arm_gripper_base_to_gripper_right3" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                            <inertial pos="0.0204854 0.000207523 0.0113" mass="0.0028" diaginertia="2.77563e-07 4.83185e-07 7.48947e-07" />
+                            <geom name="armB_arm_gripper_right3_visual" type="mesh" mesh="arm_gripper_right3" pos="-0.012 0.0025 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right3" contype="0" conaffinity="0" group="2" />
+                            <body name="armB_arm_gripper_right1" pos="0.027 0.016 0" quat="1 0 0 0">
+                              <joint name="armB_arm_gripper_right3_to_gripper_right1" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                              <inertial pos="0.031247 0.0377937 0.0038" mass="0.0109" diaginertia="3.46717e-06 9.31148e-07 3.62171e-06" />
+                              <geom name="armB_arm_gripper_right1_visual" type="mesh" mesh="arm_gripper_right1" pos="-0.039 -0.0133 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right1" contype="0" conaffinity="0" group="2" />
+                              <geom name="armB_arm_gripper_right1_collision" type="sphere" pos="-0.0158823 0.0501767 -0.016798" size="0.014" rgba="0.9 0.5 0.2 0.3" contype="17" conaffinity="17" group="3" friction="2.0 0.01 0.001" />
+                            </body>
+                          </body>
+                          <body name="armB_arm_gripper_right2" pos="0.005 0.027 0" quat="1 0 0 0">
+                            <joint name="armB_arm_gripper_base_to_gripper_right2" type="hinge" axis="0 0 1" range="-1.0 1.0" damping="0.3" armature="0.02" />
+                            <inertial pos="0.0183729 0.0271612 0.0038" mass="0.0065" diaginertia="5.50188e-07 9.13912e-07 1.02783e-06" />
+                            <geom name="armB_arm_gripper_right2_visual" type="mesh" mesh="arm_gripper_right2" pos="-0.005 -0.0195 -0.012" quat="1 0 0 0" material="arm_mat_gripper_right2" contype="0" conaffinity="0" group="2" />
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity name="carrier_front_left_motor" joint="carrier_front_left_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="carrier_front_right_motor" joint="carrier_front_right_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="carrier_rear_left_motor" joint="carrier_rear_left_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="carrier_rear_right_motor" joint="carrier_rear_right_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armA_front_left_motor" joint="armA_front_left_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armA_front_right_motor" joint="armA_front_right_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armA_rear_left_motor" joint="armA_rear_left_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armA_rear_right_motor" joint="armA_rear_right_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <position name="armA_arm_joint2_to_joint1" joint="armA_arm_joint2_to_joint1" kp="100" ctrlrange="-2.9321 2.9321" forcerange="-12 12" />
+    <position name="armA_arm_joint3_to_joint2" joint="armA_arm_joint3_to_joint2" kp="100" ctrlrange="-2.4434 2.4434" forcerange="-12 12" />
+    <position name="armA_arm_joint4_to_joint3" joint="armA_arm_joint4_to_joint3" kp="100" ctrlrange="-2.6179 2.6179" forcerange="-12 12" />
+    <position name="armA_arm_joint5_to_joint4" joint="armA_arm_joint5_to_joint4" kp="100" ctrlrange="-2.6179 2.6179" forcerange="-12 12" />
+    <position name="armA_arm_joint6_to_joint5" joint="armA_arm_joint6_to_joint5" kp="100" ctrlrange="-2.7052 2.7925" forcerange="-12 12" />
+    <position name="armA_arm_joint6output_to_joint6" joint="armA_arm_joint6output_to_joint6" kp="100" ctrlrange="-3.14159 3.14159" forcerange="-12 12" />
+    <position name="armA_arm_gripper_controller" joint="armA_arm_gripper_controller" kp="100" ctrlrange="-1.0 0.5" forcerange="-12 12" />
+    <velocity name="armB_front_left_motor" joint="armB_front_left_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armB_front_right_motor" joint="armB_front_right_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armB_rear_left_motor" joint="armB_rear_left_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <velocity name="armB_rear_right_motor" joint="armB_rear_right_wheel" kv="8.0" ctrlrange="-31 31" forcerange="-30 30" />
+    <position name="armB_arm_joint2_to_joint1" joint="armB_arm_joint2_to_joint1" kp="100" ctrlrange="-2.9321 2.9321" forcerange="-12 12" />
+    <position name="armB_arm_joint3_to_joint2" joint="armB_arm_joint3_to_joint2" kp="100" ctrlrange="-2.4434 2.4434" forcerange="-12 12" />
+    <position name="armB_arm_joint4_to_joint3" joint="armB_arm_joint4_to_joint3" kp="100" ctrlrange="-2.6179 2.6179" forcerange="-12 12" />
+    <position name="armB_arm_joint5_to_joint4" joint="armB_arm_joint5_to_joint4" kp="100" ctrlrange="-2.6179 2.6179" forcerange="-12 12" />
+    <position name="armB_arm_joint6_to_joint5" joint="armB_arm_joint6_to_joint5" kp="100" ctrlrange="-2.7052 2.7925" forcerange="-12 12" />
+    <position name="armB_arm_joint6output_to_joint6" joint="armB_arm_joint6output_to_joint6" kp="100" ctrlrange="-3.14159 3.14159" forcerange="-12 12" />
+    <position name="armB_arm_gripper_controller" joint="armB_arm_gripper_controller" kp="100" ctrlrange="-1.0 0.5" forcerange="-12 12" />
+  </actuator>
+  <sensor>
+    <gyro name="carrier_imu_gyro" site="carrier_imu" />
+    <accelerometer name="carrier_imu_acc" site="carrier_imu" />
+    <framequat name="carrier_imu_quat" objtype="site" objname="carrier_imu" />
+    <rangefinder name="carrier_lidar_front" site="carrier_lidar" cutoff="12" />
+    <gyro name="armA_imu_gyro" site="armA_imu" />
+    <accelerometer name="armA_imu_acc" site="armA_imu" />
+    <framequat name="armA_imu_quat" objtype="site" objname="armA_imu" />
+    <rangefinder name="armA_lidar_front" site="armA_lidar" cutoff="12" />
+    <gyro name="armB_imu_gyro" site="armB_imu" />
+    <accelerometer name="armB_imu_acc" site="armB_imu" />
+    <framequat name="armB_imu_quat" objtype="site" objname="armB_imu" />
+    <rangefinder name="armB_lidar_front" site="armB_lidar" cutoff="12" />
+  </sensor>
+  <keyframe>
+    <key name="home" ctrl="0 0 0 0 0 0 0 0 0 -0.9 -1.1 0 0.9 0 0 0 0 0 0 0 -0.9 -1.1 0 0.9 0 0" />
+  </keyframe>
+</mujoco>

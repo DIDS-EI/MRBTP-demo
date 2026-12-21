@@ -7,7 +7,7 @@ The protected set is P(b) = c_b | t_b | P(pi(b)), so P(pi(b)) <= P(b).
 """
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import asdict, dataclass, field
 from time import perf_counter
 from typing import Optional
 
@@ -15,6 +15,7 @@ from py_trees.common import Status
 
 from core.behavior_tree.behavior_tree import BehaviorTree
 from core.btp.multi_robot_basic import MABTP
+from core.btp.rank_chain import verify_rank_chain
 from core.envs.gridenv.minigrid.planning_action import PlanningAction
 from examples.concurrency_discrimination.bt import (
     ProbeAgent, ProbeState, ReadCondition, SelectAction, label_tree,
@@ -44,14 +45,14 @@ class PlanningTimeout(RuntimeError):
 class RankedPolicy:
     """Planned Multi-BT together with the rank data used by the schedulers."""
 
-    def __init__(self, case: Case, *, time_limit: float = 30.0):
+    def __init__(self, case: Case, *, time_limit: float = 30.0, worklist: str = "fifo"):
         self.case = case
         self.goal: State = case.goal
         models = {a.name: a for a in case.actions}
         started = perf_counter()
         planner = MABTP(start=case.start, env=None, verbose=False,
                         max_time_limit=time_limit, queue_dedup=True,
-                        structure_sharing=False)
+                        structure_sharing=False, worklist=worklist)
         action_lists = [[PlanningAction(a.name, pre=a.pre, add=a.add,
                                          del_set=a.delete, cost=1)
                          for a in case.actions if a.robot == r]
@@ -60,6 +61,9 @@ class RankedPolicy:
         self.planning_seconds = perf_counter() - started
         if planner.termination_reason == "max_time_limit":
             raise PlanningTimeout(case.name)
+        checked = perf_counter()
+        self.rank_certificate = asdict(verify_rank_chain(planner))
+        self.verification_seconds = perf_counter() - checked
         self.termination_reason = planner.termination_reason
         self.expanded = planner.record_expanded_num
         self.planner = planner

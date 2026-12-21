@@ -37,6 +37,13 @@ class StrictCompositionTest(unittest.TestCase):
                A(frozenset({"p"}), frozenset({"q"}), frozenset())]
         self.assertIsNone(strict_sequential_composition(seq))
 
+    def test_future_add_cannot_repair_an_earlier_precondition(self):
+        seq = [A(frozenset(), frozenset(), frozenset({"p"})),
+               A(frozenset({"p"}), frozenset({"q"}), frozenset()),
+               A(frozenset(), frozenset({"p"}), frozenset())]
+        self.assertIsNone(strict_sequential_composition(seq))
+        self.assertIsNone(apply(seq, frozenset({"p"})))
+
     def test_random_equivalence_with_sequential_execution(self):
         rng = random.Random(7)
         pool = "pqrst"
@@ -53,11 +60,10 @@ class StrictCompositionTest(unittest.TestCase):
                 s = frozenset(pool[i] for i in range(len(pool)) if mask >> i & 1)
                 got = apply(seq, s)
                 if model is None:
-                    # Incoherent sequences can still succeed from some states;
-                    # the summary is a sufficient condition, not a claim of
-                    # failure from every state.
+                    self.assertIsNone(got, (seq, s))
                     continue
                 if not model["pre"] <= s:
+                    self.assertIsNone(got, (seq, s, model))
                     continue
                 expected = (s - model["del_set"]) | model["add"]
                 self.assertEqual(got, expected, (seq, s, model, got, expected))

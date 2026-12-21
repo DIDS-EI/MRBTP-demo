@@ -18,6 +18,7 @@ import time
 from pathlib import Path
 
 from examples.mr_bench.search import Space
+from .evidence import provenance
 from .executor import apply_effects, simulate
 from .ranked import PlanningTimeout, RankedPolicy
 from .run import RANDOM_SETTINGS, hetero, strip
@@ -90,8 +91,8 @@ def summarize(rows: list[dict]) -> dict:
                                roa_violations=sum(r[rule]["roa_violations"] for r in subset))
         ok = [r for r in subset if r["replan"]["success"]]
         entry["replan"] = dict(success=len(ok),
-                               latency=sum(r["replan"]["planning_seconds"] +
-                                           (r["replan"]["makespan"] or 0) for r in ok) / len(ok)
+                               execution_ticks=sum(r["replan"]["makespan"]
+                                                   for r in ok) / len(ok)
                                if ok else None,
                                planning_seconds=sum(r["replan"]["planning_seconds"]
                                                     for r in subset) / len(subset)
@@ -123,7 +124,7 @@ def main(argv=None) -> int:
         rows.append(dict(setting=setting, **run_case(policy, hetero(case, seed), seed)))
         if (seed + 1) % 50 == 0:
             print(f"[{time.time()-started:6.1f}s] {seed+1}/{args.count}", flush=True)
-    report = dict(rules=RULES, settings=list(RANDOM_SETTINGS), rows=rows,
+    report = dict(provenance=provenance(), rules=RULES, settings=list(RANDOM_SETTINGS), rows=rows,
                   planning_status=status, summary=summarize(rows),
                   seconds=time.time() - started)
     out.parent.mkdir(parents=True, exist_ok=True)

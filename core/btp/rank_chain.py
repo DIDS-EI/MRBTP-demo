@@ -125,6 +125,8 @@ def verify_rank_chain(planner, *, start: Optional[Iterable[str]] = None,
             raise RankChainViolation(
                 f"{name}: target {sorted(target)} of {action} (robot {robot}) was never expanded")
         rank = ranks[target]
+        if model is None:
+            raise RankChainViolation(f"{name}: branch {action} has no action model")
         if model is not None:                                             # (V2)
             pre, add, dele = (frozenset(model.pre), frozenset(model.add),
                               frozenset(model.del_set))
@@ -169,6 +171,57 @@ def verify_rank_chain(planner, *, start: Optional[Iterable[str]] = None,
         _STATS["solved_plans"] += 1
     return RankChainReport(name, len(records), len({r[4] for r in records}),
                            max_len, start_in_roa)
+
+
+def verify_exhausted_coverage(planner, *, allow_filter: bool = False) -> dict:
+    """Check the regression-coverage certificate for an exhausted search.
+
+    This is separate from ``verify_rank_chain``, is invalid at a budget cutoff,
+    and checks whether every valid one-step regression (or every non-conflicting
+    one when ``allow_filter=True``) of every accepted condition is covered by an
+    accepted condition in ``H``.
+    """
+    if type(planner).__name__ not in ("MABTP", "MAOBTP") or not planner.queue_dedup:
+        raise ValueError("coverage checker requires deduplicated MABTP or MAOBTP")
+    if getattr(planner, "_single_expand_used", False):
+        raise ValueError("single_expand division-of-labour mode is not search-complete")
+    if planner.env is not None and not allow_filter:
+        raise ValueError("domain-filtered coverage requires allow_filter=True")
+    if planner.termination_reason != "frontier_exhausted":
+        raise ValueError("coverage cannot be certified before frontier exhaustion")
+    for agent in planner.planned_agent_list:
+        for a in agent.action_list:
+            if type(planner).__name__ == "MAOBTP" and float(a.cost) <= 0:
+                raise ValueError("cost-heap coverage certificate requires strictly positive action costs")
+    conditions = {frozenset(planner.goal)}
+    for agent in planner.planned_agent_list:
+        conditions.update(frozenset(c) for c in agent.expanded_condition_dict)
+    if not conditions <= set(planner.expansion_order):
+        raise RankChainViolation("accepted conditions were not all processed")
+    checked = 0
+    filtered = 0
+    for target in conditions:
+        for agent in planner.planned_agent_list:
+            for a in agent.action_list:
+                if target & a.del_set or not (target & ((a.pre | a.add) - a.del_set)):
+                    continue
+                premise = frozenset(a.pre | (target - a.add))
+                if planner.env is not None and planner.env.check_conflict(premise):
+                    filtered += 1
+                    continue
+                checked += 1
+                if not any(c <= premise for c in conditions):
+                    raise RankChainViolation(f"uncovered regression: {a.name}, {sorted(target)}")
+    start = getattr(planner, "start", None)
+    return dict(planner=type(planner).__name__,
+                structure_sharing=bool(planner.structure_sharing),
+                domain_filtered=planner.env is not None,
+                conditions=len(conditions),
+                checked_regressions=checked,
+                filtered_regressions=filtered,
+                coverage_verified=True,
+                unsolvable_certified=(start is not None and
+                                      not any(c <= frozenset(start) for c in conditions)))
 
 
 def check_planner(planner, **kw) -> Optional[RankChainReport]:

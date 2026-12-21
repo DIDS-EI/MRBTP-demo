@@ -30,6 +30,7 @@ class Case:
     witness: tuple[str, ...]
     focus: State
     source: str
+    team_size: int | None = None
 
     def __post_init__(self) -> None:
         if len({a.name for a in self.actions}) != len(self.actions):
@@ -37,8 +38,11 @@ class Case:
         for action in self.actions:
             if action.add & action.delete or action.robot < 0:
                 raise ValueError("invalid action")
-        if sorted({a.robot for a in self.actions}) != list(range(self.robots)):
-            raise ValueError("noncontiguous robot IDs")
+        if self.team_size is None:
+            if sorted({a.robot for a in self.actions}) != list(range(self.robots)):
+                raise ValueError("noncontiguous robot IDs")
+        elif self.team_size < 1 or any(a.robot >= self.team_size for a in self.actions):
+            raise ValueError("action robot outside declared team")
         state = self.start
         lookup = {a.name: a for a in self.actions}
         for name in self.witness:
@@ -48,7 +52,7 @@ class Case:
 
     @property
     def robots(self) -> int:
-        return max(a.robot for a in self.actions) + 1
+        return self.team_size if self.team_size is not None else max(a.robot for a in self.actions) + 1
 
 
 def facts(*labels: str) -> State:

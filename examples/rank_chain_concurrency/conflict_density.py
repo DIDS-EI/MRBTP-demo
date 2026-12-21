@@ -1,4 +1,4 @@
-"""RQ4: controlled conflict density and scale sweep for concurrent execution.
+"""RQ4: descriptive mixed-factor density and scale sweep.
 
 Each case is planned once with CrossTree and then dispatched under the serial,
 protected, progress-preserving and BT+gate rules. The report records the
@@ -60,6 +60,8 @@ def summarize(rows: list[dict]) -> dict:
                 makespan=round(statistics.mean(r[rule]["makespan"] for r in ok), 3)
                 if ok else None,
                 chain_rejections=sum(r[rule]["chain_rejections"] for r in subset),
+                chain_rejection_tasks=sum(r[rule]["chain_rejections"] > 0 for r in subset),
+                progress_rejection_tasks=sum(r[rule]["progress_rejections"] > 0 for r in subset),
                 progress_rejections=sum(r[rule]["progress_rejections"] for r in subset))
         out[setting] = block
     return out

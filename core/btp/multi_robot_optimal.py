@@ -138,6 +138,7 @@ class MAOBTP(MABTP):
         """
         start_time = time.time()
         self.termination_reason = None
+        self._single_expand_used = bool(single_expand)
 
         planning_agent_list = [
             CostAwarePlanningAgent(
