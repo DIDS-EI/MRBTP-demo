@@ -1,0 +1,32 @@
+| task | rule | variant | n | success | makespan med (s) | vs serial | max parallel | commits | mismatch | skill fail | pre viol | RoA viol ticks | decision p95 (us) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| og_fetch_go2 | sigma_rho (serial) | locked/unlock=none | 10 | 10/10 | 312.73 | 1.00x | 1 | 6.3 | 0 | 7 | 0 | 0 | 6 |
+| og_fetch_go2 | rank + common gate | locked/unlock=none | 10 | 2/10 | 345.31 | 0.91x | 3 | 36.5 | 84 | 27 | 0 | 0 | 35 |
+| og_fetch_go2 | BT + gate | locked/unlock=none | 10 | 10/10 | 237.25 | 1.32x | 2 | 6.3 | 16 | 7 | 0 | 0 | 16 |
+| og_fetch_go2 | BT + gate + intention sharing | locked/unlock=none | 10 | 10/10 | 237.25 | 1.32x | 2 | 6.3 | 16 | 7 | 0 | 0 | 28 |
+| og_fetch_go2 | sigma^Psi_rho (guard candidates) | locked/unlock=none | 10 | 10/10 | 237.25 | 1.32x | 2 | 7.7 | 16 | 7 | 0 | 0 | 54 |
+| og_fetch_go2 | sigma^Psi_rho (guard candidates) | running/unlock=none | 10 | 10/10 | 251.92 | - | 2 | 8.5 | 28 | 13 | 0 | 0 | 52 |
+| og_fetch_go2 | sigma^Psi_rho without progress test (guard candidates) | locked/unlock=none | 10 | 10/10 | 251.92 | 1.24x | 2.90 | 10.9 | 44 | 13 | 0 | 0 | 43 |
+| og_fetch_go2 | sigma^Psi_rho (CrossTree) | locked/unlock=none | 10 | 10/10 | 237.25 | 1.32x | 2 | 7.7 | 16 | 7 | 0 | 0 | 187 |
+| og_fetch_go2 | sigma^Psi_rho (CrossTree) | running/unlock=none | 10 | 10/10 | 251.92 | - | 2 | 8.5 | 28 | 13 | 0 | 0 | 149 |
+| og_fetch_go2 | sigma^Psi_rho without progress test | locked/unlock=none | 10 | 10/10 | 251.92 | 1.24x | 2.90 | 10.9 | 44 | 13 | 0 | 0 | 64 |
+| franka_protect | sigma_rho (serial) | locked/unlock=none | 10 | 10/10 | 34.75 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 5 |
+| franka_protect | rank + common gate | locked/unlock=none | 10 | 0/10 | - | - | 2 | 2 | 0 | 0 | 0 | 1014 | 16 |
+| franka_protect | BT + gate | locked/unlock=none | 10 | 0/10 | - | - | 2 | 2 | 0 | 0 | 0 | 1014 | 13 |
+| franka_protect | BT + gate + intention sharing | locked/unlock=none | 10 | 10/10 | 34.75 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 20 |
+| franka_protect | sigma^Psi_rho (guard candidates) | locked/unlock=none | 10 | 10/10 | 34.75 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 20 |
+| franka_protect | sigma^Psi_rho (guard candidates) | running/unlock=none | 10 | 10/10 | 34.75 | - | 1 | 2 | 0 | 0 | 0 | 0 | 20 |
+| franka_protect | sigma^Psi_rho without progress test (guard candidates) | locked/unlock=none | 10 | 10/10 | 34.75 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 19 |
+| franka_protect | sigma^Psi_rho (CrossTree) | locked/unlock=none | 10 | 10/10 | 34.75 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 26 |
+| franka_protect | sigma^Psi_rho (CrossTree) | running/unlock=none | 10 | 10/10 | 34.75 | - | 1 | 2 | 0 | 0 | 0 | 0 | 27 |
+| franka_protect | sigma^Psi_rho without progress test | locked/unlock=none | 10 | 10/10 | 34.75 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 22 |
+| franka_carried | sigma_rho (serial) | locked/unlock=none | 10 | 10/10 | 61.11 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 4 |
+| franka_carried | rank + common gate | locked/unlock=none | 10 | 3/10 | 34.06 | 1.79x | 2 | 3 | 0 | 0 | 0 | 709 | 20 |
+| franka_carried | BT + gate | locked/unlock=none | 10 | 3/10 | 34.06 | 1.79x | 2 | 3 | 0 | 0 | 0 | 709 | 15 |
+| franka_carried | BT + gate + intention sharing | locked/unlock=none | 10 | 10/10 | 40.81 | 1.50x | 2 | 3 | 0 | 0 | 0 | 0 | 15 |
+| franka_carried | sigma^Psi_rho (guard candidates) | locked/unlock=none | 10 | 10/10 | 61.11 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 26 |
+| franka_carried | sigma^Psi_rho (guard candidates) | running/unlock=none | 10 | 0/10 | - | - | 2 | 3 | 0 | 0 | 0 | 1012 | 23 |
+| franka_carried | sigma^Psi_rho without progress test (guard candidates) | locked/unlock=none | 10 | 0/10 | - | - | 2 | 3 | 0 | 0 | 0 | 1012 | 20 |
+| franka_carried | sigma^Psi_rho (CrossTree) | locked/unlock=none | 10 | 10/10 | 61.11 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 31 |
+| franka_carried | sigma^Psi_rho (CrossTree) | running/unlock=none | 10 | 0/10 | - | - | 2 | 3 | 0 | 0 | 0 | 1012 | 24 |
+| franka_carried | sigma^Psi_rho without progress test | locked/unlock=none | 10 | 0/10 | - | - | 2 | 3 | 0 | 0 | 0 | 1012 | 19 |

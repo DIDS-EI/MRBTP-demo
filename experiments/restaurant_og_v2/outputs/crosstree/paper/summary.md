@@ -1,0 +1,32 @@
+| task | rule | variant | n | success | makespan med (s) | vs serial | max parallel | commits | mismatch | skill fail | pre viol | RoA viol ticks | decision p95 (us) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| og_fetch_go2 | sigma_rho (serial) | locked/unlock=none | 20 | 20/20 | 313.90 | 1.00x | 1 | 6.5 | 0 | 11 | 0 | 0 | 8 |
+| og_fetch_go2 | Local-rank + gate | locked/unlock=none | 20 | 3/20 | 333.54 | 0.94x | 3 | 39.2 | 132 | 42 | 0 | 0 | 52 |
+| og_fetch_go2 | BT + gate | locked/unlock=none | 20 | 20/20 | 241.38 | 1.30x | 2 | 6.5 | 20 | 11 | 0 | 0 | 24 |
+| og_fetch_go2 | BT + gate + pred | locked/unlock=none | 20 | 20/20 | 241.38 | 1.30x | 2 | 6.5 | 20 | 11 | 0 | 0 | 44 |
+| og_fetch_go2 | Chain protection | locked/unlock=none | 20 | 20/20 | 313.90 | 1.00x | 1 | 6.5 | 0 | 11 | 0 | 0 | 140 |
+| og_fetch_go2 | Leader-only (no protection) | locked/unlock=none | 20 | 3/20 | 333.54 | 0.94x | 3 | 39.2 | 132 | 42 | 0 | 0 | 60 |
+| og_fetch_go2 | sigma^Psi_rho (branch selector) | locked/unlock=none | 20 | 20/20 | 241.38 | 1.30x | 2 | 8.1 | 20 | 11 | 0 | 0 | 77 |
+| og_fetch_go2 | sigma^Psi_rho without progress test (guard candidates) | locked/unlock=none | 20 | 20/20 | 253.86 | 1.24x | 2.95 | 11.4 | 72 | 19 | 0 | 0 | 59 |
+| og_fetch_go2 | sigma^Psi_rho (CrossTree) | locked/unlock=none | 20 | 20/20 | 241.38 | 1.30x | 2 | 8.1 | 20 | 11 | 0 | 0 | 259 |
+| og_fetch_go2 | sigma^Psi_rho without progress test | locked/unlock=none | 20 | 20/20 | 253.86 | 1.24x | 2.95 | 11.4 | 72 | 19 | 0 | 0 | 116 |
+| franka_protect | sigma_rho (serial) | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 8 |
+| franka_protect | Local-rank + gate | locked/unlock=none | 20 | 0/20 | - | - | 2 | 2 | 0 | 0 | 0 | 2028 | 19 |
+| franka_protect | BT + gate | locked/unlock=none | 20 | 0/20 | - | - | 2 | 2 | 0 | 0 | 0 | 2028 | 17 |
+| franka_protect | BT + gate + pred | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 33 |
+| franka_protect | Chain protection | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 49 |
+| franka_protect | Leader-only (no protection) | locked/unlock=none | 20 | 0/20 | - | - | 2 | 2 | 0 | 0 | 0 | 2028 | 33 |
+| franka_protect | sigma^Psi_rho (branch selector) | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 30 |
+| franka_protect | sigma^Psi_rho without progress test (guard candidates) | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 27 |
+| franka_protect | sigma^Psi_rho (CrossTree) | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 37 |
+| franka_protect | sigma^Psi_rho without progress test | locked/unlock=none | 20 | 20/20 | 35.55 | 1.00x | 1 | 2 | 0 | 0 | 0 | 0 | 37 |
+| franka_carried | sigma_rho (serial) | locked/unlock=none | 20 | 20/20 | 62.60 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 7 |
+| franka_carried | Local-rank + gate | locked/unlock=none | 20 | 5/20 | 36.14 | 1.73x | 2 | 3 | 0 | 0 | 0 | 1519 | 27 |
+| franka_carried | BT + gate | locked/unlock=none | 20 | 5/20 | 36.14 | 1.73x | 2 | 3 | 0 | 0 | 0 | 1519 | 19 |
+| franka_carried | BT + gate + pred | locked/unlock=none | 20 | 20/20 | 38.07 | 1.64x | 2 | 3 | 0 | 0 | 0 | 0 | 23 |
+| franka_carried | Chain protection | locked/unlock=none | 20 | 20/20 | 62.60 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 51 |
+| franka_carried | Leader-only (no protection) | locked/unlock=none | 20 | 5/20 | 36.14 | 1.73x | 2 | 3 | 0 | 0 | 0 | 1519 | 40 |
+| franka_carried | sigma^Psi_rho (branch selector) | locked/unlock=none | 20 | 20/20 | 62.60 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 43 |
+| franka_carried | sigma^Psi_rho without progress test (guard candidates) | locked/unlock=none | 20 | 0/20 | - | - | 2 | 3 | 0 | 0 | 0 | 2025 | 31 |
+| franka_carried | sigma^Psi_rho (CrossTree) | locked/unlock=none | 20 | 20/20 | 62.60 | 1.00x | 1 | 3 | 0 | 0 | 0 | 0 | 50 |
+| franka_carried | sigma^Psi_rho without progress test | locked/unlock=none | 20 | 0/20 | - | - | 2 | 3 | 0 | 0 | 0 | 2025 | 29 |

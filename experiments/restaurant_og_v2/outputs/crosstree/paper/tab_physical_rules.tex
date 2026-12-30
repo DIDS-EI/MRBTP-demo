@@ -1,0 +1,40 @@
+\begin{table*}[t]
+\centering
+\caption{Closed-loop MuJoCo runs, 20 randomization seeds per cell. Succ.: successes/attempts with 95\% Wilson interval; Time: median makespan over successes (s); Ratio: geometric-mean makespan ratio against $\sigma_\rho$ on the paired seeds with 95\% bootstrap interval; W/E/L: faster/equal/slower pairs; RoA: ticks with the state outside $R_\Phi$. Wilcoxon $p<10^{-2}$ unless marked $\dagger$ ($p>0.05$) or $\ddagger$ (too few non-tied pairs). Rules whose runs coincide on a task are reported as one row.}
+\label{tab:physical_rules}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llccccc}
+\toprule
+Task & Rule & Succ. & Time & Ratio vs $\sigma_\rho$ & W/E/L & RoA \\
+\midrule
+Fetch/Go2 & $\sigma_\rho$ (serial) & 20/20 (84--100\%) & 313.9 & -- & 0/20/0 & 0 \\
+ & $\sigma^{\Psi}_\rho$ (default selector) & 20/20 (84--100\%) & 241.4 & 0.76 [0.75,0.77] & 20/0/0 & 0 \\
+ & $\sigma^{\Psi}_\rho$ (branch selector) & 20/20 (84--100\%) & 241.4 & 0.76 [0.75,0.77] & 20/0/0 & 0 \\
+ & No-progress ablation & 20/20 (84--100\%) & 253.9 & 0.84 [0.81,0.87] & 20/0/0 & 0 \\
+ & No-progress ablation (branch selector) & 20/20 (84--100\%) & 253.9 & 0.84 [0.81,0.87] & 20/0/0 & 0 \\
+ & Chain protection & 20/20 (84--100\%) & 313.9 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & Leader-only / Local-rank & 3/20 (5--36\%) & 333.5 & 0.98 [0.95,1.04]$\ddagger$ & 2/0/1 & 0 \\
+ & BT + gate & 20/20 (84--100\%) & 241.4 & 0.76 [0.75,0.77] & 20/0/0 & 0 \\
+ & BT + gate + pred & 20/20 (84--100\%) & 241.4 & 0.76 [0.75,0.77] & 20/0/0 & 0 \\
+\midrule
+Protect (Ex.~1) & $\sigma_\rho$ (serial) & 20/20 (84--100\%) & 35.6 & -- & 0/20/0 & 0 \\
+ & $\sigma^{\Psi}_\rho$ (default selector) & 20/20 (84--100\%) & 35.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & $\sigma^{\Psi}_\rho$ (branch selector) & 20/20 (84--100\%) & 35.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & No-progress ablation & 20/20 (84--100\%) & 35.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & No-progress ablation (branch selector) & 20/20 (84--100\%) & 35.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & Chain protection & 20/20 (84--100\%) & 35.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & Leader-only / Local-rank / BT + gate & 0/20 (0--16\%) & -- & -- & -- & 2028 \\
+ & BT + gate + pred & 20/20 (84--100\%) & 35.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+\midrule
+Carried (Ex.~2) & $\sigma_\rho$ (serial) & 20/20 (84--100\%) & 62.6 & -- & 0/20/0 & 0 \\
+ & $\sigma^{\Psi}_\rho$ (default selector) & 20/20 (84--100\%) & 62.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & $\sigma^{\Psi}_\rho$ (branch selector) & 20/20 (84--100\%) & 62.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & No-progress ablation & 0/20 (0--16\%) & -- & -- & -- & 2025 \\
+ & No-progress ablation (branch selector) & 0/20 (0--16\%) & -- & -- & -- & 2025 \\
+ & Chain protection & 20/20 (84--100\%) & 62.6 & 1.00 [1.00,1.00]$\ddagger$ & 0/20/0 & 0 \\
+ & Leader-only / Local-rank / BT + gate & 5/20 (11--47\%) & 36.1 & 0.55 [0.55,0.55]$\dagger$ & 5/0/0 & 1519 \\
+ & BT + gate + pred & 20/20 (84--100\%) & 38.1 & 0.62 [0.59,0.65] & 20/0/0 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table*}
